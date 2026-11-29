@@ -65,7 +65,7 @@ class SpectacleEnCours extends ChangeNotifier {
   BuildContext? Function() contexteRituel;
 
   /// Le catalogue des dangers : sans danger au départ (la Troupe), le
-  /// DESTINY n°1 le tire au dé. Null : le danger est déjà là (la Série).
+  /// DESTINY n°1 le tire au hasard. Null : le danger est déjà là (la Série).
   final Future<List<Danger>> Function()? dangers;
 
   /// Le nombre de protagonistes, pour le dé des survivants du DESTINY n°3
@@ -75,7 +75,7 @@ class SpectacleEnCours extends ChangeNotifier {
   final Random _hasard;
   List<Danger> _catalogueDangers = const [];
 
-  /// Le type tiré au dé du danger (DESTINY n°1).
+  /// Le type du danger tiré au DESTINY n°1.
   TypeDanger? typeDanger;
 
   Timer? _minuteur;

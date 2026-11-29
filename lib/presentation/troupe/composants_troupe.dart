@@ -502,12 +502,12 @@ class _LieuEtDangerState extends State<LieuEtDanger> {
         onInfo: lieu == null ? null : () => _ouvrir(context, FicheLieu(lieu: lieu, contexte: bibliotheque)),
       ),
       if (s.dangerNom.isEmpty && s.destinys.isEmpty)
-        // Le danger tombe au DESTINY n°1, au dé.
+        // Le danger tombe au DESTINY n°1.
         Padding(
           key: const ValueKey('danger_au_destiny'),
           padding: const EdgeInsets.symmetric(vertical: 8),
           child: Row(children: [
-            Icon(Icons.casino_outlined, color: context.destiny.or),
+            Icon(Icons.bolt_outlined, color: context.destiny.or),
             const SizedBox(width: 10),
             Expanded(child: Paragraphe(t.t('regie.danger_au_destiny'), italique: true)),
           ]),
@@ -527,7 +527,7 @@ class _LieuEtDangerState extends State<LieuEtDanger> {
           key: const ValueKey('survivants_spectacle'),
           padding: const EdgeInsets.only(top: 6),
           child: Row(children: [
-            Icon(Icons.casino_rounded, color: context.destiny.or),
+            Icon(Icons.groups_rounded, color: context.destiny.or),
             const SizedBox(width: 10),
             Expanded(
               child: Paragraphe(
