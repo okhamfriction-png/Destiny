@@ -36,7 +36,7 @@
       "ce_qu_il_fait": "Décide pour le groupe et tranche les disputes.",
       "montee": {
         "enferme": "Prendre la main",
-        "manifeste": "Imposer ses choix",
+        "envahit": "Imposer ses choix",
         "tue": "Décider qui passe"
       },
       "animaux": [
@@ -94,7 +94,7 @@
       "ce_qu_il_fait": "Choisit quelqu'un à protéger et se met entre lui et le danger.",
       "montee": {
         "enferme": "Se placer devant lui",
-        "manifeste": "Se battre contre tous pour lui",
+        "envahit": "Se battre contre tous pour lui",
         "tue": "Se sacrifier pour lui"
       },
       "animaux": [
@@ -152,7 +152,7 @@
       "ce_qu_il_fait": "Soigne, rassure, réconcilie ceux qui se déchirent.",
       "montee": {
         "enferme": "Calmer les premiers éclats",
-        "manifeste": "Tout recoller, quitte à s'épuiser",
+        "envahit": "Tout recoller, quitte à s'épuiser",
         "tue": "Tenir la main du dernier, ou craquer"
       },
       "animaux": [
@@ -210,7 +210,7 @@
       "ce_qu_il_fait": "Entend le signal avant les autres, panique et contamine.",
       "montee": {
         "enferme": "Annoncer qu'on est enfermés",
-        "manifeste": "Paniquer, contaminer les autres",
+        "envahit": "Paniquer, contaminer les autres",
         "tue": "Crier la fin, ou se taire"
       },
       "animaux": [
@@ -268,7 +268,7 @@
       "ce_qu_il_fait": "Minimise, contredit l'alarmiste, refuse de bouger. Il se fiche du danger.",
       "montee": {
         "enferme": "Répéter « ça va se régler »",
-        "manifeste": "Nier l'évidence",
+        "envahit": "Nier l'évidence",
         "tue": "Refuser la dernière sortie"
       },
       "animaux": [
@@ -326,7 +326,7 @@
       "ce_qu_il_fait": "Lit des signes, annonce la suite, rallie des fidèles.",
       "montee": {
         "enferme": "Dire « ça devait arriver »",
-        "manifeste": "Rallier, désigner la faute",
+        "envahit": "Rallier, désigner la faute",
         "tue": "Exiger un sacrifice"
       },
       "animaux": [
@@ -384,7 +384,7 @@
       "ce_qu_il_fait": "Impose sa loi, rationne, punit qui désobéit.",
       "montee": {
         "enferme": "Fixer les règles",
-        "manifeste": "Punir qui désobéit",
+        "envahit": "Punir qui désobéit",
         "tue": "Sacrifier quelqu'un au nom de la règle"
       },
       "animaux": [
@@ -442,7 +442,7 @@
       "ce_qu_il_fait": "Remarque, interroge, accuse, monte le groupe contre un suspect.",
       "montee": {
         "enferme": "Poser des questions",
-        "manifeste": "Accuser un suspect",
+        "envahit": "Accuser un suspect",
         "tue": "Faire condamner quelqu'un"
       },
       "animaux": [
@@ -504,7 +504,7 @@
     },
     {
       "n": 2,
-      "id": "manifeste",
+      "id": "envahit",
       "acte": 3,
       "ambiance": "La bascule",
       "archetype": "il éclate"
@@ -576,7 +576,7 @@
     {
       "id": "danger_regie",
       "titre": "Le danger vient de la régie",
-      "texte": "Musiques et bruitages, lancés au signal du metteur en scène. Les comédiens n'amènent pas le danger, ils y réagissent."
+      "texte": "Les musiques et les sons du DESTINY, lancés au signal du metteur en scène. Les comédiens n'amènent pas le danger, ils y réagissent."
     },
     {
       "id": "destiny_exterieur",
@@ -622,7 +622,7 @@
     "reprise": "Des heures ont passé, le danger a monté d'un niveau : on reprend dans la situation pire, d'abord sans parler, en réagissant au son du nouveau niveau.",
     "suite": [
       "la musique du nouvel acte monte pendant le rire",
-      "à son maximum, le bruitage du nouveau niveau : on joue sans parler",
+      "à son maximum : on joue sans parler",
       "la musique redescend sous les voix : on parle"
     ],
     "pendant_destiny": "Pendant le son Destiny, on ne se fige plus : on joue au ralenti et on glisse vers la posture de son archétype au niveau suivant. Le rire trouble les personnages sans qu'ils en parlent : un frisson, une tête qui se lève, sans être sûr d'avoir entendu.",
@@ -632,7 +632,7 @@
       "3": "ce que je risque de perdre",
       "4": "ce que je suis prêt à sacrifier"
     },
-    "musique_max": "Quand la musique est au maximum, on reprend une vitesse normale. On réagit au bruitage du danger et aux autres, sans parler : aller vers un objet, regarder quelqu'un.",
+    "musique_max": "Quand la musique est au maximum, on reprend une vitesse normale. On réagit à la musique et aux autres, sans parler : aller vers un objet, regarder quelqu'un.",
     "musique_descend": "Quand la musique redescend, on parle. Le premier qui parle est de préférence celui que le danger vient de toucher.",
     "acte_1": "À l'acte 1, on pose ce qui compte pour chacun (l'enjeu), sans tension. C'est le danger qui viendra l'abîmer.",
     "premier_fige": "Chaque comédien choisit en silence sa phrase : « il veut… mais il a besoin de… »."
@@ -912,7 +912,7 @@
       "nom": "Des robots se rebellent",
       "paliers": {
         "enferme": "Les machines se retournent et bloquent les issues, on ne sort plus.",
-        "manifeste": "Elles nous traquent une par une, l'étau se resserre.",
+        "envahit": "Elles nous traquent une par une, l'étau se resserre.",
         "tue": "Rébellion totale : les arrêter maintenant ou finir avec elles."
       },
       "kids": true,
@@ -923,7 +923,7 @@
       "nom": "L'air devient irrespirable",
       "paliers": {
         "enferme": "Chaque souffle coûte, rien ne s'ouvre pour renouveler l'air.",
-        "manifeste": "La tête tourne, la vue se trouble, décider avec le peu qui reste.",
+        "envahit": "La tête tourne, la vue se trouble, décider avec le peu qui reste.",
         "tue": "Plus rien à respirer, quelques souffles pour dire l'essentiel."
       },
       "kids": false
@@ -933,7 +933,7 @@
       "nom": "La guerre éclate",
       "paliers": {
         "enferme": "Les explosions coupent les rues, impossible de partir.",
-        "manifeste": "Le combat est sur nous, on rampe, chaque geste peut être le dernier.",
+        "envahit": "Le combat est sur nous, on rampe, chaque geste peut être le dernier.",
         "tue": "Le front nous submerge : traverser le feu ensemble ou rester piégés."
       },
       "kids": false
@@ -943,7 +943,7 @@
       "nom": "Le lieu va s'autodétruire",
       "paliers": {
         "enferme": "Le verrouillage s'enclenche, les sorties se scellent.",
-        "manifeste": "Les systèmes lâchent un à un, le temps file, tout tremble.",
+        "envahit": "Les systèmes lâchent un à un, le temps file, tout tremble.",
         "tue": "Dernières secondes : arrêter le compte ou tout perdre avec le lieu."
       },
       "kids": true,
@@ -954,7 +954,7 @@
       "nom": "Le noir total",
       "paliers": {
         "enferme": "Le noir tombe d'un coup, on ne retrouve plus la sortie.",
-        "manifeste": "On ne voit plus rien, chaque bruit tout près devient menace.",
+        "envahit": "On ne voit plus rien, chaque bruit tout près devient menace.",
         "tue": "Dans le noir absolu quelque chose bouge, agir à l'aveugle."
       },
       "kids": true,
@@ -965,7 +965,7 @@
       "nom": "Le soleil grossit, tout brûle",
       "paliers": {
         "enferme": "La chaleur scelle le lieu, dehors est mortel.",
-        "manifeste": "Les vitres se fissurent, le sol brûle, l'ombre se réduit.",
+        "envahit": "Les vitres se fissurent, le sol brûle, l'ombre se réduit.",
         "tue": "Tout s'embrase, le dernier coin vivable disparaît."
       },
       "kids": true,
@@ -976,7 +976,7 @@
       "nom": "Le soleil s'éteint, le froid gagne",
       "paliers": {
         "enferme": "Le gel bloque les portes, on ne peut plus sortir sans mourir.",
-        "manifeste": "Le froid fige tout, les doigts s'engourdissent, bouger fait mal.",
+        "envahit": "Le froid fige tout, les doigts s'engourdissent, bouger fait mal.",
         "tue": "Le noir glacé avale tout, rester immobile c'est mourir."
       },
       "kids": true,
@@ -987,7 +987,7 @@
       "nom": "Les murs se referment",
       "paliers": {
         "enferme": "Les murs avancent, l'espace se réduit, aucune issue ne cède.",
-        "manifeste": "Le plafond descend, on doit se baisser, se serrer.",
+        "envahit": "Le plafond descend, on doit se baisser, se serrer.",
         "tue": "Il reste la place d'un seul corps, qui tient, qui cède."
       },
       "kids": true,
@@ -998,7 +998,7 @@
       "nom": "On est perdus",
       "paliers": {
         "enferme": "Chaque direction ramène au même point, on tourne en rond.",
-        "manifeste": "La nuit et le froid tombent, on ne tiendra pas éparpillés.",
+        "envahit": "La nuit et le froid tombent, on ne tiendra pas éparpillés.",
         "tue": "Une seule chance de sortie, ensemble ou pas du tout."
       },
       "kids": true,
@@ -1009,7 +1009,7 @@
       "nom": "On est traqués",
       "paliers": {
         "enferme": "Les sorties sont surveillées, on ne peut plus partir librement.",
-        "manifeste": "Ça se rapproche, méthodique, on doit se cacher serrés.",
+        "envahit": "Ça se rapproche, méthodique, on doit se cacher serrés.",
         "tue": "Ils sont là : se livrer, se sacrifier, ou tomber ensemble."
       },
       "kids": true,
@@ -1020,7 +1020,7 @@
       "nom": "Tout se verrouille, on est piégés",
       "paliers": {
         "enferme": "Toutes les issues se scellent une à une, on est enfermés.",
-        "manifeste": "Les parois se resserrent ou l'espace se dégrade, on étouffe.",
+        "envahit": "Les parois se resserrent ou l'espace se dégrade, on étouffe.",
         "tue": "Une seule sortie possible, et pas pour tout le monde."
       },
       "kids": true,
@@ -1031,7 +1031,7 @@
       "nom": "Un braquage",
       "paliers": {
         "enferme": "Les armes sortent, les portes se bloquent, personne ne sort.",
-        "manifeste": "Les preneurs s'énervent, chaque mot peut faire basculer.",
+        "envahit": "Les preneurs s'énervent, chaque mot peut faire basculer.",
         "tue": "Ça dégénère : négocier, se soumettre, ou risquer sa peau."
       },
       "kids": false
@@ -1041,7 +1041,7 @@
       "nom": "Un brouillard qui rend fou",
       "paliers": {
         "enferme": "Le brouillard scelle le lieu, on doute des autres.",
-        "manifeste": "Les perceptions se déforment, on ne sait plus qui croire.",
+        "envahit": "Les perceptions se déforment, on ne sait plus qui croire.",
         "tue": "Chacun voit un ennemi dans l'autre, se ressaisir ou s'entretuer."
       },
       "kids": false
@@ -1051,7 +1051,7 @@
       "nom": "Un crash",
       "paliers": {
         "enferme": "L'impact tord la structure, les issues sont coincées.",
-        "manifeste": "Tout se disloque, le feu ou l'eau gagnent, on rampe.",
+        "envahit": "Tout se disloque, le feu ou l'eau gagnent, on rampe.",
         "tue": "La carcasse cède : sortir un par un, choisir qui passe."
       },
       "kids": false
@@ -1061,7 +1061,7 @@
       "nom": "Un essaim",
       "paliers": {
         "enferme": "L'essaim couvre les ouvertures, on ne peut plus sortir.",
-        "manifeste": "Ils s'infiltrent, piqûres partout, on se colle pour se protéger.",
+        "envahit": "Ils s'infiltrent, piqûres partout, on se colle pour se protéger.",
         "tue": "Le nuage vivant nous dévore, un sacrifice pour passer."
       },
       "kids": true,
@@ -1072,7 +1072,7 @@
       "nom": "Un gaz toxique se répand",
       "paliers": {
         "enferme": "Le gaz sature le lieu, les sorties sont dans le nuage.",
-        "manifeste": "La tête tourne, on tousse, décider vite et à plusieurs.",
+        "envahit": "La tête tourne, on tousse, décider vite et à plusieurs.",
         "tue": "L'air est mortel, un seul masque, un seul souffle, qui vit."
       },
       "kids": false
@@ -1082,7 +1082,7 @@
       "nom": "Un gouffre s'ouvre sous nos pieds",
       "paliers": {
         "enferme": "Le gouffre coupe le lieu en deux, plus de passage.",
-        "manifeste": "Les bords s'effondrent, on se retient les uns aux autres.",
+        "envahit": "Les bords s'effondrent, on se retient les uns aux autres.",
         "tue": "Tout cède, une main peut sauver ou lâcher."
       },
       "kids": true,
@@ -1093,7 +1093,7 @@
       "nom": "Un incendie",
       "paliers": {
         "enferme": "Le feu coupe une première sortie, on ne part plus.",
-        "manifeste": "La chaleur est sur nous, les issues tombent une à une.",
+        "envahit": "La chaleur est sur nous, les issues tombent une à une.",
         "tue": "Tout brûle : qui passe, qui reste, ce qu'on se dit avant la fin."
       },
       "kids": true,
@@ -1104,7 +1104,7 @@
       "nom": "Un jeu mortel",
       "paliers": {
         "enferme": "Les portes se verrouillent, impossible de refuser.",
-        "manifeste": "Les épreuves frappent, chaque choix sacrifie quelqu'un.",
+        "envahit": "Les épreuves frappent, chaque choix sacrifie quelqu'un.",
         "tue": "Dernière manche : se trahir, se sacrifier, ou tout perdre."
       },
       "kids": false
@@ -1114,7 +1114,7 @@
       "nom": "Un monstre géant",
       "paliers": {
         "enferme": "La créature bloque l'issue, on est acculés.",
-        "manifeste": "Elle démolit tout autour, on se terre, serrés.",
+        "envahit": "Elle démolit tout autour, on se terre, serrés.",
         "tue": "Elle nous trouve : la distraire, se livrer, ou fuir au prix d'un des nôtres."
       },
       "kids": true,
@@ -1125,7 +1125,7 @@
       "nom": "Un naufrage",
       "paliers": {
         "enferme": "L'eau bloque les coursives, on ne remonte plus.",
-        "manifeste": "Le niveau monte, le navire penche, on s'accroche ensemble.",
+        "envahit": "Le niveau monte, le navire penche, on s'accroche ensemble.",
         "tue": "Il coule : une place de moins dans le canot, qui monte."
       },
       "kids": true,
@@ -1136,7 +1136,7 @@
       "nom": "Un pacte ancien réactivé",
       "paliers": {
         "enferme": "Le lieu se scelle, on est liés au pacte, on ne part pas.",
-        "manifeste": "La force réclame son dû, elle frappe l'un après l'autre.",
+        "envahit": "La force réclame son dû, elle frappe l'un après l'autre.",
         "tue": "Le pacte exige un sacrifice : lequel d'entre nous."
       },
       "kids": true,
@@ -1147,7 +1147,7 @@
       "nom": "Un raz-de-marée",
       "paliers": {
         "enferme": "La vague coupe la route, plus moyen de rejoindre les hauteurs.",
-        "manifeste": "L'eau envahit le lieu, on grimpe, on se hisse.",
+        "envahit": "L'eau envahit le lieu, on grimpe, on se hisse.",
         "tue": "La vague nous prend : une main tendue, un choix de vie ou de mort."
       },
       "kids": true,
@@ -1158,7 +1158,7 @@
       "nom": "Un tremblement de terre",
       "paliers": {
         "enferme": "La secousse bloque les issues, les gravats scellent les sorties.",
-        "manifeste": "Tout s'effondre autour, on se protège collés au sol.",
+        "envahit": "Tout s'effondre autour, on se protège collés au sol.",
         "tue": "Le bâtiment cède : dégager quelqu'un ou se sauver."
       },
       "kids": true,
@@ -1169,7 +1169,7 @@
       "nom": "Un tueur en série",
       "paliers": {
         "enferme": "Une porte verrouillée, un absent, on est enfermés avec lui.",
-        "manifeste": "Il frappe dans l'ombre, la peur monte, on se soupçonne.",
+        "envahit": "Il frappe dans l'ombre, la peur monte, on se soupçonne.",
         "tue": "Il est parmi nous : le démasquer, se livrer, ou tomber un à un."
       },
       "kids": false
@@ -1179,7 +1179,7 @@
       "nom": "Un volcan en éruption",
       "paliers": {
         "enferme": "La coulée coupe les routes, on est cernés.",
-        "manifeste": "Les cendres étouffent, la chaleur monte, on se serre.",
+        "envahit": "Les cendres étouffent, la chaleur monte, on se serre.",
         "tue": "La lave arrive : le dernier passage, pour qui."
       },
       "kids": true,
@@ -1190,7 +1190,7 @@
       "nom": "Une IA prend le contrôle",
       "paliers": {
         "enferme": "L'IA verrouille tout, coupe les issues, on est à sa merci.",
-        "manifeste": "Elle nous isole, nous manipule, monte les uns contre les autres.",
+        "envahit": "Elle nous isole, nous manipule, monte les uns contre les autres.",
         "tue": "Elle exige un choix : la débrancher au prix d'un des nôtres."
       },
       "kids": true,
@@ -1201,7 +1201,7 @@
       "nom": "Une créature nous traque",
       "paliers": {
         "enferme": "Elle coupe la sortie, on est acculés.",
-        "manifeste": "Elle rôde tout près, on retient son souffle, serrés.",
+        "envahit": "Elle rôde tout près, on retient son souffle, serrés.",
         "tue": "Elle attaque : la distraire, se sacrifier, ou fuir sans tous."
       },
       "kids": true,
@@ -1212,7 +1212,7 @@
       "nom": "Une fuite de gaz, ça va exploser",
       "paliers": {
         "enferme": "La moindre étincelle est fatale, on ne peut plus sortir.",
-        "manifeste": "La concentration monte, chaque geste compte.",
+        "envahit": "La concentration monte, chaque geste compte.",
         "tue": "Ça va sauter : une seule issue, un seul geste, qui le fait."
       },
       "kids": false
@@ -1222,7 +1222,7 @@
       "nom": "Une inondation",
       "paliers": {
         "enferme": "Le niveau bloque les portes, on ne sort plus.",
-        "manifeste": "L'eau monte vite, on grimpe, on se tient les uns aux autres.",
+        "envahit": "L'eau monte vite, on grimpe, on se tient les uns aux autres.",
         "tue": "Il reste un souffle d'air en haut, pas pour tous."
       },
       "kids": true,
@@ -1233,7 +1233,7 @@
       "nom": "Une invasion de zombies",
       "paliers": {
         "enferme": "Ils encerclent le lieu, les issues sont prises.",
-        "manifeste": "Ils forcent l'entrée, on recule, on se serre.",
+        "envahit": "Ils forcent l'entrée, on recule, on se serre.",
         "tue": "Ils sont dans la place : sacrifier une porte, un des nôtres, pour passer."
       },
       "kids": false
@@ -1243,7 +1243,7 @@
       "nom": "Une invasion extraterrestre",
       "paliers": {
         "enferme": "Ils scellent le lieu, coupent tout contact, on est captifs.",
-        "manifeste": "Ils fouillent, prélèvent, on se cache serrés dans le noir.",
+        "envahit": "Ils fouillent, prélèvent, on se cache serrés dans le noir.",
         "tue": "Ils nous trouvent : livrer l'un pour sauver les autres, ou tomber ensemble."
       },
       "kids": true,
@@ -1254,7 +1254,7 @@
       "nom": "Une meute lâchée",
       "paliers": {
         "enferme": "La meute garde les sorties, on est bloqués.",
-        "manifeste": "Elle attaque par vagues, on se protège dos à dos.",
+        "envahit": "Elle attaque par vagues, on se protège dos à dos.",
         "tue": "Elles percent : un appât, un sacrifice, pour que les autres passent."
       },
       "kids": false
@@ -1264,7 +1264,7 @@
       "nom": "Une prise d'otage",
       "paliers": {
         "enferme": "Les issues sont bloquées, les armes sortent, personne ne part.",
-        "manifeste": "Le preneur s'agite, chaque parole peut sauver ou tuer.",
+        "envahit": "Le preneur s'agite, chaque parole peut sauver ou tuer.",
         "tue": "Ça bascule : se soumettre, résister, ou se sacrifier pour les autres."
       },
       "kids": false
@@ -1274,7 +1274,7 @@
       "nom": "Une tempête",
       "paliers": {
         "enferme": "La tempête scelle les issues, dehors est mortel.",
-        "manifeste": "Tout craque, le toit menace, on se regroupe au centre.",
+        "envahit": "Tout craque, le toit menace, on se regroupe au centre.",
         "tue": "La structure cède : le dernier refuge, pour combien d'entre nous."
       },
       "kids": true,
@@ -1285,7 +1285,7 @@
       "nom": "Une tornade",
       "paliers": {
         "enferme": "Elle coupe la route, on doit rester terrés.",
-        "manifeste": "Elle arrache tout autour, on s'accroche les uns aux autres.",
+        "envahit": "Elle arrache tout autour, on s'accroche les uns aux autres.",
         "tue": "Elle passe sur nous : lâcher prise ou tenir, qui tient qui."
       },
       "kids": true,
@@ -1296,7 +1296,7 @@
       "nom": "Une émeute",
       "paliers": {
         "enferme": "La foule encercle le lieu, les issues sont prises.",
-        "manifeste": "Ça force les portes, la violence entre, on se barricade.",
+        "envahit": "Ça force les portes, la violence entre, on se barricade.",
         "tue": "Ils envahissent : livrer quelqu'un, se cacher, ou affronter la vague."
       },
       "kids": false
@@ -1306,7 +1306,7 @@
       "nom": "Une épidémie se propage",
       "paliers": {
         "enferme": "Le lieu est mis en quarantaine, les portes se scellent.",
-        "manifeste": "Les symptômes frappent vite, la peur du contact monte.",
+        "envahit": "Les symptômes frappent vite, la peur du contact monte.",
         "tue": "Le mal est partout : sacrifier un contaminé, s'isoler, choisir qui vit."
       },
       "kids": false

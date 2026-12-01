@@ -33,7 +33,7 @@
      "nom": "Une vidéo de nous circule",
      "paliers": {
       "enferme": "Des curieux et des caméras bloquent l'entrée, sortir, c'est être filmé.",
-      "manifeste": "Les commentaires déterrent nos secrets, on cherche qui a filmé, qui a parlé.",
+      "envahit": "Les commentaires déterrent nos secrets, on cherche qui a filmé, qui a parlé.",
       "tue": "Il faut un coupable : se dénoncer maintenant, ou voir tout le groupe exposé."
      },
      "kids": false,
@@ -44,7 +44,7 @@
      "nom": "Un sac d'argent sale traîne",
      "paliers": {
       "enferme": "Dedans, des liasses ; dehors, des hommes surveillent chaque sortie et attendent.",
-      "manifeste": "Ils entrent, fouillent pièce par pièce, et la police n'est plus très loin.",
+      "envahit": "Ils entrent, fouillent pièce par pièce, et la police n'est plus très loin.",
       "tue": "Rendre l'argent maintenant, ou laisser l'un de nous porter le chapeau pour tous."
      },
      "kids": false,
@@ -55,7 +55,7 @@
      "nom": "L'immeuble menace de s'effondrer",
      "paliers": {
       "enferme": "Les portes coincent dans leurs cadres, l'escalier se fend, l'ascenseur se bloque.",
-      "manifeste": "Le plâtre pleut, les murs gémissent, un étage s'affaisse sur l'autre.",
+      "envahit": "Le plâtre pleut, les murs gémissent, un étage s'affaisse sur l'autre.",
       "tue": "Ça s'écroule : sauter par la fenêtre maintenant, ou rester dégager un voisin coincé."
      },
      "kids": true,
@@ -94,7 +94,7 @@
      "nom": "Une pièce à conviction disparaît",
      "paliers": {
       "enferme": "L'inspection boucle les lieux : personne ne sort avant d'avoir été entendu.",
-      "manifeste": "Les auditions s'enchaînent, les versions se contredisent, chacun soupçonne son binôme.",
+      "envahit": "Les auditions s'enchaînent, les versions se contredisent, chacun soupçonne son binôme.",
       "tue": "Il faut un coupable : désigner quelqu'un maintenant, ou couler tous pour complicité."
      },
      "kids": false,
@@ -105,7 +105,7 @@
      "nom": "On veut faire taire le témoin",
      "paliers": {
       "enferme": "Les lignes sont coupées, des hommes armés attendent dehors, on garde le témoin.",
-      "manifeste": "Ils testent les entrées, une vitre éclate, le témoin veut fuir seul.",
+      "envahit": "Ils testent les entrées, une vitre éclate, le témoin veut fuir seul.",
       "tue": "Ils le réclament : le livrer maintenant, ou le garder au prix d'un des nôtres."
      },
      "kids": false,
@@ -116,7 +116,7 @@
      "nom": "Un colis piégé dans les murs",
      "paliers": {
       "enferme": "Un tic-tac, un fil qui dépasse : le moindre choc peut tout faire sauter.",
-      "manifeste": "Un second engin est fixé sous une chaise, quelqu'un est assis dessus.",
+      "envahit": "Un second engin est fixé sous une chaise, quelqu'un est assis dessus.",
       "tue": "Couper un fil au hasard maintenant, ou fuir en laissant celui qui est assis."
      },
      "kids": false,
@@ -156,7 +156,7 @@
      "nom": "Une armée nous assiège",
      "paliers": {
       "enferme": "Une armée tient le seul passage, plus personne ne monte ni ne descend.",
-      "manifeste": "Les vivres fondent, les échelles touchent les murs, les soldats doutent de leurs chefs.",
+      "envahit": "Les vivres fondent, les échelles touchent les murs, les soldats doutent de leurs chefs.",
       "tue": "Ouvrir les portes maintenant et plier le genou, ou tenir en perdant les plus faibles."
      },
      "kids": false,
@@ -167,7 +167,7 @@
      "nom": "Un sommeil enchanté gagne tout le monde",
      "paliers": {
       "enferme": "Des ronces couvrent les portes, quiconque franchit le seuil s'endort aussitôt.",
-      "manifeste": "Les dormeurs tombent un à un, on se pince pour garder les yeux ouverts.",
+      "envahit": "Les dormeurs tombent un à un, on se pince pour garder les yeux ouverts.",
       "tue": "Briser le sort en offrant sa mémoire maintenant, ou dormir cent ans tous ensemble."
      },
      "kids": true,
@@ -178,7 +178,7 @@
      "nom": "Un dragon exige son tribut",
      "paliers": {
       "enferme": "Le dragon se pose sur le seul passage, nul ne sort sans payer.",
-      "manifeste": "Il embrase les alentours pour se faire entendre, l'or offert ne suffit plus.",
+      "envahit": "Il embrase les alentours pour se faire entendre, l'or offert ne suffit plus.",
       "tue": "Il veut une vie, pas de l'or : la lui céder maintenant, ou affronter son feu."
      },
      "kids": true,
@@ -218,7 +218,7 @@
      "nom": "Un démon scellé se libère",
      "paliers": {
       "enferme": "Une barrière d'énergie se referme sur le lieu, nul ne la traverse.",
-      "manifeste": "Le démon saute de corps en corps, on frappe ses propres amis.",
+      "envahit": "Le démon saute de corps en corps, on frappe ses propres amis.",
       "tue": "Le sceller en soi maintenant et le porter à vie, ou le lâcher sur le monde."
      },
      "kids": false,
@@ -229,7 +229,7 @@
      "nom": "Un pouvoir devient incontrôlable",
      "paliers": {
       "enferme": "Son aura écrase la salle, les portes plient, plus personne ne bouge.",
-      "manifeste": "Il ne reconnaît plus personne, chaque coup fait trembler les murs.",
+      "envahit": "Il ne reconnaît plus personne, chaque coup fait trembler les murs.",
       "tue": "L'assommer maintenant de toutes nos forces, ou lui parler au risque d'y rester."
      },
      "kids": false,
@@ -240,7 +240,7 @@
      "nom": "Un adversaire invincible nous défie",
      "paliers": {
       "enferme": "Il se poste devant la seule sortie et défie quiconque veut passer.",
-      "manifeste": "Il bat nos meilleurs un par un, sans même transpirer.",
+      "envahit": "Il bat nos meilleurs un par un, sans même transpirer.",
       "tue": "S'incliner maintenant devant lui, ou l'affronter ensemble et y laisser nos pouvoirs."
      },
      "kids": false,
@@ -279,7 +279,7 @@
      "nom": "La station tombe vers la planète",
      "paliers": {
       "enferme": "Les propulseurs ne répondent plus, les navettes refusent de se détacher.",
-      "manifeste": "La coque chauffe en frôlant l'atmosphère, les coursives se tordent et sifflent.",
+      "envahit": "La coque chauffe en frôlant l'atmosphère, les coursives se tordent et sifflent.",
       "tue": "Larguer un module habité maintenant, ou tout perdre dans la chute."
      },
      "kids": false,
@@ -290,7 +290,7 @@
      "nom": "L'eau vient à manquer",
      "paliers": {
       "enferme": "Les réservoirs se verrouillent, et dehors il n'y a que le vide.",
-      "manifeste": "La soif fait trembler les mains, on cache ses gourdes, on se surveille.",
+      "envahit": "La soif fait trembler les mains, on cache ses gourdes, on se surveille.",
       "tue": "Il reste une ration : la boire maintenant, ou la donner au plus faible."
      },
      "kids": true,
@@ -301,7 +301,7 @@
      "nom": "L'un de nous est une copie",
      "paliers": {
       "enferme": "Les sas se scellent : le système détecte à bord un intrus non humain.",
-      "manifeste": "Chaque geste devient suspect, on se teste, on s'accuse, on s'isole.",
+      "envahit": "Chaque geste devient suspect, on se teste, on s'accuse, on s'isole.",
       "tue": "Éjecter le suspect par le sas maintenant, ou garder le doute et tout risquer."
      },
      "kids": false,
@@ -341,7 +341,7 @@
      "nom": "Un inquisiteur cherche un coupable",
      "paliers": {
       "enferme": "Il fait clouer les portes : personne ne part avant les aveux.",
-      "manifeste": "Les dénonciations pleuvent, les proches se trahissent pour sauver leur peau.",
+      "envahit": "Les dénonciations pleuvent, les proches se trahissent pour sauver leur peau.",
       "tue": "Il exige un aveu : en offrir un maintenant, ou être tous jugés pour hérésie."
      },
      "kids": false,
@@ -352,7 +352,7 @@
      "nom": "Un mort revient réclamer justice",
      "paliers": {
       "enferme": "Une tombe s'ouvre, puis chaque porte se mure d'elle-même derrière nous.",
-      "manifeste": "Il hante chaque recoin, glace les souffles, il veut le nom de son assassin.",
+      "envahit": "Il hante chaque recoin, glace les souffles, il veut le nom de son assassin.",
       "tue": "Lui livrer le coupable maintenant, ou qu'il emporte l'un de nous à sa place."
      },
      "kids": false,
@@ -363,7 +363,7 @@
      "nom": "Une lune de sang se lève",
      "paliers": {
       "enferme": "Les verrous tombent, les volets se bloquent : nul ne sort sous cette lune.",
-      "manifeste": "L'un des nôtres brûle de fièvre, ses ongles noircissent, la bête monte en lui.",
+      "envahit": "L'un des nôtres brûle de fièvre, ses ongles noircissent, la bête monte en lui.",
       "tue": "L'enchaîner maintenant malgré ses suppliques, ou risquer qu'il nous attaque avant l'aube."
      },
      "kids": false,
@@ -402,7 +402,7 @@
      "nom": "Un virus pirate nos implants",
      "paliers": {
       "enferme": "Le virus fige nos jambes greffées dès qu'on approche d'une sortie.",
-      "manifeste": "Les bras greffés frappent seuls, de fausses voix parlent dans nos têtes.",
+      "envahit": "Les bras greffés frappent seuls, de fausses voix parlent dans nos têtes.",
       "tue": "Couper l'implant maintenant et perdre ce qu'il nous rendait, ou rester une marionnette."
      },
      "kids": false,
@@ -413,7 +413,7 @@
      "nom": "Une équipe de nettoyage monte",
      "paliers": {
       "enferme": "Une voix douce annonce un confinement, tous les accès se verrouillent.",
-      "manifeste": "Des agents en armure ratissent chaque pièce, scanners braqués sur les visages.",
+      "envahit": "Des agents en armure ratissent chaque pièce, scanners braqués sur les visages.",
       "tue": "Livrer le voleur maintenant, ou être tous effacés avec lui."
      },
      "kids": false,
@@ -424,7 +424,7 @@
      "nom": "Nos identités sont effacées du réseau",
      "paliers": {
       "enferme": "Sans identité, aucune porte ne s'ouvre, ni pour sortir ni pour appeler.",
-      "manifeste": "Nos visages ressortent sous d'autres noms, recherchés pour des crimes jamais commis.",
+      "envahit": "Nos visages ressortent sous d'autres noms, recherchés pour des crimes jamais commis.",
       "tue": "Payer une identité neuve de ses souvenirs maintenant, ou rester un fantôme traqué."
      },
      "kids": false,
@@ -463,7 +463,7 @@
      "nom": "Nos noms s'écrivent dans le registre",
      "paliers": {
       "enferme": "L'inscrit ne passe plus les portes, on refuse de le laisser seul.",
-      "manifeste": "D'autres noms s'ajoutent, chaque inscrit pâlit et s'efface, on se soupçonne d'écrire.",
+      "envahit": "D'autres noms s'ajoutent, chaque inscrit pâlit et s'efface, on se soupçonne d'écrire.",
       "tue": "Une ligne reste vide : y écrire l'un de nous, ou que tous y passent."
      },
      "kids": false,
@@ -474,7 +474,7 @@
      "nom": "Les disparus nous appellent",
      "paliers": {
       "enferme": "Chaque porte mène vers la voix, plus aucune vers la sortie.",
-      "manifeste": "Chacun entend un proche différent, l'un de nous le suit et ne revient pas.",
+      "envahit": "Chacun entend un proche différent, l'un de nous le suit et ne revient pas.",
       "tue": "La silhouette tend la main : la suivre pour ramener l'absent, ou le perdre à jamais."
      },
      "kids": false,
@@ -485,7 +485,7 @@
      "nom": "L'un de nous n'est plus lui-même",
      "paliers": {
       "enferme": "Il cache les clés, ferme derrière nous, et jure qu'il n'a rien fait.",
-      "manifeste": "Il sait des secrets qu'il ne peut savoir, puis un deuxième d'entre nous change.",
+      "envahit": "Il sait des secrets qu'il ne peut savoir, puis un deuxième d'entre nous change.",
       "tue": "La chose doit changer d'hôte : prendre sa place, ou perdre l'ami pour toujours."
      },
      "kids": false,
@@ -524,7 +524,7 @@
      "nom": "L'eau potable se tarit",
      "paliers": {
       "enferme": "Partir sans eau, c'est mourir dehors : on reste, on compte les gorgées.",
-      "manifeste": "Les lèvres se fendent, on se surveille, quelqu'un boit en cachette.",
+      "envahit": "Les lèvres se fendent, on se surveille, quelqu'un boit en cachette.",
       "tue": "Un dernier bidon : l'emporter pour chercher une source, ou le laisser aux plus faibles."
      },
      "kids": false,
@@ -535,7 +535,7 @@
      "nom": "Les pillards exigent leur tribut",
      "paliers": {
       "enferme": "Des guetteurs tiennent toutes les issues, personne ne sort sans payer.",
-      "manifeste": "Le prix double à chaque heure, ils prennent les vivres, puis réclament quelqu'un.",
+      "envahit": "Le prix double à chaque heure, ils prennent les vivres, puis réclament quelqu'un.",
       "tue": "Ils veulent l'un de nous : le livrer maintenant, ou perdre tout ce qu'on a."
      },
      "kids": false,
@@ -546,7 +546,7 @@
      "nom": "Le générateur rend l'âme",
      "paliers": {
       "enferme": "Il cale pour de bon, sans lui on ne bouge plus d'ici.",
-      "manifeste": "Le froid et le noir gagnent, une pièce manque, et quelqu'un l'a retirée.",
+      "envahit": "Le froid et le noir gagnent, une pièce manque, et quelqu'un l'a retirée.",
       "tue": "Une pièce de rechange : démonter le filtre à air, ou rester dans le froid."
      },
      "kids": false,
@@ -585,7 +585,7 @@
      "nom": "Les horloges sonnent la même heure",
      "paliers": {
       "enferme": "Qui franchit la porte revient au même instant, au premier coup de midi.",
-      "manifeste": "Midi revient de plus en plus vite, les rouages grincent, nos souvenirs se mélangent.",
+      "envahit": "Midi revient de plus en plus vite, les rouages grincent, nos souvenirs se mélangent.",
       "tue": "Quelqu'un doit bloquer le balancier et rester en arrière, ou tout recommence sans fin."
      },
      "kids": true,
@@ -596,7 +596,7 @@
      "nom": "Les conduites de vapeur éclatent",
      "paliers": {
       "enferme": "Une conduite cède devant la sortie, un mur de vapeur barre le passage.",
-      "manifeste": "Les tuyaux éclatent en chaîne, la vapeur brûle la peau, on rampe sous le nuage.",
+      "envahit": "Les tuyaux éclatent en chaîne, la vapeur brûle la peau, on rampe sous le nuage.",
       "tue": "Fermer la vanne dans le nuage au prix de ses mains, ou perdre tout l'étage."
      },
      "kids": false,
@@ -607,7 +607,7 @@
      "nom": "Les tubes livrent nos secrets",
      "paliers": {
       "enferme": "Nouvelle capsule : qui sort voit son secret affiché dans toute la ville.",
-      "manifeste": "Les capsules pleuvent, chaque secret plus lourd, les amitiés craquent comme du verre.",
+      "envahit": "Les capsules pleuvent, chaque secret plus lourd, les amitiés craquent comme du verre.",
       "tue": "Dernière capsule : trahir le secret d'un ami, ou voir tous les nôtres publiés."
      },
      "kids": false,
@@ -646,7 +646,7 @@
      "nom": "Les super-pouvoirs changent de héros",
      "paliers": {
       "enferme": "Celui qui ouvrait les portes a perdu son pouvoir, tout reste fermé.",
-      "manifeste": "Les pouvoirs sautent d'un héros à l'autre à chaque éternuement, c'est le grand bazar.",
+      "envahit": "Les pouvoirs sautent d'un héros à l'autre à chaque éternuement, c'est le grand bazar.",
       "tue": "Pour remettre chaque pouvoir à sa place : renoncer au sien maintenant, ou garder le bazar."
      },
      "kids": true,
@@ -657,7 +657,7 @@
      "nom": "Un rayon fait tout rétrécir",
      "paliers": {
       "enferme": "On rétrécit à notre tour, la poignée de la porte est tout là-haut.",
-      "manifeste": "On est minuscules, une miette est un rocher, une goutte devient un lac.",
+      "envahit": "On est minuscules, une miette est un rocher, une goutte devient un lac.",
       "tue": "Pour inverser le rayon : y verser son pouvoir maintenant, ou rester minuscules."
      },
      "kids": true,
@@ -668,7 +668,7 @@
      "nom": "Les héros oublient qui ils sont",
      "paliers": {
       "enferme": "Plus personne ne se souvient du code de la porte, on reste dedans.",
-      "manifeste": "On oublie ses pouvoirs, ses amis, on se demande qui est qui.",
+      "envahit": "On oublie ses pouvoirs, ses amis, on se demande qui est qui.",
       "tue": "Pour retrouver la mémoire : effacer son plus beau souvenir maintenant, ou oublier tout le reste."
      },
      "kids": true,
@@ -708,7 +708,7 @@
      "nom": "Le poison est servi",
      "paliers": {
       "enferme": "On verrouille les portes, personne ne quitte la salle avant qu'on trouve le coupable.",
-      "manifeste": "Un deuxième convive s'effondre, on ne touche plus à rien, chacun soupçonne son voisin.",
+      "envahit": "Un deuxième convive s'effondre, on ne touche plus à rien, chacun soupçonne son voisin.",
       "tue": "L'empoisonneur offre l'antidote contre sa fuite : le laisser filer, ou perdre les malades."
      },
      "kids": false,
@@ -719,7 +719,7 @@
      "nom": "Une lettre de cachet nous vise",
      "paliers": {
       "enferme": "Ses gardes tiennent les portes : nul ne sort avant qu'il ait trouvé son homme.",
-      "manifeste": "Le nom reste caché, chacun se croit visé, les dénonciations commencent.",
+      "envahit": "Le nom reste caché, chacun se croit visé, les dénonciations commencent.",
       "tue": "Le nom tombe : le livrer à l'exempt maintenant, ou partir tous au cachot."
      },
      "kids": false,
@@ -730,7 +730,7 @@
      "nom": "De la poudre sous nos pieds",
      "paliers": {
       "enferme": "Des barils sont empilés contre la sortie, la porte est clouée du dehors.",
-      "manifeste": "Une mèche grésille quelque part, la fumée brouille tout, on fouille à tâtons.",
+      "envahit": "Une mèche grésille quelque part, la fumée brouille tout, on fouille à tâtons.",
       "tue": "Quelques pouces de mèche : l'arracher au péril de sa vie, ou tout perdre."
      },
      "kids": false,
@@ -770,7 +770,7 @@
      "nom": "Un sommeil enchanté gagne tout le monde",
      "paliers": {
       "enferme": "Des ronces en fleurs ferment les portes et le chemin, on ne sort plus.",
-      "manifeste": "Les amis s'endorment un à un, il faut chanter fort pour garder les yeux ouverts.",
+      "envahit": "Les amis s'endorment un à un, il faut chanter fort pour garder les yeux ouverts.",
       "tue": "Le sort réclame un cadeau : son plus beau rêve maintenant, ou dormir jusqu'au printemps."
      },
      "kids": true,
@@ -781,7 +781,7 @@
      "nom": "Un sort change tout en guimauve",
      "paliers": {
       "enferme": "Portes et sentiers deviennent guimauve collante, les pieds s'y enfoncent, on reste là.",
-      "manifeste": "Tout se change en sucre, même les chaussures, on rebondit, on glisse, on colle.",
+      "envahit": "Tout se change en sucre, même les chaussures, on rebondit, on glisse, on colle.",
       "tue": "Pour finir le sort, changer son jouet préféré en sucre, ou rester collés ici."
      },
      "kids": true,
@@ -792,7 +792,7 @@
      "nom": "La magie s'éteint avant minuit",
      "paliers": {
       "enferme": "Les portes magiques oublient leur mot de passe, le chemin du retour s'efface.",
-      "manifeste": "Les objets enchantés redeviennent ordinaires, les robes des chiffons, l'horloge file vers minuit.",
+      "envahit": "Les objets enchantés redeviennent ordinaires, les robes des chiffons, l'horloge file vers minuit.",
       "tue": "Minuit sonne : prêter son pouvoir à la magie, ou la voir partir pour toujours."
      },
      "kids": true,
@@ -831,7 +831,7 @@
      "nom": "Des bulles géantes nous emportent",
      "paliers": {
       "enferme": "Les bulles se collent aux portes et aux chemins, on rebondit dessus sans passer.",
-      "manifeste": "Les bulles gobent les copains un par un, on court dessous pour les suivre.",
+      "envahit": "Les bulles gobent les copains un par un, on court dessous pour les suivre.",
       "tue": "La bulle s'envole : perdre son jouet pour la crever, ou laisser filer le copain."
      },
      "kids": true,
@@ -842,7 +842,7 @@
      "nom": "Les sons disparaissent un à un",
      "paliers": {
       "enferme": "La sortie ne s'ouvre qu'en chantant, et nos voix se sont envolées.",
-      "manifeste": "Plus aucun bruit, on se parle en grimaces et tout se comprend de travers.",
+      "envahit": "Plus aucun bruit, on se parle en grimaces et tout se comprend de travers.",
       "tue": "Le silence rend une voix contre un rire : donner le sien, ou rester muets."
      },
      "kids": true,
@@ -853,7 +853,7 @@
      "nom": "Une gomme géante efface le décor",
      "paliers": {
       "enferme": "La gomme efface la porte et le chemin, il ne reste qu'un mur blanc.",
-      "manifeste": "Elle gomme les arbres, les murs, nos chapeaux, même le bout de nos chaussures.",
+      "envahit": "Elle gomme les arbres, les murs, nos chapeaux, même le bout de nos chaussures.",
       "tue": "Il reste un bout de crayon : redessiner la sortie, ou son trésor effacé."
      },
      "kids": true,
@@ -892,7 +892,7 @@
      "nom": "Tout le monde change de corps",
      "paliers": {
       "enferme": "La porte ne s'ouvre qu'à chacun dans son corps, et deux copains sont échangés.",
-      "manifeste": "Les échanges s'enchaînent à chaque éternuement, plus personne ne sait qui est qui.",
+      "envahit": "Les échanges s'enchaînent à chaque éternuement, plus personne ne sait qui est qui.",
       "tue": "Tout remettre coûte un échange : l'un garde un corps d'emprunt, ou tout reste mélangé."
      },
      "kids": true,
@@ -903,7 +903,7 @@
      "nom": "Une mascotte se copie partout",
      "paliers": {
       "enferme": "Chaque fois qu'on rit, elles se copient, et leur tas bloque la porte.",
-      "manifeste": "Elles remplissent tout jusqu'aux genoux, et chaque fou rire en fait naître dix.",
+      "envahit": "Elles remplissent tout jusqu'aux genoux, et chaque fou rire en fait naître dix.",
       "tue": "Tout vient d'un doudou : s'en séparer maintenant, ou perdre la sortie sous les copies."
      },
      "kids": true,
@@ -914,7 +914,7 @@
      "nom": "Nos ombres n'en font qu'à leur tête",
      "paliers": {
       "enferme": "Les ombres se donnent la main devant la sortie, impossible de passer.",
-      "manifeste": "Elles chipent les goûters, imitent nos grimaces, et s'étirent à chaque lumière qui baisse.",
+      "envahit": "Elles chipent les goûters, imitent nos grimaces, et s'étirent à chaque lumière qui baisse.",
       "tue": "La dernière lumière faiblit : y mettre son pouvoir, ou perdre son ombre jusqu'au matin."
      },
      "kids": true,
@@ -952,7 +952,7 @@
      "nom": "Les animaux perdent la parole",
      "paliers": {
       "enferme": "La sortie ne s'ouvre qu'au mot de passe, et plus personne ne peut le dire.",
-      "manifeste": "Les voix s'éteignent l'une après l'autre, on se parle par gestes, tout s'embrouille.",
+      "envahit": "Les voix s'éteignent l'une après l'autre, on se parle par gestes, tout s'embrouille.",
       "tue": "Une seule voix revient : la donner à un ami maintenant, ou perdre la sortie pour tous."
      },
      "kids": true,
@@ -963,7 +963,7 @@
      "nom": "Les provisions disparaissent la nuit",
      "paliers": {
       "enferme": "On bloque la sortie pour piéger le voleur, plus personne ne quitte le lieu.",
-      "manifeste": "Les réserves se vident à vue d'œil, les ventres gargouillent, on se soupçonne.",
+      "envahit": "Les réserves se vident à vue d'œil, les ventres gargouillent, on se soupçonne.",
       "tue": "Il reste un dernier panier : le partager maintenant, ou se fâcher pour de bon."
      },
      "kids": true,
@@ -974,7 +974,7 @@
      "nom": "Une musique fait danser sans fin",
      "paliers": {
       "enferme": "Impossible de quitter la piste, les pattes dansent toutes seules vers le centre.",
-      "manifeste": "Tout le monde danse sans pouvoir s'arrêter, on bâille, on a faim, on tourne encore.",
+      "envahit": "Tout le monde danse sans pouvoir s'arrêter, on bâille, on a faim, on tourne encore.",
       "tue": "Pour faire taire la musique : donner son plus beau trésor maintenant, ou danser jusqu'à l'aube."
      },
      "kids": true,
@@ -1013,7 +1013,7 @@
      "nom": "Le trésor maudit fige l'équipage",
      "paliers": {
       "enferme": "Des pièces d'or couvrent la sortie, y poser le pied, c'est se figer.",
-      "manifeste": "L'or roule partout, un ami puis deux deviennent des statues brillantes et immobiles.",
+      "envahit": "L'or roule partout, un ami puis deux deviennent des statues brillantes et immobiles.",
       "tue": "Pour lever le sort : rendre tout le trésor maintenant, ou garder l'or et les statues."
      },
      "kids": true,
@@ -1024,7 +1024,7 @@
      "nom": "Un chant endort tout l'équipage",
      "paliers": {
       "enferme": "Les premiers dormeurs ronflent, trop lourds à porter, on ne part pas sans eux.",
-      "manifeste": "Le chant entre partout, les paupières tombent, on se pince pour rester éveillé.",
+      "envahit": "Le chant entre partout, les paupières tombent, on se pince pour rester éveillé.",
       "tue": "Se boucher les oreilles et ne plus entendre ses amis, ou s'endormir avec eux."
      },
      "kids": true,
@@ -1035,7 +1035,7 @@
      "nom": "Une armée de crabes chipeurs",
      "paliers": {
       "enferme": "Les crabes ont chipé les cordes et la clé, plus moyen de partir.",
-      "manifeste": "Ils sont des centaines, pincent les orteils et emportent tout ce qui brille.",
+      "envahit": "Ils sont des centaines, pincent les orteils et emportent tout ce qui brille.",
       "tue": "Ils encerclent tout : leur abandonner les provisions maintenant, ou rester coincés jusqu'au soir."
      },
      "kids": true,
@@ -1073,7 +1073,7 @@
      "nom": "La gravité se met à l'envers",
      "paliers": {
       "enferme": "Tout flotte vers le haut, la sortie reste en bas, hors de portée.",
-      "manifeste": "Tout tourne sens dessus dessous, on rebondit, plus personne ne sait où est le bas.",
+      "envahit": "Tout tourne sens dessus dessous, on rebondit, plus personne ne sait où est le bas.",
       "tue": "Pour redescendre : lâcher tout ce qu'on tient maintenant, ou flotter loin des autres."
      },
      "kids": true,
@@ -1084,7 +1084,7 @@
      "nom": "Tout devient collant comme du sirop",
      "paliers": {
       "enferme": "Le sirop durcit sur les portes, elles restent collées, on ne sort plus.",
-      "manifeste": "Les pieds collent au sol, les mains aux murs, on avance à tout petits pas.",
+      "envahit": "Les pieds collent au sol, les mains aux murs, on avance à tout petits pas.",
       "tue": "Pour se décoller : jeter tous ses bonbons maintenant, ou rester collés jusqu'au soir."
      },
      "kids": true,
@@ -1095,7 +1095,7 @@
      "nom": "Des bulles géantes emprisonnent tout",
      "paliers": {
       "enferme": "Des bulles géantes bouchent les passages, elles rebondissent, on ne passe plus.",
-      "manifeste": "Chacun se retrouve dans sa bulle, on flotte séparés, on se fait des signes.",
+      "envahit": "Chacun se retrouve dans sa bulle, on flotte séparés, on se fait des signes.",
       "tue": "Pour tout éclater : arrêter pour toujours la fontaine à bulles, ou rester séparés."
      },
      "kids": true,
@@ -1134,7 +1134,7 @@
      "nom": "Les couleurs s'effacent une à une",
      "paliers": {
       "enferme": "Les chemins colorés s'effacent, sans couleurs on ne retrouve plus la sortie.",
-      "manifeste": "Tout devient gris, même les rires, plus personne n'a envie de jouer.",
+      "envahit": "Tout devient gris, même les rires, plus personne n'a envie de jouer.",
       "tue": "Pour rendre les couleurs : offrir sa plus belle couleur maintenant, ou rester gris pour de bon."
      },
      "kids": true,
@@ -1145,7 +1145,7 @@
      "nom": "Un sort raté transforme tout",
      "paliers": {
       "enferme": "La porte se change en mur de gelée, impossible de l'ouvrir.",
-      "manifeste": "Les objets, les amis changent de forme sans arrêt, on ne reconnaît plus rien.",
+      "envahit": "Les objets, les amis changent de forme sans arrêt, on ne reconnaît plus rien.",
       "tue": "Pour annuler le sort : briser sa baguette maintenant, ou rester transformés."
      },
      "kids": true,
@@ -1156,7 +1156,7 @@
      "nom": "Les ombres se mettent à vivre",
      "paliers": {
       "enferme": "Les ombres tiennent les portes fermées et rient tout bas.",
-      "manifeste": "Elles font des farces partout, soufflent les lumières, cachent les objets, chuchotent.",
+      "envahit": "Elles font des farces partout, soufflent les lumières, cachent les objets, chuchotent.",
       "tue": "Pour qu'elles s'en aillent : leur laisser son ombre maintenant, ou garder la nuit sur nous."
      },
      "kids": true,
@@ -1195,7 +1195,7 @@
      "nom": "Une encre violette brouille tout",
      "paliers": {
       "enferme": "Un nuage d'encre bouche l'entrée, on ne voit plus la sortie.",
-      "manifeste": "Tout est violet, on ne se reconnaît plus, on suit la mauvaise nageoire.",
+      "envahit": "Tout est violet, on ne se reconnaît plus, on suit la mauvaise nageoire.",
       "tue": "Pour souffler l'encre : briser la grande conque chantante, ou rester dans le violet."
      },
      "kids": true,
@@ -1206,7 +1206,7 @@
      "nom": "Les algues poussent et emmêlent tout",
      "paliers": {
       "enferme": "Les algues poussent sur l'entrée comme un rideau épais, on ne passe plus.",
-      "manifeste": "Elles s'enroulent aux nageoires et aux queues, chaque mouvement nous emmêle un peu plus.",
+      "envahit": "Elles s'enroulent aux nageoires et aux queues, chaque mouvement nous emmêle un peu plus.",
       "tue": "Pour se libérer : couper le plus beau jardin d'algues maintenant, ou rester emmêlés."
      },
      "kids": true,
@@ -1217,7 +1217,7 @@
      "nom": "Un grand filet tombe sur nous",
      "paliers": {
       "enferme": "Un immense filet se pose sur le lieu et couvre toutes les sorties.",
-      "manifeste": "Le filet se resserre et remonte doucement, on se serre tout au fond.",
+      "envahit": "Le filet se resserre et remonte doucement, on se serre tout au fond.",
       "tue": "Une maille cède : passer un par un sans le trésor, ou remonter tous avec lui."
      },
      "kids": true,
@@ -1256,7 +1256,7 @@
      "nom": "Les œufs de dragon éclosent",
      "paliers": {
       "enferme": "Des bébés dragons dorment devant la porte, impossible de passer sans les réveiller.",
-      "manifeste": "Ils éclosent partout, crachent des flammèches, mangent les gâteaux, réclament des câlins.",
+      "envahit": "Ils éclosent partout, crachent des flammèches, mangent les gâteaux, réclament des câlins.",
       "tue": "Leur maman réclame ses petits : rendre celui qu'on a adopté maintenant, ou rester enfermés."
      },
      "kids": true,
@@ -1267,7 +1267,7 @@
      "nom": "Un fou rire ne s'arrête plus",
      "paliers": {
       "enferme": "On rit si fort qu'on ne tient plus debout pour gagner la sortie.",
-      "manifeste": "Tout le monde se tord de rire, les larmes coulent, plus personne ne peut parler.",
+      "envahit": "Tout le monde se tord de rire, les larmes coulent, plus personne ne peut parler.",
       "tue": "Pour arrêter le fou rire : raconter son plus gros chagrin, ou rire jusqu'à demain."
      },
      "kids": true,
@@ -1278,7 +1278,7 @@
      "nom": "Un dragon réclame son joyau volé",
      "paliers": {
       "enferme": "Un grand dragon se couche devant la sortie, il attend son joyau.",
-      "manifeste": "Il renifle chaque recoin en soufflant de la fumée, on se cache, le cœur battant.",
+      "envahit": "Il renifle chaque recoin en soufflant de la fumée, on se cache, le cœur battant.",
       "tue": "Il attend : dire qui a pris le joyau maintenant, ou perdre l'amitié du dragon."
      },
      "kids": true,
