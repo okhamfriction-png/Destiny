@@ -24,7 +24,8 @@ class AnnonceDestiny {
   final int? survivants;
 
   /// Le temps de l'annonce à l'écran : 10 s pour le danger, 5 s ensuite (au
-  /// n°3, 5 s à partir du chiffre).
+  /// n°3, 5 s à partir du chiffre, qui arrive [kDelaiSurvivants] après le
+  /// début du son Destiny).
   Duration get duree => niveau == PalierId.enferme ? kDureeAnnonceDanger : kDureeAnnonce;
 
   /// « Deux survivront. » : la phrase du fichier des survivants.
@@ -53,6 +54,11 @@ const Duration kDureeAnnonceDanger = Duration(seconds: 10);
 
 /// Les annonces des DESTINY n°2 et n°3 restent 5 s.
 const Duration kDureeAnnonce = Duration(seconds: 5);
+
+/// Au DESTINY n°3, le fichier des survivants part tant de temps après le
+/// début du son Destiny, pendant le rire (sans attendre sa fin) ; l'écran
+/// montre au même moment « Il tue » et le chiffre.
+const Duration kDelaiSurvivants = Duration(seconds: 12);
 
 /// Le nombre de survivants le plus haut qu'annonce le DESTINY n°3.
 const int kSurvivantsMax = 3;

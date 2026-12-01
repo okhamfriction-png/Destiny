@@ -4,7 +4,6 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
-import '../../application/services/audio_service.dart';
 import '../../domain/troupe/annonce_destiny.dart';
 import '../theme/destiny_theme.dart';
 import 'donnees.dart';
@@ -29,8 +28,9 @@ class ReglagesRituel {
 /// voix : l'acte suivant repart tout seul.
 ///
 /// [auTonnerre] est appelé au début (le son du DESTINY). Au n°3,
-/// [momentChiffre] se termine quand le fichier des survivants part : l'écran
-/// passe de « Il tue » au chiffre, qui reste [kDureeAnnonce].
+/// [momentChiffre] se termine quand le fichier des survivants part (pendant
+/// le rire, [kDelaiSurvivants] après le début) : l'écran montre alors
+/// « Il tue » et le chiffre ensemble, [kDureeAnnonce].
 Future<void> lancerRituelDestiny(
   BuildContext context, {
   required AnnonceDestiny annonce,
@@ -105,34 +105,30 @@ class _RituelDestinyState extends State<RituelDestiny> with SingleTickerProvider
       (Duration(milliseconds: finFige), EtapeRituel.annonce),
     ];
     for (final (delai, etape) in etapes) {
+      // Au n°3, pas d'annonce avant le chiffre.
+      if (_avecChiffre && etape == EtapeRituel.annonce) continue;
       _minuteurs.add(Timer(delai, () {
-        if (!mounted) return;
+        if (!mounted || _chiffre) return;
         setState(() => _etape = etape);
-        if (etape == EtapeRituel.annonce) _apresAnnonce();
+        // L'annonce se ferme seule : l'acte suivant est déjà parti.
+        if (etape == EtapeRituel.annonce) _minuteurs.add(Timer(widget.annonce.duree, _fermer));
       }));
     }
     if (_avecChiffre) {
-      // Le chiffre arrive avec le fichier des survivants (après le Storm) ;
-      // au plus tard un peu après la fin du Storm, s'il ne vient jamais.
+      // « Il tue » et le chiffre arrivent avec le fichier des survivants ; au
+      // plus tard une seconde après, s'il ne vient pas.
       widget.momentChiffre?.then((_) => _montrerChiffre());
-      _minuteurs.add(Timer(AudioService.dureeStorm + const Duration(seconds: 1), _montrerChiffre));
-    }
-  }
-
-  void _apresAnnonce() {
-    // L'annonce se ferme seule : l'acte suivant est déjà parti. Au n°3, le
-    // compte part du chiffre.
-    if (!_avecChiffre) {
-      _minuteurs.add(Timer(widget.annonce.duree, _fermer));
-    } else if (_chiffre) {
-      _minuteurs.add(Timer(kDureeAnnonce, _fermer));
+      _minuteurs.add(Timer(kDelaiSurvivants + const Duration(seconds: 1), _montrerChiffre));
     }
   }
 
   void _montrerChiffre() {
     if (!mounted || _chiffre) return;
-    setState(() => _chiffre = true);
-    if (_etape == EtapeRituel.annonce) _minuteurs.add(Timer(kDureeAnnonce, _fermer));
+    setState(() {
+      _chiffre = true;
+      _etape = EtapeRituel.annonce;
+    });
+    _minuteurs.add(Timer(kDureeAnnonce, _fermer));
   }
 
   void _fermer() {

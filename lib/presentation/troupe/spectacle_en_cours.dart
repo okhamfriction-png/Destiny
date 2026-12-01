@@ -3,7 +3,6 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import '../../application/services/audio_service.dart';
 import '../../application/son/conduite_son.dart';
 import '../../application/son/regie_son.dart';
 import '../../application/state/reglages_destiny.dart';
@@ -210,8 +209,8 @@ class SpectacleEnCours extends ChangeNotifier {
       survivants: survivants,
     );
     derniereAnnonce = annonce;
-    // Au n°3 : l'écran montre le chiffre quand le fichier des survivants
-    // part (après le Storm), ou à ce moment-là s'il manque.
+    // Au n°3 : l'écran montre « Il tue » et le chiffre quand le fichier des
+    // survivants part (12 s après le début du Storm), même s'il manque.
     final chiffre = Completer<void>();
     void auxSurvivants() {
       if (!chiffre.isCompleted) chiffre.complete();
@@ -293,14 +292,15 @@ class SpectacleEnCours extends ChangeNotifier {
       contexte.musique.jouerDestiny(r.musiqueDestiny);
     }
     if (survivants == null) return;
-    _apresStorm = Timer(AudioService.dureeStorm, () {
+    _apresStorm = Timer(kDelaiSurvivants, () {
       if (_libere) return;
       auxSurvivants();
       if (!contexte.audio.muted) unawaited(c?.jouerSurvivants(survivants));
     });
   }
 
-  /// Sans la conduite : le fichier des survivants attend la fin du Storm.
+  /// Sans la conduite : le fichier des survivants part pendant le rire du
+  /// Storm, [kDelaiSurvivants] après son début.
   Timer? _apresStorm;
 
   /// La musique de l'acte qui commence, 15 s après le Destiny [numero] (celle

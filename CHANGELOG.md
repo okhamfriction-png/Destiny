@@ -2,6 +2,10 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.9.1 — Les survivants sans attendre (décembre 2026)
+
+- **DESTINY n°3 : les survivants tout de suite.** Plus d'attente jusqu'à la fin du son Destiny : 12 secondes après son début, pendant le rire, la voix annonce les survivants (« Un seul survivra », « Deux survivront », « Trois survivront ») et l'écran montre en même temps « Il tue » et le chiffre, 5 secondes. Plus d'écran « Il tue » seul pendant le rire.
+
 ## 2.9.0 — Des rituels sans parole, plus aucun bruitage (décembre 2026)
 
 - **Aucune parole aux rituels.** L'appli ne dit plus rien à voix haute : la synthèse vocale de la 2.8.0 est retirée. Au DESTINY n°1, le son Destiny habituel (le Storm) et, à l'écran, le danger tiré avec « Il enferme ». Au n°2, un rire choisi selon le type du danger tiré au n°1 (Catastrophe, Thriller ou Survie) et, à l'écran, « Il envahit ». Au n°3, le Storm, puis le fichier des survivants ; à l'écran, « Il tue », puis le chiffre.

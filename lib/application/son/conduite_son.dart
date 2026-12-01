@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../domain/exercices/exercices_destiny.dart' show codeDestiny2, codeSurvivants, kCodeCloche;
 import '../../domain/son/manifeste_audio.dart';
+import '../../domain/troupe/annonce_destiny.dart' show kDelaiSurvivants;
 import '../../domain/son/resolution_son.dart';
 import '../services/audio_service.dart';
 import 'lecteur_son.dart';
@@ -356,10 +357,11 @@ class ConduiteSon extends ChangeNotifier {
 
   /// Le [numero]-ième DESTINY (1 à 3) ouvre l'acte [numero] + 1 : sortie de
   /// la musique, son Destiny jusqu'à sa vraie fin (le rire du type du danger
-  /// au n°2, le Storm sinon), au n°3 le fichier des [survivants], puis la
-  /// musique de l'acte. [auxSurvivants] est appelé quand le fichier des
-  /// survivants part (ou, s'il manque, à ce moment-là) : l'écran montre alors
-  /// le chiffre. [son] remplace le son Destiny.
+  /// au n°2, le Storm sinon), puis la musique de l'acte. Au n°3, le fichier
+  /// des [survivants] part [kDelaiSurvivants] après le début du Storm (ou à
+  /// sa fin, s'il est plus court), pendant le rire. [auxSurvivants] est
+  /// appelé à ce moment-là (même si le fichier manque) : l'écran montre
+  /// alors « Il tue » et le chiffre. [son] remplace le son Destiny.
   Future<void> destiny(int numero, {SourceSon? son, int? survivants, VoidCallback? auxSurvivants}) async {
     if (!_peutJouer) return;
     son ??= numero == 2 ? sonDestiny2() : null;
@@ -377,19 +379,24 @@ class ConduiteSon extends ChangeNotifier {
     if (seq != _seq) return;
     await musique.arreter();
     _etapeVers(EtapeConduite.sonDestiny);
-    if (son != null) {
+    if (survivants != null) {
+      // Le Storm, et pendant son rire, les survivants ; la musique attend la
+      // fin des deux.
+      await _jouerSur(BusSon.destiny, son ?? const SourceAsset(AudioService.stormAsset, titre: 'Destiny'), niveau: 1);
+      await Future.any([lecteurs[BusSon.destiny]!.fin, _attendre(kDelaiSurvivants)]);
+      if (seq != _seq) return;
+      _etapeVers(EtapeConduite.survivants);
+      auxSurvivants?.call();
+      await _survivants(survivants, seq);
+      if (seq != _seq) return;
+      await _attendreFin(BusSon.destiny);
+    } else if (son != null) {
       await _jouerSur(BusSon.destiny, son, niveau: 1);
       await _attendreFin(BusSon.destiny);
     } else {
       await _sonDestiny(seq);
     }
     if (seq != _seq) return;
-    if (survivants != null) {
-      _etapeVers(EtapeConduite.survivants);
-      auxSurvivants?.call();
-      await _survivants(survivants, seq);
-      if (seq != _seq) return;
-    }
     _etapeVers(EtapeConduite.musique);
     await _lancerMusique(acte, seq);
     if (seq == _seq) _etapeVers(EtapeConduite.repos);
@@ -577,7 +584,9 @@ class ConduiteSon extends ChangeNotifier {
   /// Fluide, le Destiny qui ouvre l'acte [acte] (T : la fin du son Destiny) :
   /// - 0 s : le son Destiny part ; la musique d'avant sort en fondu dessous ;
   /// - T − montée : la musique du nouvel acte part à 0 et monte ;
-  /// - T : elle est au maximum ; au n°3, le fichier des survivants part ;
+  /// - T : elle est au maximum ;
+  /// - au n°3, à [kDelaiSurvivants] (ou à T, si le Destiny est plus court) :
+  ///   le fichier des survivants part, pendant le rire ;
   /// - T + maintien : la musique descend au niveau de fond, puis tourne en
   ///   boucle jusqu'au Destiny suivant.
   Future<void> _destinyFluide(int acte, int seq, SourceSon? son, int? survivants, VoidCallback? auxSurvivants) async {
@@ -634,12 +643,16 @@ class ConduiteSon extends ChangeNotifier {
         t,
         () async {
           _phaseVers(PhaseFluide.jeuMuet, (apres ? montee : 0) + v.maintienDestiny);
-          if (survivants != null) {
+        }
+      ),
+      if (survivants != null)
+        (
+          min(t, kDelaiSurvivants.inMilliseconds / 1000),
+          () async {
             auxSurvivants?.call();
             unawaited(_survivants(survivants, seq));
           }
-        }
-      ),
+        ),
       (auMaximum + v.maintienDestiny, () => _descendreAuFond(acte, v, seq)),
     ];
     final ordre = [for (var i = 0; i < evenements.length; i++) i]..sort((a, b) {

@@ -286,20 +286,19 @@ void main() {
     await destinyPuisAnnonce(const Duration(seconds: 5), () => expect(phrase(), PalierId.envahit.nom));
     expect(s.acteAtteint, 3);
 
-    // DESTINY n°3 : « Il tue » pendant le Storm, puis le chiffre des
-    // survivants (1 à 3) et sa phrase, 5 s.
+    // DESTINY n°3 : le Storm, et vers 12 s, pendant le rire, « Il tue » et
+    // le chiffre des survivants (1 à 3) avec sa phrase, 5 s.
     await tester.tap(destiny);
     await tester.pump();
     await tester.pump();
     await tester.pump(const Duration(seconds: 7));
-    expect(find.byKey(const ValueKey('annonce_destiny')), findsOneWidget);
-    expect(phrase(), PalierId.tue.nom);
+    expect(find.byKey(const ValueKey('annonce_destiny')), findsNothing);
     expect(find.byKey(const ValueKey('annonce_survivants')), findsNothing);
     expect(
         find.descendant(of: find.byKey(const ValueKey('rituel_destiny')), matching: find.byType(ButtonStyleButton)),
         findsNothing);
     expect(find.byType(AlertDialog), findsNothing);
-    await tester.pump(const Duration(seconds: 16));
+    await tester.pump(const Duration(seconds: 6));
     await tester.pump(const Duration(milliseconds: 600));
     final n = int.parse(s.survivants);
     expect(n, inInclusiveRange(1, 3));
@@ -307,6 +306,7 @@ void main() {
     expect(find.byKey(const ValueKey('annonce_chiffre')), findsOneWidget);
     expect(tester.widget<Text>(find.byKey(const ValueKey('annonce_survivants'))).data, '$n');
     expect(phrase(), t.t('annonce.survivants_$n'));
+    expect(find.text(PalierId.tue.nom.toUpperCase()), findsOneWidget);
     expect(find.byType(AlertDialog), findsNothing);
     await tester.pump(const Duration(seconds: 4));
     await tester.pump(const Duration(milliseconds: 600));

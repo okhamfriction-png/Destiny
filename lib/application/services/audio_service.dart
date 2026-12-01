@@ -13,9 +13,6 @@ class AudioService {
   /// Chemin relatif au préfixe 'assets/' utilisé par audioplayers.
   static const String stormAsset = 'audio/DestinyStorm.wav';
 
-  /// La durée du Storm (le fichier `assets/audio/DestinyStorm.wav`).
-  static const Duration dureeStorm = Duration(milliseconds: 21776);
-
   final AudioPlayer _storm = AudioPlayer();
 
   bool _muted = false; // son activé par défaut

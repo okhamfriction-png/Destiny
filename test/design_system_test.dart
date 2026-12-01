@@ -170,7 +170,7 @@ void main() {
       expect(find.text('Destiny !'), findsOneWidget);
     });
 
-    testWidgets('DESTINY n°3 : « Il tue », puis le chiffre quand le fichier des survivants part, 5 s, puis fermé',
+    testWidgets('DESTINY n°3 : « Il tue » et le chiffre ensemble, quand le fichier des survivants part, 5 s, puis fermé',
         (tester) async {
       final chiffre = Completer<void>();
       await tester.pumpWidget(_scene(Builder(
@@ -186,12 +186,12 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 2600));
       await tester.pump(const Duration(milliseconds: 200));
-      // Le Storm joue : « Il tue », pas encore de chiffre, et ça reste.
-      expect(find.text(PalierId.tue.nom), findsOneWidget);
+      // Le Storm joue : pas d'annonce avant le chiffre.
+      expect(find.byKey(const ValueKey('annonce_destiny')), findsNothing);
       expect(find.byKey(const ValueKey('annonce_survivants')), findsNothing);
-      await tester.pump(const Duration(seconds: 8));
-      expect(find.text(PalierId.tue.nom), findsOneWidget);
-      // Le fichier des survivants part : le chiffre et sa phrase.
+      await tester.pump(const Duration(seconds: 6));
+      expect(find.byKey(const ValueKey('annonce_survivants')), findsNothing);
+      // Le fichier des survivants part : « Il tue », le chiffre et sa phrase.
       chiffre.complete();
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
@@ -205,7 +205,7 @@ void main() {
       expect(find.byKey(const ValueKey('rituel_destiny')), findsNothing);
     });
 
-    testWidgets('DESTINY n°3 sans signal du son : le chiffre arrive quand même après le Storm', (tester) async {
+    testWidgets('DESTINY n°3 sans signal du son : le chiffre arrive quand même, vers 13 s', (tester) async {
       await tester.pumpWidget(_scene(Builder(
         builder: (context) => TextButton(
           onPressed: () => lancerRituelDestiny(context,
@@ -216,8 +216,10 @@ void main() {
       )));
       await tester.tap(find.text('Go'));
       await tester.pump();
-      await tester.pump(const Duration(seconds: 23));
-      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pump(const Duration(seconds: 12));
+      expect(find.text('1'), findsNothing);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(milliseconds: 600));
       expect(find.text('1'), findsOneWidget);
       expect(find.text(t.t('annonce.survivants_1')), findsOneWidget);
       await tester.pump(const Duration(seconds: 5));

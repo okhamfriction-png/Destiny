@@ -580,18 +580,21 @@ void main() {
     });
 
     testWidgets(
-        'DESTINY 3 (acte 4) : le Storm, puis à sa fin (T) le fichier des survivants tiré, '
-        'pendant que la musique de l\'acte 4 est au maximum ; l\'écran est prévenu à ce moment-là', (tester) async {
+        'DESTINY 3 (acte 4) : le Storm, et 12 s après son début, pendant le rire, le fichier des survivants ; '
+        'l\'écran est prévenu à ce moment-là ; la musique de l\'acte 4 suit la règle habituelle', (tester) async {
       double? prevenu;
       late Chrono c;
       final t = await acte3(tester, numero: 3, survivants: 2, auxSurvivants: () => prevenu = c.t);
       c = t.chrono;
-      await c.avancer(tester, 21.5);
-      expect(t.journal.where((e) => e.startsWith('stinger')), isEmpty, reason: 'rien pendant le Storm');
+      await c.avancer(tester, 11.5);
+      expect(t.journal.where((e) => e.startsWith('stinger')), isEmpty);
       expect(prevenu, isNull);
       await c.avancer(tester, 1);
-      expect(c.quand('stinger:jouer:Bruitages/Survivants 2 - Deux survivront.mp3'), closeTo(22, 0.2));
-      expect(prevenu, closeTo(22, 0.2));
+      expect(c.quand('stinger:jouer:Bruitages/Survivants 2 - Deux survivront.mp3'), closeTo(12, 0.2));
+      expect(prevenu, closeTo(12, 0.2));
+      expect(t.lecteurs[BusSon.destiny]!.actif, isTrue, reason: 'le rire du Storm continue dessous');
+      // T = 22 s : la musique de l'acte 4 au maximum, puis jeu muet.
+      await c.avancer(tester, 10);
       expect(t.lecteurs[BusSon.musique]!.volume, closeTo(0.7, 0.02), reason: 'au maximum');
       expect(t.conduite.phase, PhaseFluide.jeuMuet);
       // Puis la règle habituelle : elle tient, puis redescend.
@@ -786,7 +789,7 @@ void main() {
       expect(sans.journal.last, 'destiny:jouer:audio/DestinyStorm.wav');
     });
 
-    test('DESTINY 3 (acte 4) : le Storm, puis le fichier des survivants jusqu\'au bout, puis la musique de l\'acte 4',
+    test('DESTINY 3 (acte 4) : le Storm, les survivants pendant son rire, puis la musique de l\'acte 4 après les deux',
         () async {
       for (var n = 1; n <= 3; n++) {
         var prevenu = 0;
@@ -794,14 +797,15 @@ void main() {
         t.conduite.preparer(lieuId: 'eglise', dangerId: 'siege_arme', acte: 3);
         final fini = t.conduite.destiny(3, survivants: n, auxSurvivants: () => prevenu++);
         await laisserTourner();
-        expect(t.journal.last, 'destiny:jouer:audio/DestinyStorm.wav');
-        expect(prevenu, 0);
-        t.lecteurs[BusSon.destiny]!.finir();
-        await laisserTourner();
-        expect(t.journal.last, startsWith('stinger:jouer:Bruitages/Survivants $n - '));
+        // Les attentes du test sont immédiates : les 12 s sont déjà passées.
+        expect(t.journal.sublist(t.journal.length - 2),
+            ['destiny:jouer:audio/DestinyStorm.wav', startsWith('stinger:jouer:Bruitages/Survivants $n - ')]);
         expect(t.conduite.etape, EtapeConduite.survivants);
         expect(prevenu, 1);
         t.lecteurs[BusSon.stinger]!.finir();
+        await laisserTourner();
+        expect(t.journal.last, isNot(startsWith('musique:jouer')), reason: 'le rire du Storm n\'est pas fini');
+        t.lecteurs[BusSon.destiny]!.finir();
         await laisserTourner();
         await fini;
         expect(t.journal.last, startsWith('musique:jouer:Musiques Destiny/Mystère - Église/Destiny Acte 4'));
