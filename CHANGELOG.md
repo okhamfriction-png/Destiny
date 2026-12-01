@@ -2,6 +2,17 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.9.0 — Des rituels sans parole, plus aucun bruitage (décembre 2026)
+
+- **Aucune parole aux rituels.** L'appli ne dit plus rien à voix haute : la synthèse vocale de la 2.8.0 est retirée. Au DESTINY n°1, le son Destiny habituel (le Storm) et, à l'écran, le danger tiré avec « Il enferme ». Au n°2, un rire choisi selon le type du danger tiré au n°1 (Catastrophe, Thriller ou Survie) et, à l'écran, « Il envahit ». Au n°3, le Storm, puis le fichier des survivants ; à l'écran, « Il tue », puis le chiffre.
+- **Les trois niveaux du danger : Il enferme, Il envahit, Il tue.** « Il envahit » remplace « Il se manifeste » partout. Les libellés s'affichent, ils ne sont jamais dits.
+- **Les survivants : un fichier par chiffre.** 1, 2 ou 3, tirés au hasard, toujours moins que le nombre de protagonistes. L'appli joue « Un seul survivra », « Deux survivront » ou « Trois survivront », avec un rire, et affiche le chiffre en grand avec la même phrase, 5 secondes. Si le fichier manque, le chiffre s'affiche seul, sans rien dire.
+- **Plus aucun bruitage, à aucun acte.** Fini les bruitages du danger (automatiques ou au bouton « Danger »), le REVEAL, la banque de bruitages de la table de régie, le tonnerre 10 secondes avant la fin du chrono et le bris de verre à la fin, les petits sons de l'histoire avec l'IA et du bilan de la Série. Restent : les musiques par lieu et par acte, le Storm, les rires du n°2, les survivants et la cloche de fin d'exercice (elle sonne aussi à la fin des exercices du carnet).
+- **Rien entre deux actes que le rituel.** Aucune fenêtre, aucune question, aucun bouton : l'annonce se ferme seule et l'acte suivant repart.
+- **Le type « Survie / Dilemme » s'appelle « Survie »**, partout.
+- **Le pack audio, plus simple.** Dans « Bruitages », les sons des rituels sont posés à plat et reconnus par leur nom (« Destiny 2 Thriller… », « Survivants 2 - … », « Cloche de fin d'exercice ») ; le dossier « _to_delete » est ignoré. Quand une musique existe en MP3 et en .m4a, seul le MP3 est pris.
+- **Les musiques ne changent pas** : mêmes déclenchements, mêmes durées, mêmes volumes.
+
 ## 2.8.0 — Trois niveaux du danger, une annonce par DESTINY (novembre 2026)
 
 - **Le danger passe de quatre niveaux à trois, un par DESTINY.** L'acte 1 se joue sans danger. Au DESTINY n°1 : « Il enferme », le danger arrive et on ne sort plus. Au n°2 : « Il se manifeste », il entre dans le lieu. Au n°3 : « Il tue ». L'ancien premier niveau a disparu partout : spectacle, régie, Série, histoire avec l'IA, bibliothèque, cartes à imprimer, éditeur du catalogue.

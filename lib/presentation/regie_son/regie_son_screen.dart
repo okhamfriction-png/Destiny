@@ -3,23 +3,20 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import '../../application/services/audio_service.dart';
 import '../../application/son/conduite_son.dart';
-import '../../application/son/lecteur_son.dart';
 import '../../application/son/regie_son.dart';
 import '../../application/son/reglages_regie_son.dart';
 import '../../application/state/music_controller.dart';
-import '../../domain/son/categories_son.dart';
-import '../../domain/son/resolution_son.dart';
+import '../../domain/exercices/exercices_destiny.dart' show TypeDanger;
+import '../../domain/troupe/annonce_destiny.dart' show kSurvivantsMax;
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
-import 'apparence_sons.dart';
 import 'pack_audio_screen.dart';
 import 'repere_phase.dart';
 
 /// « Régie son du spectacle » : la conduite automatique (musique par acte,
-/// son Destiny, bruitage du danger, REVEAL), la banque de sons à trier à
-/// l'oreille, et un banc d'essai pour répéter la régie sans chrono.
+/// son de chaque DESTINY) et un banc d'essai pour répéter la régie sans
+/// chrono. Aucun bruitage.
 class RegieSonScreen extends StatelessWidget {
   const RegieSonScreen({super.key, required this.regieSon, required this.musique});
 
@@ -95,12 +92,6 @@ class RegieSonScreen extends StatelessWidget {
                     suffixe: 's'),
                 _Curseur(k('descente'), v.descenteFond, 1, 10, 18, (x) => change((v) => v.descenteFond = x),
                     suffixe: 's'),
-                _Curseur(
-                    k('decalage_bruitage'), v.decalageBruitage, -5, 5, 20, (x) => change((v) => v.decalageBruitage = x),
-                    suffixe: 's', signe: true),
-                _Curseur(k('attenuation_fluide'), v.attenuationFluide, 0, 1, 20,
-                    (x) => change((v) => v.attenuationFluide = x),
-                    pourcent: true),
                 _Curseur(k('sortie_sous_destiny'), v.sortieSousDestiny, 0.5, 5, 9,
                     (x) => change((v) => v.sortieSousDestiny = x),
                     suffixe: 's'),
@@ -129,10 +120,8 @@ class RegieSonScreen extends StatelessWidget {
                 _Bascule(k('boucle'), v.boucle, (x) => change((v) => v.boucle = x), aide: k('boucle_aide')),
               ],
             ]),
-            SectionDestiny(titre: k('son_destiny'), enfants: [
-              _ChoixEffet(k('son_ouverture'), v.sonOuverture, (x) => change((v) => v.sonOuverture = x)),
-              _ChoixEffet(k('son_chaque_destiny'), v.sonDestiny, (x) => change((v) => v.sonDestiny = x)),
-              if (!v.fluide)
+            if (!v.fluide)
+              SectionDestiny(titre: k('son_destiny'), enfants: [
                 _Curseur(
                   v.chevauchement == 0
                       ? k('attendre_fin')
@@ -144,50 +133,13 @@ class RegieSonScreen extends StatelessWidget {
                   (x) => change((v) => v.chevauchement = x),
                   suffixe: 's',
                 ),
-            ]),
-            SectionDestiny(titre: k('bruitage'), enfants: [
-              if (!v.fluide) ...[
-                Text(k('bruitage_fin'), style: Theme.of(context).textTheme.titleSmall),
-                const SizedBox(height: 6),
-                _PucesActes(
-                    valeurs: v.bruitageFinMusique,
-                    k: k,
-                    onChange: (a, x) => change((v) => v.bruitageFinMusique[a] = x)),
-                const SizedBox(height: 10),
-                Text(k('bruitage_auto'), style: Theme.of(context).textTheme.titleSmall),
-                const SizedBox(height: 6),
-                _PucesActes(valeurs: v.bruitageAuto, k: k, onChange: (a, x) => change((v) => v.bruitageAuto[a] = x)),
-              ],
-              _Curseur(k('volume'), v.volumeBruitage, 0, 1, 20, (x) => change((v) => v.volumeBruitage = x),
-                  pourcent: true),
-              _Curseur(k('duree_max'), v.dureeMaxBruitage, 2, 30, 28, (x) => change((v) => v.dureeMaxBruitage = x),
-                  suffixe: 's'),
-              _Curseur(k('fondu_bruitage'), v.fonduBruitage, 0, 5, 10, (x) => change((v) => v.fonduBruitage = x),
-                  suffixe: 's'),
-              _Curseur(k('decalage'), v.decalageCodes, 0, 3, 15, (x) => change((v) => v.decalageCodes = x),
-                  suffixe: 's'),
-              if (!v.fluide)
-                _Curseur(k('attenuation'), v.attenuation, 0, 1, 20, (x) => change((v) => v.attenuation = x),
-                    pourcent: true),
-              _Curseur(k('remontee'), v.remontee, 0, 5, 10, (x) => change((v) => v.remontee = x), suffixe: 's'),
-            ]),
-            SectionDestiny(titre: k('reveal'), enfants: [
-              Paragraphe(k('reveal_aide'), italique: true),
-              _PucesActes(valeurs: v.revealActe, k: k, onChange: (a, x) => change((v) => v.revealActe[a] = x)),
-              const SizedBox(height: 6),
-              _ChoixReveal(regieSon: regieSon, k: k),
-              _Curseur(k('reveal_max'), v.revealMax, 2, 15, 13, (x) => change((v) => v.revealMax = x), suffixe: 's'),
-            ]),
+              ]),
             SectionDestiny(titre: k('fin'), enfants: [
               _Bascule(k('conclusion_fin'), v.conclusionFinChrono, (x) => change((v) => v.conclusionFinChrono = x),
                   aide: k('conclusion_fin_aide')),
               _Bascule(k('coupure_fin'), v.coupureFinChrono, (x) => change((v) => v.coupureFinChrono = x),
                   aide: k('coupure_fin_aide')),
               _Curseur(k('fondu_fin'), v.fonduFin, 2, 20, 18, (x) => change((v) => v.fonduFin = x), suffixe: 's'),
-            ]),
-            SectionDestiny(titre: k('banque'), enfants: [
-              Paragraphe(k('banque_aide'), italique: true),
-              if (pack.disponible) _BanqueSons(regieSon: regieSon, k: k) else Paragraphe(t.t('regie_son.banque_vide')),
             ]),
             SectionDestiny(titre: k('tester'), enfants: [
               Paragraphe(k('tester_aide'), italique: true),
@@ -233,7 +185,7 @@ class _Bascule extends StatelessWidget {
 
 class _Curseur extends StatelessWidget {
   const _Curseur(this.titre, this.valeur, this.min, this.max, this.divisions, this.onChange,
-      {this.suffixe = '', this.pourcent = false, this.signe = false});
+      {this.suffixe = '', this.pourcent = false});
 
   final String titre;
   final double valeur;
@@ -244,13 +196,10 @@ class _Curseur extends StatelessWidget {
   final String suffixe;
   final bool pourcent;
 
-  /// Afficher le signe (+2 s, −1,5 s).
-  final bool signe;
-
   String get _texte {
     if (pourcent) return '${(valeur * 100).round()} %';
     final n = valeur == valeur.roundToDouble() ? valeur.abs().toStringAsFixed(0) : valeur.abs().toStringAsFixed(1);
-    final s = !signe || valeur == 0 ? (valeur < 0 ? '−' : '') : (valeur > 0 ? '+' : '−');
+    final s = valeur < 0 ? '−' : '';
     return '$s$n $suffixe';
   }
 
@@ -272,24 +221,6 @@ class _Curseur extends StatelessWidget {
           ),
         ]),
       );
-}
-
-class _PucesActes extends StatelessWidget {
-  const _PucesActes({required this.valeurs, required this.k, required this.onChange});
-
-  final List<bool> valeurs;
-  final _Texte k;
-  final void Function(int acte, bool valeur) onChange;
-
-  @override
-  Widget build(BuildContext context) => Wrap(spacing: 8, runSpacing: 6, children: [
-        for (var a = 0; a < 4; a++)
-          FilterChip(
-            label: Text(k('acte', {'n': '${a + 1}'})),
-            selected: valeurs[a],
-            onSelected: (x) => onChange(a, x),
-          ),
-      ]);
 }
 
 class _CarteActe extends StatelessWidget {
@@ -462,197 +393,6 @@ class _PeintreCourbe extends CustomPainter {
   bool shouldRepaint(_PeintreCourbe old) => true;
 }
 
-class _ChoixEffet extends StatelessWidget {
-  const _ChoixEffet(this.titre, this.valeur, this.onChange);
-
-  final String titre;
-  final String valeur;
-  final ValueChanged<String> onChange;
-
-  @override
-  Widget build(BuildContext context) => Row(children: [
-        Expanded(child: Text(titre)),
-        DropdownButton<String>(
-          value: AudioService.effets.containsKey(valeur) ? valeur : 'storm',
-          items: [
-            for (final e in AudioService.effets.entries) DropdownMenuItem(value: e.key, child: Text(e.value)),
-          ],
-          onChanged: (x) {
-            if (x != null) onChange(x);
-          },
-        ),
-      ]);
-}
-
-class _ChoixReveal extends StatelessWidget {
-  const _ChoixReveal({required this.regieSon, required this.k});
-
-  final RegieSon regieSon;
-  final _Texte k;
-
-  @override
-  Widget build(BuildContext context) {
-    final m = regieSon.pack.manifeste;
-    final candidats = m == null ? const <String>[] : candidatsReveal(m, regieSon.pack.index);
-    final v = regieSon.reglages.v;
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Wrap(spacing: 8, runSpacing: 6, children: [
-        ChoiceChip(
-          label: Text(k('au_hasard')),
-          selected: v.revealFichier == kCandidatAleatoire,
-          onSelected: (_) => regieSon.reglages.modifier((v) => v.revealFichier = kCandidatAleatoire),
-        ),
-        for (var i = 0; i < candidats.length; i++)
-          InputChip(
-            label: Text(k('fichier', {'n': '${i + 1}'})),
-            selected: v.revealFichier == i,
-            onSelected: (_) => regieSon.reglages.modifier((v) => v.revealFichier = i),
-            avatar: const Icon(Icons.play_arrow_rounded, size: 18),
-            onPressed: () {
-              regieSon.reglages.modifier((v) => v.revealFichier = i);
-              regieSon.conduite.jouerEffet(SourcePack(candidats[i], titre: 'REVEAL'));
-            },
-          ),
-      ]),
-    ]);
-  }
-}
-
-/// La banque de sons : pour un danger, ses codes par palier ; pour chaque
-/// code, l'écoute de chaque candidat, le fichier par défaut (ou au hasard)
-/// et le volume.
-class _BanqueSons extends StatefulWidget {
-  const _BanqueSons({required this.regieSon, required this.k});
-
-  final RegieSon regieSon;
-  final _Texte k;
-
-  @override
-  State<_BanqueSons> createState() => _BanqueSonsState();
-}
-
-class _BanqueSonsState extends State<_BanqueSons> {
-  String? _danger;
-
-  @override
-  Widget build(BuildContext context) {
-    final rs = widget.regieSon;
-    final m = rs.pack.manifeste!;
-    final k = widget.k;
-    final dangers = m.dangers.values.toList()..sort((a, b) => a.nom.compareTo(b.nom));
-    final d = m.dangers[_danger] ?? dangers.first;
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      DropdownButtonFormField<String>(
-        initialValue: d.id,
-        isExpanded: true,
-        decoration: InputDecoration(labelText: k('danger')),
-        items: [for (final x in dangers) DropdownMenuItem(value: x.id, child: Text(x.nom))],
-        onChanged: (x) => setState(() => _danger = x),
-      ),
-      const SizedBox(height: 8),
-      for (var palier = 1; palier <= 4; palier++) ...[
-        Padding(
-          padding: const EdgeInsets.only(top: 8, bottom: 4),
-          child: Text(k('palier', {'n': '$palier'}), style: Theme.of(context).textTheme.titleSmall),
-        ),
-        for (final code in d.codes(palier)) _tuileCode(code),
-      ],
-      // Les sons des exercices Destiny : la prise du DESTINY n°2 de chaque
-      // type de danger (au hasard par défaut) et la cloche.
-      Padding(
-        padding: const EdgeInsets.only(top: 14, bottom: 4),
-        child: Text(k('sons_exercices'), style: Theme.of(context).textTheme.titleSmall),
-      ),
-      for (final code in CategorieBruitage.destiny.codes)
-        if (m.sons.containsKey(code)) _tuileCode(code),
-    ]);
-  }
-
-  /// Un code de la banque : ses prises à écouter, la prise par défaut (ou au
-  /// hasard) et son volume.
-  Widget _tuileCode(String code) {
-    final rs = widget.regieSon;
-    final m = rs.pack.manifeste!;
-    final k = widget.k;
-    final v = rs.reglages.v;
-    return Builder(builder: (context) {
-      final style = styleCode(code);
-      final candidats = candidatsBruitage(m, rs.pack.index, code);
-      final remplacant = m.remplacements[code];
-      final choix = v.choixCandidat[code] ?? 0;
-      return ExpansionTile(
-        key: PageStorageKey('banque_$code'),
-        tilePadding: EdgeInsets.zero,
-        leading: Icon(style.icone, color: style.couleur),
-        title: Text(m.sons[code]?.nom ?? code),
-        subtitle: Text(candidats.isEmpty
-            ? (remplacant == null ? k('vide') : k('remplace_par', {'nom': m.sons[remplacant]?.nom ?? remplacant}))
-            : (choix == kCandidatAleatoire ? k('au_hasard') : k('fichier', {'n': '${choix + 1}'}))),
-        children: [
-          if (candidats.isNotEmpty) ...[
-            RadioGroup<int>(
-              groupValue: choix,
-              onChanged: (x) {
-                if (x != null) rs.reglages.modifier((v) => v.choixCandidat[code] = x);
-              },
-              child: Column(children: [
-                RadioListTile<int>(
-                  contentPadding: EdgeInsets.zero,
-                  dense: true,
-                  value: kCandidatAleatoire,
-                  title: Text(k('au_hasard')),
-                ),
-                for (var i = 0; i < candidats.length; i++)
-                  RadioListTile<int>(
-                    contentPadding: EdgeInsets.zero,
-                    dense: true,
-                    value: i,
-                    title: Text(candidats[i].split('/').last, maxLines: 2, overflow: TextOverflow.ellipsis),
-                    subtitle: Text(_duree(m.dureeDe(candidats[i]))),
-                    secondary: IconButton(
-                      tooltip: k('ecouter'),
-                      icon: const Icon(Icons.play_circle_rounded),
-                      onPressed: () => rs.conduite.jouerEffet(
-                        SourcePack(candidats[i], titre: m.sons[code]?.nom),
-                        bus: BusSon.bruitageA,
-                        niveau: (v.volumeBruitage * v.volumeDe(code)).clamp(0.0, 1.0),
-                      ),
-                    ),
-                  ),
-              ]),
-            ),
-            Row(children: [
-              Text(k('volume')),
-              Expanded(
-                child: Slider(
-                  value: v.volumeDe(code),
-                  divisions: 20,
-                  label: '${(v.volumeDe(code) * 100).round()} %',
-                  onChanged: (x) => rs.reglages.modifier((v) => v.volumeCode[code] = x),
-                ),
-              ),
-              IconButton(
-                tooltip: k('arreter'),
-                icon: const Icon(Icons.stop_rounded),
-                onPressed: () => rs.conduite.arreterBus(BusSon.bruitageA),
-              ),
-            ]),
-          ],
-        ],
-      );
-    });
-  }
-
-  String _duree(double? s) {
-    if (s == null) return '';
-    final m = s ~/ 60;
-    final r = (s - m * 60).round();
-    return m > 0 ? '$m min ${r.toString().padLeft(2, '0')} s' : '${s.toStringAsFixed(1)} s';
-  }
-}
-
-/// Le banc d'essai : un lieu, un danger, et la conduite rejouée sans chrono
-/// (l'ouverture puis les trois DESTINY), pour répéter la régie.
 class _BancEssai extends StatefulWidget {
   const _BancEssai({required this.regieSon, required this.k});
 
@@ -665,7 +405,7 @@ class _BancEssai extends StatefulWidget {
 
 class _BancEssaiState extends State<_BancEssai> {
   String? _lieu;
-  String? _danger;
+  TypeDanger _type = TypeDanger.catastrophe;
   double _parActe = 20;
   int _essai = 0;
   bool _enCours = false;
@@ -679,19 +419,25 @@ class _BancEssaiState extends State<_BancEssai> {
     super.dispose();
   }
 
-  void _preparer(String lieu, String danger) => _c.preparer(lieuId: lieu, dangerId: danger);
+  void _preparer(String lieu) => _c.preparer(lieuId: lieu, dangerId: '');
+
+  /// Le DESTINY [n] du banc : au n°2, le rire du type choisi ; au n°3, un
+  /// nombre de survivants au hasard (1 à 3).
+  Future<void> _destiny(int n) => _c.destiny(n,
+      son: n == 2 ? _c.sourceDe(_type.codeDestiny2) : null,
+      survivants: n == 3 ? 1 + Random().nextInt(kSurvivantsMax) : null);
 
   /// Ouverture, puis DESTINY 1 à 3, avec [_parActe] secondes de musique entre
   /// chaque. « Stop » arrête tout.
-  Future<void> _toutEnchainer(String lieu, String danger) async {
+  Future<void> _toutEnchainer(String lieu) async {
     final essai = ++_essai;
     setState(() => _enCours = true);
-    _preparer(lieu, danger);
+    _preparer(lieu);
     await _c.ouverture();
     for (var n = 1; n <= 3; n++) {
       await Future<void>.delayed(Duration(seconds: _parActe.round()));
       if (essai != _essai || !mounted) return;
-      await _c.destiny(n);
+      await _destiny(n);
     }
     if (mounted && essai == _essai) setState(() => _enCours = false);
   }
@@ -707,9 +453,7 @@ class _BancEssaiState extends State<_BancEssai> {
     final k = widget.k;
     final m = widget.regieSon.pack.manifeste!;
     final lieux = m.lieux.values.toList()..sort((a, b) => a.nom.compareTo(b.nom));
-    final dangers = m.dangers.values.toList()..sort((a, b) => a.nom.compareTo(b.nom));
     final lieu = _lieu ?? 'eglise';
-    final danger = _danger ?? dangers.first.id;
     return ListenableBuilder(
       listenable: _c,
       builder: (context, _) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -721,12 +465,12 @@ class _BancEssaiState extends State<_BancEssai> {
           onChanged: (x) => setState(() => _lieu = x),
         ),
         const SizedBox(height: 8),
-        DropdownButtonFormField<String>(
-          initialValue: danger,
+        DropdownButtonFormField<TypeDanger>(
+          initialValue: _type,
           isExpanded: true,
-          decoration: InputDecoration(labelText: k('danger')),
-          items: [for (final d in dangers) DropdownMenuItem(value: d.id, child: Text(d.nom))],
-          onChanged: (x) => setState(() => _danger = x),
+          decoration: InputDecoration(labelText: k('type_danger')),
+          items: [for (final t in TypeDanger.values) DropdownMenuItem(value: t, child: Text(t.style))],
+          onChanged: (x) => setState(() => _type = x ?? _type),
         ),
         _Curseur(k('par_acte'), _parActe, 5, 90, 17, (x) => setState(() => _parActe = x), suffixe: 's'),
         ReperePhase(conduite: _c),
@@ -739,13 +483,13 @@ class _BancEssaiState extends State<_BancEssai> {
         Wrap(spacing: 8, runSpacing: 8, children: [
           FilledButton.icon(
             key: const ValueKey('essai_tout'),
-            onPressed: _enCours ? null : () => _toutEnchainer(lieu, danger),
+            onPressed: _enCours ? null : () => _toutEnchainer(lieu),
             icon: const Icon(Icons.play_arrow_rounded),
             label: Text(k('tout_enchainer')),
           ),
           OutlinedButton(
             onPressed: () {
-              _preparer(lieu, danger);
+              _preparer(lieu);
               _c.ouverture();
             },
             child: Text(k('ouverture')),
@@ -753,19 +497,11 @@ class _BancEssaiState extends State<_BancEssai> {
           for (var n = 1; n <= 3; n++)
             OutlinedButton(
               onPressed: () {
-                if (_c.lieuId != lieu || _c.dangerId != danger) _preparer(lieu, danger);
-                _c.destiny(n);
+                if (_c.lieuId != lieu) _preparer(lieu);
+                _destiny(n);
               },
               child: Text(k('destiny_n', {'n': '$n'})),
             ),
-          OutlinedButton.icon(
-            onPressed: () {
-              if (_c.lieuId != lieu || _c.dangerId != danger) _preparer(lieu, danger);
-              _c.danger();
-            },
-            icon: const Icon(Icons.warning_rounded),
-            label: Text(context.textes.t('regie_son.danger')),
-          ),
           FilledButton.tonalIcon(
             onPressed: _stop,
             icon: const Icon(Icons.stop_rounded),

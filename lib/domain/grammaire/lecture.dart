@@ -69,7 +69,7 @@ List<String> validerGrammaire(Map<String, dynamic> j) {
     }
     final montee = m['montee'];
     for (final p in PalierId.values) {
-      final t = montee is Map ? montee[p.name] : null;
+      final t = montee is Map ? p.dans(montee) : null;
       if (t is! String || t.trim().isEmpty) {
         erreurs.add('L\'archétype $id n\'a pas de montée au niveau ${p.name}.');
       }
@@ -111,7 +111,7 @@ List<String> validerGrammaire(Map<String, dynamic> j) {
     final m = d as Map;
     final pal = m['paliers'];
     for (final p in PalierId.values) {
-      final t = pal is Map ? pal[p.name] : null;
+      final t = pal is Map ? p.dans(pal) : null;
       if (t is! String || t.trim().isEmpty) {
         erreurs.add('Le danger « ${m['nom']} » n\'a pas son niveau ${p.name}.');
       }
@@ -259,7 +259,7 @@ Grammaire lireGrammaire(
   String s(Object? v) => avecNiveaux((v as String? ?? '').trim());
   List<String> ls(Object? v) => [for (final x in (v as List? ?? const [])) s(x)];
   Map<PalierId, String> parPalier(Object? v) => {
-        for (final p in PalierId.values) p: v is Map ? s(v[p.name]) : '',
+        for (final p in PalierId.values) p: v is Map ? s(p.dans(v)) : '',
       };
   List<Map<String, dynamic>> maps(Object? v) =>
       [for (final x in (v as List? ?? const [])) Map<String, dynamic>.from(x as Map)];

@@ -374,8 +374,8 @@ class _EcranRegie extends StatelessWidget {
     final c = context.destiny;
     return _Ecran(titre: context.textes.t('decouvrir.ecrans.regie.titre'), enfants: [
       const _Etapes('decouvrir.ecrans.regie'),
-      // Le danger vient de la régie : musiques et bruitages, au signal du
-      // metteur en scène.
+      // Le danger vient de la régie : les musiques et les sons du DESTINY,
+      // au signal du metteur en scène.
       if (g.regle('danger_regie') case final r?) _Regle(r, couleur: c.bleuDestiny),
     ]);
   }

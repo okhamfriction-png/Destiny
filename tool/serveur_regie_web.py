@@ -5,7 +5,9 @@ répéter la régie son dans un navigateur, en local.
     python3 tool/serveur_regie_web.py [port] [racine_pack] [dossier_web]
 
 - /destiny_pack/index.json : la liste des fichiers audio de « Musiques Destiny »
-  et « Bruitages » (sans « Sonniss GDC 2026 »), lus sur place (le NAS) ;
+  et « Bruitages » (sans « _to_delete »), lus sur place (le NAS). L'appli ne
+  garde des bruitages que les sons des rituels posés à plat, reconnus par leur
+  nom, et préfère le MP3 au .m4a ;
 - /destiny_pack/destiny_audio_manifest.json : le manifeste du pack ;
 - /destiny_pack/<chemin> : le fichier lui-même ;
 - tout le reste : la version web compilée (build/web).
@@ -27,7 +29,7 @@ PORT = int(os.environ.get("PORT") or (sys.argv[1] if len(sys.argv) > 1 else 8095
 PACK = sys.argv[2] if len(sys.argv) > 2 else "/Volumes/ShikaZero/Spectacle"
 WEB = sys.argv[3] if len(sys.argv) > 3 else os.path.join(ICI, "..", "build", "web")
 DOSSIERS = ["Musiques Destiny", "Bruitages"]
-IGNORES = ["Bruitages/Sonniss GDC 2026"]
+IGNORES = ["Bruitages/_to_delete", "Bruitages/Sonniss GDC 2026"]
 AUDIO = {".mp3", ".m4a", ".ogg", ".wav", ".aac", ".flac", ".opus"}
 MANIFESTE = "Pack audio DestinyStory/destiny_audio_manifest.json"
 PREFIXE = "/destiny_pack/"

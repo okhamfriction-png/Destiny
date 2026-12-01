@@ -209,7 +209,7 @@ void main() {
       final theme = chargee.grammaire.themesExercices.firstWhere((th) => th.id == e.themeId);
       await _ouvrir(
         tester,
-        FicheExerciceScreen(exercice: e, theme: theme, audio: AudioService()..setMuted(true), bibliotheque: bibliotheque),
+        FicheExerciceScreen(exercice: e, theme: theme, bibliotheque: bibliotheque),
       );
       expect(find.text(e.titre), findsOneWidget);
       expect(find.byType(BadgeMarkJane), findsOneWidget);
@@ -251,7 +251,7 @@ void main() {
       for (final e in chargee.grammaire.exercices) {
         await _ouvrir(
           tester,
-          FicheExerciceScreen(exercice: e, audio: AudioService()..setMuted(true), bibliotheque: bibliotheque),
+          FicheExerciceScreen(exercice: e, bibliotheque: bibliotheque),
         );
         expect(tester.takeException(), isNull, reason: e.id);
       }

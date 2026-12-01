@@ -13,7 +13,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const musique = 'Musiques Destiny/Camping/Acte 1 - Camping.mp3';
-  const bruitage = 'Bruitages/ALARME - Alarme générique/1 - Alarme.ogg';
+  const bruitage = 'Bruitages/Destiny 2 Thriller B5.mp3';
 
   void servir(Map<String, String> fichiers) {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMessageHandler('flutter/assets', (m) async {
@@ -32,7 +32,7 @@ void main() {
   test('sans pack importé, le pack intégré sert : ses sons sont des assets', () async {
     servir({
       'assets/pack/index.json': jsonEncode({
-        'fichiers': {musique: 'f/aaa.mp3', bruitage: 'f/bbb.ogg'},
+        'fichiers': {musique: 'f/aaa.mp3', bruitage: 'f/bbb.mp3'},
       }),
     });
     final pack = PackAudio();
@@ -43,7 +43,7 @@ void main() {
     final s = pack.versSource(const SourcePack(musique));
     expect(s, isA<AssetSource>());
     expect((s as AssetSource).path, 'pack/f/aaa.mp3');
-    expect((pack.versSource(const SourcePack(bruitage)) as AssetSource).path, 'pack/f/bbb.ogg');
+    expect((pack.versSource(const SourcePack(bruitage)) as AssetSource).path, 'pack/f/bbb.mp3');
   });
 
   test('sans pack intégré ni importé : sans pack, comme avant', () async {

@@ -229,11 +229,6 @@ class _RegieScreenState extends State<RegieScreen> {
               ),
             ),
           ),
-          // Le bruitage du palier, à la main (conduite du spectacle).
-          if (_conduiteActive) ...[
-            const SizedBox(width: 10),
-            _BoutonDanger(conduite: _conduite!, libelle: t.t('regie_son.danger')),
-          ],
           // La régie son, sauf si on l'a retirée dans les réglages.
           if (r.regieSon) ...[
             const SizedBox(width: 10),
@@ -315,45 +310,6 @@ Future<void> ouvrirRegieSon(BuildContext context, SourcesSon contexte, SceneJoue
     ouvrirTableRegie(context, contexte, session,
         contenu: TabletteSon(contexte: contexte, session: session), pilote: pilote);
 
-/// Le bouton « Danger » du panneau du chrono : rejoue le bruitage du palier
-/// en cours, musique atténuée.
-class _BoutonDanger extends StatelessWidget {
-  const _BoutonDanger({required this.conduite, required this.libelle});
-
-  final ConduiteSon conduite;
-  final String libelle;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.destiny;
-    const couleur = Color(0xFFFF7043);
-    return Tooltip(
-      message: libelle,
-      child: SizedBox(
-        width: 64,
-        height: 58,
-        child: OutlinedButton(
-          key: const ValueKey('bouton_danger'),
-          style: OutlinedButton.styleFrom(
-            padding: EdgeInsets.zero,
-            side: const BorderSide(color: couleur, width: 1.5),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-          ),
-          onPressed: conduite.danger,
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(Icons.warning_rounded, size: 24, color: c.accent(couleur)),
-            Text(
-              libelle,
-              style: TextStyle(fontFamily: kPoliceTexte, fontWeight: FontWeight.w700, fontSize: 12, color: c.accent(couleur)),
-            ),
-          ]),
-        ),
-      ),
-    );
-  }
-}
-
-/// Une ligne sous DESTINY : ce que fait la conduite son en ce moment.
 class _EtatConduite extends StatelessWidget {
   const _EtatConduite({required this.conduite});
 
@@ -385,9 +341,6 @@ class _EtatConduite extends StatelessWidget {
                 style: TextStyle(fontFamily: kPoliceTexte, fontSize: 13, color: c.texteSecondaire),
               ),
             ),
-            if (conduite.attenue)
-              Text(t.t('regie_son.attenuee'),
-                  style: TextStyle(fontFamily: kPoliceTexte, fontSize: 12, fontWeight: FontWeight.w700, color: c.titre)),
           ]),
         );
       },

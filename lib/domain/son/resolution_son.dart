@@ -1,5 +1,5 @@
 /// Ce que le pack contient vraiment, et la résolution d'une musique ou d'un
-/// bruitage à partir du manifeste. Tout est en Dart pur (aucun lecteur, aucun
+/// son des rituels à partir du manifeste. Tout est en Dart pur (aucun lecteur, aucun
 /// disque) : l'index est une simple liste de chemins relatifs.
 library;
 
@@ -21,7 +21,7 @@ bool estAudio(String chemin) {
 /// (séparateur « / »), tels qu'écrits sur le disque. Les comparaisons se font
 /// en NFC : un nom venu de macOS (NFD) retrouve son nom attendu.
 class IndexPack {
-  IndexPack(Iterable<String> chemins) : chemins = List.unmodifiable(chemins.where(estAudio)) {
+  IndexPack(Iterable<String> chemins) : chemins = List.unmodifiable(sansDoublonsMp3(chemins.where(estAudio))) {
     for (final c in this.chemins) {
       final n = nfc(c);
       _parNfc[n] = c;
@@ -54,8 +54,20 @@ class IndexPack {
 
   bool get estVide => chemins.isEmpty;
 
-  /// Le chemin réel de [chemin] (comparé en NFC), s'il est dans le pack.
-  String? trouver(String chemin) => _parNfc[nfc(chemin)];
+  /// Le chemin réel de [chemin] (comparé en NFC), s'il est dans le pack. À
+  /// défaut, le même fichier avec une autre extension audio, dans le même
+  /// dossier (une musique passée du .m4a au MP3).
+  String? trouver(String chemin) {
+    final n = nfc(chemin);
+    final exact = _parNfc[n];
+    if (exact != null) return exact;
+    final i = n.lastIndexOf('/');
+    final dossier = i < 0 ? '' : n.substring(0, i + 1);
+    for (final c in _parSouche[_souche(n.substring(i + 1))] ?? const <String>[]) {
+      if (nfc(c).startsWith(dossier) && !nfc(c).substring(dossier.length).contains('/')) return c;
+    }
+    return null;
+  }
 
   /// Un fichier nommé [nom] n'importe où sous [racine] (recherche récursive).
   /// À défaut, le même nom avec une autre extension audio : un
@@ -86,6 +98,27 @@ class IndexPack {
     final n = _numero(a).compareTo(_numero(b));
     return n != 0 ? n : nfc(a).compareTo(nfc(b));
   }
+}
+
+/// Les [chemins] sans les doublons d'un MP3 : quand « X.mp3 » et « X.m4a »
+/// (ou une autre extension audio) sont côte à côte dans le même dossier, seul
+/// le MP3 est gardé.
+List<String> sansDoublonsMp3(Iterable<String> chemins) {
+  final liste = chemins.toList();
+  String souche(String c) {
+    final n = nfc(c);
+    final i = n.lastIndexOf('.');
+    return (i > n.lastIndexOf('/') ? n.substring(0, i) : n).toLowerCase();
+  }
+
+  final mp3 = {
+    for (final c in liste)
+      if (c.toLowerCase().endsWith('.mp3')) souche(c),
+  };
+  return [
+    for (final c in liste)
+      if (c.toLowerCase().endsWith('.mp3') || !mp3.contains(souche(c))) c,
+  ];
 }
 
 /// Comment la musique d'un acte a été trouvée.
@@ -162,112 +195,34 @@ String? groupeMusique(String chemin) {
   return i < 0 ? dossier : dossier.substring(i + 3);
 }
 
-/// Les fichiers candidats d'un code de bruitage présents dans le pack (vide si
-/// le dossier est vide ou absent).
-List<String> candidatsBruitage(ManifesteAudio m, IndexPack index, String code) {
+/// Les fichiers candidats d'un son des rituels ([code]) présents dans le
+/// pack : ceux posés à la racine du dossier des bruitages dont le nom
+/// commence comme le veut le manifeste (vide : aucun fichier).
+List<String> candidatsSon(ManifesteAudio m, IndexPack index, String code) {
   final son = m.sons[code];
   if (son == null) return const [];
-  final presents = index.dossier(son.dossier);
-  if (presents.isNotEmpty) return presents;
-  // Dossier non retrouvé tel quel : on reprend les fichiers du manifeste.
   return [
-    for (final f in son.fichiers)
-      if (index.trouver(f.chemin) case final c?) c,
+    for (final c in index.dossier(m.dossierBruitages))
+      if (son.reconnait(c.substring(c.lastIndexOf('/') + 1))) c,
   ];
 }
 
-/// Le choix de fichier par défaut pour un code : son rang (0 = le fichier 1).
-const int kCandidatAleatoire = -1;
+/// Un son des rituels prêt à jouer.
+class SonResolu {
+  const SonResolu({required this.code, required this.chemin});
 
-/// Un bruitage prêt à jouer.
-class BruitageResolu {
-  const BruitageResolu(
-      {required this.code, required this.codeJoue, required this.chemin, this.dureeS, this.boucle = false});
-
-  /// Le code demandé par le palier.
   final String code;
 
-  /// Le code réellement joué (différent si [code] a été remplacé).
-  final String codeJoue;
+  /// Chemin réel dans le pack.
   final String chemin;
-  final double? dureeS;
-  final bool boucle;
 }
 
-/// Les bruitages de [dangerId] au [palier] (1 à 4), un par code. Pour chaque
-/// code : le fichier choisi dans [choix] (rang, ou [kCandidatAleatoire] ;
-/// le fichier 1 par défaut), décalé de [suivant] crans (bouton « Autre »).
-/// Un code sans fichier prend son remplacement (MONITEUR → COEUR) ; sans
-/// remplacement (HELICO), il ne joue rien.
-List<BruitageResolu> resoudreBruitage(
-  ManifesteAudio m,
-  IndexPack index,
-  String dangerId,
-  int palier, {
-  Map<String, int> choix = const {},
-  Map<String, int> suivant = const {},
-  Random? hasard,
-}) {
-  final danger = m.dangers[dangerId];
-  if (danger == null) return const [];
-  final sortie = <BruitageResolu>[];
-  for (final code in danger.codes(palier)) {
-    final r = resoudreCode(m, index, code, choix: choix, suivant: suivant, hasard: hasard);
-    if (r != null) sortie.add(r);
-  }
-  return sortie;
-}
-
-/// Un seul code (voir [resoudreBruitage]).
-BruitageResolu? resoudreCode(
-  ManifesteAudio m,
-  IndexPack index,
-  String code, {
-  Map<String, int> choix = const {},
-  Map<String, int> suivant = const {},
-  Random? hasard,
-}) {
-  var joue = code;
-  var candidats = candidatsBruitage(m, index, code);
-  if (candidats.isEmpty) {
-    final remplacant = m.remplacements[code];
-    if (remplacant == null) return null;
-    joue = remplacant;
-    candidats = candidatsBruitage(m, index, remplacant);
-    if (candidats.isEmpty) return null;
-  }
-  final rang = choix[joue] ?? choix[code] ?? 0;
-  final base = rang == kCandidatAleatoire ? (hasard ?? Random()).nextInt(candidats.length) : rang;
-  final i = (base + (suivant[code] ?? 0)) % candidats.length;
-  final chemin = candidats[i < 0 ? 0 : i];
-  final decrit = [
-    for (final f in m.sons[joue]?.fichiers ?? const <FichierSon>[])
-      if (nfc(f.chemin) == nfc(chemin)) f,
-  ];
-  return BruitageResolu(
-    code: code,
-    codeJoue: joue,
-    chemin: chemin,
-    dureeS: decrit.isEmpty ? null : decrit.first.dureeS,
-    boucle: decrit.isEmpty ? false : decrit.first.boucle,
-  );
-}
-
-/// Le dossier des stingers de révélation (celui du premier fichier listé).
-String dossierReveal(ManifesteAudio m) {
-  if (m.reveal.isEmpty) return '${m.dossierBruitages}/REVEAL';
-  final c = m.reveal.first.chemin;
-  return c.substring(0, c.lastIndexOf('/'));
-}
-
-/// Les stingers présents dans le pack.
-List<String> candidatsReveal(ManifesteAudio m, IndexPack index) {
-  final presents = index.dossier(dossierReveal(m));
-  if (presents.isNotEmpty) return presents;
-  return [
-    for (final f in m.reveal)
-      if (index.trouver(f.chemin) case final c?) c,
-  ];
+/// Un fichier de [code], tiré au hasard parmi ses candidats (null : aucun).
+SonResolu? resoudreCode(ManifesteAudio m, IndexPack index, String code, {Random? hasard}) {
+  final candidats = candidatsSon(m, index, code);
+  if (candidats.isEmpty) return null;
+  final i = candidats.length == 1 ? 0 : (hasard ?? Random()).nextInt(candidats.length);
+  return SonResolu(code: code, chemin: candidats[i]);
 }
 
 /// Ce que le pack importé couvre.
@@ -277,9 +232,7 @@ class BilanPack {
     required this.lieuxPropres,
     required this.lieuxFamille,
     required this.lieuxSansMusique,
-    required this.sonsRemplaces,
-    required this.sonsManquants,
-    required this.stingers,
+    required this.sons,
   });
 
   final int fichiers;
@@ -293,12 +246,14 @@ class BilanPack {
   /// Lieux dont au moins un acte reste muet.
   final List<String> lieuxSansMusique;
 
-  /// Codes sans fichier, joués par leur remplaçant.
-  final List<String> sonsRemplaces;
+  /// Le nombre de fichiers de chaque son des rituels (0 : il manque).
+  final Map<String, int> sons;
 
-  /// Codes qui ne jouent rien (ni fichier, ni remplaçant utilisable).
-  final List<String> sonsManquants;
-  final int stingers;
+  /// Les sons des rituels sans aucun fichier.
+  List<String> get sonsManquants => [
+        for (final e in sons.entries)
+          if (e.value == 0) e.key,
+      ];
 
   static BilanPack calculer(ManifesteAudio m, IndexPack index, {bool repliFamille = true}) {
     final propres = <String>[], famille = <String>[], muets = <String>[];
@@ -312,20 +267,12 @@ class BilanPack {
         famille.add(lieu.id);
       }
     }
-    final remplaces = <String>[], manquants = <String>[];
-    for (final code in m.sons.keys) {
-      if (candidatsBruitage(m, index, code).isNotEmpty) continue;
-      final r = resoudreCode(m, index, code);
-      (r == null ? manquants : remplaces).add(code);
-    }
     return BilanPack(
       fichiers: index.chemins.length,
       lieuxPropres: propres,
       lieuxFamille: famille,
       lieuxSansMusique: muets,
-      sonsRemplaces: remplaces,
-      sonsManquants: manquants,
-      stingers: candidatsReveal(m, index).length,
+      sons: {for (final code in m.sons.keys) code: candidatsSon(m, index, code).length},
     );
   }
 }
@@ -336,18 +283,25 @@ class BilanPack {
 const String kNomManifestePack = 'destiny_audio_manifest.json';
 
 /// Où ranger, dans le pack, le fichier [source] d'un dossier ou d'un zip
-/// importé : à partir du dossier des musiques ou des bruitages, l'arborescence
-/// gardée. Rend null pour tout le reste (autres dossiers, fichiers qui ne sont
-/// pas de l'audio, dossiers à ignorer comme « Sonniss GDC 2026 »).
+/// importé. Les musiques gardent leur arborescence sous le dossier des
+/// musiques. Les sons des rituels sont posés à plat à la racine du dossier
+/// des bruitages : seuls ceux dont le nom correspond à un son du manifeste
+/// sont pris (pas la copie du Storm, pas les sous-dossiers comme
+/// `_to_delete`). Rend null pour tout le reste (autres dossiers, fichiers qui
+/// ne sont pas de l'audio, dossiers à ignorer).
 String? cheminDansPack(ManifesteAudio m, String source) {
   final parties = source.replaceAll('\\', '/').split('/').where((p) => p.isNotEmpty && p != '.').toList();
-  if (parties.any((p) => p == '..' || p.startsWith('__MACOSX'))) return null;
+  if (parties.any((p) => p == '..' || p.startsWith('__MACOSX') || p == kDossierAEffacer)) return null;
   if (parties.isNotEmpty && parties.last.startsWith('._')) return null;
-  final racines = {nfc(m.dossierMusiques), nfc(m.dossierBruitages)};
-  final debut = parties.indexWhere((p) => racines.contains(nfc(p)));
+  final musiques = nfc(m.dossierMusiques), bruitages = nfc(m.dossierBruitages);
+  final debut = parties.indexWhere((p) => nfc(p) == musiques || nfc(p) == bruitages);
   if (debut < 0) return null;
   final relatif = parties.sublist(debut).join('/');
   if (!estAudio(relatif)) return null;
+  if (nfc(parties[debut]) == bruitages) {
+    // À plat : le fichier directement dans « Bruitages », reconnu par son nom.
+    if (parties.length - debut != 2 || m.sonDuFichier(parties.last) == null) return null;
+  }
   final n = nfc(relatif);
   for (final ignore in m.aIgnorer) {
     final i = nfc(ignore);
@@ -355,3 +309,6 @@ String? cheminDansPack(ManifesteAudio m, String source) {
   }
   return relatif;
 }
+
+/// Le dossier des anciens fichiers, ignoré à l'import.
+const String kDossierAEffacer = '_to_delete';

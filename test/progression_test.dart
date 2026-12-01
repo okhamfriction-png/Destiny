@@ -9,7 +9,7 @@ void main() {
   group('Progression : quatre actes, trois niveaux du danger', () {
     test('le danger n\'a que trois niveaux, un par DESTINY', () {
       expect(PalierId.values, hasLength(3));
-      expect(PalierId.values.map((p) => p.nom), ['Il enferme', 'Il se manifeste', 'Il tue']);
+      expect(PalierId.values.map((p) => p.nom), ['Il enferme', 'Il envahit', 'Il tue']);
       expect([for (final p in PalierId.values) p.acte], [2, 3, 4]);
       expect(PalierId.pourActe(1), isNull, reason: 'l\'acte 1 se joue sans danger');
       expect([for (var a = 2; a <= 4; a++) PalierId.pourActe(a)], PalierId.values);
@@ -41,7 +41,7 @@ void main() {
   group('Montée attendue et gestes', () {
     test('la montée de l\'archétype et le corps de l\'animal à chaque niveau', () async {
       final g = (await chargerGrammaire()).grammaire;
-      final m = monteeAttendue(g, archetypeId: 'leader', animalId: 'lion', palier: PalierId.manifeste)!;
+      final m = monteeAttendue(g, archetypeId: 'leader', animalId: 'lion', palier: PalierId.envahit)!;
       expect(m.ceQuIlFait, 'Imposer ses choix');
       expect(m.corps, isNotEmpty);
       expect(monteeAttendue(g, archetypeId: 'inconnu', palier: PalierId.enferme), isNull);

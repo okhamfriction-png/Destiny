@@ -2,7 +2,6 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import '../../application/services/audio_service.dart';
 import '../../domain/entities/exercice.dart';
 import '../../domain/grammaire/modeles.dart';
 import '../bibliotheque/bibliotheque_screen.dart';
@@ -116,14 +115,15 @@ class FicheExerciceScreen extends StatelessWidget {
   const FicheExerciceScreen({
     super.key,
     required this.exercice,
-    required this.audio,
+    this.cloche,
     this.theme,
     this.bibliotheque,
   });
 
   final ExerciceGrammaire exercice;
   final ThemeExercice? theme;
-  final AudioService audio;
+  /// La cloche de fin d'exercice, pour le chrono.
+  final Future<void> Function()? cloche;
   final ContexteBibliotheque? bibliotheque;
 
   @override
@@ -164,7 +164,7 @@ class FicheExerciceScreen extends StatelessWidget {
                   titre: e.titre,
                   consigne: e.but,
                   secondes: m * 60,
-                  audio: audio,
+                  cloche: cloche,
                   icone: iconeThemeExercice(e.themeId),
                   couleur: couleur,
                 )),

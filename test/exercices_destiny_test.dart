@@ -13,7 +13,6 @@ import 'package:destiny/domain/entities/danger.dart';
 import 'package:destiny/domain/exercices/exercices_destiny.dart';
 import 'package:destiny/domain/grammaire/modeles.dart';
 import 'package:destiny/domain/troupe/annonce_destiny.dart';
-import 'package:destiny/domain/son/categories_son.dart';
 import 'package:destiny/domain/son/manifeste_audio.dart';
 import 'package:destiny/domain/son/resolution_son.dart';
 import 'package:destiny/domain/troupe/session.dart';
@@ -110,25 +109,35 @@ void main() {
   });
 
   group('les sons des exercices', () {
-    test('le manifeste a les trois DESTINY n°2 et la cloche, et le pack de l\'appli passe devant celui du NAS', () {
-      expect(m.version, greaterThanOrEqualTo(2));
-      for (final code in ['DESTINY2_CATASTROPHE', 'DESTINY2_THRILLER', 'DESTINY2_SURVIE', 'FIN_EXERCICE']) {
-        expect(m.sons[code]?.fichiers, isNotEmpty, reason: code);
-        expect(CategorieBruitage.de(code), CategorieBruitage.destiny);
+    test('le manifeste a les trois rires du DESTINY n°2, les trois survivants et la cloche', () {
+      expect(m.version, 3);
+      for (final code in [
+        'DESTINY2_CATASTROPHE',
+        'DESTINY2_THRILLER',
+        'DESTINY2_SURVIE',
+        codeSurvivants(1),
+        codeSurvivants(2),
+        codeSurvivants(3),
+        kCodeCloche,
+      ]) {
+        expect(m.sons[code]?.debut, isNotEmpty, reason: code);
       }
-      expect(m.sons['DESTINY2_THRILLER']!.fichiers, hasLength(8));
-      expect(m.sons['DESTINY2_SURVIE']!.fichiers, hasLength(8));
-      expect(m.sons['DESTINY2_CATASTROPHE']!.fichiers, hasLength(4));
-      // L'import du pack prend ces dossiers.
-      for (final f in m.sons['FIN_EXERCICE']!.fichiers) {
-        expect(cheminDansPack(m, '/Volumes/ShikaZero/Spectacle/${f.chemin}'), f.chemin);
-      }
+      expect(m.sons['SURVIVANTS_2']!.reconnait('Survivants 2 - Deux survivront.mp3'), isTrue);
+      expect(m.sons['DESTINY2_SURVIE']!.reconnait('Destiny 2 Survie ou dilemme C1.mp3'), isTrue);
+      // L'import du pack prend la cloche, posée à plat.
+      expect(cheminDansPack(m, '/Volumes/ShikaZero/Spectacle/Bruitages/Cloche de fin d\'exercice.mp3'),
+          'Bruitages/Cloche de fin d\'exercice.mp3');
     });
 
     test('le son du DESTINY n°2 suit le style du danger tiré au DESTINY n°1', () {
       expect(codeDestiny2('Catastrophe'), 'DESTINY2_CATASTROPHE');
       expect(codeDestiny2('Thriller'), 'DESTINY2_THRILLER');
-      expect(codeDestiny2('Survie / Dilemme'), 'DESTINY2_SURVIE');
+      expect(codeDestiny2('Survie'), 'DESTINY2_SURVIE');
+      expect(codeDestiny2('Survie / Dilemme'), 'DESTINY2_SURVIE', reason: 'l\'ancien nom');
+      expect(TypeDanger.survie.style, 'Survie');
+      // Le type « Survie / Dilemme » s'appelle désormais « Survie » partout.
+      expect(dangers.where((d) => d.style.contains('Dilemme') && d.style.contains('Survie')), isEmpty);
+      expect(dangers.where((d) => d.style == 'Survie'), isNotEmpty);
       expect(codeDestiny2('Fantastique'), isNull);
       // Chaque danger actif a un type sur le dé.
       for (final d in dangers.where((d) => d.actif)) {
@@ -136,19 +145,10 @@ void main() {
       }
     });
 
-    test('les prises du DESTINY n°2 sont au hasard par défaut, et la régie peut en fixer une', () {
-      final v = ValeursRegieSon();
-      expect(v.choixCandidat['DESTINY2_THRILLER'], kCandidatAleatoire);
-      final relu = ValeursRegieSon.depuisJson({
-        'choix_candidat': {'DESTINY2_THRILLER': 2},
-      });
-      expect(relu.choixCandidat['DESTINY2_THRILLER'], 2);
-      expect(relu.choixCandidat['DESTINY2_SURVIE'], kCandidatAleatoire);
-    });
   });
 
   group('le spectacle', () {
-    test('le DESTINY n°2 joue le son du type du danger ; les deux autres, le son Destiny habituel', () async {
+    test('le DESTINY n°2 joue le rire du type du danger ; les deux autres, le son Destiny habituel', () async {
       final styles = {
         for (final d in dangers) d.id: d.style,
       };
@@ -166,12 +166,12 @@ void main() {
       unawaited(conduite.destiny(2));
       await laisserTourner();
       final code = codeDestiny2(incendie.style)!;
-      expect(journal.firstWhere((j) => j.startsWith('destiny:jouer:')), contains(code));
+      expect(journal.firstWhere((j) => j.startsWith('destiny:jouer:')), contains(m.sons[code]!.debut));
       journal.clear();
       unawaited(conduite.destiny(3));
       await laisserTourner();
       expect(journal.firstWhere((j) => j.startsWith('destiny:jouer:')), 'destiny:jouer:${AudioService.stormAsset}');
-      // Ni bruitage du palier ni REVEAL par défaut.
+      // Ni bruitage ni REVEAL ; sans survivants, rien sur la voie des effets.
       expect(journal.where((j) => j.startsWith('bruitage') || j.startsWith('stinger')), isEmpty);
     });
   });
@@ -279,18 +279,18 @@ void main() {
       // Les niveaux viennent de la grammaire : ici, trois niveaux factices.
       final jouables = [for (final d in dangers) d.copyWith(paliers: const ['1', '2', '3'])];
       for (var i = 0; i < 40; i++) {
-        final r = tirerDangerAuDe(jouables, hasard: Random(i));
+        final r = tirerDanger(jouables, hasard: Random(i));
         expect(r.danger, isNotNull);
         expect(r.danger!.actif, isTrue);
         expect(r.danger!.paliers, hasLength(3));
         expect(TypeDanger.deStyle(r.danger!.style), r.type);
-        final autre = tirerDangerAuDe(jouables, type: r.type, sauf: r.danger!.id, hasard: Random(i));
+        final autre = tirerDanger(jouables, type: r.type, sauf: r.danger!.id, hasard: Random(i));
         expect(autre.type, r.type);
         expect(autre.danger!.id, isNot(r.danger!.id));
       }
-      expect(tirerDangerAuDe(const []).danger, isNull);
+      expect(tirerDanger(const []).danger, isNull);
       // Sans ses trois niveaux, un danger ne se joue pas.
-      expect(tirerDangerAuDe(dangers).danger, isNull);
+      expect(tirerDanger(dangers).danger, isNull);
     });
 
     test('les survivants : seulement 1, 2 ou 3, et jamais tous les protagonistes', () {
@@ -316,26 +316,33 @@ void main() {
       expect(SessionTroupe.depuisJson(s.versJson()).survivants, '2');
     });
 
-    test('les phrases des annonces, affichées et dites', () {
-      String t(String cle, [Map<String, String> v = const {}]) =>
-          {'annonce.un_survivant': 'Il reste 1 survivant.', 'annonce.survivants': 'Il reste {n} survivants.'}[cle]!
-              .replaceAll('{n}', v['n'] ?? '');
-      const danger = AnnonceDestiny(niveau: PalierId.enferme, danger: 'Une prise d\'otage', dangerId: 'otage');
+    test('les annonces : affichées, jamais dites ; les trois phrases des survivants', () {
+      const textes = {
+        'annonce.survivants_1': 'Un seul survivra.',
+        'annonce.survivants_2': 'Deux survivront.',
+        'annonce.survivants_3': 'Trois survivront.',
+      };
+      String t(String cle, [Map<String, String> v = const {}]) => textes[cle]!;
+      const danger = AnnonceDestiny(niveau: PalierId.enferme, danger: 'Une prise d\'otage');
       expect(danger.phrase(t), 'Une prise d\'otage');
       expect(danger.titre(), 'Il enferme');
-      expect(danger.voix(t), 'Une prise d\'otage. Il enferme.');
       expect(danger.duree, const Duration(seconds: 10));
-      expect(danger.codeSon, 'ANNONCE_DANGER_OTAGE');
-      const manifeste = AnnonceDestiny(niveau: PalierId.manifeste);
-      expect(manifeste.phrase(t), 'Il se manifeste');
-      expect(manifeste.voix(t), 'Il se manifeste.');
-      expect(manifeste.duree, const Duration(seconds: 5));
-      for (final (n, attendu) in [(1, 'Il reste 1 survivant.'), (2, 'Il reste 2 survivants.'), (3, 'Il reste 3 survivants.')]) {
+      const envahit = AnnonceDestiny(niveau: PalierId.envahit);
+      expect(envahit.phrase(t), 'Il envahit');
+      expect(envahit.titre(), isEmpty);
+      expect(envahit.duree, const Duration(seconds: 5));
+      for (final (n, attendu) in [(1, 'Un seul survivra.'), (2, 'Deux survivront.'), (3, 'Trois survivront.')]) {
         final a = AnnonceDestiny(niveau: PalierId.tue, survivants: n);
-        expect(a.phrase(t), attendu);
-        expect(a.voix(t), attendu);
-        expect(a.codeSon, 'ANNONCE_SURVIVANTS_$n');
+        // « Il tue », puis le chiffre.
+        expect(a.phrase(t), 'Il tue');
+        expect(a.titre(), isEmpty);
+        expect(a.phrase(t, chiffre: true), attendu);
+        expect(a.titre(chiffre: true), 'Il tue');
+        expect(codeSurvivants(n), 'SURVIVANTS_$n');
       }
+      // Les textes de l'appli ont bien ces trois phrases.
+      final vrais = jsonDecode(File('assets/data/destiny_textes.json').readAsStringSync())['annonce'] as Map;
+      expect(vrais, textes.map((k, v) => MapEntry(k.split('.').last, v)));
     });
 
     test('les réglages se relisent, et une valeur absente garde son défaut', () {
@@ -359,7 +366,7 @@ void main() {
       expect(ancien.dureesS.keys, ExerciceDestiny.values);
     });
 
-    test('les exercices ne touchent pas à la régie : pas de bruitage, pas de REVEAL, pas d\'ambiance', () {
+    test('les exercices ne touchent pas à la régie : pas d\'ambiance', () {
       final regie = ValeursRegieSon()..maintienDestiny = 15;
       final v = valeursPourExercice(regie, ReglagesExercicesDestiny()..fondMinute = 0.05);
       expect(v.fluide, isTrue);
@@ -367,9 +374,6 @@ void main() {
       expect(v.maintienDestiny, 20);
       expect(v.descenteFond, 10);
       expect(v.niveauFond, [0.05, 0.05, 0.05, 0.05]);
-      expect(v.bruitageAuto, everyElement(isFalse));
-      expect(v.bruitageFinMusique, everyElement(isFalse));
-      expect(v.revealActe, everyElement(isFalse));
       expect(v.ambianceApresMusique, isFalse);
       expect(regie.maintienDestiny, 15, reason: 'la régie du spectacle est intacte');
       expect(v.boucle, isFalse);
@@ -402,21 +406,20 @@ void main() {
       }
       await laisserTourner();
       expect(x.seance.fini, isTrue);
-      final cloches = x.journal.where((j) => j.startsWith('stinger:jouer:') && j.contains('FIN_EXERCICE')).toList();
+      final cloches = x.journal.where((j) => j.startsWith('stinger:jouer:') && j.contains('Cloche')).toList();
       expect(cloches, hasLength(1));
       x.seance.tic();
       await laisserTourner();
-      expect(x.journal.where((j) => j.contains('FIN_EXERCICE')), hasLength(1));
+      expect(x.journal.where((j) => j.contains('Cloche')), hasLength(1));
     });
 
-    test('pack pas réimporté : la cloche devient le son du REVEAL embarqué, avec un message', () async {
-      final sansNouveaux =
-          fichiersDuManifeste(m).where((f) => !f.contains('FIN_EXERCICE') && !f.contains('DESTINY2')).toList();
-      final x = exercice(ExerciceDestiny.duo, dureeS: 1, fichiers: sansNouveaux);
+    test('pack pas réimporté : sans la cloche, rien ne sonne (aucun bruitage à la place), avec un message', () async {
+      final sansCloche = fichiersDuManifeste(m).where((f) => !f.contains('Cloche')).toList();
+      final x = exercice(ExerciceDestiny.duo, dureeS: 1, fichiers: sansCloche);
       await x.seance.lancer();
       x.seance.tic();
       await laisserTourner();
-      expect(x.journal, contains('stinger:jouer:${AudioService.revealAsset}'));
+      expect(x.journal.where((j) => j.startsWith('stinger')), isEmpty);
       expect(x.seance.packIncomplet, isTrue);
     });
 

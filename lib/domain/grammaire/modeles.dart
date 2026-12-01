@@ -16,14 +16,14 @@ enum PalierId {
   enferme('Il enferme'),
 
   /// DESTINY n°2 : le danger entre dans le lieu.
-  manifeste('Il se manifeste'),
+  envahit('Il envahit'),
 
   /// DESTINY n°3 : l'appli annonce le nombre de survivants.
   tue('Il tue');
 
   const PalierId(this.nom);
 
-  /// Le libellé affiché et dit.
+  /// Le libellé affiché (jamais dit à voix haute).
   final String nom;
 
   /// Numéro du niveau, de 1 à 3 : c'est aussi le numéro du DESTINY qui
@@ -39,13 +39,19 @@ enum PalierId {
   /// Le niveau du danger pendant l'acte [acte] (1 à 4) : aucun à l'acte 1.
   static PalierId? pourActe(int acte) => acte < 2 ? null : deNumero(acte - 1);
 
-  /// Le niveau à partir de son identifiant texte (`enferme`…).
+  /// Le niveau à partir de son identifiant texte (`enferme`…). L'ancien
+  /// identifiant du niveau 2, `manifeste` (2.8.0), est encore lu.
   static PalierId? depuisTexte(String? id) {
+    if (id == 'manifeste') return envahit;
     for (final p in PalierId.values) {
       if (p.name == id) return p;
     }
     return null;
   }
+
+  /// La valeur de ce niveau dans une table de données (clé `enferme`,
+  /// `envahit` ou `tue` ; l'ancienne clé `manifeste` est encore lue).
+  Object? dans(Map<dynamic, dynamic> table) => table[name] ?? (this == envahit ? table['manifeste'] : null);
 }
 
 /// Le nombre d'actes d'un spectacle (trois DESTINY entre eux).
@@ -314,8 +320,8 @@ class RituelDestiny {
   final String reprise;
   final String premierFige;
 
-  /// Ce que la régie son enchaîne : la musique du nouvel acte qui monte, le
-  /// bruitage du palier au maximum, puis la musique qui redescend.
+  /// Ce que la régie son enchaîne : la musique du nouvel acte qui monte, son
+  /// maximum, puis la musique qui redescend.
   final List<String> suite;
 
   /// Pendant le son Destiny : le ralenti, le glissement vers l'archétype.

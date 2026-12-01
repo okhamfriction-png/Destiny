@@ -86,7 +86,6 @@ class ReglagesDestinyScreen extends StatelessWidget {
                   musique: musique,
                   onChoix: (v) => r.changerMusiqueActe(i + 1, v),
                 ),
-              _ChoixSon(libelle: k('son_destiny'), valeur: r.sonDestiny, audio: audio, onChoix: (v) => r.changer(sonDestiny: v)),
               const SizedBox(height: 8),
               Text(k('musique_destiny'), style: Theme.of(context).textTheme.titleSmall),
               Wrap(spacing: 8, runSpacing: 6, children: [
@@ -318,40 +317,6 @@ class _ChoixMusiqueLigne extends StatelessWidget {
         trailing: const Icon(Icons.chevron_right_rounded),
         onTap: () => _choisir(context),
       );
-}
-
-/// Le son de chaque Destiny, avec son aperçu.
-class _ChoixSon extends StatelessWidget {
-  const _ChoixSon({required this.libelle, required this.valeur, required this.audio, required this.onChoix});
-
-  final String libelle;
-  final String valeur;
-  final AudioService audio;
-  final ValueChanged<String> onChoix;
-
-  @override
-  Widget build(BuildContext context) {
-    const effets = AudioService.effets;
-    final courant = effets.containsKey(valeur) ? valeur : 'storm';
-    return Row(children: [
-      Expanded(child: Text(libelle)),
-      DropdownButton<String>(
-        value: courant,
-        underline: const SizedBox.shrink(),
-        items: [for (final e in effets.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],
-        onChanged: (v) {
-          if (v == null) return;
-          onChoix(v);
-          if (v != 'aucun') audio.playEffet(v);
-        },
-      ),
-      IconButton(
-        tooltip: context.textes.t('reglages.ecouter'),
-        icon: const Icon(Icons.play_circle_outline),
-        onPressed: courant == 'aucun' ? null : () => audio.playEffet(courant),
-      ),
-    ]);
-  }
 }
 
 /// Les musiques importées : importer, écouter, retirer.

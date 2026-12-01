@@ -7,7 +7,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../domain/exercices/exercices_destiny.dart';
 import '../../domain/son/resolution_son.dart';
-import '../services/audio_service.dart';
 import '../son/conduite_son.dart';
 import '../son/lecteur_son.dart';
 import '../son/pack_audio.dart';
@@ -46,9 +45,8 @@ class ReglagesExercicesDestinyStore extends ChangeNotifier {
 }
 
 /// Les valeurs de régie d'un exercice Destiny : celles du spectacle (volume
-/// de chaque acte, repli famille, prises choisies), avec l'enchaînement
-/// fluide, le maintien, la descente et le niveau de fond des exercices, sans
-/// bruitage de palier, sans REVEAL et sans ambiance.
+/// de chaque acte, repli famille), avec l'enchaînement fluide, le maintien,
+/// la descente et le niveau de fond des exercices, sans ambiance.
 ValeursRegieSon valeursPourExercice(ValeursRegieSon regie, ReglagesExercicesDestiny r) {
   final fond = r.fondMinute;
   return ValeursRegieSon.depuisJson(regie.versJson())
@@ -59,11 +57,7 @@ ValeursRegieSon valeursPourExercice(ValeursRegieSon regie, ReglagesExercicesDest
     ..descenteFond = r.descenteS
     ..niveauFond = [fond, fond, fond, fond]
     ..musiqueActe = [true, true, true, true]
-    ..bruitageAuto = [false, false, false, false]
-    ..bruitageFinMusique = [false, false, false, false]
-    ..revealActe = [false, false, false, false]
     ..ambianceApresMusique = false
-    ..sonOuverture = 'aucun'
     ..chevauchement = 0
     ..boucle = false;
 }
@@ -160,8 +154,8 @@ class SeanceExerciceDestiny extends ChangeNotifier {
   bool get fini => _fini;
   bool get enCours => _lance && !_enPause && !_fini;
 
-  /// Un son du pack manque (pack pas encore réimporté) : un son embarqué
-  /// l'a remplacé.
+  /// La cloche de fin manque au pack (pack pas encore réimporté) : rien n'a
+  /// sonné.
   bool _packIncomplet = false;
   bool get packIncomplet => _packIncomplet;
 
@@ -247,25 +241,22 @@ class SeanceExerciceDestiny extends ChangeNotifier {
 
   // ---------------------------------------------------------------- sons
 
-  /// La cloche de fin d'exercice, une fois (sans pack : le son du REVEAL
-  /// embarqué).
+  /// La cloche de fin d'exercice, une fois (sans son fichier : rien, et on
+  /// le signale).
   Future<void> sonnerCloche() async {
     final r = _resoudre(kCodeCloche);
-    final SourceSon source;
     if (r == null) {
       _packIncomplet = true;
       notifyListeners();
-      source = const SourceAsset(AudioService.revealAsset, titre: 'Fin');
-    } else {
-      source = SourcePack(r.chemin, titre: pack.manifeste?.sons[kCodeCloche]?.nom ?? kCodeCloche);
+      return;
     }
-    await conduite.jouerEffet(source);
+    await conduite.jouerEffet(SourcePack(r.chemin, titre: pack.manifeste?.sons[kCodeCloche]?.nom ?? kCodeCloche));
   }
 
-  BruitageResolu? _resoudre(String code) {
+  SonResolu? _resoudre(String code) {
     final m = pack.manifeste;
     if (m == null || !pack.disponible) return null;
-    return resoudreCode(m, pack.index, code, choix: _regie.choixCandidat, hasard: _hasard);
+    return resoudreCode(m, pack.index, code, hasard: _hasard);
   }
 
   @override

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../domain/son/categories_son.dart';
-
 /// La console de la régie : toujours sombre, comme une vraie table de régie
 /// dans le noir de la salle.
 abstract final class Console {
@@ -26,108 +24,8 @@ class StyleSon {
   final Color couleur;
 }
 
-const Map<CategorieBruitage, StyleSon> kStylesCategories = {
-  CategorieBruitage.alertes: StyleSon(Icons.notifications_active_rounded, Color(0xFFFF5A5F)),
-  CategorieBruitage.feu: StyleSon(Icons.local_fire_department_rounded, Color(0xFFFF8A3D)),
-  CategorieBruitage.eau: StyleSon(Icons.water_rounded, Color(0xFF3FA7FF)),
-  CategorieBruitage.meteo: StyleSon(Icons.thunderstorm_rounded, Color(0xFF7DD3FC)),
-  CategorieBruitage.structure: StyleSon(Icons.domain_disabled_rounded, Color(0xFFC9A27E)),
-  CategorieBruitage.portes: StyleSon(Icons.sensor_door_rounded, Color(0xFFA78BFA)),
-  CategorieBruitage.creatures: StyleSon(Icons.pets_rounded, Color(0xFF4ADE80)),
-  CategorieBruitage.machines: StyleSon(Icons.smart_toy_rounded, Color(0xFF94A3B8)),
-  CategorieBruitage.surnaturel: StyleSon(Icons.auto_awesome_rounded, Color(0xFFE879F9)),
-  CategorieBruitage.corps: StyleSon(Icons.favorite_rounded, Color(0xFFF472B6)),
-  CategorieBruitage.destiny: StyleSon(Icons.bolt_rounded, Color(0xFFE6B450)),
-  CategorieBruitage.autres: StyleSon(Icons.graphic_eq_rounded, Color(0xFF9CA3AF)),
-};
-
-const Map<String, IconData> _iconesCodes = {
-  'ALARME': Icons.notifications_active_rounded,
-  'ALARME_INCENDIE': Icons.fire_extinguisher_rounded,
-  'SIRENES': Icons.emergency_rounded,
-  'SIRENE_TORNADE': Icons.campaign_rounded,
-  'BIP_COMPTE': Icons.timer_rounded,
-  'BUZZER': Icons.radio_button_checked_rounded,
-  'CORNE': Icons.campaign_rounded,
-  'TALKIE': Icons.settings_input_antenna_rounded,
-  'JEU_COMPTE': Icons.hourglass_bottom_rounded,
-  'JEU_JINGLE': Icons.casino_rounded,
-  'FEU_CREPITE': Icons.fireplace_rounded,
-  'INCENDIE': Icons.local_fire_department_rounded,
-  'EXPLOSION': Icons.flare_rounded,
-  'DETONATIONS_LOIN': Icons.blur_on_rounded,
-  'TIRS': Icons.gps_fixed_rounded,
-  'ARME_CHARGEE': Icons.my_location_rounded,
-  'VOLCAN': Icons.volcano_rounded,
-  'CENDRES': Icons.grain_rounded,
-  'GAZ_SIFFLE': Icons.gas_meter_rounded,
-  'ETINCELLES': Icons.electric_bolt_rounded,
-  'EAU_ENGOUFFRE': Icons.water_rounded,
-  'EAU_GOUTTE': Icons.water_drop_rounded,
-  'BULLES': Icons.bubble_chart_rounded,
-  'VAGUE': Icons.tsunami_rounded,
-  'MER_RETIRE': Icons.waves_rounded,
-  'COQUE': Icons.sailing_rounded,
-  'TONNERRE': Icons.thunderstorm_rounded,
-  'TEMPETE': Icons.storm_rounded,
-  'VENT': Icons.air_rounded,
-  'TORNADE': Icons.cyclone_rounded,
-  'BROUILLARD': Icons.foggy,
-  'GLACE': Icons.ac_unit_rounded,
-  'NATURE_NUIT': Icons.nightlight_round,
-  'SOLEIL_CHALEUR': Icons.wb_sunny_rounded,
-  'SOLEIL_FROID': Icons.severe_cold_rounded,
-  'EFFONDREMENT': Icons.domain_disabled_rounded,
-  'GRONDEMENT': Icons.vibration_rounded,
-  'SECOUSSE': Icons.vibration_rounded,
-  'SOL_CRAQUE': Icons.landslide_rounded,
-  'TOIT_CRAQUE': Icons.roofing_rounded,
-  'METAL_TORDU': Icons.construction_rounded,
-  'PIERRE_RACLE': Icons.view_in_ar_rounded,
-  'OBJET_TOMBE': Icons.south_rounded,
-  'VERRE_BRISE': Icons.broken_image_rounded,
-  'VERRE_FISSURE': Icons.broken_image_outlined,
-  'PORTE_CLAQUE': Icons.door_front_door_rounded,
-  'PORTE_GRINCE': Icons.sensor_door_rounded,
-  'PORTE_METAL': Icons.lock_rounded,
-  'VERROUS': Icons.enhanced_encryption_rounded,
-  'COUPS_PORTE': Icons.front_hand_rounded,
-  'PAS': Icons.directions_walk_rounded,
-  'COUPURE': Icons.power_off_rounded,
-  'NEON': Icons.light_rounded,
-  'VENTIL_STOP': Icons.mode_fan_off_rounded,
-  'CREATURE': Icons.pets_rounded,
-  'CREATURE_CRI': Icons.record_voice_over_rounded,
-  'MONSTRE_RUGIT': Icons.pest_control_rounded,
-  'MEUTE': Icons.pets_rounded,
-  'ESSAIM': Icons.bug_report_rounded,
-  'ZOMBIES': Icons.personal_injury_rounded,
-  'GRIFFES': Icons.content_cut_rounded,
-  'PAS_GEANTS': Icons.directions_run_rounded,
-  'ROBOT_PAS': Icons.smart_toy_rounded,
-  'ROBOT_SERVO': Icons.precision_manufacturing_rounded,
-  'IA_GLITCH': Icons.memory_rounded,
-  'IA_SURCHARGE': Icons.bolt_rounded,
-  'IA_VERROU': Icons.lock_person_rounded,
-  'PNEUS': Icons.directions_car_rounded,
-  'HELICO': Icons.flight_rounded,
-  'ALIEN_SCELLE': Icons.shield_rounded,
-  'ALIEN_SIGNAL': Icons.cell_tower_rounded,
-  'ALIEN_SONDE': Icons.rocket_rounded,
-  'PACTE_RITUEL': Icons.menu_book_rounded,
-  'PACTE_SOUFFLE': Icons.blur_circular_rounded,
-  'COEUR': Icons.favorite_rounded,
-  'MONITEUR': Icons.monitor_heart_rounded,
-  'RESPIRATION': Icons.air_rounded,
-  'TOUX': Icons.sick_rounded,
-  'FOULE': Icons.groups_rounded,
-};
-
-/// Le style d'un pad de bruitage : l'icône du son, la couleur de sa famille.
-StyleSon styleCode(String code) {
-  final c = kStylesCategories[CategorieBruitage.de(code)]!;
-  return StyleSon(_iconesCodes[code] ?? c.icone, c.couleur);
-}
+/// Le nom d'une émotion sans son numéro de variante (« Peur 2 » → « Peur »).
+String emotionDe(String titre) => titre.replaceFirst(RegExp(r'\s*\d+\s*$'), '').trim();
 
 const Map<String, StyleSon> _emotions = {
   'Joie': StyleSon(Icons.sentiment_very_satisfied_rounded, Color(0xFFFFD54F)),

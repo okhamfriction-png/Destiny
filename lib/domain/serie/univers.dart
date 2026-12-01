@@ -46,7 +46,7 @@ class DangerUnivers {
       univers: univers,
       nom: _s(j['nom']),
       paliers: p is Map
-          ? [for (final n in PalierId.values) _s(p[n.name])]
+          ? [for (final n in PalierId.values) _s(n.dans(p))]
           : Danger.niveauxDepuis(_ls(p)),
       kids: j['kids'] == true,
       tueKids: _s(j['tue_kids']),

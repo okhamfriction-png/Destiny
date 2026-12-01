@@ -121,6 +121,12 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
 
   void _ouvrir(Widget page) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
 
+  /// La cloche de fin d'exercice, si le pack audio l'a.
+  Future<void> _cloche() async {
+    if (widget.audioService.muted) return;
+    await widget.regieSon?.conduite.jouerCloche();
+  }
+
   @override
   Widget build(BuildContext context) {
     final carnet = _carnet;
@@ -232,7 +238,7 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
             titre: ex.nom,
             consigne: ex.consigne,
             secondes: ex.duree,
-            audio: widget.audioService,
+            cloche: _cloche,
             icone: _iconeCarnet(theme),
             couleur: couleur,
           )),
@@ -264,7 +270,7 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
           onTap: () => _ouvrir(FicheExerciceScreen(
             exercice: e,
             theme: theme,
-            audio: widget.audioService,
+            cloche: _cloche,
             bibliotheque: widget.bibliotheque,
           )),
         ),

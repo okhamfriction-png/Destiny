@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:destiny/domain/troupe/annonce_destiny.dart';
 import 'package:destiny/application/state/visual_settings.dart';
 import 'package:destiny/domain/grammaire/modeles.dart';
@@ -103,7 +105,7 @@ void main() {
 
     testWidgets('frise des paliers avec un danger', (tester) async {
       final danger = g.dangerNomme('Un incendie')!;
-      await _photo(tester, FrisePaliers(textes: danger.textes, courant: PalierId.manifeste), 'frise_paliers');
+      await _photo(tester, FrisePaliers(textes: danger.textes, courant: PalierId.envahit), 'frise_paliers');
     });
   });
 
@@ -114,7 +116,7 @@ void main() {
         expect(find.textContaining(a.replique), findsOneWidget);
         expect(find.textContaining(a.sourceReplique), findsNothing);
       }
-      expect(find.text(g.archetype('alarmiste')!.monteeA(PalierId.manifeste)), findsOneWidget);
+      expect(find.text(g.archetype('alarmiste')!.monteeA(PalierId.envahit)), findsOneWidget);
       expect(find.text(g.famille(FamilleId.interprete).nom), findsOneWidget);
     });
 
@@ -133,16 +135,14 @@ void main() {
   });
 
   group('Rituel Destiny', () {
-    testWidgets('l\'éclair, la lumière, puis une seule annonce, sans bouton, qui se ferme seule', (tester) async {
+    testWidgets('l\'éclair, la lumière, puis une seule annonce, sans bouton ni voix, qui se ferme seule', (tester) async {
       var tonnerre = 0;
-      var voix = 0;
       await tester.pumpWidget(_scene(Builder(
         builder: (context) => TextButton(
           onPressed: () => lancerRituelDestiny(
             context,
             annonce: const AnnonceDestiny(niveau: PalierId.enferme, danger: 'Une prise d\'otage'),
             auTonnerre: () => tonnerre++,
-            aLAnnonce: () => voix++,
           ),
           child: const Text('Destiny !'),
         ),
@@ -160,7 +160,6 @@ void main() {
       // L'annonce : le danger, et son niveau.
       expect(find.text('Une prise d\'otage'), findsOneWidget);
       expect(find.text(PalierId.enferme.nom.toUpperCase()), findsOneWidget);
-      expect(voix, 1);
       expect(find.byType(ButtonStyleButton), findsNothing);
       // Elle se ferme seule au bout de 10 s : l'acte repart.
       await tester.pump(const Duration(seconds: 9));
@@ -171,11 +170,14 @@ void main() {
       expect(find.text('Destiny !'), findsOneWidget);
     });
 
-    testWidgets('animations réduites : on arrive vite à l\'annonce', (tester) async {
+    testWidgets('DESTINY n°3 : « Il tue », puis le chiffre quand le fichier des survivants part, 5 s, puis fermé',
+        (tester) async {
+      final chiffre = Completer<void>();
       await tester.pumpWidget(_scene(Builder(
         builder: (context) => TextButton(
           onPressed: () => lancerRituelDestiny(context,
               annonce: const AnnonceDestiny(niveau: PalierId.tue, survivants: 2),
+              momentChiffre: chiffre.future,
               reglages: const ReglagesRituel(reduireAnimations: true, dureeFige: Duration(seconds: 1))),
           child: const Text('Go'),
         ),
@@ -184,8 +186,40 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 2600));
       await tester.pump(const Duration(milliseconds: 200));
-      expect(find.text(t.t('annonce.survivants', {'n': '2'})), findsOneWidget);
-      // 5 s au plus.
+      // Le Storm joue : « Il tue », pas encore de chiffre, et ça reste.
+      expect(find.text(PalierId.tue.nom), findsOneWidget);
+      expect(find.byKey(const ValueKey('annonce_survivants')), findsNothing);
+      await tester.pump(const Duration(seconds: 8));
+      expect(find.text(PalierId.tue.nom), findsOneWidget);
+      // Le fichier des survivants part : le chiffre et sa phrase.
+      chiffre.complete();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(find.text('2'), findsOneWidget);
+      expect(find.text(t.t('annonce.survivants_2')), findsOneWidget);
+      expect(find.text(PalierId.tue.nom.toUpperCase()), findsOneWidget);
+      expect(find.byType(ButtonStyleButton), findsNothing);
+      // 5 s, puis fermé.
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('rituel_destiny')), findsNothing);
+    });
+
+    testWidgets('DESTINY n°3 sans signal du son : le chiffre arrive quand même après le Storm', (tester) async {
+      await tester.pumpWidget(_scene(Builder(
+        builder: (context) => TextButton(
+          onPressed: () => lancerRituelDestiny(context,
+              annonce: const AnnonceDestiny(niveau: PalierId.tue, survivants: 1),
+              reglages: const ReglagesRituel(reduireAnimations: true, dureeFige: Duration(seconds: 1))),
+          child: const Text('Go'),
+        ),
+      )));
+      await tester.tap(find.text('Go'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 23));
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(find.text('1'), findsOneWidget);
+      expect(find.text(t.t('annonce.survivants_1')), findsOneWidget);
       await tester.pump(const Duration(seconds: 5));
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('rituel_destiny')), findsNothing);

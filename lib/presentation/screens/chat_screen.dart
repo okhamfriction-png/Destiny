@@ -227,16 +227,10 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
       _lastPulse = c.resultPulse;
       _animSuccess = c.lastSuccess;
       _resultAnim.forward(from: 0);
-      if (_animSuccess) {
-        widget.audioService.playShine();
-      } else {
-        widget.audioService.playCrack();
-      }
     }
     if (c.dangerPulse != _lastDangerPulse) {
       _lastDangerPulse = c.dangerPulse;
       _dangerAnim.forward(from: 0);
-      widget.audioService.playThunder();
     }
     // Thème musical de l'univers : démarre à l'ouverture d'une histoire,
     // s'arrête quand on la ferme (mode « jeu vidéo »).
@@ -537,9 +531,8 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
     }
   }
 
-  /// Révélation plein écran de l'archétype choisi, avec un son de tambour/foudre.
+  /// Révélation plein écran de l'archétype choisi.
   Future<void> _revealArchetype(String animalId, {required bool kids}) async {
-    widget.audioService.playReveal();
     await showGeneralDialog<void>(
       context: context,
       barrierDismissible: true,

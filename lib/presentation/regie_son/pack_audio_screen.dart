@@ -2,12 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../application/son/pack_audio.dart';
 import '../../application/son/regie_son.dart';
-import '../../domain/son/manifeste_audio.dart';
-import '../../domain/son/resolution_son.dart';
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
 
-/// « Pack audio du spectacle » : importer les musiques et les bruitages
+/// « Pack audio du spectacle » : importer les musiques et les sons des rituels
 /// (un dossier ou un .zip) dans l'appli, puis voir ce qu'ils couvrent. Au
 /// spectacle, le téléphone n'a pas le NAS : tout doit être importé avant.
 class PackAudioScreen extends StatelessWidget {
@@ -108,16 +106,20 @@ class PackAudioScreen extends StatelessWidget {
                   _LigneBilan(Icons.music_off_rounded, k('lieux_muets', {'n': '${bilan.lieuxSansMusique.length}'}),
                       noms(bilan.lieuxSansMusique),
                       alerte: true),
-                if (bilan.sonsRemplaces.isNotEmpty)
-                  _LigneBilan(Icons.swap_horiz_rounded, k('sons_remplaces', {'n': '${bilan.sonsRemplaces.length}'}),
-                      _remplacements(bilan, m!)),
                 _LigneBilan(
                   Icons.graphic_eq_rounded,
+                  k('sons_rituels', {'n': '${bilan.sons.values.fold(0, (a, b) => a + b)}'}),
+                  sons([
+                    for (final e in bilan.sons.entries)
+                      if (e.value > 0) e.key,
+                  ]),
+                ),
+                _LigneBilan(
+                  Icons.music_off_rounded,
                   k('sons_manquants', {'n': '${bilan.sonsManquants.length}'}),
                   bilan.sonsManquants.isEmpty ? k('rien') : sons(bilan.sonsManquants),
                   alerte: bilan.sonsManquants.isNotEmpty,
                 ),
-                _LigneBilan(Icons.visibility_rounded, k('stingers', {'n': '${bilan.stingers}'}), ''),
               ]),
             if (_pack.disponible && _pack.importPossible && !_pack.integre)
               SectionDestiny(titre: k('supprimer'), enfants: [
@@ -132,10 +134,6 @@ class PackAudioScreen extends StatelessWidget {
       },
     );
   }
-
-  String _remplacements(BilanPack b, ManifesteAudio m) => [
-        for (final code in b.sonsRemplaces) '${m.sons[code]?.nom ?? code} → ${m.sons[m.remplacements[code]]?.nom ?? '—'}',
-      ].join(' · ');
 }
 
 class _LigneBilan extends StatelessWidget {
