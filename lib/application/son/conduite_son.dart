@@ -3,7 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
-import '../../domain/exercices/exercices_destiny.dart' show codeDestiny2, codeSurvivants, kCodeCloche;
+import '../../domain/exercices/exercices_destiny.dart' show codeSurvivants, kCodeCloche, kCodeDestiny2, kCodeEntree;
 import '../../domain/son/manifeste_audio.dart';
 import '../../domain/troupe/annonce_destiny.dart' show kDelaiSurvivants;
 import '../../domain/son/resolution_son.dart';
@@ -55,7 +55,6 @@ class ConduiteSon extends ChangeNotifier {
     DateTime Function()? maintenant,
     this.avantMusique,
     this.choixSansPack,
-    this.styleDanger,
     this.delaiSecurite = const Duration(seconds: 90),
   })  : _muet = muet ?? (() => false),
         _attendre = attendre ?? ((d) => Future<void>.delayed(d)),
@@ -81,10 +80,6 @@ class ConduiteSon extends ChangeNotifier {
   /// (« aucune », « lieu » pour l'ambiance du lieu, ou une piste embarquée
   /// `music/…`).
   final String Function(int acte)? choixSansPack;
-
-  /// Le style d'un danger (« Catastrophe », « Thriller », « Survie ») : le
-  /// DESTINY n°2 joue le rire de son type.
-  final String? Function(String dangerId)? styleDanger;
 
   /// Au-delà, on n'attend plus la fin d'un son (un lecteur muet ne bloque
   /// jamais la suite).
@@ -748,14 +743,39 @@ class ConduiteSon extends ChangeNotifier {
     return r == null ? null : SourcePack(r.chemin, titre: m.sons[r.code]?.nom ?? r.code);
   }
 
-  /// Le son du DESTINY n°2 pour le danger en cours, selon son type (null :
-  /// type inconnu ou son absent du pack, le son Destiny habituel joue).
-  SourceSon? sonDestiny2() {
-    final m = _m;
-    final d = _dangerId;
-    if (m == null || d == null || d.isEmpty || !pack.disponible) return null;
-    final code = codeDestiny2(styleDanger?.call(d) ?? '');
-    return code == null ? null : sourceDe(code);
+  /// Le rire du DESTINY n°2, le même quel que soit le type du danger (null :
+  /// le pack n'en a aucun, le son Destiny habituel joue).
+  SourceSon? sonDestiny2() => sourceDe(kCodeDestiny2);
+
+  // ------------------------------------------------ la musique d'entrée
+
+  SourceSon? _sourceEntree;
+
+  /// La musique d'entrée (`INTRO_DESTINY`, « 00 - Musique Destiny ») : quand
+  /// la troupe entre en scène, avant le choix du lieu. Rend faux si le pack
+  /// ne l'a pas (ou si le son est coupé).
+  Future<bool> jouerEntree() async {
+    if (_muet()) return false;
+    final source = sourceDe(kCodeEntree);
+    if (source == null) return false;
+    _sourceEntree = source;
+    await jouerMusique(source, volume: 1, boucle: false, fondu: 1.5);
+    return true;
+  }
+
+  /// La musique d'entrée joue en ce moment.
+  bool get entreeEnCours {
+    final l = lecteurs[BusSon.musique]!;
+    return l.enCours != null && identical(l.enCours, _sourceEntree);
+  }
+
+  /// On passe au choix du lieu : la musique d'entrée sort en fondu (rien si
+  /// elle ne joue pas).
+  Future<void> couperEntree({double fondu = 3}) async {
+    if (!entreeEnCours) return;
+    await couperMusique(fondu: fondu);
+    _sourceEntree = null;
+    notifyListeners();
   }
 
   /// La musique de l'acte [acte] pour le lieu en cours.

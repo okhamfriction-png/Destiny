@@ -32,6 +32,15 @@ void main() {
     }
   });
 
+  test('un seul rire pour le DESTINY n°2 : plus de code par type de danger', () {
+    for (final f in [...sources(), File('assets/data/destiny_audio.json')]) {
+      final s = f.readAsStringSync();
+      for (final ancien in ['DESTINY2_CATASTROPHE', 'DESTINY2_THRILLER', 'DESTINY2_SURVIE']) {
+        expect(s, isNot(contains(ancien)), reason: '${f.path} : $ancien');
+      }
+    }
+  });
+
   test('les trois libellés du danger ne sont écrits qu\'à un seul endroit du code', () {
     for (final libelle in ['Il enferme', 'Il envahit', 'Il tue']) {
       final ou = [

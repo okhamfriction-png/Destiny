@@ -52,6 +52,7 @@ class LecteurHorodate extends LecteurFactice {
   ExerciceDestiny e, {
   int dureeS = 120,
   int acte = 1,
+  int protagonistes = 4,
   List<String>? fichiers,
   ReglagesExercicesDestiny? reglages,
   int graine = 1,
@@ -68,6 +69,9 @@ class LecteurHorodate extends LecteurFactice {
     lieuId: 'casino',
     dureeS: dureeS,
     acte: acte,
+    protagonistes: protagonistes,
+    // Les niveaux viennent de la grammaire : ici, trois niveaux factices.
+    dangers: [for (final d in dangers) d.copyWith(paliers: const ['1', '2', '3'])],
     muet: () => false,
     // Le son Destiny dure 12 s (le lecteur le dit, comme un vrai).
     fabrique: (b) => lecteurs[b] = LecteurHorodate(b, journal, () => t)
@@ -109,70 +113,58 @@ void main() {
   });
 
   group('les sons des exercices', () {
-    test('le manifeste a les trois rires du DESTINY n°2, les trois survivants et la cloche', () {
-      expect(m.version, 3);
-      for (final code in [
-        'DESTINY2_CATASTROPHE',
-        'DESTINY2_THRILLER',
-        'DESTINY2_SURVIE',
-        codeSurvivants(1),
-        codeSurvivants(2),
-        codeSurvivants(3),
-        kCodeCloche,
-      ]) {
+    test('le manifeste a la musique d\'entrée, le rire du DESTINY n°2, les trois survivants et la cloche', () {
+      expect(m.version, 4);
+      for (final code in [kCodeEntree, kCodeDestiny2, codeSurvivants(1), codeSurvivants(2), codeSurvivants(3), kCodeCloche]) {
         expect(m.sons[code]?.debut, isNotEmpty, reason: code);
       }
+      expect(m.sons[kCodeEntree]!.reconnait('00 - Musique Destiny.mp3'), isTrue);
+      expect(m.sons[kCodeEntree]!.reconnait('00 - Avant-spectacle - House of the Rising Sun.mp3'), isFalse);
       expect(m.sons['SURVIVANTS_2']!.reconnait('Survivants 2 - Deux survivront.mp3'), isTrue);
-      expect(m.sons['DESTINY2_SURVIE']!.reconnait('Destiny 2 Survie ou dilemme C1.mp3'), isTrue);
+      // « Thriller » n'est que le nom des fichiers : ils servent pour tous les types.
+      expect(m.sons[kCodeDestiny2]!.reconnait('Destiny 2 Thriller B5.mp3'), isTrue);
       // L'import du pack prend la cloche, posée à plat.
       expect(cheminDansPack(m, '/Volumes/ShikaZero/Spectacle/Bruitages/Cloche de fin d\'exercice.mp3'),
           'Bruitages/Cloche de fin d\'exercice.mp3');
     });
 
-    test('le son du DESTINY n°2 suit le style du danger tiré au DESTINY n°1', () {
-      expect(codeDestiny2('Catastrophe'), 'DESTINY2_CATASTROPHE');
-      expect(codeDestiny2('Thriller'), 'DESTINY2_THRILLER');
-      expect(codeDestiny2('Survie'), 'DESTINY2_SURVIE');
-      expect(codeDestiny2('Survie / Dilemme'), 'DESTINY2_SURVIE', reason: 'l\'ancien nom');
+    test('les types de danger : « Survie » partout, et un type pour chaque danger actif', () {
       expect(TypeDanger.survie.style, 'Survie');
-      // Le type « Survie / Dilemme » s'appelle désormais « Survie » partout.
+      expect(TypeDanger.deStyle('Survie / Dilemme'), TypeDanger.survie, reason: 'l\'ancien nom');
+      expect(TypeDanger.deStyle('Fantastique'), isNull);
       expect(dangers.where((d) => d.style.contains('Dilemme') && d.style.contains('Survie')), isEmpty);
       expect(dangers.where((d) => d.style == 'Survie'), isNotEmpty);
-      expect(codeDestiny2('Fantastique'), isNull);
-      // Chaque danger actif a un type sur le dé.
       for (final d in dangers.where((d) => d.actif)) {
         expect(TypeDanger.deStyle(d.style), isNotNull, reason: d.id);
       }
     });
-
   });
 
   group('le spectacle', () {
-    test('le DESTINY n°2 joue le rire du type du danger ; les deux autres, le son Destiny habituel', () async {
-      final styles = {
-        for (final d in dangers) d.id: d.style,
-      };
-      final journal = <String>[];
-      final conduite = ConduiteSon(
-        pack: PackAudio.pourTests(m, IndexPack(fichiersDuManifeste(m))),
-        reglages: ReglagesRegieSon(ValeursRegieSon()),
-        muet: () => false,
-        fabrique: (b) => LecteurFactice(b, journal)..dureeConnue = const Duration(seconds: 12),
-        attendre: (d) => d >= const Duration(seconds: 60) ? Future<void>.delayed(const Duration(days: 1)) : Future<void>.value(),
-        styleDanger: (id) => styles[id],
-      );
-      final incendie = dangers.firstWhere((d) => d.id == 'incendie');
-      conduite.preparer(lieuId: 'eglise', dangerId: incendie.id, acte: 2);
-      unawaited(conduite.destiny(2));
-      await laisserTourner();
-      final code = codeDestiny2(incendie.style)!;
-      expect(journal.firstWhere((j) => j.startsWith('destiny:jouer:')), contains(m.sons[code]!.debut));
-      journal.clear();
-      unawaited(conduite.destiny(3));
-      await laisserTourner();
-      expect(journal.firstWhere((j) => j.startsWith('destiny:jouer:')), 'destiny:jouer:${AudioService.stormAsset}');
-      // Ni bruitage ni REVEAL ; sans survivants, rien sur la voie des effets.
-      expect(journal.where((j) => j.startsWith('bruitage') || j.startsWith('stinger')), isEmpty);
+    test('le DESTINY n°2 joue le même rire pour les trois types ; les deux autres, le son Destiny habituel', () async {
+      for (final type in TypeDanger.values) {
+        final d = dangers.firstWhere((x) => TypeDanger.deStyle(x.style) == type);
+        final journal = <String>[];
+        final conduite = ConduiteSon(
+          pack: PackAudio.pourTests(m, IndexPack(fichiersDuManifeste(m))),
+          reglages: ReglagesRegieSon(ValeursRegieSon()),
+          muet: () => false,
+          fabrique: (b) => LecteurFactice(b, journal)..dureeConnue = const Duration(seconds: 12),
+          attendre: (d) =>
+              d >= const Duration(seconds: 60) ? Future<void>.delayed(const Duration(days: 1)) : Future<void>.value(),
+        );
+        conduite.preparer(lieuId: 'eglise', dangerId: d.id, acte: 2);
+        unawaited(conduite.destiny(2));
+        await laisserTourner();
+        expect(journal.firstWhere((j) => j.startsWith('destiny:jouer:')), startsWith('destiny:jouer:Bruitages/Destiny 2 '),
+            reason: type.name);
+        journal.clear();
+        unawaited(conduite.destiny(3));
+        await laisserTourner();
+        expect(journal.firstWhere((j) => j.startsWith('destiny:jouer:')), 'destiny:jouer:${AudioService.stormAsset}');
+        // Ni bruitage ni REVEAL ; sans survivants, rien sur la voie des effets.
+        expect(journal.where((j) => j.startsWith('bruitage') || j.startsWith('stinger')), isEmpty);
+      }
     });
   });
 
@@ -345,25 +337,37 @@ void main() {
       expect(vrais, textes.map((k, v) => MapEntry(k.split('.').last, v)));
     });
 
+    test('les moments des trois DESTINY du long form : 10, 22 et 37 min, au prorata de la durée', () {
+      expect(ReglagesExercicesDestiny().momentsDestinyMin, [10, 22, 37]);
+      const base = [10.0, 22.0, 37.0];
+      expect(momentsAuProrata(base, 2700, 2700), [600, 1320, 2220]);
+      // Un long form raccourci à 6 min : 1 min 20, 2 min 56, 4 min 56.
+      expect(momentsAuProrata(base, 2700, 360), [80, 176, 296]);
+      // Toujours dans l'ordre et dans la durée, même très court.
+      expect(momentsAuProrata(base, 2700, 3), [1, 2, 2]);
+    });
+
     test('les réglages se relisent, et une valeur absente garde son défaut', () {
       final r = ReglagesExercicesDestiny()
         ..maintienS = 15
-        ..dureesS[ExerciceDestiny.improFilee] = 600;
+        ..dureesS[ExerciceDestiny.trio] = 600
+        ..momentsDestinyMin = [8, 20, 35];
       final relu = ReglagesExercicesDestiny.depuisJson(jsonDecode(jsonEncode(r.versJson())) as Map<String, dynamic>);
       expect(relu.maintienS, 15);
       expect(relu.descenteS, 10);
-      expect(relu.dureeDe(ExerciceDestiny.improFilee), 600);
+      expect(relu.dureeDe(ExerciceDestiny.trio), 600);
       expect(relu.dureeDe(ExerciceDestiny.duo), 120);
+      expect(relu.momentsDestinyMin, [8, 20, 35]);
       final vide = ReglagesExercicesDestiny.depuisJson({});
       expect(vide.fondMinute, 0);
-      expect(vide.dureeDe(ExerciceDestiny.improFilee), 180);
-      // D'anciens réglages (avec le Trio et le Long form) se relisent.
+      expect(vide.fondLongForm, 0.05);
+      expect(vide.dureeDe(ExerciceDestiny.trio), 480);
+      expect(vide.dureeDe(ExerciceDestiny.longForm), 2700);
+      // L'ancien réglage d'avant la 2.10.0 (le n°3 à 40 min) est oublié : 37.
       final ancien = ReglagesExercicesDestiny.depuisJson({
-        'durees_s': {'duo': 90, 'trio': 600, 'longForm': 2700},
-        'moments_destiny_min': [8, 20, 35],
+        'moments_destiny_min': [10, 22, 40],
       });
-      expect(ancien.dureeDe(ExerciceDestiny.duo), 90);
-      expect(ancien.dureesS.keys, ExerciceDestiny.values);
+      expect(ancien.momentsDestinyMin, [10, 22, 37]);
     });
 
     test('les exercices ne touchent pas à la régie : pas d\'ambiance', () {
@@ -378,6 +382,10 @@ void main() {
       expect(regie.maintienDestiny, 15, reason: 'la régie du spectacle est intacte');
       expect(v.boucle, isFalse);
       expect(valeursPourExercice(regie, ReglagesExercicesDestiny()).niveauFond, [0, 0, 0, 0]);
+      // Le long form : 5 % de fond, en boucle jusqu'au DESTINY suivant.
+      final lf = valeursPourExercice(regie, ReglagesExercicesDestiny(), longForm: true);
+      expect(lf.niveauFond, [0.05, 0.05, 0.05, 0.05]);
+      expect(lf.boucle, isTrue);
     });
   });
 
@@ -430,6 +438,83 @@ void main() {
       await laisserTourner();
       expect(x.seance.lieuId, isNot('casino'));
       expect(x.seance.reste, 120);
+    });
+  });
+
+  group('le long form', () {
+    test(
+        'les trois DESTINY, comme au spectacle : le danger (Il enferme), le rire DESTINY2 (Il envahit), '
+        'le Storm puis les survivants (Il tue) ; rien n\'est dit, aucun bruitage', () async {
+      final x = exercice(ExerciceDestiny.longForm, dureeS: 360, protagonistes: 5);
+      final rituels = <RituelExercice>[];
+      x.seance.auRituel = rituels.add;
+      expect(x.seance.moments, [80, 176, 296]);
+      await x.seance.lancer();
+      await laisserTourner();
+      // Acte 1 : 20 s, puis 10 s jusqu'à 5 %, et elle continue.
+      final musique = x.lecteurs[BusSon.musique]!;
+      expect(volumeA(musique.courbe, 31), closeTo(0.05, 1e-9));
+      expect(x.journal, isNot(contains('musique:arreter')));
+
+      for (var s = 0; s < 80; s++) {
+        x.seance.tic();
+      }
+      await laisserTourner();
+      expect(x.seance.destinyFaits, 1);
+      expect(x.seance.danger, isNotNull);
+      expect(rituels.single.annonce.niveau, PalierId.enferme);
+      expect(rituels.single.annonce.danger, x.seance.danger!.name);
+      expect(x.journal, contains('destiny:jouer:${AudioService.stormAsset}'));
+
+      x.journal.clear();
+      await x.seance.destinyMaintenant();
+      await laisserTourner();
+      expect(rituels.last.annonce.niveau, PalierId.envahit);
+      expect(x.journal.firstWhere((j) => j.startsWith('destiny:jouer:')), startsWith('destiny:jouer:Bruitages/Destiny 2 '));
+      final acte3 = resoudreMusique(m, x.seance.pack.index, 'casino', 3).chemin!;
+      expect(x.journal, contains('musique:jouer:$acte3'));
+
+      x.journal.clear();
+      unawaited(x.seance.destinyMaintenant());
+      await laisserTourner();
+      final n = x.seance.survivants!;
+      expect(n, inInclusiveRange(1, 3));
+      expect(rituels.last.annonce.niveau, PalierId.tue);
+      expect(rituels.last.annonce.survivants, n);
+      expect(rituels.last.momentChiffre, isNotNull);
+      expect(x.journal, contains(startsWith('stinger:jouer:Bruitages/Survivants $n - ')));
+      expect(x.seance.destinyFaits, 3);
+      expect(x.seance.prochainDestiny, isNull);
+      expect(x.journal.where((j) => j.startsWith('bruitage') || j.contains('_to_delete')), isEmpty);
+    });
+
+    test('les survivants du long form : 1, 2 ou 3, jamais tous les protagonistes', () async {
+      for (var p = 2; p <= 8; p++) {
+        for (var graine = 0; graine < 20; graine++) {
+          final x = exercice(ExerciceDestiny.longForm, dureeS: 360, protagonistes: p, graine: graine);
+          await x.seance.lancer();
+          for (var i = 0; i < 3; i++) {
+            unawaited(x.seance.destinyMaintenant());
+            await laisserTourner();
+          }
+          final n = x.seance.survivants!;
+          expect(n, inInclusiveRange(1, 3));
+          expect(n, lessThan(p));
+        }
+      }
+    });
+
+    test('à la fin : le fondu de fin, pas de cloche', () async {
+      final x = exercice(ExerciceDestiny.longForm, dureeS: 360);
+      await x.seance.lancer();
+      for (var s = 0; s < 360; s++) {
+        x.seance.tic();
+        if (s % 40 == 0) await laisserTourner();
+      }
+      await laisserTourner();
+      expect(x.seance.fini, isTrue);
+      expect(x.seance.destinyFaits, 3);
+      expect(x.journal.where((j) => j.contains('Cloche')), isEmpty);
     });
   });
 }

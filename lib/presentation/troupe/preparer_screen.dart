@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -11,6 +12,7 @@ import '../../domain/troupe/session.dart';
 import '../bibliotheque/archetypes_screen.dart';
 import '../bibliotheque/bibliotheque_screen.dart';
 import '../bibliotheque/dangers_lieux_screen.dart';
+import '../destiny/bouton_entree.dart';
 import '../destiny/composants.dart';
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
@@ -136,8 +138,21 @@ class _PreparerScreenState extends State<PreparerScreen> {
     });
   }
 
+  /// On passe au choix du lieu : la musique d'entrée sort en fondu.
+  void _couperEntree() {
+    final c = widget.contexte.regieSon?.conduite;
+    if (c != null) unawaited(c.couperEntree());
+  }
+
+  @override
+  void dispose() {
+    _couperEntree();
+    super.dispose();
+  }
+
   /// « Tirer » : le lieu et la distribution, d'un seul geste.
   void _toutTirer() {
+    _couperEntree();
     _tirerLieu();
     if (_mode == 'exemple') _exemple++;
     if (_mode != 'concerte') _distribuer();
@@ -226,6 +241,9 @@ class _PreparerScreenState extends State<PreparerScreen> {
             _sauver();
           },
         ),
+        // La musique d'entrée, quand la troupe entre en scène.
+        const SizedBox(height: 14),
+        BoutonEntree(conduite: widget.contexte.regieSon?.conduite),
         SectionDestiny(titre: p('joueurs'), espace: 14, enfants: [
           SegmentedButton<int>(
             segments: [
@@ -266,6 +284,7 @@ class _PreparerScreenState extends State<PreparerScreen> {
                   icone: Icons.place_rounded,
                   source: widget.contexte.visuels.source,
                   onRelancer: () {
+                    _couperEntree();
                     _tirerLieu();
                     _sauver();
                   },

@@ -1,6 +1,6 @@
 {
- "version": 3,
- "description": "Pack audio du spectacle Destiny : musiques par lieu et par acte, et les sons des rituels (rires du DESTINY n°2 selon le type du danger, survivants du n°3, cloche de fin d'exercice). Plus aucun bruitage. Chemins relatifs à la racine du pack (le dossier Spectacle du NAS ShikaZero, ou sa copie importée dans l'app).",
+ "version": 4,
+ "description": "Pack audio du spectacle Destiny : musiques par lieu et par acte, musique d'entrée, et les sons des rituels (rire du DESTINY n°2, le même pour tous les types de danger, survivants du n°3, cloche de fin d'exercice). Plus aucun bruitage. Chemins relatifs à la racine du pack (le dossier Spectacle du NAS ShikaZero, ou sa copie importée dans l'app).",
  "racine_nas": "/Volumes/ShikaZero/Spectacle",
  "dossiers": {
   "musiques": "Musiques Destiny",
@@ -16,7 +16,7 @@
  },
  "convention_noms_sons": {
   "regle": "Les sons des rituels sont posés à plat, à la racine de « Bruitages » (pas de sous-dossier). Un fichier appartient au son dont le champ « debut » commence son nom (sans tenir compte des majuscules). Quand un son a plusieurs fichiers, l'appli en tire un au hasard.",
-  "ignores": "Les sous-dossiers (dont « _to_delete ») et les fichiers qui ne commencent comme aucun son, comme « Destiny 1 et 3 - DestinyStorm.mp3 » (copie du Storm, déjà dans l'appli).",
+  "ignores": "Les sous-dossiers (dont « _to_delete ») et les fichiers qui ne commencent comme aucun son : « Destiny 1 et 3 - DestinyStorm.mp3 » (copie du Storm, déjà dans l'appli) et « 00 - Avant-spectacle … » (musique d'avant-spectacle, pour la régie seulement).",
   "musiques": "Quand une musique existe en MP3 et en .m4a, seul le MP3 est pris."
  },
  "familles": {
@@ -1414,17 +1414,13 @@
   }
  },
  "sons": {
-  "DESTINY2_CATASTROPHE": {
-   "nom": "Rire du DESTINY n°2, Catastrophe",
-   "debut": "Destiny 2 Catastrophe"
+  "INTRO_DESTINY": {
+   "nom": "Musique d'entrée",
+   "debut": "00 - Musique Destiny"
   },
-  "DESTINY2_THRILLER": {
-   "nom": "Rire du DESTINY n°2, Thriller",
-   "debut": "Destiny 2 Thriller"
-  },
-  "DESTINY2_SURVIE": {
-   "nom": "Rire du DESTINY n°2, Survie",
-   "debut": "Destiny 2 Survie"
+  "DESTINY2": {
+   "nom": "Rire du DESTINY n°2",
+   "debut": "Destiny 2"
   },
   "SURVIVANTS_1": {
    "nom": "Un seul survivra",

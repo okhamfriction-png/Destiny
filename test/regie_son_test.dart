@@ -15,16 +15,17 @@ import 'package:flutter_test/flutter_test.dart';
 
 late ManifesteAudio m;
 
-/// Le dossier « Bruitages » du NAS, à plat (décembre 2026) : les sons des
-/// rituels à la racine, la copie du Storm, et les anciens bruitages rangés
-/// dans « _to_delete ».
+/// Le dossier « Bruitages » du NAS, à plat (2 décembre 2026) : les sons des
+/// rituels et la musique d'entrée à la racine, la copie du Storm, la musique
+/// d'avant-spectacle (régie seulement), et les anciens bruitages rangés dans
+/// « _to_delete ».
 const List<String> kBruitagesDuNas = [
+  'Bruitages/00 - Avant-spectacle - House of the Rising Sun.mp3',
+  'Bruitages/00 - Musique Destiny.mp3',
   'Bruitages/Cloche de fin d\'exercice.mp3',
   'Bruitages/Destiny 1 et 3 - DestinyStorm.mp3',
-  'Bruitages/Destiny 2 Catastrophe A1.mp3',
   'Bruitages/Destiny 2 Thriller B5.mp3',
   'Bruitages/Destiny 2 Thriller B6.mp3',
-  'Bruitages/Destiny 2 Survie ou dilemme A1.mp3',
   'Bruitages/Survivants 1 - Un seul survivra.mp3',
   'Bruitages/Survivants 2 - Deux survivront.mp3',
   'Bruitages/Survivants 3 - Trois survivront.mp3',
@@ -196,7 +197,6 @@ class Chrono {
   String Function(int acte)? choixSansPack,
   bool fluide = false,
   DateTime Function()? maintenant,
-  String? Function(String dangerId)? styleDanger,
 }) {
   // Par défaut, l'enchaînement classique : ces tests gardent la séquence
   // d'avant le mode fluide, à l'identique.
@@ -217,7 +217,6 @@ class Chrono {
     hasard: Random(1),
     choixSansPack: choixSansPack,
     maintenant: maintenant,
-    styleDanger: styleDanger,
   );
   return (conduite: conduite, lecteurs: lecteurs, journal: journal);
 }
@@ -229,13 +228,12 @@ void main() {
   });
 
   group('manifeste', () {
-    test('se lit en entier : les 40 lieux et les sept sons des rituels, plus aucun bruitage', () {
-      expect(m.version, 3);
+    test('se lit en entier : les 40 lieux, la musique d\'entrée et les sons des rituels, plus aucun bruitage', () {
+      expect(m.version, 4);
       expect(m.lieux, hasLength(40));
       expect(m.sons.keys, unorderedEquals([
-        'DESTINY2_CATASTROPHE',
-        'DESTINY2_THRILLER',
-        'DESTINY2_SURVIE',
+        'INTRO_DESTINY',
+        'DESTINY2',
         'SURVIVANTS_1',
         'SURVIVANTS_2',
         'SURVIVANTS_3',
@@ -320,26 +318,34 @@ void main() {
   group('les sons des rituels', () {
     test('reconnus par le début de leur nom, à la racine de « Bruitages », sans tenir compte des majuscules', () {
       final idx = IndexPack(fichiersDuManifeste(m));
-      expect(candidatsSon(m, idx, 'DESTINY2_THRILLER'),
+      // Un seul rire pour le DESTINY n°2 : tous les « Destiny 2 … », quel que
+      // soit le nom du type (« Thriller » n'est que leur nom).
+      expect(candidatsSon(m, idx, 'DESTINY2'),
           ['Bruitages/Destiny 2 Thriller B5.mp3', 'Bruitages/Destiny 2 Thriller B6.mp3']);
-      expect(candidatsSon(m, idx, 'DESTINY2_SURVIE'), ['Bruitages/Destiny 2 Survie ou dilemme A1.mp3']);
-      expect(candidatsSon(m, idx, 'DESTINY2_CATASTROPHE'), ['Bruitages/Destiny 2 Catastrophe A1.mp3']);
+      expect(candidatsSon(m, IndexPack(['Bruitages/Destiny 2 Catastrophe A1.mp3']), 'DESTINY2'), hasLength(1));
+      expect(candidatsSon(m, idx, 'INTRO_DESTINY'), ['Bruitages/00 - Musique Destiny.mp3']);
       for (var n = 1; n <= 3; n++) {
         expect(candidatsSon(m, idx, 'SURVIVANTS_$n'), [startsWith('Bruitages/Survivants $n - ')]);
       }
       expect(candidatsSon(m, idx, 'FIN_EXERCICE'), ['Bruitages/Cloche de fin d\'exercice.mp3']);
-      expect(candidatsSon(m, IndexPack(['Bruitages/destiny 2 THRILLER z.mp3']), 'DESTINY2_THRILLER'), hasLength(1));
-      // Rien ne prend la copie du Storm ni ce qui est rangé dans un sous-dossier.
+      expect(candidatsSon(m, IndexPack(['Bruitages/destiny 2 THRILLER z.mp3']), 'DESTINY2'), hasLength(1));
+      // Rien ne prend la copie du Storm, la musique d'avant-spectacle, ni ce
+      // qui est rangé dans un sous-dossier.
       final pris = {for (final c in m.sons.keys) ...candidatsSon(m, idx, c)};
       expect(pris, isNot(contains('Bruitages/Destiny 1 et 3 - DestinyStorm.mp3')));
+      expect(pris.where((c) => c.contains('Avant-spectacle')), isEmpty);
       expect(pris.where((c) => c.contains('_to_delete')), isEmpty);
-      expect(candidatsSon(m, IndexPack(['Bruitages/Rires/Destiny 2 Thriller A1.mp3']), 'DESTINY2_THRILLER'), isEmpty);
+      expect(candidatsSon(m, IndexPack(['Bruitages/Rires/Destiny 2 Thriller A1.mp3']), 'DESTINY2'), isEmpty);
+      // Les anciens codes par type n'existent plus.
+      for (final ancien in ['DESTINY2_CATASTROPHE', 'DESTINY2_THRILLER', 'DESTINY2_SURVIE']) {
+        expect(m.sons, isNot(contains(ancien)));
+      }
     });
 
     test('plusieurs fichiers : un au hasard ; aucun : rien', () {
       final idx = IndexPack(fichiersDuManifeste(m));
       final tires = {
-        for (var i = 0; i < 30; i++) resoudreCode(m, idx, 'DESTINY2_THRILLER', hasard: Random(i))!.chemin,
+        for (var i = 0; i < 30; i++) resoudreCode(m, idx, 'DESTINY2', hasard: Random(i))!.chemin,
       };
       expect(tires, {'Bruitages/Destiny 2 Thriller B5.mp3', 'Bruitages/Destiny 2 Thriller B6.mp3'});
       expect(resoudreCode(m, IndexPack.vide, 'SURVIVANTS_1'), isNull);
@@ -358,8 +364,11 @@ void main() {
           'Bruitages/Survivants 2 - Deux survivront.mp3');
       expect(cheminDansPack(m, 'Spectacle/Bruitages/Cloche de fin d\'exercice.mp3'),
           'Bruitages/Cloche de fin d\'exercice.mp3');
-      // Pas la copie du Storm, ni un ancien bruitage, ni « _to_delete ».
+      expect(cheminDansPack(m, 'Spectacle/Bruitages/00 - Musique Destiny.mp3'), 'Bruitages/00 - Musique Destiny.mp3');
+      // Pas la copie du Storm, ni la musique d'avant-spectacle, ni un ancien
+      // bruitage, ni « _to_delete ».
       expect(cheminDansPack(m, 'Spectacle/Bruitages/Destiny 1 et 3 - DestinyStorm.mp3'), isNull);
+      expect(cheminDansPack(m, 'Spectacle/Bruitages/00 - Avant-spectacle - House of the Rising Sun.mp3'), isNull);
       expect(cheminDansPack(m, 'Spectacle/Bruitages/ALARME - a/1 - x.ogg'), isNull);
       expect(cheminDansPack(m, 'Spectacle/Bruitages/_to_delete/ALARME - a/1 - x.ogg'), isNull);
       expect(cheminDansPack(m, 'Spectacle/Bruitages/_to_delete/Destiny 2 Thriller A1.mp3'), isNull);
@@ -384,12 +393,13 @@ void main() {
       final b = BilanPack.calculer(m, IndexPack(fichiersDuManifeste(m)));
       expect(b.lieuxPropres.length + b.lieuxFamille.length, 40);
       expect(b.lieuxSansMusique, isEmpty);
-      expect(b.sons['DESTINY2_THRILLER'], 2);
+      expect(b.sons['DESTINY2'], 2);
+      expect(b.sons['INTRO_DESTINY'], 1);
       expect(b.sons['SURVIVANTS_3'], 1);
       expect(b.sonsManquants, isEmpty);
       final sansRires = BilanPack.calculer(
-          m, IndexPack([for (final c in fichiersDuManifeste(m)) if (!c.contains('Destiny 2 Catastrophe')) c]));
-      expect(sansRires.sonsManquants, ['DESTINY2_CATASTROPHE']);
+          m, IndexPack([for (final c in fichiersDuManifeste(m)) if (!c.contains('Destiny 2 ')) c]));
+      expect(sansRires.sonsManquants, ['DESTINY2']);
     });
   });
 
@@ -496,7 +506,8 @@ void main() {
       final c = t.chrono;
       final musique = t.lecteurs[BusSon.musique]!;
       await c.avancer(tester, 1);
-      expect(t.journal.first, 'destiny:jouer:audio/DestinyStorm.wav');
+      // Le DESTINY n°2 : le rire DESTINY2 (le même pour tous les types).
+      expect(t.journal.first, startsWith('destiny:jouer:Bruitages/Destiny 2 '));
       expect(c.quand('destiny:jouer'), 0);
       expect(t.conduite.phase, PhaseFluide.destiny);
       expect(t.conduite.resteDePhase!.inMilliseconds / 1000, closeTo(21, 0.3));
@@ -612,7 +623,7 @@ void main() {
       await t.chrono.avancer(tester, 0.5);
       expect(t.chrono.quand('musique:jouer:Musiques Destiny/Mystère - Église/Destiny Acte 3'), 0);
       expect(t.journal.indexWhere((e) => e.startsWith('musique:jouer')),
-          greaterThan(t.journal.indexOf('destiny:jouer:audio/DestinyStorm.wav')),
+          greaterThan(t.journal.indexWhere((e) => e.startsWith('destiny:jouer'))),
           reason: 'le Destiny part d\'abord');
       await t.chrono.avancer(tester, 1.5);
       expect(musique.volume, closeTo(0.35, 0.05), reason: 'mi-montée à 2 s');
@@ -743,7 +754,7 @@ void main() {
 
       final fini = t.conduite.destiny(2);
       await laisserTourner();
-      expect(t.journal, ['musique:arreter', 'destiny:jouer:audio/DestinyStorm.wav']);
+      expect(t.journal, ['musique:arreter', startsWith('destiny:jouer:Bruitages/Destiny 2 ')]);
       t.lecteurs[BusSon.destiny]!.finir();
       await laisserTourner();
       await fini;
@@ -757,36 +768,57 @@ void main() {
       expect(sansBruitage(t.journal), isTrue);
     });
 
-    test('DESTINY 2 : le rire du type du danger tiré au n°1, à la place du Storm', () async {
-      for (final (style, debut) in [
-        ('Thriller', 'Bruitages/Destiny 2 Thriller'),
-        ('Catastrophe', 'Bruitages/Destiny 2 Catastrophe'),
-        ('Survie', 'Bruitages/Destiny 2 Survie'),
-        ('Survie / Dilemme', 'Bruitages/Destiny 2 Survie'),
-      ]) {
-        final t = conduiteDeTest(styleDanger: (_) => style);
-        t.conduite.preparer(lieuId: 'eglise', dangerId: 'un_danger', acte: 2);
+    test('DESTINY 2 : le même rire pour les trois types de danger, à la place du Storm', () async {
+      final dangers = (jsonDecode(File('assets/data/dangers.json').readAsStringSync())['dangers'] as List)
+          .cast<Map<String, dynamic>>();
+      for (final type in ['Catastrophe', 'Thriller', 'Survie']) {
+        final d = dangers.firstWhere((x) => x['style'] == type);
+        final t = conduiteDeTest();
+        t.conduite.preparer(lieuId: 'eglise', dangerId: d['id'] as String, acte: 2);
         final fini = t.conduite.destiny(2);
         await laisserTourner();
-        expect(t.journal, [startsWith('destiny:jouer:$debut')], reason: style);
+        expect(t.journal, [startsWith('destiny:jouer:Bruitages/Destiny 2 ')], reason: type);
         t.lecteurs[BusSon.destiny]!.finir();
         await laisserTourner();
         await fini;
       }
       // Aux n°1 et n°3 : le Storm.
-      final t = conduiteDeTest(styleDanger: (_) => 'Thriller');
-      t.conduite.preparer(lieuId: 'eglise', dangerId: 'un_danger');
+      final t = conduiteDeTest();
+      t.conduite.preparer(lieuId: 'eglise', dangerId: 'siege_arme');
       unawaited(t.conduite.destiny(1));
       await laisserTourner();
       expect(t.journal.last, 'destiny:jouer:audio/DestinyStorm.wav');
-      // Le type n'a aucun rire dans le pack : le Storm.
-      final sans = conduiteDeTest(
-          styleDanger: (_) => 'Thriller',
-          fichiers: [for (final c in fichiersDuManifeste(m)) if (!c.contains('Thriller')) c]);
-      sans.conduite.preparer(lieuId: 'eglise', dangerId: 'un_danger', acte: 2);
+      // Le pack n'a aucun rire : le Storm.
+      final sans = conduiteDeTest(fichiers: [for (final c in fichiersDuManifeste(m)) if (!c.contains('Destiny 2 ')) c]);
+      sans.conduite.preparer(lieuId: 'eglise', dangerId: 'siege_arme', acte: 2);
       unawaited(sans.conduite.destiny(2));
       await laisserTourner();
       expect(sans.journal.last, 'destiny:jouer:audio/DestinyStorm.wav');
+    });
+
+    test('la musique d\'entrée : le nouveau fichier, en entier, coupée en fondu au choix du lieu', () async {
+      final t = conduiteDeTest();
+      expect(await t.conduite.jouerEntree(), isTrue);
+      await laisserTourner();
+      expect(t.journal, ['musique:jouer:Bruitages/00 - Musique Destiny.mp3']);
+      expect(t.conduite.entreeEnCours, isTrue);
+      expect(t.lecteurs[BusSon.musique]!.enBoucle, isFalse);
+      // On passe au choix du lieu : elle sort en fondu, puis s'arrête.
+      await t.conduite.couperEntree();
+      await laisserTourner();
+      expect(t.journal.last, 'musique:arreter');
+      expect(t.lecteurs[BusSon.musique]!.volumes.last, lessThan(0.01), reason: 'en fondu');
+      expect(t.conduite.entreeEnCours, isFalse);
+      // Couper sans entrée ne touche pas à la musique d'un acte.
+      t.conduite.preparer(lieuId: 'eglise', dangerId: 'siege_arme');
+      await t.conduite.musiqueActe(1);
+      await laisserTourner();
+      await t.conduite.couperEntree();
+      expect(t.lecteurs[BusSon.musique]!.actif, isTrue);
+      // Sans le fichier : rien, et on le dit.
+      final sans = conduiteDeTest(fichiers: [for (final c in fichiersDuManifeste(m)) if (!c.contains('00 - Musique')) c]);
+      expect(await sans.conduite.jouerEntree(), isFalse);
+      expect(sans.journal, isEmpty);
     });
 
     test('DESTINY 3 (acte 4) : le Storm, les survivants pendant son rire, puis la musique de l\'acte 4 après les deux',
@@ -831,8 +863,8 @@ void main() {
     test(
         'le spectacle en entier, avec le pack : à chaque acte sa musique puis l\'ambiance ; aucun bruitage, '
         'à aucun acte, acte 4 compris ; les survivants seulement au n°3', () async {
-      final t = conduiteDeTest(styleDanger: (_) => 'Thriller');
-      t.conduite.preparer(lieuId: 'eglise', dangerId: 'un_danger');
+      final t = conduiteDeTest();
+      t.conduite.preparer(lieuId: 'eglise', dangerId: 'siege_arme');
       final musique = t.lecteurs[BusSon.musique]!;
       Future<void> acte(int n) async {
         if (n == 1) {

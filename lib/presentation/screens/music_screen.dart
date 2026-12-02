@@ -6,13 +6,12 @@ import '../../application/son/conduite_son.dart';
 import '../../application/son/lecteur_son.dart';
 import '../../application/son/regie_son.dart';
 import '../../application/state/music_controller.dart';
-import '../../domain/exercices/exercices_destiny.dart' show TypeDanger;
+import '../../domain/exercices/exercices_destiny.dart' show kCodeDestiny2;
 import '../../domain/grammaire/modeles.dart' show Grammaire;
 import '../../domain/grammaire/textes.dart' show TextesDestiny;
 import '../../domain/son/manifeste_audio.dart';
 import '../../domain/son/resolution_son.dart';
 import '../destiny/donnees.dart';
-import '../exercices/destiny/exercice_destiny_screen.dart' show libelleType;
 import '../theme/destiny_theme.dart';
 
 /// La bibliothèque musicale : les pistes par catégorie, triées de A à Z (ou
@@ -127,17 +126,16 @@ class _MusicScreenState extends State<MusicScreen> {
     final pack = widget.regieSon?.pack;
     final m = pack?.manifeste;
     if (pack == null || m == null || !pack.disponible) return pistes;
-    for (final type in TypeDanger.values) {
-      final chemins = candidatsSon(m, pack.index, type.codeDestiny2);
-      for (var i = 0; i < chemins.length; i++) {
-        pistes.add(MusicTrack(
-          file: 'rires:${type.codeDestiny2}:$i',
-          title: t.t('musique.rire_destiny2', {'type': libelleType(context, type), 'n': '${i + 1}'}),
-          category: 'Rires',
-          loop: false,
-          source: pack.versSource(SourcePack(chemins[i])),
-        ));
-      }
+    // Le rire du DESTINY n°2 : le même pour tous les types de danger.
+    final chemins = candidatsSon(m, pack.index, kCodeDestiny2);
+    for (var i = 0; i < chemins.length; i++) {
+      pistes.add(MusicTrack(
+        file: 'rires:$kCodeDestiny2:$i',
+        title: t.t('musique.rire_destiny2', {'n': '${i + 1}'}),
+        category: 'Rires',
+        loop: false,
+        source: pack.versSource(SourcePack(chemins[i])),
+      ));
     }
     return pistes;
   }
