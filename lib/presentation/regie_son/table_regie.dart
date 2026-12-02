@@ -404,7 +404,7 @@ class _TableRegieState extends State<TableRegie> with SingleTickerProviderStateM
     if (c != null) {
       c.jouerSonDestiny();
     } else {
-      _audio.playEffet(_r.sonDestiny == 'aucun' ? 'storm' : _r.sonDestiny);
+      _audio.playStorm();
     }
   }
 
@@ -436,18 +436,6 @@ class _TableRegieState extends State<TableRegie> with SingleTickerProviderStateM
     if (c != null) return c.acteEnCours == acte;
     final f = _fichier(_choixActe(acte));
     return f != null && joue.contains('asset:$f');
-  }
-
-  bool _codeJoue(String code, Set<String> joue) {
-    final rs = _rs;
-    final m = rs?.pack.manifeste;
-    if (rs == null || m == null) return false;
-    final candidats = candidatsBruitage(m, rs.pack.index, code);
-    final remplacant = m.remplacements[code];
-    return [
-      ...candidats,
-      if (candidats.isEmpty && remplacant != null) ...candidatsBruitage(m, rs.pack.index, remplacant),
-    ].any((c) => joue.contains('pack:$c'));
   }
 
   // ---------------------------------------------------------- l'écran
@@ -605,35 +593,13 @@ class _TableRegieState extends State<TableRegie> with SingleTickerProviderStateM
         actif: c?.lecteurs[BusSon.destiny]!.actif ?? false,
         onTap: muet ? null : _sonDestiny,
       ),
-      if (pack) ...[
-        _Pad(
-          icone: Icons.warning_rounded,
-          couleur: const Color(0xFFFF7043),
-          libelle: rs('danger'),
-          detail: rs('palier', {'n': '${c!.acte}'}),
-          actif: c.lecteurs[BusSon.bruitageA]!.actif || c.lecteurs[BusSon.bruitageB]!.actif,
-          onTap: muet ? null : c.danger,
-        ),
-        _Pad(
-          icone: Icons.shuffle_rounded,
-          couleur: const Color(0xFFFFAB91),
-          libelle: rs('autre'),
-          onTap: muet ? null : c.autre,
-        ),
-        _Pad(
-          icone: Icons.visibility_rounded,
-          couleur: const Color(0xFFE879F9),
-          libelle: rs('reveal'),
-          actif: c.lecteurs[BusSon.stinger]!.actif,
-          onTap: muet ? null : c.jouerReveal,
-        ),
+      if (pack)
         _Pad(
           icone: Icons.wb_twilight_rounded,
           couleur: const Color(0xFFFFCC80),
           libelle: rs('fondu_fin'),
-          onTap: () => c.fonduFin(),
+          onTap: () => c!.fonduFin(),
         ),
-      ],
       _Pad(
         icone: Icons.stop_rounded,
         couleur: Console.rouge,
@@ -658,8 +624,6 @@ class _TableRegieState extends State<TableRegie> with SingleTickerProviderStateM
               lecteur: c.lecteurs[b]!,
               gain: c.gain(b),
               volume: c.volumeVisible(b),
-              attenue: b == BusSon.musique && c.attenue,
-              libelleAttenue: rs('attenuee'),
               libelleStop: rs('arreter_voie'),
               vu: _vu,
               phase: b.index * 1.3,
@@ -673,15 +637,9 @@ class _TableRegieState extends State<TableRegie> with SingleTickerProviderStateM
     );
   }
 
-  /// Deux banques seulement : les sons du danger du soir (palier par
-  /// palier) et les émotions.
+  /// Une banque : les musiques des émotions (plus aucun bruitage).
   List<_Banque> _listeBanques(String Function(String, [Map<String, String>]) rs) {
-    final rsOk = _rs;
-    final m = rsOk?.pack.manifeste;
-    final avecPack = rsOk != null && rsOk.pack.disponible && m != null;
     return [
-      if (avecPack && m.dangers.containsKey(s.dangerId))
-        (id: 'danger', libelle: rs('onglets.danger'), style: const StyleSon(Icons.warning_rounded, Color(0xFFFF7043))),
       (id: 'emotions', libelle: rs('onglets.emotions'), style: const StyleSon(Icons.mood_rounded, Color(0xFFFFD54F))),
     ];
   }
@@ -723,19 +681,6 @@ class _TableRegieState extends State<TableRegie> with SingleTickerProviderStateM
   Widget _contenuBanque(
       BuildContext context, _Banque b, String Function(String, [Map<String, String>]) rs, Set<String> joue, bool muet) {
     final c = _c;
-    Widget padCode(String code) {
-      final style = styleCode(code);
-      final nom = _rs?.pack.manifeste?.sons[code]?.nom ?? code;
-      return _Pad(
-        icone: style.icone,
-        couleur: style.couleur,
-        libelle: nom,
-        actif: _codeJoue(code, joue),
-        onTap: muet || c == null ? null : () => c.jouerCode(code),
-        onLongPress: muet || c == null ? null : () => c.autreCode(code),
-      );
-    }
-
     Widget padPiste(MusicTrack p, StyleSon style, {String? image}) => _Pad(
           icone: style.icone,
           couleur: style.couleur,
@@ -755,53 +700,6 @@ class _TableRegieState extends State<TableRegie> with SingleTickerProviderStateM
                 },
         );
 
-    final m = _rs?.pack.manifeste;
-    if (b.id == 'danger' && m != null) {
-      final d = m.dangers[s.dangerId]!;
-      final courant = c?.acte ?? s.acteAtteint;
-      // Les sons des quatre actes côte à côte (deux par ligne sur un téléphone) :
-      // chacun sa colonne, son titre et ses pads ; l'acte en cours encadré.
-      return LayoutBuilder(builder: (context, contraintes) {
-        const ecart = 10.0;
-        final colonnes = contraintes.maxWidth >= 560 ? 4 : 2;
-        final largeur = (contraintes.maxWidth - ecart * (colonnes - 1)) / colonnes;
-        const orange = Color(0xFFFF7043);
-        return Wrap(spacing: ecart, runSpacing: ecart, children: [
-          for (var palier = 1; palier <= 4; palier++)
-            Container(
-              key: ValueKey('palier_banque_$palier'),
-              width: largeur,
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: palier == courant ? orange.withValues(alpha: 0.07) : Console.panneau,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: palier == courant ? orange.withValues(alpha: 0.7) : Console.trait),
-              ),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Row(children: [
-                  _Led(allumee: palier == courant, couleur: orange),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
-                      libelleActe(context, palier),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontFamily: kPoliceTexte,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 12.5,
-                        color: palier == courant ? Console.texte : Console.doux,
-                      ),
-                    ),
-                  ),
-                ]),
-                const SizedBox(height: 8),
-                _Grille(pads: [for (final code in d.codes(palier)) padCode(code)], largeurMin: 96, colonnesMin: 1),
-              ]),
-            ),
-        ]);
-      });
-    }
     return _Grille(
         pads: [for (final p in _musique.tracksOf('Émotions')) padPiste(p, styleEmotion(p.title))], largeurMin: 108);
   }
@@ -952,18 +850,17 @@ class _Led extends StatelessWidget {
 
 /// Une grille de pads qui remplit la largeur.
 class _Grille extends StatelessWidget {
-  const _Grille({required this.pads, required this.largeurMin, this.colonnesMin = 3});
+  const _Grille({required this.pads, required this.largeurMin});
 
   final List<Widget> pads;
   final double largeurMin;
 
   /// Au moins tant de pads par ligne (1 dans une colonne de palier).
-  final int colonnesMin;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (context, c) {
         const ecart = 10.0;
-        final colonnes = max(colonnesMin, ((c.maxWidth + ecart) / (largeurMin + ecart)).floor());
+        final colonnes = max(3, ((c.maxWidth + ecart) / (largeurMin + ecart)).floor());
         final largeur = (c.maxWidth - ecart * (colonnes - 1)) / colonnes;
         return Wrap(spacing: ecart, runSpacing: ecart, children: [
           for (final p in pads) SizedBox(width: largeur, height: largeur.clamp(92, 118), child: p),
@@ -979,7 +876,6 @@ class _Pad extends StatelessWidget {
     required this.couleur,
     required this.libelle,
     required this.onTap,
-    this.onLongPress,
     this.detail,
     this.image,
     this.actif = false,
@@ -1002,7 +898,6 @@ class _Pad extends StatelessWidget {
   /// Tout en couleur (Stop).
   final bool plein;
   final VoidCallback? onTap;
-  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -1016,7 +911,6 @@ class _Pad extends StatelessWidget {
         Row(children: [
           _Led(allumee: actif, couleur: couleur),
           const Spacer(),
-          if (onLongPress != null) const Icon(Icons.more_horiz_rounded, size: 14, color: Console.doux),
         ]),
         const Spacer(),
         if (image == null)
@@ -1059,7 +953,7 @@ class _Pad extends StatelessWidget {
       selected: actif,
       enabled: onTap != null,
       child: Opacity(
-        opacity: onTap == null && onLongPress == null ? 0.45 : 1,
+        opacity: onTap == null ? 0.45 : 1,
         child: Material(
           color: fond,
           clipBehavior: Clip.antiAlias,
@@ -1069,7 +963,6 @@ class _Pad extends StatelessWidget {
           ),
           child: InkWell(
             onTap: onTap,
-            onLongPress: onLongPress,
             splashColor: couleur.withValues(alpha: 0.35),
             child: Stack(fit: StackFit.expand, children: [
               if (image != null) ...[
@@ -1135,8 +1028,6 @@ class _Tranche extends StatelessWidget {
     required this.lecteur,
     required this.gain,
     required this.volume,
-    required this.attenue,
-    required this.libelleAttenue,
     required this.libelleStop,
     required this.vu,
     required this.phase,
@@ -1150,8 +1041,6 @@ class _Tranche extends StatelessWidget {
 
   /// Le volume réel de la voie : le fader le suit, comme un fader motorisé.
   final ValueListenable<double> volume;
-  final bool attenue;
-  final String libelleAttenue;
   final String libelleStop;
   final Animation<double> vu;
   final double phase;
@@ -1226,12 +1115,11 @@ class _Tranche extends StatelessWidget {
         SizedBox(
           height: 30,
           child: Text(
-            attenue ? libelleAttenue : (lecteur.enCours?.titre ?? lecteur.enCours?.chemin.split('/').last ?? '—'),
+            lecteur.enCours?.titre ?? lecteur.enCours?.chemin.split('/').last ?? '—',
             maxLines: 2,
             textAlign: TextAlign.center,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-                fontFamily: kPoliceTexte, fontSize: 10.5, height: 1.2, color: attenue ? Console.or : Console.texte),
+            style: const TextStyle(fontFamily: kPoliceTexte, fontSize: 10.5, height: 1.2, color: Console.texte),
           ),
         ),
         SizedBox(

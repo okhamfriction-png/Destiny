@@ -171,7 +171,7 @@ void main() {
 
     test('les archétypes : tentés de, à l\'infinitif ; le tyran punit qui désobéit', () {
       expect(t.t('cartes.montee'), 'Acte par acte, il est tenté de…');
-      expect(g.archetype('tyran')!.monteeA(PalierId.manifeste), 'Punir qui désobéit');
+      expect(g.archetype('tyran')!.monteeA(PalierId.envahit), 'Punir qui désobéit');
       expect(g.archetype('tyran')!.ceQuIlFait, 'Impose sa loi, rationne, punit qui désobéit.');
       expect(g.archetype('denegateur')!.ceQuIlFait, contains('se fiche du danger'));
       expect(g.palier(PalierId.enferme).etatArchetype, 'premier réflexe');
@@ -183,7 +183,7 @@ void main() {
       expect(g.rituel.reprise, isNot(contains('alarmiste')));
       expect(g.rituel.suite, hasLength(3));
       expect(t.t('rituel.nouvelle_palier'), isEmpty, reason: 'plus de carte du palier entre les actes');
-      expect(t.liste('lexique.utiliser').any((x) => x.contains(PalierId.manifeste.nom.toLowerCase())), isTrue);
+      expect(t.liste('lexique.utiliser').any((x) => x.contains(PalierId.envahit.nom.toLowerCase())), isTrue);
       expect(t.liste('lexique.utiliser'), containsAll(['rebondir', 'tenté de', 'la minute muette', 'planter pour payer']));
       expect(t.liste('lexique.ne_plus_utiliser'), containsAll(["l'archétype dort", "l'alarmiste porte le danger"]));
       expect(g.obsolete, contains('commencer in medias res'));

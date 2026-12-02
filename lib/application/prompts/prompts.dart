@@ -266,7 +266,7 @@ String promptVoixAlarmiste({
   final animal = g.animal(animalId);
   final intensite = switch (palier) {
     PalierId.enferme => 'il s\'inquiète pour de bon, il annonce qu\'on ne sort plus',
-    PalierId.manifeste => 'il panique et contamine les autres',
+    PalierId.envahit => 'il panique et contamine les autres',
     PalierId.tue => 'il crie la fin, ou il se tait',
   };
   return '''

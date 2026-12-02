@@ -24,7 +24,7 @@ class Danger {
   /// Tonalité narrative (Catastrophe, Fantastique, Mystère, ...).
   final String style;
 
-  /// Les trois niveaux du danger (Il enferme, Il se manifeste, Il tue).
+  /// Les trois niveaux du danger (Il enferme, Il envahit, Il tue).
   final List<String> paliers;
 
   /// Éligible au mode Rue (visuel, vital, immédiat, extérieur).

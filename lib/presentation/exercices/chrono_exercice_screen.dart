@@ -3,7 +3,6 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import '../../application/services/audio_service.dart';
 import '../destiny/donnees.dart';
 import '../theme/destiny_theme.dart';
 
@@ -14,7 +13,7 @@ class ChronoExerciceScreen extends StatefulWidget {
     required this.titre,
     required this.consigne,
     required this.secondes,
-    required this.audio,
+    this.cloche,
     this.icone = Icons.timer_outlined,
     this.couleur,
     super.key,
@@ -23,7 +22,8 @@ class ChronoExerciceScreen extends StatefulWidget {
   final String titre;
   final String consigne;
   final int secondes;
-  final AudioService audio;
+  /// La cloche de fin d'exercice (le pack audio) ; null : rien.
+  final Future<void> Function()? cloche;
   final IconData icone;
   final Color? couleur;
 
@@ -57,7 +57,7 @@ class _ChronoExerciceScreenState extends State<ChronoExerciceScreen> {
           _enCours = false;
           _fini = true;
           t.cancel();
-          widget.audio.playShine();
+          widget.cloche?.call();
         }
       });
     });

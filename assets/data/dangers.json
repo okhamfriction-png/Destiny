@@ -10,7 +10,7 @@
     {
       "id": "air_irrespirable",
       "name": "L'air devient irrespirable",
-      "style": "Survie / Dilemme",
+      "style": "Survie",
       "actif": true
     },
     {
@@ -28,7 +28,7 @@
     {
       "id": "noir_total",
       "name": "Le noir total",
-      "style": "Survie / Dilemme",
+      "style": "Survie",
       "actif": true
     },
     {
@@ -46,13 +46,13 @@
     {
       "id": "murs_referment",
       "name": "Les murs se referment",
-      "style": "Survie / Dilemme",
+      "style": "Survie",
       "actif": true
     },
     {
       "id": "perdus_nature",
       "name": "On est perdus",
-      "style": "Survie / Dilemme",
+      "style": "Survie",
       "actif": true
     },
     {
@@ -64,7 +64,7 @@
     {
       "id": "verrouillage",
       "name": "Tout se verrouille, on est piégés",
-      "style": "Survie / Dilemme",
+      "style": "Survie",
       "actif": true
     },
     {
@@ -88,13 +88,13 @@
     {
       "id": "essaim",
       "name": "Un essaim",
-      "style": "Survie / Dilemme",
+      "style": "Survie",
       "actif": true
     },
     {
       "id": "nuage_toxique",
       "name": "Un gaz toxique se répand",
-      "style": "Survie / Dilemme",
+      "style": "Survie",
       "actif": true
     },
     {
@@ -178,13 +178,13 @@
     {
       "id": "inondation",
       "name": "Une inondation",
-      "style": "Survie / Dilemme",
+      "style": "Survie",
       "actif": true
     },
     {
       "id": "zombies",
       "name": "Une invasion de zombies",
-      "style": "Survie / Dilemme",
+      "style": "Survie",
       "actif": true
     },
     {
@@ -196,7 +196,7 @@
     {
       "id": "meute",
       "name": "Une meute lâchée",
-      "style": "Survie / Dilemme",
+      "style": "Survie",
       "actif": true
     },
     {
@@ -226,7 +226,7 @@
     {
       "id": "maladie_contagieuse",
       "name": "Une épidémie se propage",
-      "style": "Survie / Dilemme",
+      "style": "Survie",
       "actif": true
     }
   ]

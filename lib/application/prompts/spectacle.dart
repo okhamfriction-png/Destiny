@@ -40,7 +40,7 @@ String promptSpectacle({
   }
   final alarmiste = personnages.indexWhere((p) => p.archetypeId == Grammaire.alarmisteId);
   b
-    ..writeln('Le danger vient de la régie (musiques et bruitages) : les personnages n\'amènent pas le danger, ils y '
+    ..writeln('Le danger vient de la régie (les musiques et les sons du DESTINY) : les personnages n\'amènent pas le danger, ils y '
         'réagissent. ${alarmiste >= 0 ? 'L\'alarmiste (J${alarmiste + 1}) est un personnage comme les autres : à '
             'l\'acte 1, il crie au loup pour des broutilles et les autres se moquent de lui.' : 'Pas d\'alarmiste : '
             'c\'est normal, il est facultatif.'}')
@@ -57,7 +57,7 @@ String promptSpectacle({
         'peur ; de petits buts concrets. On reprend le vouloir et les objets de l\'acte 1 ; le danger bloque un '
         'vouloir, et on joue ce blocage. Chaque scène fait bouger un lien d\'un cran, sans l\'exploser, avec MAIS '
         'et DONC, jamais ET PUIS. Aucun personnage ni lien neuf.')
-    ..writeln('- Acte 3 (${PalierId.manifeste.nom}, « La bascule ») : trois secondes figé (la sidération est un temps, pas une '
+    ..writeln('- Acte 3 (${PalierId.envahit.nom}, « La bascule ») : trois secondes figé (la sidération est un temps, pas une '
         'contrainte d\'archétype), puis chacun réagit fort avec son archétype, même par une vanne. Les liens de '
         'l\'acte 2 explosent, les vérités sortent ; le besoin sort, souvent par la bouche d\'un autre.')
     ..writeln('- Acte 4 (${PalierId.tue.nom}, « Le prix à payer ») : plus court. Le danger frappe d\'abord, puis les liens '
@@ -66,7 +66,7 @@ String promptSpectacle({
         'que… », une image par personnage, chacun ne parle que de lui.')
     ..writeln('- DESTINY ne se lance que de l\'extérieur : quand le message du joueur contient [DESTINY], tu '
         'réponds par un tour phase="destiny" : la didascalie décrit le rituel (${g.rituel.sequence.join(', ')}), '
-        'puis le son du nouveau niveau du danger (le bruitage, la musique de l\'acte en fondu) ; la réplique '
+        'puis le son du nouveau niveau du danger (la musique de l\'acte en fondu) ; la réplique '
         'est la première réaction d\'un partenaire à ce son, pas un récit du danger ; l\'acte augmente de '
         '1, le compteur repart à zéro. Puis tu attends que l\'application ouvre la scène '
         'suivante. Tu ne fais JAMAIS monter le danger sans [DESTINY].')

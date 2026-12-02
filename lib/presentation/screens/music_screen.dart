@@ -128,7 +128,7 @@ class _MusicScreenState extends State<MusicScreen> {
     final m = pack?.manifeste;
     if (pack == null || m == null || !pack.disponible) return pistes;
     for (final type in TypeDanger.values) {
-      final chemins = candidatsBruitage(m, pack.index, type.codeDestiny2);
+      final chemins = candidatsSon(m, pack.index, type.codeDestiny2);
       for (var i = 0; i < chemins.length; i++) {
         pistes.add(MusicTrack(
           file: 'rires:${type.codeDestiny2}:$i',

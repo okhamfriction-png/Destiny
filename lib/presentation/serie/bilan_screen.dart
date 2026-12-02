@@ -37,12 +37,6 @@ class _BilanEpisodeScreenState extends State<BilanEpisodeScreen> {
   bool get _dejaRange => e.etape == EtapeEpisode.termine;
 
   @override
-  void initState() {
-    super.initState();
-    if (!_dejaRange && !e.ancienneGrammaire) widget.contexte.audio.playShine();
-  }
-
-  @override
   void dispose() {
     for (final c in _champs.values) {
       c.dispose();

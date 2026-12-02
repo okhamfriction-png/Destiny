@@ -26,7 +26,9 @@ class ResultatImport {
   /// Fichiers déjà présents (même taille) : pas recopiés.
   final int dejaLa;
 
-  /// Fichiers laissés de côté (pas de l'audio, hors des deux dossiers).
+  /// Fichiers laissés de côté (pas de l'audio, hors des deux dossiers, un
+  /// son que le manifeste ne connaît pas, `_to_delete`, le doublon .m4a d'un
+  /// MP3).
   final int ignores;
 
   /// Le manifeste du pack a été importé avec.
@@ -225,9 +227,13 @@ class PackAudio extends ChangeNotifier {
       final entree = InputFileStream(chemin);
       try {
         final archive = ZipDecoder().decodeStream(entree);
+        final noms = [
+          for (final f in archive)
+            if (f.isFile) f.name,
+        ];
         for (final fichier in archive) {
           if (!fichier.isFile) continue;
-          await ajouter(fichier.name, fichier.size, (cible) async {
+          await ajouter(noms, fichier.name, fichier.size, (cible) async {
             final sortie = OutputFileStream(cible);
             try {
               fichier.writeContent(sortie);
@@ -249,19 +255,26 @@ class PackAudio extends ChangeNotifier {
     final chemin = await FilePicker.getDirectoryPath();
     if (chemin == null) return ResultatImport.annule;
     return _importer((ajouter) async {
-      await for (final e in Directory(chemin).list(recursive: true, followLinks: false)) {
-        if (e is! File) continue;
-        final source = p.split(p.relative(e.path, from: p.dirname(chemin))).join('/');
-        await ajouter(source, await e.length(), (cible) => e.copy(cible));
+      final fichiers = [
+        await for (final e in Directory(chemin).list(recursive: true, followLinks: false))
+          if (e is File) e,
+      ];
+      String source(File e) => p.split(p.relative(e.path, from: p.dirname(chemin))).join('/');
+      final noms = [for (final e in fichiers) source(e)];
+      for (final e in fichiers) {
+        await ajouter(noms, source(e), await e.length(), (cible) => e.copy(cible));
       }
     });
   }
 
   /// Le cœur commun des deux imports : [parcourir] appelle `ajouter` pour
-  /// chaque fichier trouvé ; seuls les fichiers audio des deux dossiers (et le
-  /// manifeste) sont copiés, et ce qui est déjà là n'est pas recopié.
+  /// chaque fichier trouvé, avec la liste de tous les fichiers de l'import
+  /// (`noms`). Seuls les musiques, les sons des rituels reconnus par leur nom
+  /// et le manifeste sont copiés ; un .m4a qui a son MP3 à côté est ignoré ;
+  /// ce qui est déjà là n'est pas recopié.
   Future<ResultatImport> _importer(
-    Future<void> Function(Future<void> Function(String source, int taille, Future<void> Function(String cible) copier))
+    Future<void> Function(
+            Future<void> Function(List<String> noms, String source, int taille, Future<void> Function(String cible) copier))
         parcourir,
   ) async {
     final m = _manifeste;
@@ -274,10 +287,16 @@ class PackAudio extends ChangeNotifier {
     try {
       final d = await _dossierPack();
       await d.create(recursive: true);
-      await parcourir((source, taille, copier) async {
+      Set<String>? gardes;
+      await parcourir((noms, source, taille, copier) async {
+        gardes ??= sansDoublonsMp3(noms).toSet();
         _progression(copies + dejaLa + ignores);
         final nom = source.split('/').last;
-        final relatif = nom == kNomManifestePack ? kNomManifestePack : cheminDansPack(m, source);
+        final relatif = nom == kNomManifestePack
+            ? kNomManifestePack
+            : gardes!.contains(source)
+                ? cheminDansPack(m, source)
+                : null;
         if (relatif == null) {
           ignores++;
           return;

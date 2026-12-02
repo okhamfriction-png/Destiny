@@ -106,7 +106,7 @@ class PisteBlessures extends StatelessWidget {
     final c = context.destiny;
     Color teinte(int i) => switch (i) {
           0 => c.titre,
-          1 => c.palier(PalierId.manifeste),
+          1 => c.palier(PalierId.envahit),
           _ => c.famille(FamilleId.fissure),
         };
     return Wrap(spacing: 2, runSpacing: 2, crossAxisAlignment: WrapCrossAlignment.center, children: [

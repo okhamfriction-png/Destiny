@@ -24,17 +24,19 @@ class ReglagesRituel {
 }
 
 /// Lance le rituel DESTINY en plein écran : l'éclair, la lumière bleue, puis
-/// l'annonce, qui se ferme seule. Aucun bouton, aucune question : l'acte
-/// suivant repart tout seul.
+/// l'annonce, qui se ferme seule. Aucun bouton, aucune question, aucune
+/// voix : l'acte suivant repart tout seul.
 ///
-/// [auTonnerre] est appelé au début (le son DESTINY : le tonnerre et le
-/// rire). [aLAnnonce] est appelé quand l'annonce s'affiche (la voix).
+/// [auTonnerre] est appelé au début (le son du DESTINY). Au n°3,
+/// [momentChiffre] se termine quand le fichier des survivants part (pendant
+/// le rire, [kDelaiSurvivants] après le début) : l'écran montre alors
+/// « Il tue » et le chiffre ensemble, [kDureeAnnonce].
 Future<void> lancerRituelDestiny(
   BuildContext context, {
   required AnnonceDestiny annonce,
   ReglagesRituel reglages = const ReglagesRituel(),
   VoidCallback? auTonnerre,
-  VoidCallback? aLAnnonce,
+  Future<void>? momentChiffre,
 }) {
   return Navigator.of(context).push(PageRouteBuilder<void>(
     opaque: false,
@@ -45,7 +47,7 @@ Future<void> lancerRituelDestiny(
       annonce: annonce,
       reglages: reglages,
       auTonnerre: auTonnerre,
-      aLAnnonce: aLAnnonce,
+      momentChiffre: momentChiffre,
     ),
     transitionsBuilder: (_, a, __, child) => FadeTransition(opacity: a, child: child),
   ));
@@ -60,13 +62,13 @@ class RituelDestiny extends StatefulWidget {
     required this.annonce,
     this.reglages = const ReglagesRituel(),
     this.auTonnerre,
-    this.aLAnnonce,
+    this.momentChiffre,
   });
 
   final AnnonceDestiny annonce;
   final ReglagesRituel reglages;
   final VoidCallback? auTonnerre;
-  final VoidCallback? aLAnnonce;
+  final Future<void>? momentChiffre;
 
   @override
   State<RituelDestiny> createState() => _RituelDestinyState();
@@ -86,6 +88,11 @@ class _RituelDestinyState extends State<RituelDestiny> with SingleTickerProvider
     WidgetsBinding.instance.addPostFrameCallback((_) => _derouler());
   }
 
+  /// Au n°3 : le chiffre des survivants est à l'écran.
+  bool _chiffre = false;
+
+  bool get _avecChiffre => widget.annonce.survivants != null;
+
   void _derouler() {
     widget.auTonnerre?.call();
     if (!_reduit) _secousse.forward();
@@ -96,28 +103,36 @@ class _RituelDestinyState extends State<RituelDestiny> with SingleTickerProvider
       (Duration(milliseconds: rapide ? 400 : 1500), EtapeRituel.lumiere),
       (Duration(milliseconds: rapide ? 700 : 2300), EtapeRituel.fige),
       (Duration(milliseconds: finFige), EtapeRituel.annonce),
-      // L'annonce se ferme seule : l'acte suivant est déjà parti.
-      (Duration(milliseconds: finFige) + widget.annonce.duree, EtapeRituel.annonce),
     ];
-    for (final (i, (delai, etape)) in etapes.indexed) {
-      final fin = i == etapes.length - 1;
+    for (final (delai, etape) in etapes) {
+      // Au n°3, pas d'annonce avant le chiffre.
+      if (_avecChiffre && etape == EtapeRituel.annonce) continue;
       _minuteurs.add(Timer(delai, () {
-        if (!mounted) return;
-        if (fin) {
-          _fermer();
-        } else {
-          _aller(etape);
-        }
+        if (!mounted || _chiffre) return;
+        setState(() => _etape = etape);
+        // L'annonce se ferme seule : l'acte suivant est déjà parti.
+        if (etape == EtapeRituel.annonce) _minuteurs.add(Timer(widget.annonce.duree, _fermer));
       }));
+    }
+    if (_avecChiffre) {
+      // « Il tue » et le chiffre arrivent avec le fichier des survivants ; au
+      // plus tard une seconde après, s'il ne vient pas.
+      widget.momentChiffre?.then((_) => _montrerChiffre());
+      _minuteurs.add(Timer(kDelaiSurvivants + const Duration(seconds: 1), _montrerChiffre));
     }
   }
 
-  void _aller(EtapeRituel etape) {
-    setState(() => _etape = etape);
-    if (etape == EtapeRituel.annonce) widget.aLAnnonce?.call();
+  void _montrerChiffre() {
+    if (!mounted || _chiffre) return;
+    setState(() {
+      _chiffre = true;
+      _etape = EtapeRituel.annonce;
+    });
+    _minuteurs.add(Timer(kDureeAnnonce, _fermer));
   }
 
   void _fermer() {
+    if (!mounted) return;
     final route = ModalRoute.of(context);
     if (route == null || !route.isActive) return;
     final nav = Navigator.of(context);
@@ -208,22 +223,29 @@ class _RituelDestinyState extends State<RituelDestiny> with SingleTickerProvider
           key: const ValueKey('destiny'), style: style.copyWith(fontSize: 54, letterSpacing: 8));
     }
     final a = widget.annonce;
-    final titre = a.titre();
-    return Column(key: const ValueKey('annonce_destiny'), mainAxisSize: MainAxisSize.min, children: [
+    final chiffre = _chiffre && a.survivants != null;
+    final titre = a.titre(chiffre: chiffre);
+    return Column(
+        key: ValueKey(chiffre ? 'annonce_chiffre' : 'annonce_destiny'), mainAxisSize: MainAxisSize.min, children: [
       if (titre.isNotEmpty)
         Text(titre.toUpperCase(),
             key: const ValueKey('annonce_titre'),
             textAlign: TextAlign.center,
             style: TextStyle(fontFamily: kPoliceTexte, letterSpacing: 3, fontSize: 15, color: c.orClair)),
       const SizedBox(height: 10),
+      if (chiffre) ...[
+        // Le chiffre en grand, dans la police du texte (en Cinzel, « 1 » se
+        // lit « I »).
+        Text('${a.survivants}',
+            key: const ValueKey('annonce_survivants'),
+            style: style.copyWith(fontFamily: kPoliceTexte, fontSize: 96, height: 1)),
+        const SizedBox(height: 8),
+      ],
       Text(
-        a.phrase(t.t),
+        a.phrase(t.t, chiffre: chiffre),
         key: const ValueKey('annonce_phrase'),
         textAlign: TextAlign.center,
-        // Les survivants : la police du texte, où « 1 » ne se lit pas « I ».
-        style: a.survivants == null
-            ? style.copyWith(fontSize: 40)
-            : style.copyWith(fontFamily: kPoliceTexte, fontSize: 34),
+        style: chiffre ? style.copyWith(fontFamily: kPoliceTexte, fontSize: 30) : style.copyWith(fontSize: 40),
       ),
     ]);
   }

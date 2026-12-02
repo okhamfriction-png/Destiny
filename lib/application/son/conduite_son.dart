@@ -3,19 +3,21 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
-import '../../domain/exercices/exercices_destiny.dart' show codeDestiny2;
+import '../../domain/exercices/exercices_destiny.dart' show codeDestiny2, codeSurvivants, kCodeCloche;
 import '../../domain/son/manifeste_audio.dart';
+import '../../domain/troupe/annonce_destiny.dart' show kDelaiSurvivants;
 import '../../domain/son/resolution_son.dart';
 import '../services/audio_service.dart';
 import 'lecteur_son.dart';
 import 'pack_audio.dart';
 import 'reglages_regie_son.dart';
 
-/// Les cinq voies de la régie : aucune ne coupe une autre.
-enum BusSon { musique, destiny, bruitageA, bruitageB, stinger }
+/// Les trois voies de la régie : aucune ne coupe une autre. [stinger] porte
+/// les sons ponctuels (les survivants, la cloche de fin d'exercice).
+enum BusSon { musique, destiny, stinger }
 
 /// Une étape de la conduite, pour savoir où l'on en est (et pour les tests).
-enum EtapeConduite { repos, ouverture, sortieMusique, sonDestiny, reveal, bruitage, silence, musique, fin }
+enum EtapeConduite { repos, ouverture, sortieMusique, sonDestiny, survivants, silence, musique, fin }
 
 /// La phase de l'enchaînement fluide, affichée en grand sur la régie : ce que
 /// font les comédiens en ce moment.
@@ -34,9 +36,9 @@ enum PhaseFluide {
 }
 
 /// La conduite son automatique du spectacle : une musique par lieu et par
-/// acte, le son Destiny, le stinger de révélation et le bruitage du danger au
-/// bon palier, enchaînés. Elle tourne quand le pack est importé et actif ;
-/// sinon la régie garde son comportement d'avant.
+/// acte et le son de chaque DESTINY (le Storm, le rire du n°2, les
+/// survivants du n°3), enchaînés. Aucun bruitage. Elle tourne quand le pack
+/// est importé et actif ; sinon la régie garde son comportement d'avant.
 ///
 /// Toute séquence porte un numéro : annuler (pause, sortie de l'écran, son
 /// coupé) change le numéro, et chaque étape vérifie le sien avant d'agir. Pas
@@ -80,8 +82,8 @@ class ConduiteSon extends ChangeNotifier {
   /// `music/…`).
   final String Function(int acte)? choixSansPack;
 
-  /// Le style d'un danger (« Catastrophe », « Thriller », « Survie /
-  /// Dilemme ») : le DESTINY n°2 joue le son de son type.
+  /// Le style d'un danger (« Catastrophe », « Thriller », « Survie ») : le
+  /// DESTINY n°2 joue le rire de son type.
   final String? Function(String dangerId)? styleDanger;
 
   /// Au-delà, on n'attend plus la fin d'un son (un lecteur muet ne bloque
@@ -110,7 +112,7 @@ class ConduiteSon extends ChangeNotifier {
   String? get lieuId => _lieuId;
   String? get dangerId => _dangerId;
 
-  /// L'acte en cours (1 à 4) ; c'est aussi le palier du danger.
+  /// L'acte en cours (1 à 4).
   int get acte => _acte;
   EtapeConduite get etape => _etape;
 
@@ -130,9 +132,8 @@ class ConduiteSon extends ChangeNotifier {
   }
 
   /// Le pack est importé, activé, et connaît le lieu : les musiques de
-  /// chaque lieu et les bruitages du danger. Sans lui, la conduite enchaîne
-  /// de la même façon avec les sons embarqués (musiques des réglages,
-  /// ambiance du lieu), sans bruitage.
+  /// chaque lieu. Sans lui, la conduite enchaîne de la même façon avec les
+  /// sons embarqués (musiques des réglages, ambiance du lieu).
   bool get active => _v.packActif && pack.disponible && _lieuId != null && (_m?.lieux.containsKey(_lieuId) ?? false);
 
   bool get _peutJouer => _lieuId != null && !_muet();
@@ -329,18 +330,10 @@ class ConduiteSon extends ChangeNotifier {
   // ------------------------------------------------------------- séquences
 
   int _seq = 0;
-  int _jetonBruitage = 0;
-  bool _attenue = false;
   double _volumeMusique = 0.7;
-  final Map<String, int> _suivant = {};
 
-  /// La musique est atténuée sous un bruitage.
-  bool get attenue => _attenue;
-
-  /// Lancement du chrono : le son Destiny, puis, dès qu'il est fini, la
-  /// musique de l'acte 1 en fondu, en boucle. Pas de bruitage : le palier 1
-  /// se joue à la main (« Danger »). Les exercices Destiny ouvrent sur la
-  /// musique d'un autre [acte], au choix.
+  /// Lancement du chrono : la musique de l'acte 1 en fondu. Les exercices
+  /// Destiny ouvrent sur la musique d'un autre [acte], au choix.
   Future<void> ouverture({int acte = 1}) async {
     if (!_peutJouer) return;
     _ouverte = true;
@@ -356,92 +349,63 @@ class ConduiteSon extends ChangeNotifier {
       if (seq != _seq) return;
       await lecteurs[BusSon.musique]!.arreter();
     }
-    // Le spectacle démarre par la musique de l'acte 1 (un son d'ouverture
-    // avant, seulement si on en a choisi un).
-    if (AudioService.assetsEffets.containsKey(_v.sonOuverture)) {
-      _etapeVers(EtapeConduite.sonDestiny);
-      await _sonDestiny(_v.sonOuverture, seq);
-      if (seq != _seq) return;
-    }
+    // Le spectacle démarre par la musique de l'acte 1.
     _etapeVers(EtapeConduite.musique);
     await _lancerMusique(_acte, seq);
     if (seq == _seq) _etapeVers(EtapeConduite.repos);
   }
 
   /// Le [numero]-ième DESTINY (1 à 3) ouvre l'acte [numero] + 1 : sortie de
-  /// la musique, son Destiny jusqu'à sa vraie fin, stinger éventuel, bruitage
-  /// du nouveau palier, silence, puis la musique de l'acte (atténuée tant que
-  /// le bruitage joue). [son] remplace le son Destiny des réglages (le
-  /// DESTINY n°2 des exercices, selon le type de danger).
-  Future<void> destiny(int numero, {SourceSon? son}) async {
+  /// la musique, son Destiny jusqu'à sa vraie fin (le rire du type du danger
+  /// au n°2, le Storm sinon), puis la musique de l'acte. Au n°3, le fichier
+  /// des [survivants] part [kDelaiSurvivants] après le début du Storm (ou à
+  /// sa fin, s'il est plus court), pendant le rire. [auxSurvivants] est
+  /// appelé à ce moment-là (même si le fichier manque) : l'écran montre
+  /// alors « Il tue » et le chiffre. [son] remplace le son Destiny.
+  Future<void> destiny(int numero, {SourceSon? son, int? survivants, VoidCallback? auxSurvivants}) async {
     if (!_peutJouer) return;
     son ??= numero == 2 ? sonDestiny2() : null;
     final seq = ++_seq;
     _jetonMusique++;
     final acte = (numero + 1).clamp(1, 4);
     _acte = acte;
-    _jetonBruitage++;
     _sequenceFluide = _v.fluide;
     _phaseVers(PhaseFluide.aucune);
-    if (_v.fluide) return _destinyFluide(acte, seq, son);
+    if (_v.fluide) return _destinyFluide(acte, seq, son, survivants, auxSurvivants);
     _etapeVers(EtapeConduite.sortieMusique);
-    // La musique sort en fondu, et le bruitage de l'acte d'avant avec elle.
-    const sortants = [BusSon.musique, BusSon.bruitageA, BusSon.bruitageB];
-    await Future.wait([
-      for (final b in sortants)
-        if (lecteurs[b]!.actif) _fondre(b, 0, _v.fonduSortie),
-    ]);
+    // La musique sort en fondu.
+    final musique = lecteurs[BusSon.musique]!;
+    if (musique.actif) await _fondre(BusSon.musique, 0, _v.fonduSortie);
     if (seq != _seq) return;
-    for (final b in sortants) {
-      await lecteurs[b]!.arreter();
-    }
-    _attenue = false;
+    await musique.arreter();
     _etapeVers(EtapeConduite.sonDestiny);
-    if (son != null) {
+    if (survivants != null) {
+      // Le Storm, et pendant son rire, les survivants ; la musique attend la
+      // fin des deux.
+      await _jouerSur(BusSon.destiny, son ?? const SourceAsset(AudioService.stormAsset, titre: 'Destiny'), niveau: 1);
+      await Future.any([lecteurs[BusSon.destiny]!.fin, _attendre(kDelaiSurvivants)]);
+      if (seq != _seq) return;
+      _etapeVers(EtapeConduite.survivants);
+      auxSurvivants?.call();
+      await _survivants(survivants, seq);
+      if (seq != _seq) return;
+      await _attendreFin(BusSon.destiny);
+    } else if (son != null) {
       await _jouerSur(BusSon.destiny, son, niveau: 1);
       await _attendreFin(BusSon.destiny);
     } else {
-      await _sonDestiny(_v.sonDestiny, seq);
+      await _sonDestiny(seq);
     }
     if (seq != _seq) return;
-    if (active && _v.revealActe[acte - 1]) {
-      _etapeVers(EtapeConduite.reveal);
-      await _reveal(seq);
-      if (seq != _seq) return;
-    }
-    if (active && _v.bruitageAuto[acte - 1]) {
-      _etapeVers(EtapeConduite.bruitage);
-      // Pas attendu : la musique entre pendant le bruitage, atténuée.
-      unawaited(_jouerBruitages(bruitagesDuPalier(acte), seq));
-    }
     _etapeVers(EtapeConduite.musique);
     await _lancerMusique(acte, seq);
     if (seq == _seq) _etapeVers(EtapeConduite.repos);
-  }
-
-  /// Bouton « Danger » : rejoue le bruitage du palier en cours, musique
-  /// atténuée.
-  Future<void> danger() async {
-    if (!_peutJouer || !active || _dangerId == null) return;
-    await _jouerBruitages(bruitagesDuPalier(_acte), _seq);
-  }
-
-  /// Bouton « Autre » : le candidat suivant pour chaque code du palier, joué
-  /// aussitôt.
-  Future<void> autre() async {
-    final d = _m?.dangers[_dangerId];
-    if (d == null) return;
-    for (final code in d.codes(_acte)) {
-      _suivant[code] = (_suivant[code] ?? 0) + 1;
-    }
-    await danger();
   }
 
   /// « Fondu de fin » : tout s'éteint ensemble, puis s'arrête.
   Future<void> fonduFin([double? secondes]) async {
     final seq = ++_seq;
     _jetonMusique++;
-    _jetonBruitage++;
     _phaseVers(PhaseFluide.aucune);
     _etapeVers(EtapeConduite.fin);
     await Future.wait([
@@ -453,26 +417,16 @@ class ConduiteSon extends ChangeNotifier {
     _etapeVers(EtapeConduite.repos);
   }
 
-  /// Arrête net la séquence en cours (Destiny, stinger, bruitages) ; la
-  /// musique reste où elle en est.
+  /// Arrête net la séquence en cours (Destiny, survivants) ; la musique
+  /// reste où elle en est.
   Future<void> annulerSequence() async {
     _seq++;
-    _jetonBruitage++;
-    for (final b in [BusSon.destiny, BusSon.stinger, BusSon.bruitageA, BusSon.bruitageB]) {
+    for (final b in [BusSon.destiny, BusSon.stinger]) {
       _annulerFondu(b);
       await lecteurs[b]!.arreter();
     }
-    if (_sequenceFluide) {
-      // Fluide : la musique reste où elle en est (ni montée, ni descente, ni
-      // remontée après le bruitage).
-      _attenue = false;
-      _annulerFondu(BusSon.musique);
-    } else if (_attenue) {
-      _attenue = false;
-      _annulerFondu(BusSon.musique);
-      _niveau[BusSon.musique] = _volumeMusique;
-      await _appliquer(BusSon.musique);
-    }
+    // Fluide : la musique reste où elle en est (ni montée, ni descente).
+    if (_sequenceFluide) _annulerFondu(BusSon.musique);
     _phaseVers(PhaseFluide.aucune);
     _etapeVers(EtapeConduite.repos);
   }
@@ -482,18 +436,16 @@ class ConduiteSon extends ChangeNotifier {
   /// Le spectacle est en pause : la musique attend, figée où elle en est.
   bool get enPause => _enPause;
 
-  /// Pause du chrono : la séquence en cours s'arrête (Destiny, bruitages) et
+  /// Pause du chrono : la séquence en cours s'arrête (Destiny, survivants) et
   /// la musique se met en pause, à son niveau.
   Future<void> pause() async {
     if (_sequenceFluide && _musiqueAttendue != null) {
       // Le son Destiny joue encore et la musique de l'acte n'est pas partie :
       // tout se met en pause, rien ne se perd.
       _seq++;
-      _jetonBruitage++;
-      for (final b in BusSon.values) {
+        for (final b in BusSon.values) {
         _annulerFondu(b);
       }
-      _attenue = false;
     } else {
       await annulerSequence();
     }
@@ -533,8 +485,8 @@ class ConduiteSon extends ChangeNotifier {
   /// Après une pause tombée avant la musique de l'acte [acte] : la fin du son
   /// Destiny (ou d'ouverture), puis la musique qui monte, tient, et descend.
   Future<void> _musiqueApresPause(int acte, ValeursRegieSon v, int seq) async {
-    // La musique de l'acte d'avant (et ses bruitages) sortait sous le
-    // Destiny : elle finit de sortir.
+    // La musique de l'acte d'avant sortait sous le Destiny : elle finit de
+    // sortir.
     unawaited(_sortirSousDestiny(seq, 1));
     if (lecteurs[BusSon.destiny]!.actif) {
       _etapeVers(EtapeConduite.sonDestiny);
@@ -575,14 +527,12 @@ class ConduiteSon extends ChangeNotifier {
     _musiqueAttendue = null;
     _seq++;
     _jetonMusique++;
-    _jetonBruitage++;
     _phaseVers(PhaseFluide.aucune);
     await _toutArreter();
     _etapeVers(EtapeConduite.repos);
   }
 
   Future<void> _toutArreter() async {
-    _attenue = false;
     for (final b in BusSon.values) {
       _annulerFondu(b);
       await lecteurs[b]!.arreter();
@@ -597,8 +547,7 @@ class ConduiteSon extends ChangeNotifier {
 
   /// Fluide, au lancement du chrono : la musique de l'acte 1 tout de suite à
   /// son maximum (jeu muet), qui tient, puis descend au niveau de fond et
-  /// tourne en boucle. Le son d'ouverture des réglages passe avant, s'il y en
-  /// a un. Le bruitage du palier 1 reste manuel (« Danger »).
+  /// tourne en boucle.
   Future<void> _ouvertureFluide(int seq, [int acte = 1]) async {
     // Les valeurs du moment : un réglage changé pendant la séquence vaut pour
     // la suivante.
@@ -610,12 +559,6 @@ class ConduiteSon extends ChangeNotifier {
       await _fondre(BusSon.musique, 0, v.fonduSortie);
       if (seq != _seq) return;
       await lecteurs[BusSon.musique]!.arreter();
-    }
-    if (AudioService.assetsEffets.containsKey(v.sonOuverture)) {
-      _etapeVers(EtapeConduite.sonDestiny);
-      _phaseVers(PhaseFluide.destiny);
-      await _sonDestiny(v.sonOuverture, seq);
-      if (seq != _seq) return;
     }
     final source = sourceActe(acte);
     _musiqueAttendue = null;
@@ -639,29 +582,27 @@ class ConduiteSon extends ChangeNotifier {
   }
 
   /// Fluide, le Destiny qui ouvre l'acte [acte] (T : la fin du son Destiny) :
-  /// - 0 s : le son Destiny part ; la musique d'avant et ses bruitages sortent
-  ///   en fondu dessous ;
+  /// - 0 s : le son Destiny part ; la musique d'avant sort en fondu dessous ;
   /// - T − montée : la musique du nouvel acte part à 0 et monte ;
-  /// - T : elle est au maximum ; le bruitage du palier part (à T + décalage),
-  ///   le REVEAL aussi à l'acte choisi ;
+  /// - T : elle est au maximum ;
+  /// - au n°3, à [kDelaiSurvivants] (ou à T, si le Destiny est plus court) :
+  ///   le fichier des survivants part, pendant le rire ;
   /// - T + maintien : la musique descend au niveau de fond, puis tourne en
   ///   boucle jusqu'au Destiny suivant.
-  Future<void> _destinyFluide(int acte, int seq, [SourceSon? son]) async {
+  Future<void> _destinyFluide(int acte, int seq, SourceSon? son, int? survivants, VoidCallback? auxSurvivants) async {
     final v = ValeursRegieSon.depuisJson(_v.versJson());
-    _attenue = false;
     _musiqueAttendue = acte;
     _attendueOuverture = false;
     _etapeVers(EtapeConduite.sonDestiny);
     _phaseVers(PhaseFluide.destiny);
 
     // 0 s : le Destiny tout de suite, la musique d'avant sort dessous.
-    final asset = AudioService.assetsEffets[v.sonDestiny];
-    final destiny = son ?? (asset == null ? null : SourceAsset(asset, titre: 'Destiny'));
-    if (destiny != null) await _jouerSur(BusSon.destiny, destiny, niveau: 1);
+    final destiny = son ?? const SourceAsset(AudioService.stormAsset, titre: 'Destiny');
+    await _jouerSur(BusSon.destiny, destiny, niveau: 1);
     unawaited(_sortirSousDestiny(seq, v.sortieSousDestiny));
 
     // T : la vraie durée du son Destiny, donnée par le lecteur.
-    double? t = destiny == null ? 0 : await _dureeDe(BusSon.destiny, destiny, seq);
+    double? t = await _dureeDe(BusSon.destiny, destiny, seq);
     if (seq != _seq) return;
     if (t == null) {
       // Durée inconnue : on attend la fin du Destiny, et T est ce moment.
@@ -677,7 +618,6 @@ class ConduiteSon extends ChangeNotifier {
     final montee = apres ? v.monteeDestiny : min(v.monteeDestiny, t);
     final depart = apres ? t : t - montee;
     final auMaximum = apres ? t + montee : t;
-    final bruitage = max(0.0, t + v.decalageBruitage);
     final maxi = v.volumeActe[acte - 1];
 
     // Les instants, dans l'ordre (à égalité, dans l'ordre de la liste).
@@ -696,22 +636,23 @@ class ConduiteSon extends ChangeNotifier {
           await _jouerSur(BusSon.musique, source, niveau: 0, boucle: v.boucle);
           if (seq != _seq) return;
           // Si le Destiny est trop court, une montée d'une seconde au moins.
-          unawaited(_fondre(BusSon.musique, _attenue ? maxi * _facteurAttenuation : maxi, max(montee, 1)));
+          unawaited(_fondre(BusSon.musique, maxi, max(montee, 1)));
         }
       ),
       (
         t,
         () async {
           _phaseVers(PhaseFluide.jeuMuet, (apres ? montee : 0) + v.maintienDestiny);
-          if (active && v.revealActe[acte - 1]) unawaited(_reveal(seq));
         }
       ),
-      (
-        bruitage,
-        () async {
-          if (active && v.bruitageAuto[acte - 1]) unawaited(_jouerBruitages(bruitagesDuPalier(acte), seq));
-        }
-      ),
+      if (survivants != null)
+        (
+          min(t, kDelaiSurvivants.inMilliseconds / 1000),
+          () async {
+            auxSurvivants?.call();
+            unawaited(_survivants(survivants, seq));
+          }
+        ),
       (auMaximum + v.maintienDestiny, () => _descendreAuFond(acte, v, seq)),
     ];
     final ordre = [for (var i = 0; i < evenements.length; i++) i]..sort((a, b) {
@@ -732,8 +673,7 @@ class ConduiteSon extends ChangeNotifier {
     _etapeVers(EtapeConduite.repos);
   }
 
-  /// La musique de l'acte descend au niveau de fond (sous un bruitage : à son
-  /// niveau atténué), puis continue en boucle. Un fond à 0 % : arrivée au
+  /// La musique de l'acte descend au niveau de fond, puis continue en boucle. Un fond à 0 % : arrivée au
   /// silence, elle s'arrête (les exercices minutés).
   Future<void> _descendreAuFond(int acte, ValeursRegieSon v, int seq) async {
     _volumeMusique = v.niveauFond[acte - 1];
@@ -741,23 +681,20 @@ class ConduiteSon extends ChangeNotifier {
     final l = lecteurs[BusSon.musique]!;
     if (!l.actif) return;
     final source = l.enCours;
-    await _fondre(BusSon.musique, _attenue ? _volumeMusique * _facteurAttenuation : _volumeMusique, v.descenteFond);
+    await _fondre(BusSon.musique, _volumeMusique, v.descenteFond);
     if (_volumeMusique <= 0 && seq == _seq && l.enCours == source && _niveau[BusSon.musique]! <= 0.001) {
       await l.arreter();
     }
   }
 
-  /// La musique d'avant et ses bruitages sortent en fondu sous le Destiny,
-  /// puis s'arrêtent (sauf si un nouveau son a pris leur voie entre-temps).
+  /// La musique d'avant sort en fondu sous le Destiny, puis s'arrête (sauf
+  /// si un nouveau son a pris sa voie entre-temps).
   Future<void> _sortirSousDestiny(int seq, double secondes) async {
-    final sortants = [
-      for (final b in [BusSon.musique, BusSon.bruitageA, BusSon.bruitageB])
-        if (lecteurs[b]!.actif) (b, lecteurs[b]!.enCours),
-    ];
-    await Future.wait([for (final (b, _) in sortants) _fondre(b, 0, secondes)]);
-    for (final (b, source) in sortants) {
-      if (seq == _seq && lecteurs[b]!.enCours == source) await lecteurs[b]!.arreter();
-    }
+    final l = lecteurs[BusSon.musique]!;
+    if (!l.actif) return;
+    final source = l.enCours;
+    await _fondre(BusSon.musique, 0, secondes);
+    if (seq == _seq && l.enCours == source) await l.arreter();
   }
 
   /// La durée de [source] qui joue sur [b], en secondes, dès que le lecteur la
@@ -775,11 +712,11 @@ class ConduiteSon extends ChangeNotifier {
 
   // --------------------------------------------------------- les morceaux
 
-  Future<void> _sonDestiny(String cle, int seq) async {
-    final asset = AudioService.assetsEffets[cle];
-    if (asset == null) return; // « aucun »
+  /// Le son Destiny (le Storm), jusqu'à sa fin (ou [ValeursRegieSon.chevauchement]
+  /// secondes avant).
+  Future<void> _sonDestiny(int seq) async {
     final l = lecteurs[BusSon.destiny]!;
-    await _jouerSur(BusSon.destiny, SourceAsset(asset, titre: 'Destiny'), niveau: 1);
+    await _jouerSur(BusSon.destiny, const SourceAsset(AudioService.stormAsset, titre: 'Destiny'), niveau: 1);
     if (_v.chevauchement > 0) {
       final d = await l.duree();
       if (d != null) {
@@ -791,27 +728,24 @@ class ConduiteSon extends ChangeNotifier {
     await _attendreFin(BusSon.destiny);
   }
 
-  /// Le stinger de révélation, coupé en fondu à sa durée maximale.
-  Future<void> _reveal(int seq) async {
+  /// Le fichier des [n] survivants (`SURVIVANTS_n`), joué jusqu'au bout.
+  /// Rien s'il manque.
+  Future<void> _survivants(int n, int seq) async {
+    final source = sourceSurvivants(n);
+    if (source == null || seq != _seq) return;
+    await _jouerSur(BusSon.stinger, source, niveau: 1);
+    await _attendreFin(BusSon.stinger);
+  }
+
+  /// Le fichier des [n] survivants dans le pack (null : il manque).
+  SourceSon? sourceSurvivants(int n) => sourceDe(codeSurvivants(n));
+
+  /// Un fichier du son [code], tiré au hasard dans le pack (null : aucun).
+  SourceSon? sourceDe(String code) {
     final m = _m;
-    if (m == null) return;
-    final candidats = candidatsReveal(m, pack.index);
-    if (candidats.isEmpty) return;
-    final rang = _v.revealFichier == kCandidatAleatoire
-        ? _hasard.nextInt(candidats.length)
-        : _v.revealFichier.clamp(0, candidats.length - 1);
-    final chemin = candidats[rang];
-    await _jouerSur(BusSon.stinger, SourcePack(chemin, titre: 'REVEAL'), niveau: 1);
-    final duree = m.dureeDe(chemin);
-    if (duree != null && duree <= _v.revealMax) {
-      await _attendreFin(BusSon.stinger, max: _s(duree + 1));
-      return;
-    }
-    final fondu = min(1.0, _v.revealMax / 4);
-    await _attendreFin(BusSon.stinger, max: _s(_v.revealMax - fondu));
-    if (seq != _seq || !lecteurs[BusSon.stinger]!.actif) return;
-    await _fondre(BusSon.stinger, 0, fondu);
-    if (seq == _seq) await lecteurs[BusSon.stinger]!.arreter();
+    if (m == null || !pack.disponible) return null;
+    final r = resoudreCode(m, pack.index, code, hasard: _hasard);
+    return r == null ? null : SourcePack(r.chemin, titre: m.sons[r.code]?.nom ?? r.code);
   }
 
   /// Le son du DESTINY n°2 pour le danger en cours, selon son type (null :
@@ -821,69 +755,7 @@ class ConduiteSon extends ChangeNotifier {
     final d = _dangerId;
     if (m == null || d == null || d.isEmpty || !pack.disponible) return null;
     final code = codeDestiny2(styleDanger?.call(d) ?? '');
-    if (code == null) return null;
-    final r = resoudreCode(m, pack.index, code, choix: _v.choixCandidat, hasard: _hasard);
-    return r == null ? null : SourcePack(r.chemin, titre: m.sons[r.codeJoue]?.nom ?? code);
-  }
-
-  /// Les bruitages du palier [palier] pour le danger en cours.
-  List<BruitageResolu> bruitagesDuPalier(int palier) {
-    final m = _m;
-    final d = _dangerId;
-    if (m == null || d == null) return const [];
-    return resoudreBruitage(m, pack.index, d, palier, choix: _v.choixCandidat, suivant: _suivant, hasard: _hasard);
-  }
-
-  /// Joue [liste] : le 2ᵉ code décalé, chacun coupé à la durée maximale avec
-  /// un fondu ; la musique est atténuée pendant, puis remonte.
-  Future<void> _jouerBruitages(List<BruitageResolu> liste, int seq) async {
-    if (liste.isEmpty) return;
-    final jeton = ++_jetonBruitage;
-    _attenuer();
-    var finMax = 0.0;
-    for (var i = 0; i < liste.length; i++) {
-      final b = liste[i];
-      if (i > 0) {
-        await _attendre(_s(_v.decalageCodes));
-        if (seq != _seq || jeton != _jetonBruitage) return;
-      }
-      final bus = i.isEven ? BusSon.bruitageA : BusSon.bruitageB;
-      final source = SourcePack(b.chemin, titre: _m?.sons[b.codeJoue]?.nom ?? b.codeJoue);
-      await _jouerSur(bus, source, niveau: (_v.volumeBruitage * _v.volumeDe(b.codeJoue)).clamp(0.0, 1.0));
-      final duree = min(b.dureeS ?? _v.dureeMaxBruitage, _v.dureeMaxBruitage);
-      finMax = max(finMax, i * _v.decalageCodes + duree);
-      if ((b.dureeS ?? double.infinity) > _v.dureeMaxBruitage) {
-        unawaited(_couperApres(bus, source, _v.dureeMaxBruitage - _v.fonduBruitage, _v.fonduBruitage));
-      }
-    }
-    await _attendre(_s(max(0, finMax - (liste.length - 1) * _v.decalageCodes)));
-    if (jeton != _jetonBruitage) return; // un bruitage plus récent gère la musique
-    _remonter();
-  }
-
-  Future<void> _couperApres(BusSon b, SourceSon source, double apres, double fondu) async {
-    await _attendre(_s(max(0, apres)));
-    if (lecteurs[b]!.enCours != source) return;
-    await _fondre(b, 0, fondu);
-    if (lecteurs[b]!.enCours == source) await lecteurs[b]!.arreter();
-  }
-
-  /// L'atténuation de la musique sous un bruitage : plus légère en fluide,
-  /// où la musique doit rester présente.
-  double get _facteurAttenuation => _sequenceFluide ? _v.attenuationFluide : _v.attenuation;
-
-  void _attenuer() {
-    _attenue = true;
-    if (lecteurs[BusSon.musique]!.actif) {
-      unawaited(_fondre(BusSon.musique, _volumeMusique * _facteurAttenuation, 0.3));
-    }
-    notifyListeners();
-  }
-
-  void _remonter() {
-    _attenue = false;
-    if (lecteurs[BusSon.musique]!.actif) unawaited(_fondre(BusSon.musique, _volumeMusique, _v.remontee));
-    notifyListeners();
+    return code == null ? null : sourceDe(code);
   }
 
   /// La musique de l'acte [acte] pour le lieu en cours.
@@ -931,8 +803,7 @@ class ConduiteSon extends ChangeNotifier {
   int? _acteSource;
   SourceSon? _sourceAmbiance;
 
-  /// La musique de l'acte [acte], puis, à sa vraie fin, le bruitage du palier
-  /// et l'ambiance du lieu. Sans musique pour cet acte, on passe tout de suite
+  /// La musique de l'acte [acte], puis, à sa vraie fin, l'ambiance du lieu. Sans musique pour cet acte, on passe tout de suite
   /// à la suite.
   Future<void> _lancerMusique(int acte, int seq) async {
     final source = sourceActe(acte);
@@ -953,29 +824,23 @@ class ConduiteSon extends ChangeNotifier {
         source, _dureeMusique(acte, source.chemin), _v.courbes[acte - 1], _v.finAZero[acte - 1], _volumeMusique));
     unawaited(_apresMusique(acte, source));
     await _fondre(
-        BusSon.musique, _attenue ? _volumeMusique * _v.attenuation : _volumeMusique, _v.fonduEntree[acte - 1]);
+        BusSon.musique, _volumeMusique, _v.fonduEntree[acte - 1]);
   }
 
   /// Change à chaque intervention de la régie sur la musique (Destiny, Stop,
-  /// autre pad…) : seule une musique arrivée à sa vraie fin appelle le
-  /// bruitage.
+  /// autre pad…) : seule une musique arrivée à sa vraie fin appelle
+  /// l'ambiance.
   int _jetonMusique = 0;
 
   /// Quand la musique de l'acte [acte] arrive à sa vraie fin (ou tout de
-  /// suite, s'il n'y en a pas) : le bruitage du palier (avec le pack), puis
-  /// l'ambiance du lieu, en fond, jusqu'au Destiny suivant.
+  /// suite, s'il n'y en a pas) : l'ambiance du lieu, en fond, jusqu'au
+  /// Destiny suivant.
   Future<void> _apresMusique(int acte, SourceSon? source) async {
     final jeton = _jetonMusique;
     final l = lecteurs[BusSon.musique]!;
     if (source != null) await l.fin;
     bool toujours() => jeton == _jetonMusique && l.enCours == null && _peutJouer && _acte == acte;
     if (!toujours()) return;
-    if (active && _v.bruitageFinMusique[acte - 1]) {
-      _etapeVers(EtapeConduite.bruitage);
-      await _jouerBruitages(bruitagesDuPalier(acte), _seq);
-      if (_etape == EtapeConduite.bruitage) _etapeVers(EtapeConduite.repos);
-      if (!toujours()) return;
-    }
     if (_v.ambianceApresMusique) await jouerAmbiance();
   }
 
@@ -1024,7 +889,6 @@ class ConduiteSon extends ChangeNotifier {
     }
     avantMusique?.call();
     _volumeMusique = volume;
-    _attenue = false;
     _sequenceFluide = false;
     _phaseVers(PhaseFluide.aucune);
     _sourceActe = courbeActe == null ? null : source;
@@ -1047,58 +911,37 @@ class ConduiteSon extends ChangeNotifier {
         volume: _v.volumeActe[acte - 1], fondu: 2, dureeS: _dureeMusique(acte, source.chemin), courbeActe: acte);
   }
 
-  /// Un pad d'effet ponctuel (stinger, Destiny, son embarqué) sur sa voie.
+  /// Un son ponctuel (survivants, cloche, Destiny) sur sa voie.
   Future<void> jouerEffet(SourceSon source, {BusSon bus = BusSon.stinger, double niveau = 1}) async {
     if (_muet()) return;
     await _jouerSur(bus, source, niveau: niveau);
   }
 
-  /// L'annonce d'un DESTINY ([code]), si le pack a son fichier : jouée sur
-  /// la voie des effets. Rend faux sinon : la synthèse vocale prend le relais.
-  Future<bool> jouerAnnonce(String code) async {
-    final m = _m;
-    if (m == null || !pack.disponible || _muet()) return false;
-    final r = resoudreCode(m, pack.index, code, choix: _v.choixCandidat, hasard: _hasard);
-    if (r == null) return false;
-    await jouerEffet(SourcePack(r.chemin, titre: m.sons[r.codeJoue]?.nom ?? code));
+  /// Le fichier des [n] survivants seul, sans rien enchaîner (sans la
+  /// conduite : après le son Destiny). Rend faux s'il manque.
+  Future<bool> jouerSurvivants(int n) async {
+    if (_muet()) return false;
+    final source = sourceSurvivants(n);
+    if (source == null) return false;
+    await jouerEffet(source);
     return true;
   }
 
-  /// Un pad de la banque : un code de bruitage, avec atténuation de la musique.
-  Future<void> jouerCode(String code) async {
-    final m = _m;
-    if (m == null || _muet()) return;
-    final r = resoudreCode(m, pack.index, code, choix: _v.choixCandidat, suivant: _suivant, hasard: _hasard);
-    if (r == null) return;
-    await _jouerBruitages([r], _seq);
-  }
-
-  /// Appui long sur un pad de la banque : le candidat suivant de ce code.
-  Future<void> autreCode(String code) async {
-    _suivant[code] = (_suivant[code] ?? 0) + 1;
-    await jouerCode(code);
+  /// La cloche de fin d'exercice (`FIN_EXERCICE`), si le pack l'a.
+  Future<void> jouerCloche() async {
+    final source = sourceDe(kCodeCloche);
+    if (source != null) await jouerEffet(source);
   }
 
   /// Le pad du son Destiny, sans rien enchaîner.
-  Future<void> jouerSonDestiny() async {
-    final asset = AudioService.assetsEffets[_v.sonDestiny] ?? AudioService.stormAsset;
-    await jouerEffet(SourceAsset(asset, titre: 'Destiny'), bus: BusSon.destiny);
-  }
-
-  /// Le pad REVEAL : un stinger de révélation, sans enchaîner.
-  Future<void> jouerReveal() async {
-    if (_muet()) return;
-    await _reveal(_seq);
-  }
+  Future<void> jouerSonDestiny() =>
+      jouerEffet(const SourceAsset(AudioService.stormAsset, titre: 'Destiny'), bus: BusSon.destiny);
 
   /// Arrête une voie (bouton stop d'une tranche).
   Future<void> arreterBus(BusSon b) async {
     if (b == BusSon.musique) _jetonMusique++;
     _annulerFondu(b);
     await lecteurs[b]!.arreter();
-    if (b == BusSon.bruitageA || b == BusSon.bruitageB) {
-      if (!lecteurs[BusSon.bruitageA]!.actif && !lecteurs[BusSon.bruitageB]!.actif && _attenue) _remonter();
-    }
   }
 
   /// La musique de conclusion (option « à la fin du chrono »).

@@ -1,16 +1,18 @@
-/// L'annonce d'un DESTINY : ce que l'appli affiche et dit, et rien d'autre.
+/// L'annonce d'un DESTINY : ce que l'appli affiche, et rien d'autre. Rien
+/// n'est dit à voix haute : seuls les sons du rituel jouent (le Storm, le
+/// rire du n°2, le fichier des survivants au n°3).
 library;
 
 import 'dart:math';
 
 import '../grammaire/modeles.dart';
 
-/// Ce qu'un DESTINY annonce, et rien d'autre :
-/// - n°1 : le danger (il enferme) ;
-/// - n°2 : « Il se manifeste » ;
-/// - n°3 : le nombre de survivants (il tue).
+/// Ce qu'un DESTINY affiche :
+/// - n°1 : le danger et « Il enferme » ;
+/// - n°2 : « Il envahit » ;
+/// - n°3 : « Il tue », puis le nombre de survivants.
 class AnnonceDestiny {
-  const AnnonceDestiny({required this.niveau, this.danger = '', this.dangerId = '', this.survivants});
+  const AnnonceDestiny({required this.niveau, this.danger = '', this.survivants});
 
   /// Le niveau du danger que ce DESTINY amène.
   final PalierId niveau;
@@ -18,46 +20,32 @@ class AnnonceDestiny {
   /// Le nom du danger (DESTINY n°1).
   final String danger;
 
-  /// Son identifiant, pour chercher son annonce dans le pack audio.
-  final String dangerId;
-
-  /// Le nombre de survivants (DESTINY n°3 ; null : pas de dé, la Série).
+  /// Le nombre de survivants (DESTINY n°3 ; null : pas de tirage, la Série).
   final int? survivants;
 
-  /// Le code du son de cette annonce dans le pack audio : s'il y est, il est
-  /// joué ; sinon, la synthèse vocale dit [voix].
-  String get codeSon => switch (niveau) {
-        PalierId.enferme => dangerId.isEmpty ? 'ANNONCE_IL_ENFERME' : 'ANNONCE_DANGER_${dangerId.toUpperCase()}',
-        PalierId.manifeste => 'ANNONCE_IL_SE_MANIFESTE',
-        PalierId.tue => survivants == null ? 'ANNONCE_IL_TUE' : 'ANNONCE_SURVIVANTS_$survivants',
-      };
-
-  /// Le temps de l'annonce à l'écran : 10 s pour le danger, 5 s ensuite.
+  /// Le temps de l'annonce à l'écran : 10 s pour le danger, 5 s ensuite (au
+  /// n°3, 5 s à partir du chiffre, qui arrive [kDelaiSurvivants] après le
+  /// début du son Destiny).
   Duration get duree => niveau == PalierId.enferme ? kDureeAnnonceDanger : kDureeAnnonce;
 
-  /// « Il reste 2 survivants. »
+  /// « Deux survivront. » : la phrase du fichier des survivants.
   static String phraseSurvivants(String Function(String cle, [Map<String, String> v]) t, int n) =>
-      n == 1 ? t('annonce.un_survivant') : t('annonce.survivants', {'n': '$n'});
+      t('annonce.survivants_${n.clamp(1, kSurvivantsMax)}');
 
-  /// Le petit titre, au-dessus de la phrase (vide : pas de titre).
-  String titre() => switch (niveau) {
+  /// Le petit titre, au-dessus de la phrase (vide : pas de titre). Au n°3,
+  /// [chiffre] : le chiffre est à l'écran, « Il tue » passe en titre.
+  String titre({bool chiffre = false}) => switch (niveau) {
         PalierId.enferme => danger.isEmpty ? '' : niveau.nom,
-        PalierId.manifeste => '',
-        PalierId.tue => survivants == null ? '' : niveau.nom,
+        PalierId.envahit => '',
+        PalierId.tue => survivants != null && chiffre ? niveau.nom : '',
       };
 
-  /// La phrase affichée en grand.
-  String phrase(String Function(String cle, [Map<String, String> v]) t) => switch (niveau) {
+  /// La phrase affichée en grand (au n°3, avant le chiffre : « Il tue »).
+  String phrase(String Function(String cle, [Map<String, String> v]) t, {bool chiffre = false}) =>
+      switch (niveau) {
         PalierId.enferme => danger.isEmpty ? niveau.nom : danger,
-        PalierId.manifeste => niveau.nom,
-        PalierId.tue => survivants == null ? niveau.nom : phraseSurvivants(t, survivants!),
-      };
-
-  /// Ce que dit la voix.
-  String voix(String Function(String cle, [Map<String, String> v]) t) => switch (niveau) {
-        PalierId.enferme => danger.isEmpty ? '${niveau.nom}.' : '$danger. ${niveau.nom}.',
-        PalierId.manifeste => '${niveau.nom}.',
-        PalierId.tue => survivants == null ? '${niveau.nom}.' : phraseSurvivants(t, survivants!),
+        PalierId.envahit => niveau.nom,
+        PalierId.tue => survivants != null && chiffre ? phraseSurvivants(t, survivants!) : niveau.nom,
       };
 }
 
@@ -66,6 +54,11 @@ const Duration kDureeAnnonceDanger = Duration(seconds: 10);
 
 /// Les annonces des DESTINY n°2 et n°3 restent 5 s.
 const Duration kDureeAnnonce = Duration(seconds: 5);
+
+/// Au DESTINY n°3, le fichier des survivants part tant de temps après le
+/// début du son Destiny, pendant le rire (sans attendre sa fin) ; l'écran
+/// montre au même moment « Il tue » et le chiffre.
+const Duration kDelaiSurvivants = Duration(seconds: 12);
 
 /// Le nombre de survivants le plus haut qu'annonce le DESTINY n°3.
 const int kSurvivantsMax = 3;

@@ -98,9 +98,9 @@ class SpectacleEnCours extends ChangeNotifier {
   /// Le niveau du danger (null à l'acte 1, sans danger).
   PalierId? get palier => PalierId.pourActe(acte);
 
-  /// La conduite son du spectacle : avec le pack audio, ses musiques et ses
-  /// bruitages ; sans, les musiques des réglages et l'ambiance du lieu. Les
-  /// deux enchaînent pareil.
+  /// La conduite son du spectacle : avec le pack audio, ses musiques et les
+  /// sons des rituels ; sans, les musiques des réglages et l'ambiance du
+  /// lieu. Les deux enchaînent pareil.
   ConduiteSon? get conduite => contexte.regieSon?.conduite;
   bool get conduiteActive => conduite != null;
 
@@ -141,8 +141,8 @@ class SpectacleEnCours extends ChangeNotifier {
     } else {
       _demarre = true;
       if (conduiteActive) {
-        // La musique de l'acte 1 (puis le bruitage du palier 1 et l'ambiance
-        // du lieu) ; un spectacle repris en cours repart sur son acte.
+        // La musique de l'acte 1 (puis l'ambiance du lieu) ; un spectacle
+        // repris en cours repart sur son acte.
         conduite!.preparer(lieuId: s.lieuId, dangerId: s.dangerId, acte: s.acteAtteint);
         if (s.destinys.isEmpty) {
           // Déjà ouverte par le minuteur du jeu : la musique continue.
@@ -164,7 +164,6 @@ class SpectacleEnCours extends ChangeNotifier {
     _ecoule++;
     _changer();
     if (_ecoule == total) {
-      contexte.audio.playCrack();
       // Pas de coupure automatique (l'impro peut déborder), sauf si on la veut.
       final regie = contexte.regieSon;
       if (conduiteActive && regie != null) {
@@ -175,7 +174,6 @@ class SpectacleEnCours extends ChangeNotifier {
         }
       }
     }
-    if (_ecoule == total - 10) contexte.audio.playThunder();
     final auto = avecChrono && r.declenchement != Declenchement.manuel;
     final p = prochain;
     if (auto && !_rituelEnCours && p != null && _ecoule >= s.destinyMinutes[p] * 60) {
@@ -208,9 +206,16 @@ class SpectacleEnCours extends ChangeNotifier {
     final annonce = AnnonceDestiny(
       niveau: niveau,
       danger: niveau == PalierId.enferme ? s.dangerNom : '',
-      dangerId: niveau == PalierId.enferme ? s.dangerId : '',
       survivants: survivants,
     );
+    derniereAnnonce = annonce;
+    // Au n°3 : l'écran montre « Il tue » et le chiffre quand le fichier des
+    // survivants part (12 s après le début du Storm), même s'il manque.
+    final chiffre = Completer<void>();
+    void auxSurvivants() {
+      if (!chiffre.isCompleted) chiffre.complete();
+    }
+
     final ctx = contexteRituel();
     if (ctx != null && ctx.mounted) {
       await lancerRituelDestiny(
@@ -221,12 +226,11 @@ class SpectacleEnCours extends ChangeNotifier {
           dureeFige: Duration(seconds: r.dureeFigeSecondes),
           reduireAnimations: r.reduireAnimations,
         ),
-        auTonnerre: () => _sonDestiny(),
-        aLAnnonce: () => unawaited(_annoncer(annonce)),
+        auTonnerre: () => _sonDestiny(numero, survivants, auxSurvivants),
+        momentChiffre: survivants == null ? null : chiffre.future,
       );
     } else {
-      _sonDestiny();
-      unawaited(_annoncer(annonce));
+      _sonDestiny(numero, survivants, auxSurvivants);
     }
     _rituelEnCours = false;
     _changer();
@@ -235,22 +239,9 @@ class SpectacleEnCours extends ChangeNotifier {
   /// La dernière annonce faite (pour les tests et la régie).
   AnnonceDestiny? derniereAnnonce;
 
-  /// Dit l'annonce : le son du pack s'il existe, sinon la synthèse vocale.
-  /// Rien si le son de l'appli est coupé.
-  Future<void> _annoncer(AnnonceDestiny annonce) async {
-    derniereAnnonce = annonce;
-    if (_libere || contexte.audio.muted) return;
-    final c = conduite;
-    if (c != null && await c.jouerAnnonce(annonce.codeSon)) return;
-    final ctx = contexteRituel();
-    final textes = ctx != null && ctx.mounted ? ctx.textes : null;
-    if (textes == null) return;
-    await contexte.audio.dire(annonce.voix(textes.t));
-  }
-
   bool get _kids => s is SessionTroupe && (s as SessionTroupe).kids;
 
-  /// Le dé du danger : un type, puis un danger de ce type. Rend faux s'il
+  /// Le tirage du danger : un type, puis un danger de ce type. Rend faux s'il
   /// n'y a aucun danger à tirer.
   Future<bool> _tirerDanger() async {
     try {
@@ -258,7 +249,7 @@ class SpectacleEnCours extends ChangeNotifier {
     } catch (_) {
       return false;
     }
-    final tirage = tirerDangerAuDe(_catalogueDangers, kids: _kids, hasard: _hasard);
+    final tirage = tirerDanger(_catalogueDangers, kids: _kids, hasard: _hasard);
     typeDanger = tirage.type;
     final d = tirage.danger;
     if (d == null) return false;
@@ -274,23 +265,43 @@ class SpectacleEnCours extends ChangeNotifier {
         ..dangerNom = d.name
         ..paliers = d.paliersPour(kids: session.kids);
     }
-    // La conduite son joue désormais les bruitages de ce danger.
+    // La conduite son connaît le danger (le rire du DESTINY n°2).
     conduite?.preparer(lieuId: s.lieuId, dangerId: s.dangerId, acte: s.acteAtteint);
     _changer();
   }
 
-  /// Le son du Destiny, au tonnerre du rituel.
-  void _sonDestiny() {
-    if (contexte.audio.muted) return;
+  /// Le son du DESTINY [numero], au tonnerre du rituel : le Storm (au n°2,
+  /// le rire du type du danger), puis, au n°3, le fichier des [survivants].
+  /// Aucune voix, aucun bruitage. [auxSurvivants] est appelé quand le
+  /// fichier des survivants part (ou devrait partir).
+  void _sonDestiny(int numero, int? survivants, VoidCallback auxSurvivants) {
+    final c = conduite;
     if (conduiteActive) {
       // La conduite enchaîne tout : sortie de la musique, son Destiny,
-      // REVEAL, bruitage du nouveau palier, musique de l'acte.
-      unawaited(conduite!.destiny(s.destinys.length));
+      // survivants, musique de l'acte.
+      unawaited(c!.destiny(numero, survivants: survivants, auxSurvivants: auxSurvivants));
       return;
     }
-    contexte.audio.playEffet(r.sonDestiny);
-    contexte.musique.jouerDestiny(r.musiqueDestiny);
+    final rire = numero == 2 ? c?.sonDestiny2() : null;
+    if (!contexte.audio.muted) {
+      if (rire != null) {
+        unawaited(c!.jouerEffet(rire, bus: BusSon.destiny));
+      } else {
+        unawaited(contexte.audio.playStorm());
+      }
+      contexte.musique.jouerDestiny(r.musiqueDestiny);
+    }
+    if (survivants == null) return;
+    _apresStorm = Timer(kDelaiSurvivants, () {
+      if (_libere) return;
+      auxSurvivants();
+      if (!contexte.audio.muted) unawaited(c?.jouerSurvivants(survivants));
+    });
   }
+
+  /// Sans la conduite : le fichier des survivants part pendant le rire du
+  /// Storm, [kDelaiSurvivants] après son début.
+  Timer? _apresStorm;
 
   /// La musique de l'acte qui commence, 15 s après le Destiny [numero] (celle
   /// des réglages : l'acte 2 après le 1er Destiny, et ainsi de suite).
@@ -356,6 +367,7 @@ class SpectacleEnCours extends ChangeNotifier {
   void dispose() {
     _libere = true;
     _minuteur?.cancel();
+    _apresStorm?.cancel();
     for (final t in _musiques) {
       t.cancel();
     }

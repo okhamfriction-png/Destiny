@@ -7,19 +7,36 @@ import 'package:destiny/application/son/conduite_son.dart';
 import 'package:destiny/application/son/lecteur_son.dart';
 import 'package:destiny/application/son/pack_audio.dart';
 import 'package:destiny/application/son/reglages_regie_son.dart';
-import 'package:destiny/domain/son/categories_son.dart';
 import 'package:destiny/domain/son/manifeste_audio.dart';
 import 'package:destiny/domain/son/nfc.dart';
 import 'package:destiny/domain/son/resolution_son.dart';
+import 'package:flutter/foundation.dart' show VoidCallback;
 import 'package:flutter_test/flutter_test.dart';
 
 late ManifesteAudio m;
 
-/// Les fichiers que décrit le manifeste : le pack tel qu'il est sur le NAS.
+/// Le dossier « Bruitages » du NAS, à plat (décembre 2026) : les sons des
+/// rituels à la racine, la copie du Storm, et les anciens bruitages rangés
+/// dans « _to_delete ».
+const List<String> kBruitagesDuNas = [
+  'Bruitages/Cloche de fin d\'exercice.mp3',
+  'Bruitages/Destiny 1 et 3 - DestinyStorm.mp3',
+  'Bruitages/Destiny 2 Catastrophe A1.mp3',
+  'Bruitages/Destiny 2 Thriller B5.mp3',
+  'Bruitages/Destiny 2 Thriller B6.mp3',
+  'Bruitages/Destiny 2 Survie ou dilemme A1.mp3',
+  'Bruitages/Survivants 1 - Un seul survivra.mp3',
+  'Bruitages/Survivants 2 - Deux survivront.mp3',
+  'Bruitages/Survivants 3 - Trois survivront.mp3',
+  'Bruitages/_to_delete/ALARME - Alarme générique/1 - CRYO-SFX-Alarm.ogg',
+  'Bruitages/_to_delete/REVEAL - Stingers de révélation du danger/1 - Stinger.ogg',
+];
+
+/// Les fichiers du pack tel qu'il est sur le NAS : les musiques que décrit
+/// le manifeste, et le dossier « Bruitages ».
 List<String> fichiersDuManifeste(ManifesteAudio m) => {
       for (final l in m.lieux.values) ...[for (final x in l.musiques.values) x.fichier],
-      for (final s in m.sons.values) ...[for (final f in s.fichiers) f.chemin],
-      for (final f in m.reveal) f.chemin,
+      ...kBruitagesDuNas,
     }.toList();
 
 /// La forme NFD d'un texte (é → e + accent combinant), comme macOS l'écrit.
@@ -111,9 +128,8 @@ class LecteurFactice extends LecteurSon {
 }
 
 /// La régie d'avant la 2.7.0 : maintien 15 s (30 s à l'ouverture), descente
-/// en 3 s vers 40 %, REVEAL à l'acte 3, bruitage à la fin de la musique ; en
-/// fluide, le bruitage du palier au Destiny et le fond en boucle. Les tests
-/// des séquences la gardent ; les valeurs d'aujourd'hui ont leur propre test.
+/// en 3 s vers 40 % ; en fluide, le fond en boucle. Les tests des séquences
+/// la gardent ; les valeurs d'aujourd'hui ont leur propre test.
 ValeursRegieSon ancienneRegie({bool fluide = false}) => ValeursRegieSon()
   ..musiqueApresDestiny = false
   ..maintienDestiny = 15
@@ -121,10 +137,12 @@ ValeursRegieSon ancienneRegie({bool fluide = false}) => ValeursRegieSon()
   ..descenteFond = 3
   ..niveauFond = [0.4, 0.4, 0.4, 0.4]
   ..volumeActe = [0.7, 0.7, 0.7, 0.7]
-  ..revealActe = [false, false, true, false]
-  ..bruitageFinMusique = [true, true, true, true]
-  ..bruitageAuto = fluide ? [true, true, true, true] : [false, false, false, false]
   ..boucle = fluide;
+
+/// Aucun bruitage dans le journal : ni voie de bruitage (il n'y en a plus),
+/// ni ancien code, ni REVEAL, ni rien de « _to_delete ».
+bool sansBruitage(List<String> journal) =>
+    !journal.any((e) => e.contains('_to_delete') || e.contains('REVEAL') || e.startsWith('bruitage'));
 
 /// Laisse tourner les tâches en attente (les fondus des tests sont immédiats).
 Future<void> laisserTourner() async {
@@ -178,6 +196,7 @@ class Chrono {
   String Function(int acte)? choixSansPack,
   bool fluide = false,
   DateTime Function()? maintenant,
+  String? Function(String dangerId)? styleDanger,
 }) {
   // Par défaut, l'enchaînement classique : ces tests gardent la séquence
   // d'avant le mode fluide, à l'identique.
@@ -198,6 +217,7 @@ class Chrono {
     hasard: Random(1),
     choixSansPack: choixSansPack,
     maintenant: maintenant,
+    styleDanger: styleDanger,
   );
   return (conduite: conduite, lecteurs: lecteurs, journal: journal);
 }
@@ -209,34 +229,32 @@ void main() {
   });
 
   group('manifeste', () {
-    test('se lit en entier, et ses ids sont ceux de l\'appli', () {
+    test('se lit en entier : les 40 lieux et les sept sons des rituels, plus aucun bruitage', () {
+      expect(m.version, 3);
       expect(m.lieux, hasLength(40));
-      expect(m.dangers, hasLength(38));
-      expect(m.sons, hasLength(83));
+      expect(m.sons.keys, unorderedEquals([
+        'DESTINY2_CATASTROPHE',
+        'DESTINY2_THRILLER',
+        'DESTINY2_SURVIE',
+        'SURVIVANTS_1',
+        'SURVIVANTS_2',
+        'SURVIVANTS_3',
+        'FIN_EXERCICE',
+      ]));
       final lieux = (jsonDecode(File('assets/data/locations.json').readAsStringSync())['locations'] as List)
           .map((x) => x['id'] as String)
           .toSet();
-      final dangers = (jsonDecode(File('assets/data/dangers.json').readAsStringSync())['dangers'] as List)
-          .map((x) => x['id'] as String)
-          .toSet();
       expect(m.lieux.keys.toSet().difference(lieux), isEmpty);
-      expect(m.dangers.keys.toSet().difference(dangers), isEmpty);
-      // Chaque code joué par un danger existe dans la banque.
-      for (final d in m.dangers.values) {
-        for (final p in d.paliers.values) {
-          for (final c in p) {
-            expect(m.sons, contains(c), reason: '${d.id} : $c');
-          }
+      final brut = jsonDecode(File('assets/data/destiny_audio.json').readAsStringSync()) as Map<String, dynamic>;
+      expect(brut.keys, isNot(contains('dangers')));
+      expect(brut.keys, isNot(contains('reveal')));
+      expect(brut.keys, isNot(contains('sons_vides_et_remplacements')));
+      // Les musiques sont toutes en MP3.
+      for (final l in m.lieux.values) {
+        for (final x in l.musiques.values) {
+          expect(x.fichier, endsWith('.mp3'), reason: l.id);
         }
       }
-    });
-
-    test('chaque bruitage a son rayon sur la table de régie', () {
-      for (final code in m.sons.keys) {
-        expect(CategorieBruitage.de(code), isNot(CategorieBruitage.autres), reason: code);
-      }
-      expect(CategorieBruitage.de('NOUVEAU_SON'), CategorieBruitage.autres);
-      expect(emotionDe('Colère 2'), 'Colère');
     });
   });
 
@@ -299,92 +317,105 @@ void main() {
     });
   });
 
-  group('résolution d\'un bruitage', () {
-    test('le fichier 1 par défaut, le choix des réglages, « Autre » et le hasard', () {
+  group('les sons des rituels', () {
+    test('reconnus par le début de leur nom, à la racine de « Bruitages », sans tenir compte des majuscules', () {
       final idx = IndexPack(fichiersDuManifeste(m));
-      final c = candidatsBruitage(m, idx, 'ALARME');
-      expect(c.first, contains('/1 - '));
-      expect(resoudreCode(m, idx, 'ALARME')!.chemin, c[0]);
-      expect(resoudreCode(m, idx, 'ALARME', choix: {'ALARME': 2})!.chemin, c[2]);
-      expect(resoudreCode(m, idx, 'ALARME', suivant: {'ALARME': 1})!.chemin, c[1]);
-      // « Autre » fait le tour des candidats.
-      expect(resoudreCode(m, idx, 'ALARME', suivant: {'ALARME': c.length})!.chemin, c[0]);
-      final auHasard = resoudreCode(m, idx, 'ALARME', choix: {'ALARME': kCandidatAleatoire}, hasard: Random(3));
-      expect(c, contains(auHasard!.chemin));
+      expect(candidatsSon(m, idx, 'DESTINY2_THRILLER'),
+          ['Bruitages/Destiny 2 Thriller B5.mp3', 'Bruitages/Destiny 2 Thriller B6.mp3']);
+      expect(candidatsSon(m, idx, 'DESTINY2_SURVIE'), ['Bruitages/Destiny 2 Survie ou dilemme A1.mp3']);
+      expect(candidatsSon(m, idx, 'DESTINY2_CATASTROPHE'), ['Bruitages/Destiny 2 Catastrophe A1.mp3']);
+      for (var n = 1; n <= 3; n++) {
+        expect(candidatsSon(m, idx, 'SURVIVANTS_$n'), [startsWith('Bruitages/Survivants $n - ')]);
+      }
+      expect(candidatsSon(m, idx, 'FIN_EXERCICE'), ['Bruitages/Cloche de fin d\'exercice.mp3']);
+      expect(candidatsSon(m, IndexPack(['Bruitages/destiny 2 THRILLER z.mp3']), 'DESTINY2_THRILLER'), hasLength(1));
+      // Rien ne prend la copie du Storm ni ce qui est rangé dans un sous-dossier.
+      final pris = {for (final c in m.sons.keys) ...candidatsSon(m, idx, c)};
+      expect(pris, isNot(contains('Bruitages/Destiny 1 et 3 - DestinyStorm.mp3')));
+      expect(pris.where((c) => c.contains('_to_delete')), isEmpty);
+      expect(candidatsSon(m, IndexPack(['Bruitages/Rires/Destiny 2 Thriller A1.mp3']), 'DESTINY2_THRILLER'), isEmpty);
     });
 
-    test('les candidats sont triés par leur numéro (2 avant 10)', () {
-      final idx = IndexPack(['Bruitages/X - x/10 - b.ogg', 'Bruitages/X - x/2 - a.ogg', 'Bruitages/X - x/1 - c.ogg']);
-      expect(idx.dossier('Bruitages/X - x').map((c) => c.split('/').last), ['1 - c.ogg', '2 - a.ogg', '10 - b.ogg']);
-    });
-
-    test('dossier vide : le remplacement du manifeste (MONITEUR → COEUR), ou rien (HELICO)', () {
+    test('plusieurs fichiers : un au hasard ; aucun : rien', () {
       final idx = IndexPack(fichiersDuManifeste(m));
-      final moniteur = resoudreCode(m, idx, 'MONITEUR');
-      expect(moniteur!.codeJoue, 'COEUR');
-      expect(moniteur.chemin, contains('COEUR'));
-      expect(resoudreCode(m, idx, 'HELICO'), isNull);
-    });
-
-    test('un palier à deux codes donne deux bruitages, avec leur durée', () {
-      final d = m.dangers.values.firstWhere((d) => d.codes(3).length == 2);
-      final l = resoudreBruitage(m, IndexPack(fichiersDuManifeste(m)), d.id, 3);
-      expect(l.map((b) => b.code), d.codes(3));
-      expect(l.every((b) => b.dureeS != null), isTrue);
-    });
-
-    test('rien d\'importé : aucun bruitage', () {
-      expect(resoudreBruitage(m, IndexPack.vide, 'siege_arme', 2), isEmpty);
+      final tires = {
+        for (var i = 0; i < 30; i++) resoudreCode(m, idx, 'DESTINY2_THRILLER', hasard: Random(i))!.chemin,
+      };
+      expect(tires, {'Bruitages/Destiny 2 Thriller B5.mp3', 'Bruitages/Destiny 2 Thriller B6.mp3'});
+      expect(resoudreCode(m, IndexPack.vide, 'SURVIVANTS_1'), isNull);
+      expect(resoudreCode(m, idx, 'ALARME'), isNull, reason: 'les anciens codes n\'existent plus');
     });
   });
 
   group('import et bilan', () {
-    test('seuls les fichiers audio des deux dossiers entrent dans le pack', () {
+    test('l\'import lit « Bruitages » à plat, ignore « _to_delete » et préfère le MP3 au .m4a', () {
       expect(cheminDansPack(m, 'Spectacle/Musiques Destiny/Mystère - Église/a.mp3'),
           'Musiques Destiny/Mystère - Église/a.mp3');
-      expect(
-          cheminDansPack(m, '/Volumes/X/Spectacle/Bruitages/ALARME - a/1 - x.ogg'), 'Bruitages/ALARME - a/1 - x.ogg');
+      // Les sons des rituels, à la racine de « Bruitages », reconnus par leur nom.
+      expect(cheminDansPack(m, '/Volumes/X/Spectacle/Bruitages/Destiny 2 Thriller B5.mp3'),
+          'Bruitages/Destiny 2 Thriller B5.mp3');
+      expect(cheminDansPack(m, 'Spectacle/Bruitages/Survivants 2 - Deux survivront.mp3'),
+          'Bruitages/Survivants 2 - Deux survivront.mp3');
+      expect(cheminDansPack(m, 'Spectacle/Bruitages/Cloche de fin d\'exercice.mp3'),
+          'Bruitages/Cloche de fin d\'exercice.mp3');
+      // Pas la copie du Storm, ni un ancien bruitage, ni « _to_delete ».
+      expect(cheminDansPack(m, 'Spectacle/Bruitages/Destiny 1 et 3 - DestinyStorm.mp3'), isNull);
+      expect(cheminDansPack(m, 'Spectacle/Bruitages/ALARME - a/1 - x.ogg'), isNull);
+      expect(cheminDansPack(m, 'Spectacle/Bruitages/_to_delete/ALARME - a/1 - x.ogg'), isNull);
+      expect(cheminDansPack(m, 'Spectacle/Bruitages/_to_delete/Destiny 2 Thriller A1.mp3'), isNull);
+      expect(cheminDansPack(m, 'Spectacle/Musiques Destiny/_to_delete/Destiny Intro 40 - Église.mp3'), isNull);
       expect(cheminDansPack(m, 'Spectacle/Bruitages/Sonniss GDC 2026/pack.ogg'), isNull);
       expect(cheminDansPack(m, 'Spectacle/Bruitages/Bruitages_Destiny.md'), isNull);
       expect(cheminDansPack(m, 'Spectacle/8 Octobre 2026/rush.mp3'), isNull);
-      expect(cheminDansPack(m, '__MACOSX/Bruitages/ALARME - a/._1 - x.ogg'), isNull);
-      expect(cheminDansPack(m, 'Spectacle/Bruitages/../../etc/x.ogg'), isNull);
+      expect(cheminDansPack(m, '__MACOSX/Bruitages/._Destiny 2 Thriller B5.mp3'), isNull);
+      expect(cheminDansPack(m, 'Spectacle/Bruitages/../../etc/Survivants 1.mp3'), isNull);
+      // Le MP3 passe avant son double .m4a, dans le même dossier.
+      const mp3 = 'Musiques Destiny/Mystère - Église/Destiny Intro 40 - Église.mp3';
+      const m4a = 'Musiques Destiny/Mystère - Église/Destiny Intro 40 - Église.m4a';
+      const seul = 'Musiques Destiny/Mystère - Église/Autre.m4a';
+      expect(sansDoublonsMp3([m4a, mp3, seul]), [mp3, seul]);
+      expect(IndexPack([m4a, mp3]).chemins, [mp3]);
+      expect(resoudreMusique(m, IndexPack([m4a, mp3]), 'eglise', 1).chemin, mp3);
+      // Un ancien chemin en .m4a du manifeste retrouve son MP3.
+      expect(IndexPack([mp3]).trouver(m4a), mp3);
     });
 
-    test('le bilan du pack du NAS : 20 lieux propres (21 groupes, le Stade sans son acte 1), 20 en repli', () {
+    test('le bilan du pack du NAS : les lieux, et les sept sons des rituels', () {
       final b = BilanPack.calculer(m, IndexPack(fichiersDuManifeste(m)));
-      expect(b.lieuxPropres, hasLength(20));
-      expect(b.lieuxFamille, hasLength(20));
-      expect(b.lieuxFamille, contains('stade'));
+      expect(b.lieuxPropres.length + b.lieuxFamille.length, 40);
       expect(b.lieuxSansMusique, isEmpty);
-      expect(b.sonsRemplaces, ['MONITEUR']);
-      expect(b.sonsManquants, ['HELICO']);
-      expect(b.stingers, 10);
+      expect(b.sons['DESTINY2_THRILLER'], 2);
+      expect(b.sons['SURVIVANTS_3'], 1);
+      expect(b.sonsManquants, isEmpty);
+      final sansRires = BilanPack.calculer(
+          m, IndexPack([for (final c in fichiersDuManifeste(m)) if (!c.contains('Destiny 2 Catastrophe')) c]));
+      expect(sansRires.sonsManquants, ['DESTINY2_CATASTROPHE']);
     });
   });
 
   group('réglages de la régie son', () {
-    test('aller-retour en JSON, valeurs par défaut de la spec', () {
+    test('aller-retour en JSON, valeurs par défaut de la spec ; les anciens réglages de bruitage sont oubliés', () {
       final v = ValeursRegieSon();
-      // À chaque acte : la musique, puis le bruitage à sa fin, jamais en même
-      // temps.
-      // Plus de bruitage du danger ni de REVEAL par défaut (2.7.0).
-      expect(v.bruitageAuto, [false, false, false, false]);
-      expect(v.bruitageFinMusique, [false, false, false, false]);
-      expect(v.revealActe, [false, false, false, false]);
       expect(v.courbes.map((c) => [for (final p in c) (p.secondes, p.volume)]), everyElement([(30.0, 0.5)]));
       expect(v.finAZero, [true, true, true, true]);
       v.courbes[1] = [PointVolume(20, 0.6), PointVolume(90, 0.3)];
-      v
-        ..volumeActe = [0.5, 0.6, 0.7, 0.8]
-        ..choixCandidat = {'ALARME': 2, 'TIRS': kCandidatAleatoire}
-        ..volumeCode = {'TIRS': 0.4};
-      final w = ValeursRegieSon.depuisJson(jsonDecode(jsonEncode(v.versJson())) as Map<String, dynamic>);
+      v.volumeActe = [0.5, 0.6, 0.7, 0.8];
+      final j = v.versJson();
+      for (final cle in ['bruitage_auto_v3', 'bruitage_fin_musique_v3', 'reveal_acte_v3', 'volume_bruitage', 'son_destiny']) {
+        expect(j, isNot(contains(cle)));
+      }
+      final w = ValeursRegieSon.depuisJson(jsonDecode(jsonEncode(j)) as Map<String, dynamic>);
       expect(w.volumeActe, [0.5, 0.6, 0.7, 0.8]);
-      expect(w.choixCandidat, {...ValeursRegieSon.kChoixParDefaut, 'ALARME': 2, 'TIRS': -1});
-      expect(w.volumeDe('TIRS'), 0.4);
-      expect(w.volumeDe('ALARME'), 1);
       expect([for (final p in w.courbes[1]) (p.secondes, p.volume)], [(20.0, 0.6), (90.0, 0.3)]);
+      // Une sauvegarde de la 2.8.0 se relit, sans ses bruitages.
+      final ancienne = ValeursRegieSon.depuisJson({
+        'bruitage_auto_v3': [true, true, true, true],
+        'reveal_acte_v3': [true, true, true, true],
+        'son_destiny': 'thunder',
+        'volume_acte_v4': [0.9, 0.9, 0.9, 0.9],
+      });
+      expect(ancienne.volumeActe, [0.9, 0.9, 0.9, 0.9]);
+      expect(ancienne.versJson(), isNot(contains('bruitage_auto_v3')));
     });
   });
 
@@ -405,14 +436,10 @@ void main() {
         'maintien_ouverture': 30,
         'descente_fond': 3,
         'niveau_fond': [0.4, 0.4, 0.4, 0.4],
-        'reveal_acte': [false, false, true, false],
-        'bruitage_fin_musique_v2': [true, true, true, true],
       });
       expect((avant.maintienDestiny, avant.maintienOuverture, avant.descenteFond), (20, 20, 10));
       expect(avant.niveauFond, [0.05, 0.05, 0.05, 0.05]);
-      expect(avant.revealActe, everyElement(isFalse));
-      expect(avant.bruitageFinMusique, everyElement(isFalse));
-      expect((defaut.decalageBruitage, defaut.attenuationFluide, defaut.sortieSousDestiny), (0, 0.6, 2));
+      expect(defaut.sortieSousDestiny, 2);
       final v = ValeursRegieSon()
         ..fluide = false
         ..monteeDestiny = 12
@@ -420,8 +447,6 @@ void main() {
         ..maintienOuverture = 45
         ..descenteFond = 4
         ..niveauFond = [0.3, 0.35, 0.4, 0.45]
-        ..decalageBruitage = -2
-        ..attenuationFluide = 0.5
         ..sortieSousDestiny = 1.5;
       final j = jsonDecode(jsonEncode(v.versJson())) as Map<String, dynamic>;
       expect(j['enchainement'], 'classique');
@@ -429,13 +454,12 @@ void main() {
       expect(w.fluide, isFalse);
       expect((w.monteeDestiny, w.maintienDestiny, w.maintienOuverture, w.descenteFond), (12, 20, 45, 4));
       expect(w.niveauFond, [0.3, 0.35, 0.4, 0.45]);
-      expect((w.decalageBruitage, w.attenuationFluide, w.sortieSousDestiny), (-2, 0.5, 1.5));
+      expect(w.sortieSousDestiny, 1.5);
       // Une sauvegarde d'avant (sans ces clés) : les valeurs par défaut, en fluide.
       expect(ValeursRegieSon.depuisJson({'pack_actif': true}).fluide, isTrue);
       // Hors plage : ramené dans la plage.
-      final hors =
-          ValeursRegieSon.depuisJson({'montee_destiny': 60, 'decalage_bruitage': -9, 'sortie_sous_destiny': 0});
-      expect((hors.monteeDestiny, hors.decalageBruitage, hors.sortieSousDestiny), (20, -5, 0.5));
+      final hors = ValeursRegieSon.depuisJson({'montee_destiny': 60, 'sortie_sous_destiny': 0});
+      expect((hors.monteeDestiny, hors.sortieSousDestiny), (20, 0.5));
     });
 
     /// L'acte 2 joue (en fluide, au fond), puis DESTINY 2 ouvre l'acte 3 ; le
@@ -444,7 +468,9 @@ void main() {
         WidgetTester tester,
         {double destinyS = 22,
         ValeursRegieSon? valeurs,
-        int numero = 2}) async {
+        int numero = 2,
+        int? survivants,
+        VoidCallback? auxSurvivants}) async {
       late Chrono chrono;
       final t = conduiteDeTest(
           valeurs: valeurs ?? ancienneRegie(fluide: true),
@@ -459,13 +485,13 @@ void main() {
       chrono.instants.clear();
       chrono.t = 0;
       t.lecteurs[BusSon.destiny]!.dureeConnue = Duration(milliseconds: (destinyS * 1000).round());
-      unawaited(t.conduite.destiny(numero));
+      unawaited(t.conduite.destiny(numero, survivants: survivants, auxSurvivants: auxSurvivants));
       return (conduite: t.conduite, lecteurs: t.lecteurs, journal: t.journal, chrono: chrono);
     }
 
     testWidgets(
         'DESTINY 2 (acte 3) : Destiny à 0, l\'ancienne musique sort en 2 s, la nouvelle monte de T − 10 s à T, '
-        'bruitage et REVEAL à T, jeu muet 15 s, descente en 3 s, puis le fond en boucle', (tester) async {
+        'au maximum à T, sans bruitage ni REVEAL, jeu muet 15 s, descente en 3 s, puis le fond en boucle', (tester) async {
       final t = await acte3(tester);
       final c = t.chrono;
       final musique = t.lecteurs[BusSon.musique]!;
@@ -483,18 +509,14 @@ void main() {
       expect(c.quand('musique:jouer:Musiques Destiny/Mystère - Église/Destiny Acte 3'), closeTo(12, 0.2));
       expect(musique.enBoucle, isTrue);
       expect(musique.volume, closeTo(0.7 * 5 / 10, 0.05), reason: 'à mi-montée (17 s)');
-      expect(t.journal.where((e) => e.startsWith('bruitage') || e.startsWith('stinger')), isEmpty);
-      // T = 22 s : maximum, le bruitage et le REVEAL partent ensemble.
+      expect(t.journal.where((e) => e.startsWith('stinger')), isEmpty);
+      // T = 22 s : maximum ; rien d'autre ne part (ni bruitage, ni REVEAL).
       await c.avancer(tester, 5.1);
-      final codes = m.dangers['siege_arme']!.codes(3);
-      expect(c.quand('bruitageA:jouer:Bruitages/${codes.first}'), closeTo(22, 0.2));
-      expect(c.quand('stinger:jouer:Bruitages/REVEAL'), closeTo(22, 0.2));
       expect(t.conduite.phase, PhaseFluide.jeuMuet);
       expect(t.conduite.resteDePhase!.inMilliseconds / 1000, closeTo(15, 0.3));
-      // Sous le bruitage : atténuée à 60 % (0,42), pas plus.
       await c.avancer(tester, 0.5);
-      expect(musique.volume, closeTo(0.7 * 0.6, 0.02));
-      // Le bruitage fini, elle remonte au maximum.
+      expect(musique.volume, closeTo(0.7, 0.02), reason: 'plus d\'atténuation sous un bruitage');
+      expect(t.journal.where((e) => e.startsWith('stinger')), isEmpty);
       await c.avancer(tester, 13);
       expect(musique.volume, closeTo(0.7, 0.02));
       expect(t.conduite.phase, PhaseFluide.jeuMuet);
@@ -511,11 +533,11 @@ void main() {
       expect(musique.actif, isTrue);
       expect(musique.enBoucle, isTrue);
       expect(t.conduite.etape, EtapeConduite.repos);
-      // Ni courbe, ni bruitage de fin de musique, ni ambiance du lieu.
+      // Ni courbe, ni bruitage, ni ambiance du lieu.
       await c.avancer(tester, 30);
       expect(musique.volume, closeTo(0.4, 1e-6));
       expect(t.journal.where((e) => e.contains('ambiences')), isEmpty);
-      expect(t.journal.where((e) => e.startsWith('bruitageA:jouer')), hasLength(1));
+      expect(sansBruitage(t.journal), isTrue);
       await t.conduite.stopTout();
       await tester.pump(const Duration(seconds: 120));
     });
@@ -530,10 +552,10 @@ void main() {
       await c.avancer(tester, 21.5);
       expect(t.journal.where((e) => e.contains('Destiny Acte 3')), isEmpty);
       expect(t.conduite.phase, PhaseFluide.destiny);
-      // T = 22 s : elle part à 0, avec le bruitage du danger.
+      // T = 22 s : elle part à 0, seule.
       await c.avancer(tester, 1);
       expect(c.quand('musique:jouer:Musiques Destiny/Mystère - Église/Destiny Acte 3'), closeTo(22, 0.2));
-      expect(c.quand('bruitageA:jouer'), closeTo(22, 0.2));
+      expect(sansBruitage(t.journal), isTrue);
       expect(t.conduite.phase, PhaseFluide.jeuMuet);
       expect(t.conduite.resteDePhase!.inMilliseconds / 1000, closeTo(24.5, 0.4), reason: '10 s de montée + 15 s');
       // T + 10 s + 15 s = 47 s : la descente vers le fond.
@@ -547,12 +569,38 @@ void main() {
       await tester.pump(const Duration(seconds: 120));
     });
 
-    testWidgets('DESTINY 1 (acte 2) : pas de REVEAL ; le bruitage décalé de +2 s', (tester) async {
-      final t = await acte3(tester, numero: 1, valeurs: ancienneRegie(fluide: true)..decalageBruitage = 2);
-      await t.chrono.avancer(tester, 26);
-      expect(t.chrono.quand('bruitageA:jouer'), closeTo(24, 0.2));
+    testWidgets('DESTINY 1 (acte 2) : le Storm, la musique de l\'acte 2, et rien d\'autre', (tester) async {
+      final t = await acte3(tester, numero: 1);
+      await t.chrono.avancer(tester, 60);
       expect(t.journal.where((e) => e.startsWith('stinger')), isEmpty);
+      expect(sansBruitage(t.journal), isTrue);
       expect(t.chrono.quand('musique:jouer:Musiques Destiny/Mystère - Église/Destiny Acte 2'), closeTo(12, 0.2));
+      await t.conduite.stopTout();
+      await tester.pump(const Duration(seconds: 120));
+    });
+
+    testWidgets(
+        'DESTINY 3 (acte 4) : le Storm, et 12 s après son début, pendant le rire, le fichier des survivants ; '
+        'l\'écran est prévenu à ce moment-là ; la musique de l\'acte 4 suit la règle habituelle', (tester) async {
+      double? prevenu;
+      late Chrono c;
+      final t = await acte3(tester, numero: 3, survivants: 2, auxSurvivants: () => prevenu = c.t);
+      c = t.chrono;
+      await c.avancer(tester, 11.5);
+      expect(t.journal.where((e) => e.startsWith('stinger')), isEmpty);
+      expect(prevenu, isNull);
+      await c.avancer(tester, 1);
+      expect(c.quand('stinger:jouer:Bruitages/Survivants 2 - Deux survivront.mp3'), closeTo(12, 0.2));
+      expect(prevenu, closeTo(12, 0.2));
+      expect(t.lecteurs[BusSon.destiny]!.actif, isTrue, reason: 'le rire du Storm continue dessous');
+      // T = 22 s : la musique de l'acte 4 au maximum, puis jeu muet.
+      await c.avancer(tester, 10);
+      expect(t.lecteurs[BusSon.musique]!.volume, closeTo(0.7, 0.02), reason: 'au maximum');
+      expect(t.conduite.phase, PhaseFluide.jeuMuet);
+      // Puis la règle habituelle : elle tient, puis redescend.
+      await c.avancer(tester, 20);
+      expect(t.conduite.phase, PhaseFluide.fond);
+      expect(sansBruitage(t.journal), isTrue);
       await t.conduite.stopTout();
       await tester.pump(const Duration(seconds: 120));
     });
@@ -569,8 +617,8 @@ void main() {
       await t.chrono.avancer(tester, 1.5);
       expect(musique.volume, closeTo(0.35, 0.05), reason: 'mi-montée à 2 s');
       await t.chrono.avancer(tester, 2.1);
-      expect(t.chrono.quand('bruitageA:jouer'), closeTo(4, 0.2));
       expect(t.conduite.phase, PhaseFluide.jeuMuet);
+      expect(sansBruitage(t.journal), isTrue);
       await t.conduite.stopTout();
       await tester.pump(const Duration(seconds: 120));
     });
@@ -598,15 +646,11 @@ void main() {
       expect(musique.volume, closeTo(0.7 - 0.3 * 1.5 / 3, 0.05));
       await c.avancer(tester, 3);
       expect(musique.volume, closeTo(0.4, 1e-6));
-      // Pas de bruitage du palier 1 : il reste manuel.
+      // Aucun bruitage à l'acte 1.
       await c.avancer(tester, 60);
-      expect(t.journal.where((e) => e.startsWith('bruitage') || e.contains('ambiences')), isEmpty);
+      expect(t.journal.where((e) => e.contains('ambiences')), isEmpty);
+      expect(sansBruitage(t.journal), isTrue);
       expect(musique.actif, isTrue);
-      // « Danger » : le bruitage du palier 1, la musique atténuée à 60 % du fond.
-      unawaited(t.conduite.danger());
-      await c.avancer(tester, 0.5);
-      expect(t.journal.last, startsWith('bruitageA:jouer:Bruitages/${m.dangers['siege_arme']!.codes(1).first}'));
-      expect(musique.volume, closeTo(0.4 * 0.6, 0.02));
       await t.conduite.stopTout();
       await tester.pump(const Duration(seconds: 120));
     });
@@ -614,7 +658,7 @@ void main() {
     for (final (nom, apres) in [
       ('pendant le Destiny, avant la musique', 5.0),
       ('pendant la montée', 15.0),
-      ('pendant le jeu muet, sous le bruitage', 23.0),
+      ('pendant le jeu muet', 23.0),
       ('pendant la descente', 38.0),
     ]) {
       testWidgets('annuler $nom : plus rien ne part, la musique ne remonte pas', (tester) async {
@@ -631,7 +675,6 @@ void main() {
         expect(t.conduite.phase, PhaseFluide.aucune);
         expect(t.conduite.etape, EtapeConduite.repos);
         expect(t.lecteurs[BusSon.destiny]!.actif || t.lecteurs[BusSon.stinger]!.actif, isFalse);
-        expect(t.lecteurs[BusSon.bruitageA]!.actif || t.lecteurs[BusSon.bruitageB]!.actif, isFalse);
         await t.conduite.stopTout();
         await tester.pump(const Duration(seconds: 120));
       });
@@ -643,11 +686,9 @@ void main() {
       t.lecteurs[BusSon.destiny]!.dureeConnue = const Duration(seconds: 22);
       unawaited(t.conduite.destiny(2));
       await t.chrono.avancer(tester, 40);
-      // Une seule musique de l'acte 2 (la première séquence), puis celle de l'acte 3 ; un seul bruitage, du palier 3.
+      // Une seule musique de l'acte 3, et aucun bruitage.
       expect(t.journal.where((e) => e.startsWith('musique:jouer') && e.contains('Acte 3')), hasLength(1));
-      final bruitages = t.journal.where((e) => e.startsWith('bruitageA:jouer')).toList();
-      expect(bruitages, hasLength(1));
-      expect(bruitages.single, startsWith('bruitageA:jouer:Bruitages/${m.dangers['siege_arme']!.codes(3).first}'));
+      expect(sansBruitage(t.journal), isTrue);
       expect(t.conduite.acte, 3);
       expect(t.conduite.phase, PhaseFluide.fond);
       await t.conduite.stopTout();
@@ -666,8 +707,7 @@ void main() {
   });
 
   group('la conduite', () {
-    test('ouverture : la musique de l\'acte 1, à sa fin le bruitage du palier 1, puis l\'ambiance du lieu à 15 %',
-        () async {
+    test('ouverture : la musique de l\'acte 1, puis à sa fin l\'ambiance du lieu à 15 %, sans bruitage', () async {
       final t = conduiteDeTest();
       t.conduite.preparer(lieuId: 'eglise', dangerId: 'siege_arme');
       expect(t.conduite.active, isTrue);
@@ -675,50 +715,28 @@ void main() {
       await laisserTourner();
       expect(t.journal, ['musique:jouer:Musiques Destiny/Mystère - Église/Destiny Intro 40 - Église.mp3']);
       expect(t.lecteurs[BusSon.musique]!.volume, closeTo(0.7, 1e-9));
-      // Tant que la musique joue, pas de bruitage…
-      expect(t.journal.where((e) => e.startsWith('bruitage')), isEmpty);
-      // …et à sa fin, le bruitage du palier 1.
       t.lecteurs[BusSon.musique]!.finir();
       await laisserTourner();
-      expect(t.journal, contains(startsWith('bruitageA:jouer:Bruitages/${m.dangers['siege_arme']!.codes(1).first}')));
-      // Puis l'ambiance du lieu, en fond, à 15 %.
-      final bruitage = t.journal.indexWhere((e) => e.startsWith('bruitageA:jouer'));
-      final ambiance = t.journal.indexOf('musique:jouer:audio/ambiences/eglise.m4a');
-      expect(ambiance, greaterThan(bruitage));
+      expect(t.journal.last, 'musique:jouer:audio/ambiences/eglise.m4a');
       expect(t.lecteurs[BusSon.musique]!.volume, closeTo(0.15, 1e-9));
       expect(t.lecteurs[BusSon.musique]!.actif, isTrue);
+      expect(sansBruitage(t.journal), isTrue);
     });
 
-    test('une musique coupée par la régie (Stop, Destiny) n\'appelle pas le bruitage', () async {
+    test('une musique coupée par la régie (Stop) n\'appelle pas l\'ambiance', () async {
       final t = conduiteDeTest();
       t.conduite.preparer(lieuId: 'eglise', dangerId: 'siege_arme');
       await t.conduite.ouverture();
       await laisserTourner();
       await t.conduite.stopTout();
       await laisserTourner();
-      expect(t.journal.where((e) => e.startsWith('bruitage')), isEmpty);
+      expect(t.journal.where((e) => e.contains('ambiences')), isEmpty);
     });
 
-    test('un son d\'ouverture choisi passe avant la musique de l\'acte 1', () async {
-      final t = conduiteDeTest(
-          valeurs: ancienneRegie()
-            ..sansCourbes()
-            ..sonOuverture = 'storm');
-      t.conduite.preparer(lieuId: 'eglise', dangerId: 'siege_arme');
-      final fini = t.conduite.ouverture();
-      await laisserTourner();
-      expect(t.journal, ['destiny:jouer:audio/DestinyStorm.wav']);
-      t.lecteurs[BusSon.destiny]!.finir();
-      await laisserTourner();
-      await fini;
-      expect(t.journal.last, startsWith('musique:jouer:'));
-    });
-
-    test('DESTINY 2 (acte 3) : sortie, son Destiny, REVEAL, la musique, puis à sa fin les bruitages et l\'ambiance',
+    test('DESTINY 2 (acte 3) : sortie, son Destiny, la musique, puis à sa fin l\'ambiance ; ni REVEAL ni bruitage',
         () async {
       final t = conduiteDeTest();
       t.conduite.preparer(lieuId: 'eglise', dangerId: 'siege_arme', acte: 2);
-      // La musique de l'acte 2 joue déjà.
       await t.conduite.musiqueActe(2);
       await laisserTourner();
       t.journal.clear();
@@ -729,110 +747,126 @@ void main() {
       t.lecteurs[BusSon.destiny]!.finir();
       await laisserTourner();
       await fini;
-
-      final codes = m.dangers['siege_arme']!.codes(3);
-      int indice(String debut) => t.journal.indexWhere((e) => e.startsWith(debut));
-      expect(indice('stinger:jouer:Bruitages/REVEAL'), greaterThan(0));
-      expect(indice('musique:jouer:Musiques Destiny/Mystère - Église/Destiny Acte 3'),
-          greaterThan(indice('stinger:jouer')));
-      // Pas de bruitage tant que la musique de l'acte joue.
-      expect(indice('bruitage'), -1);
+      expect(t.journal.last, startsWith('musique:jouer:Musiques Destiny/Mystère - Église/Destiny Acte 3'));
       expect(t.conduite.acte, 3);
       expect(t.conduite.acteEnCours, 3);
-      expect(t.lecteurs[BusSon.musique]!.volume, closeTo(0.7, 1e-9));
-
       t.lecteurs[BusSon.musique]!.finir();
       await laisserTourner();
-      expect(indice('bruitageA:jouer:Bruitages/${codes[0]}'), greaterThan(indice('musique:jouer:Musiques')));
-      expect(indice('bruitageB:jouer:Bruitages/${codes[1]}'), greaterThan(indice('bruitageA:jouer')));
-      expect(indice('musique:jouer:audio/ambiences/eglise.m4a'), greaterThan(indice('bruitageB:jouer')));
-      expect(t.conduite.ambianceEnCours, isTrue);
-      expect(t.conduite.acteEnCours, isNull);
+      expect(t.journal.last, 'musique:jouer:audio/ambiences/eglise.m4a');
+      expect(t.journal.where((e) => e.startsWith('stinger')), isEmpty);
+      expect(sansBruitage(t.journal), isTrue);
     });
 
-    test('DESTINY 1 (acte 2) : pas de REVEAL par défaut, la musique de l\'acte 2, puis le bruitage du palier 2',
+    test('DESTINY 2 : le rire du type du danger tiré au n°1, à la place du Storm', () async {
+      for (final (style, debut) in [
+        ('Thriller', 'Bruitages/Destiny 2 Thriller'),
+        ('Catastrophe', 'Bruitages/Destiny 2 Catastrophe'),
+        ('Survie', 'Bruitages/Destiny 2 Survie'),
+        ('Survie / Dilemme', 'Bruitages/Destiny 2 Survie'),
+      ]) {
+        final t = conduiteDeTest(styleDanger: (_) => style);
+        t.conduite.preparer(lieuId: 'eglise', dangerId: 'un_danger', acte: 2);
+        final fini = t.conduite.destiny(2);
+        await laisserTourner();
+        expect(t.journal, [startsWith('destiny:jouer:$debut')], reason: style);
+        t.lecteurs[BusSon.destiny]!.finir();
+        await laisserTourner();
+        await fini;
+      }
+      // Aux n°1 et n°3 : le Storm.
+      final t = conduiteDeTest(styleDanger: (_) => 'Thriller');
+      t.conduite.preparer(lieuId: 'eglise', dangerId: 'un_danger');
+      unawaited(t.conduite.destiny(1));
+      await laisserTourner();
+      expect(t.journal.last, 'destiny:jouer:audio/DestinyStorm.wav');
+      // Le type n'a aucun rire dans le pack : le Storm.
+      final sans = conduiteDeTest(
+          styleDanger: (_) => 'Thriller',
+          fichiers: [for (final c in fichiersDuManifeste(m)) if (!c.contains('Thriller')) c]);
+      sans.conduite.preparer(lieuId: 'eglise', dangerId: 'un_danger', acte: 2);
+      unawaited(sans.conduite.destiny(2));
+      await laisserTourner();
+      expect(sans.journal.last, 'destiny:jouer:audio/DestinyStorm.wav');
+    });
+
+    test('DESTINY 3 (acte 4) : le Storm, les survivants pendant son rire, puis la musique de l\'acte 4 après les deux',
         () async {
-      final t = conduiteDeTest();
-      t.conduite.preparer(lieuId: 'eglise', dangerId: 'siege_arme');
-      final fini = t.conduite.destiny(1);
+      for (var n = 1; n <= 3; n++) {
+        var prevenu = 0;
+        final t = conduiteDeTest();
+        t.conduite.preparer(lieuId: 'eglise', dangerId: 'siege_arme', acte: 3);
+        final fini = t.conduite.destiny(3, survivants: n, auxSurvivants: () => prevenu++);
+        await laisserTourner();
+        // Les attentes du test sont immédiates : les 12 s sont déjà passées.
+        expect(t.journal.sublist(t.journal.length - 2),
+            ['destiny:jouer:audio/DestinyStorm.wav', startsWith('stinger:jouer:Bruitages/Survivants $n - ')]);
+        expect(t.conduite.etape, EtapeConduite.survivants);
+        expect(prevenu, 1);
+        t.lecteurs[BusSon.stinger]!.finir();
+        await laisserTourner();
+        expect(t.journal.last, isNot(startsWith('musique:jouer')), reason: 'le rire du Storm n\'est pas fini');
+        t.lecteurs[BusSon.destiny]!.finir();
+        await laisserTourner();
+        await fini;
+        expect(t.journal.last, startsWith('musique:jouer:Musiques Destiny/Mystère - Église/Destiny Acte 4'));
+        expect(sansBruitage(t.journal), isTrue);
+      }
+    });
+
+    test('DESTINY 3 sans le fichier des survivants : rien n\'est dit, l\'écran est prévenu, la musique suit', () async {
+      var prevenu = 0;
+      final t = conduiteDeTest(fichiers: [for (final c in fichiersDuManifeste(m)) if (!c.contains('Survivants')) c]);
+      t.conduite.preparer(lieuId: 'eglise', dangerId: 'siege_arme', acte: 3);
+      final fini = t.conduite.destiny(3, survivants: 2, auxSurvivants: () => prevenu++);
       await laisserTourner();
       t.lecteurs[BusSon.destiny]!.finir();
       await laisserTourner();
       await fini;
+      expect(prevenu, 1);
       expect(t.journal.where((e) => e.startsWith('stinger')), isEmpty);
-      expect(t.journal.last, 'musique:jouer:Musiques Destiny/Mystère - Église/Destiny Acte 2 - 40 - Église.mp3');
-      expect(t.journal.where((e) => e.startsWith('bruitage')), isEmpty);
-      t.lecteurs[BusSon.musique]!.finir();
-      await laisserTourner();
-      expect(t.journal, contains(startsWith('bruitageA:jouer:Bruitages/${m.dangers['siege_arme']!.codes(2).first}')));
+      expect(t.journal.last, startsWith('musique:jouer:Musiques Destiny/Mystère - Église/Destiny Acte 4'));
+      expect(await t.conduite.jouerSurvivants(2), isFalse);
     });
 
     test(
-        'le spectacle en entier, avec le pack : à chaque acte sa musique, puis le danger du palier, puis l\'ambiance ; '
-        'jamais deux sons en même temps', () async {
-      final t = conduiteDeTest();
-      t.conduite.preparer(lieuId: 'eglise', dangerId: 'siege_arme');
+        'le spectacle en entier, avec le pack : à chaque acte sa musique puis l\'ambiance ; aucun bruitage, '
+        'à aucun acte, acte 4 compris ; les survivants seulement au n°3', () async {
+      final t = conduiteDeTest(styleDanger: (_) => 'Thriller');
+      t.conduite.preparer(lieuId: 'eglise', dangerId: 'un_danger');
       final musique = t.lecteurs[BusSon.musique]!;
-      final simultanes = <String>[];
-      // À chaque son qui part, rien d'autre ne doit jouer (sauf l'ambiance
-      // qu'un Destiny vient de faire sortir, déjà arrêtée).
-      void surveiller() {
-        final actifs = [
-          for (final e in t.lecteurs.entries)
-            // L'ambiance à 15 % peut croiser la fin d'un bruitage.
-            if (e.value.actif && !(e.key == BusSon.musique && t.conduite.ambianceEnCours)) e.key.name,
-        ];
-        if (actifs.length > 1 &&
-            !(actifs.length == 2 && actifs.contains('bruitageA') && actifs.contains('bruitageB'))) {
-          simultanes.add('${t.journal.last} avec ${actifs.join('+')}');
-        }
-      }
-
-      // Le stinger REVEAL est court : il finit avant la suite (avec les
-      // attentes immédiates du test, on le termine dès qu'il part).
-      final stinger = t.lecteurs[BusSon.stinger]!;
-      stinger.addListener(() {
-        if (stinger.actif) stinger.finir();
-      });
-      for (final l in t.lecteurs.values) {
-        l.addListener(surveiller);
-      }
-
       Future<void> acte(int n) async {
-        final avant = t.journal.length;
         if (n == 1) {
           unawaited(t.conduite.ouverture());
         } else {
-          unawaited(t.conduite.destiny(n - 1));
+          unawaited(t.conduite.destiny(n - 1, survivants: n == 4 ? 1 : null));
           await laisserTourner();
           t.lecteurs[BusSon.destiny]!.finir();
+          await laisserTourner();
+          if (n == 4) t.lecteurs[BusSon.stinger]!.finir();
         }
         await laisserTourner();
         final attendu = m.lieux['eglise']!.musiques[n]!.fichier;
         expect(musique.enCours?.chemin, endsWith(attendu.split('/').last), reason: 'la musique de l\'acte $n');
-        expect(t.conduite.acteEnCours, n);
         musique.finir();
         await laisserTourner();
-        final codes = m.dangers['siege_arme']!.codes(n);
-        final ici = t.journal.sublist(avant);
-        expect(ici.where((e) => e.startsWith('bruitageA:jouer')).first,
-            startsWith('bruitageA:jouer:Bruitages/${codes.first}'),
-            reason: 'le danger du palier $n');
-        expect(ici.indexOf('musique:jouer:audio/ambiences/eglise.m4a'),
-            greaterThan(ici.indexWhere((e) => e.startsWith('bruitageA:jouer'))),
-            reason: 'puis l\'ambiance du lieu');
         expect(t.conduite.ambianceEnCours, isTrue);
-        expect(musique.volume, closeTo(0.15, 1e-9));
-        // Les bruitages finissent.
-        t.lecteurs[BusSon.bruitageA]!.finir();
-        t.lecteurs[BusSon.bruitageB]!.finir();
       }
 
       for (var n = 1; n <= 4; n++) {
         await acte(n);
       }
-      expect(simultanes, isEmpty);
       expect(t.conduite.acte, 4);
+      expect(sansBruitage(t.journal), isTrue);
+      expect(t.journal.where((e) => e.startsWith('stinger:jouer')),
+          ['stinger:jouer:Bruitages/Survivants 1 - Un seul survivra.mp3']);
+      expect(t.journal.where((e) => e.startsWith('destiny:jouer')), [
+        'destiny:jouer:audio/DestinyStorm.wav',
+        startsWith('destiny:jouer:Bruitages/Destiny 2 Thriller'),
+        'destiny:jouer:audio/DestinyStorm.wav',
+      ]);
+      // Laisser tourner encore : rien ne part tout seul (pas de bruitage de fin).
+      await laisserTourner();
+      expect(sansBruitage(t.journal), isTrue);
     });
 
     test('pour chacun des 40 lieux, les quatre actes ont chacun leur musique, et ce n\'est jamais l\'ambiance', () {
@@ -912,28 +946,19 @@ void main() {
       t.lecteurs[BusSon.destiny]!.finir();
       await laisserTourner();
       await fini;
-      expect(t.journal.where((e) => e.startsWith('bruitage') || e.startsWith('musique:jouer')), isEmpty);
+      expect(t.journal.where((e) => e.startsWith('musique:jouer')), isEmpty);
       expect(t.journal.last, 'destiny:arreter');
       expect(t.lecteurs.values.every((l) => !l.actif), isTrue);
       expect(t.conduite.etape, EtapeConduite.repos);
     });
 
-    test('« Danger » rejoue le palier en cours ; « Autre » passe au candidat suivant', () async {
-      final t = conduiteDeTest();
-      t.conduite.preparer(lieuId: 'eglise', dangerId: 'siege_arme', acte: 2);
-      await t.conduite.danger();
-      final premier = t.journal.firstWhere((e) => e.startsWith('bruitageA:jouer'));
-      t.journal.clear();
-      await t.conduite.autre();
-      final second = t.journal.firstWhere((e) => e.startsWith('bruitageA:jouer'));
-      expect(second, isNot(premier));
-    });
-
-    test('son coupé : la conduite ne joue rien ; pack désactivé : ni bruitage ni REVEAL', () async {
+    test('son coupé : la conduite ne joue rien ; pack désactivé : pas de musique du pack', () async {
       final coupe = conduiteDeTest(muet: () => true);
       coupe.conduite.preparer(lieuId: 'eglise', dangerId: 'siege_arme');
       await coupe.conduite.ouverture();
-      await coupe.conduite.danger();
+      await coupe.conduite.destiny(3, survivants: 2);
+      expect(await coupe.conduite.jouerSurvivants(2), isFalse);
+      await coupe.conduite.jouerCloche();
       expect(coupe.journal, isEmpty);
 
       final inactif = conduiteDeTest(
@@ -947,10 +972,7 @@ void main() {
       inactif.lecteurs[BusSon.destiny]!.finir();
       await laisserTourner();
       await fini;
-      await inactif.conduite.danger();
-      expect(
-          inactif.journal.where((e) => e.startsWith('bruitage') || e.startsWith('stinger') || e.contains('Musiques')),
-          isEmpty);
+      expect(inactif.journal.where((e) => e.startsWith('stinger') || e.contains('Musiques')), isEmpty);
 
       final sansPack = conduiteDeTest(fichiers: const []);
       sansPack.conduite.preparer(lieuId: 'eglise', dangerId: 'siege_arme');

@@ -172,7 +172,7 @@ void main() {
       );
       expect(tester.takeException(), isNull);
       final e = chargee.grammaire.exercices.firstWhere((x) => x.id == 'trois_phrases');
-      await _ouvrir(tester, FicheExerciceScreen(exercice: e, audio: AudioService()..setMuted(true)));
+      await _ouvrir(tester, FicheExerciceScreen(exercice: e));
       expect(tester.takeException(), isNull);
     });
 

@@ -79,21 +79,22 @@ class ReglagesExercicesDestiny {
   }
 }
 
-/// Les trois types du dé du danger, dans l'ordre des faces.
+/// Les trois types de danger.
 enum TypeDanger {
   catastrophe('Catastrophe', 'DESTINY2_CATASTROPHE'),
   thriller('Thriller', 'DESTINY2_THRILLER'),
-  survie('Survie / Dilemme', 'DESTINY2_SURVIE');
+  survie('Survie', 'DESTINY2_SURVIE');
 
   const TypeDanger(this.style, this.codeDestiny2);
 
   /// Le style des dangers de ce type, dans `dangers.json`.
   final String style;
 
-  /// Le son du DESTINY n°2 de ce type, dans le pack audio.
+  /// Le rire du DESTINY n°2 de ce type, dans le pack audio.
   final String codeDestiny2;
 
-  /// Le type d'un style de `dangers.json` (null : un autre style).
+  /// Le type d'un style de `dangers.json` (null : un autre style). L'ancien
+  /// « Survie / Dilemme » est lu comme « Survie ».
   static TypeDanger? deStyle(String style) {
     final s = style.toLowerCase();
     if (s.contains('catastrophe')) return catastrophe;
@@ -103,18 +104,22 @@ enum TypeDanger {
   }
 }
 
-/// Le code du son du DESTINY n°2 pour un danger de style [style] (null :
+/// Le code du rire du DESTINY n°2 pour un danger de style [style] (null :
 /// style inconnu, on garde le son Destiny habituel).
 String? codeDestiny2(String style) => TypeDanger.deStyle(style)?.codeDestiny2;
+
+/// Le code du fichier des [n] survivants (1 à 3) : « Un seul survivra »,
+/// « Deux survivront », « Trois survivront ».
+String codeSurvivants(int n) => 'SURVIVANTS_$n';
 
 /// Le code de la cloche de fin d'exercice.
 const String kCodeCloche = 'FIN_EXERCICE';
 
-/// Le dé du danger du spectacle (DESTINY n°1) : un type au hasard, puis un
-/// danger jouable de ce type (actif, trois niveaux, kids si besoin). Si le
-/// type n'a aucun danger, un danger jouable d'un autre type, et son type.
-/// [type] impose le type (« Retirer un danger » dans le même type).
-({TypeDanger type, Danger? danger}) tirerDangerAuDe(
+/// Le danger du spectacle (DESTINY n°1) : un type au hasard, puis un danger
+/// jouable de ce type (actif, trois niveaux, kids si besoin). Si le type n'a
+/// aucun danger, un danger jouable d'un autre type, et son type. [type]
+/// impose le type ; [sauf] écarte un danger.
+({TypeDanger type, Danger? danger}) tirerDanger(
   List<Danger> dangers, {
   bool kids = false,
   TypeDanger? type,

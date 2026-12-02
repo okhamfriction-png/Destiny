@@ -113,7 +113,8 @@ void main() {
       SharedPreferences.setMockInitialValues({'son_destiny': 'thunder'});
       final r = ReglagesDestiny();
       await r.charger();
-      expect(r.sonDestiny, 'thunder'); // repris des réglages 1.x
+      // L'ancien choix du son Destiny est oublié : c'est toujours le Storm.
+      expect(r.versJson(), isNot(contains('son_destiny')));
       expect(r.chronos.map((c) => c.dureeMinutes), [12, 27, 33]);
       await r.changer(declenchement: Declenchement.manuel, musiqueFin: 'aucune');
       await r.changerMusiqueActe(2, 'music/atm_cave.m4a');
@@ -281,17 +282,35 @@ void main() {
     expect(s.acteAtteint, 2);
     expect(s.destinys.single.manuel, isTrue);
 
-    // DESTINY n°2 : « Il se manifeste » (5 s).
-    await destinyPuisAnnonce(const Duration(seconds: 5), () => expect(phrase(), PalierId.manifeste.nom));
+    // DESTINY n°2 : « Il envahit » (5 s).
+    await destinyPuisAnnonce(const Duration(seconds: 5), () => expect(phrase(), PalierId.envahit.nom));
     expect(s.acteAtteint, 3);
 
-    // DESTINY n°3 : le nombre de survivants, de 1 à 3 (5 s).
-    await destinyPuisAnnonce(const Duration(seconds: 5), () {
-      final n = int.parse(s.survivants);
-      expect(n, inInclusiveRange(1, 3));
-      expect(n, lessThan(s.personnages.length));
-      expect(phrase(), n == 1 ? t.t('annonce.un_survivant') : t.t('annonce.survivants', {'n': '$n'}));
-    });
+    // DESTINY n°3 : le Storm, et vers 12 s, pendant le rire, « Il tue » et
+    // le chiffre des survivants (1 à 3) avec sa phrase, 5 s.
+    await tester.tap(destiny);
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 7));
+    expect(find.byKey(const ValueKey('annonce_destiny')), findsNothing);
+    expect(find.byKey(const ValueKey('annonce_survivants')), findsNothing);
+    expect(
+        find.descendant(of: find.byKey(const ValueKey('rituel_destiny')), matching: find.byType(ButtonStyleButton)),
+        findsNothing);
+    expect(find.byType(AlertDialog), findsNothing);
+    await tester.pump(const Duration(seconds: 6));
+    await tester.pump(const Duration(milliseconds: 600));
+    final n = int.parse(s.survivants);
+    expect(n, inInclusiveRange(1, 3));
+    expect(n, lessThan(s.personnages.length));
+    expect(find.byKey(const ValueKey('annonce_chiffre')), findsOneWidget);
+    expect(tester.widget<Text>(find.byKey(const ValueKey('annonce_survivants'))).data, '$n');
+    expect(phrase(), t.t('annonce.survivants_$n'));
+    expect(find.text(PalierId.tue.nom.toUpperCase()), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byKey(const ValueKey('rituel_destiny')), findsNothing, reason: 'l\'annonce se ferme seule');
     expect(s.acteAtteint, 4);
     await tester.tap(find.byKey(const ValueKey('fermer_regie_son')));
     await tester.pump();

@@ -1,44 +1,30 @@
 /// Le manifeste du pack audio du spectacle (`assets/data/destiny_audio.json`).
 ///
-/// C'est la carte du pack : quelle musique pour quel lieu et quel acte, quels
-/// bruitages pour quel danger et quel palier. Les fichiers eux-mêmes ne sont
-/// pas dans l'appli : ils sont importés à part (voir `PackAudio`). Tous les
-/// chemins sont relatifs à la racine du pack (le dossier Spectacle du NAS).
+/// C'est la carte du pack : quelle musique pour quel lieu et quel acte, et
+/// les quelques sons des rituels (rires du DESTINY n°2, survivants, cloche
+/// de fin d'exercice). Il n'y a plus aucun bruitage. Les fichiers eux-mêmes
+/// ne sont pas dans l'appli : ils sont importés à part (voir `PackAudio`).
+/// Tous les chemins sont relatifs à la racine du pack (le dossier Spectacle
+/// du NAS).
 library;
 
 import 'nfc.dart';
 
-/// Un fichier audio décrit par le manifeste.
-class FichierSon {
-  const FichierSon({required this.chemin, this.dureeS, this.boucle = false});
-
-  final String chemin;
-
-  /// Durée annoncée par le manifeste (secondes), si connue.
-  final double? dureeS;
-
-  /// Une boucle de plusieurs minutes plutôt qu'un son ponctuel.
-  final bool boucle;
-
-  static FichierSon depuisJson(Object? j) {
-    if (j is String) return FichierSon(chemin: j);
-    final m = j as Map<String, dynamic>;
-    return FichierSon(
-      chemin: m['fichier'] as String,
-      dureeS: (m['duree_s'] as num?)?.toDouble(),
-      boucle: m['boucle'] as bool? ?? false,
-    );
-  }
-}
-
-/// Un bruitage : un code (« ALARME ») et ses fichiers candidats.
+/// Un son des rituels : un code (« SURVIVANTS_2 ») et le début du nom de ses
+/// fichiers, posés à plat à la racine du dossier des bruitages (« Survivants
+/// 2 »). Tous les fichiers dont le nom commence ainsi sont ses candidats :
+/// l'appli en tire un au hasard.
 class SonPack {
-  const SonPack({required this.code, required this.nom, required this.dossier, required this.fichiers});
+  const SonPack({required this.code, required this.nom, required this.debut});
 
   final String code;
   final String nom;
-  final String dossier;
-  final List<FichierSon> fichiers;
+
+  /// Le début du nom des fichiers (sans tenir compte des majuscules).
+  final String debut;
+
+  /// Vrai si le fichier [nom] (sans son dossier) est un candidat de ce son.
+  bool reconnait(String nom) => nfc(nom).toLowerCase().startsWith(nfc(debut).toLowerCase());
 }
 
 /// D'où vient la musique d'un acte, selon le manifeste.
@@ -92,18 +78,6 @@ class FamillePack {
   final List<String> lieux;
 }
 
-/// Un danger (les ids sont ceux de `dangers.json`) et ses codes de bruitage
-/// par palier (1 à 4).
-class DangerPack {
-  const DangerPack({required this.id, required this.nom, required this.paliers});
-
-  final String id;
-  final String nom;
-  final Map<int, List<String>> paliers;
-
-  List<String> codes(int palier) => paliers[palier] ?? const [];
-}
-
 /// Le manifeste complet.
 class ManifesteAudio {
   const ManifesteAudio({
@@ -114,9 +88,6 @@ class ManifesteAudio {
     required this.familles,
     required this.lieux,
     required this.sons,
-    required this.remplacements,
-    required this.reveal,
-    required this.dangers,
   });
 
   final int version;
@@ -127,12 +98,14 @@ class ManifesteAudio {
   final Map<String, LieuPack> lieux;
   final Map<String, SonPack> sons;
 
-  /// Code d'un son sans fichier → code qui le remplace (null : rien).
-  final Map<String, String?> remplacements;
-
-  /// Les stingers de révélation du danger.
-  final List<FichierSon> reveal;
-  final Map<String, DangerPack> dangers;
+  /// Le son dont [nom] (un fichier à la racine des bruitages) est un
+  /// candidat (null : aucun, le fichier n'est pas pris).
+  SonPack? sonDuFichier(String nom) {
+    for (final s in sons.values) {
+      if (s.reconnait(nom)) return s;
+    }
+    return null;
+  }
 
   static Map<int, T> _parActe<T>(Object? j, T Function(Object?) f) => {
         for (final e in (j as Map<String, dynamic>? ?? const {}).entries)
@@ -169,14 +142,9 @@ class ManifesteAudio {
     };
     final sons = <String, SonPack>{
       for (final e in (j['sons'] as Map<String, dynamic>? ?? const {}).entries)
-        e.key: SonPack(
-          code: e.key,
-          nom: (e.value as Map)['nom'] as String? ?? e.key,
-          dossier: (e.value as Map)['dossier'] as String? ?? '',
-          fichiers: [for (final f in ((e.value as Map)['fichiers'] as List? ?? const [])) FichierSon.depuisJson(f)],
-        ),
+        if ((e.value as Map)['debut'] case final String debut when debut.trim().isNotEmpty)
+          e.key: SonPack(code: e.key, nom: (e.value as Map)['nom'] as String? ?? e.key, debut: debut),
     };
-    final reveal = j['reveal'] as Map<String, dynamic>? ?? const {};
     return ManifesteAudio(
       version: (j['version'] as num?)?.toInt() ?? 1,
       dossierMusiques: dossiers['musiques'] as String? ?? 'Musiques Destiny',
@@ -185,34 +153,6 @@ class ManifesteAudio {
       familles: familles,
       lieux: lieux,
       sons: sons,
-      remplacements: {
-        for (final e in (j['sons_vides_et_remplacements'] as Map<String, dynamic>? ?? const {}).entries)
-          e.key: e.value as String?,
-      },
-      reveal: [for (final f in (reveal['fichiers'] as List? ?? const [])) FichierSon.depuisJson(f)],
-      dangers: {
-        for (final e in (j['dangers'] as Map<String, dynamic>? ?? const {}).entries)
-          e.key: DangerPack(
-            id: e.key,
-            nom: (e.value as Map)['nom'] as String? ?? e.key,
-            paliers: _parActe((e.value as Map)['paliers'], (x) => [for (final c in (x as List)) '$c']),
-          ),
-      },
     );
-  }
-
-  /// La durée annoncée pour [chemin] (n'importe quel son ou stinger),
-  /// comparée en NFC : l'index du disque garde les noms tels quels.
-  double? dureeDe(String chemin) {
-    final cible = nfc(chemin);
-    for (final s in sons.values) {
-      for (final f in s.fichiers) {
-        if (nfc(f.chemin) == cible) return f.dureeS;
-      }
-    }
-    for (final f in reveal) {
-      if (nfc(f.chemin) == cible) return f.dureeS;
-    }
-    return null;
   }
 }

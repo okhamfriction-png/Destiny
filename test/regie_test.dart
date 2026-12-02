@@ -61,7 +61,7 @@ class MusiqueFactice extends MusicController {
   Future<void> stop() async => arrets++;
 }
 
-/// Des effets sonores qui notent ce qu'on leur demande.
+/// Le son de l'appli (le Storm) qui note ce qu'on lui demande.
 class AudioFactice extends AudioService {
   AudioFactice({this.muet = false});
 
@@ -75,16 +75,7 @@ class AudioFactice extends AudioService {
   void setMuted(bool value) => muet = value;
 
   @override
-  Future<void> playEffet(String key) async => effets.add(key);
-
-  @override
-  Future<void> playCrack() async => effets.add('crack');
-
-  @override
-  Future<void> playThunder() async => effets.add('thunder');
-
-  @override
-  Future<void> playShine() async => effets.add('shine');
+  Future<void> playStorm() async => effets.add('storm');
 
   @override
   Future<void> stopStorm() async => effets.add('stop');
@@ -193,12 +184,14 @@ Future<void> _ouvrirSon(WidgetTester tester) async {
 }
 
 /// Laisse passer le rituel DESTINY : l'éclair, la lumière, l'annonce, qui
-/// se ferme seule (10 s au plus). Rien à toucher.
+/// se ferme seule (au n°3, 5 s après le chiffre des survivants, qui vient
+/// après le Storm). Rien à toucher.
 Future<void> _finirRituel(WidgetTester tester) async {
   await tester.pump();
   await tester.pump();
-  await tester.pump(const Duration(seconds: 10));
-  await tester.pump(const Duration(seconds: 8));
+  for (var i = 0; i < 40 && find.byKey(const ValueKey('rituel_destiny')).evaluate().isNotEmpty; i++) {
+    await tester.pump(const Duration(seconds: 1));
+  }
   await tester.pump(const Duration(milliseconds: 400));
   expect(find.byKey(const ValueKey('rituel_destiny')), findsNothing);
   await tester.pump(const Duration(seconds: 1));
@@ -323,7 +316,7 @@ void main() {
     expect(b.session.acteAtteint, 2);
     expect(b.session.destinys.single.manuel, isTrue);
     expect(find.text(_rg('destiny_n', {'n': '2'}).toUpperCase()), findsOneWidget);
-    expect(b.audio.effets, contains(b.contexte.reglages.sonDestiny));
+    expect(b.audio.effets, contains('storm'));
   });
 
   testWidgets('le chrono lance tout seul le Destiny prévu, et la musique du début', (tester) async {
@@ -374,7 +367,7 @@ void main() {
     // l'ambiance à sa place, comme la conduite).
     expect(b.musique.joues, [r.musiqueActe(1), r.musiqueActe(3), r.musiqueActe(4), ChoixMusique.lieu]);
     await tuile('son_destiny');
-    expect(b.audio.effets, [r.sonDestiny]);
+    expect(b.audio.effets, ['storm']);
     await tuile('son_stop');
     expect(b.musique.arrets, 1);
     await tester.tap(find.text(_rg('son_mixeur')));
@@ -1094,7 +1087,7 @@ void main() {
     await tester.pump();
   });
 
-  testWidgets('avec le pack : la conduite part au chrono, la table montre la conduite et les banques', (tester) async {
+  testWidgets('avec le pack : la conduite part au chrono, la table montre la conduite ; plus de bruitage', (tester) async {
     final b = await _banc(tester);
     final m = ManifesteAudio.depuisJson(
         jsonDecode(File('assets/data/destiny_audio.json').readAsStringSync()) as Map<String, dynamic>);
@@ -1125,7 +1118,8 @@ void main() {
     );
     await _ouvrir(tester, RegieScreen(contexte: contexte, session: b.session));
     expect(regieSon.conduite.active, isTrue);
-    expect(find.byKey(const ValueKey('bouton_danger')), findsOneWidget);
+    // Plus de bouton « Danger » : plus aucun bruitage.
+    expect(find.byKey(const ValueKey('bouton_danger')), findsNothing);
 
     // Le chrono part : le son Destiny de l'ouverture, pas l'ancienne musique.
     await tester.tap(find.byTooltip(_rg('demarrer')));
@@ -1133,31 +1127,20 @@ void main() {
     expect(journal, [startsWith('musique:jouer:Musiques Destiny/')]);
     expect(b.musique.joues, isEmpty);
 
-    // « Danger » : le bruitage du palier 1.
-    await tester.tap(find.byKey(const ValueKey('bouton_danger')));
-    await tester.pump();
-    final codes = m.dangers[b.session.dangerId]!.codes(1);
-    expect(journal, contains(startsWith('bruitageA:jouer:Bruitages/${codes.first}')));
-
-    // La table : la conduite, les tranches, les banques par catégorie.
+    // La table : la conduite et les tranches ; une seule banque, les
+    // émotions (des musiques) ; ni pad Danger, ni Autre, ni REVEAL.
     await tester.tap(find.byKey(const ValueKey('bouton_regie_son')));
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.byType(TableRegie), findsOneWidget);
-    expect(find.text(t.t('regie_son.danger')), findsWidgets);
     expect(find.text(t.t('regie_son.bus.musique').toUpperCase()), findsOneWidget);
-    // Deux banques seulement : les sons du danger et les émotions.
-    expect(find.byKey(const ValueKey('banque_danger')), findsOneWidget);
+    expect(find.byKey(const ValueKey('banque_danger')), findsNothing);
     expect(find.byKey(const ValueKey('banque_emotions')), findsOneWidget);
     for (final inutile in ['cat:alertes', 'cat:creatures', 'ambiances', 'lieux', 'univers', 'themes']) {
       expect(find.byKey(ValueKey('banque_$inutile')), findsNothing, reason: inutile);
     }
-    journal.clear();
-    final pad = find.text(m.sons[codes.first]!.nom).first;
-    await tester.ensureVisible(pad);
-    await tester.pump();
-    await tester.tap(pad);
-    await tester.pump();
-    expect(journal, contains(startsWith('bruitageA:jouer:Bruitages/${codes.first}')));
+    expect(find.text('Danger'), findsNothing);
+    expect(find.text('REVEAL'), findsNothing);
+    expect(journal.where((e) => e.startsWith('bruitage') || e.contains('_to_delete')), isEmpty);
     await tester.tap(find.byKey(const ValueKey('fermer_regie_son')));
     await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.byTooltip(_rg('pause')));

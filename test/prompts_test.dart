@@ -129,8 +129,8 @@ void main() {
 
     test('la voix de l\'alarmiste monte avec le niveau du danger', () {
       expect(promptVoixAlarmiste(g: g, scene: _scene, palier: PalierId.enferme), contains('inquiète'));
-      expect(promptVoixAlarmiste(g: g, scene: _scene, palier: PalierId.manifeste), contains('panique'));
-      expect(promptVoixAlarmiste(g: g, scene: _scene, palier: PalierId.manifeste), contains('p3 flammes'));
+      expect(promptVoixAlarmiste(g: g, scene: _scene, palier: PalierId.envahit), contains('panique'));
+      expect(promptVoixAlarmiste(g: g, scene: _scene, palier: PalierId.envahit), contains('p3 flammes'));
     });
 
     test('le coach de débrief reste positif', () {

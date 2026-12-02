@@ -72,7 +72,6 @@ class ReglagesDestiny extends ChangeNotifier {
     ChoixMusique.conclusion,
   ];
   List<String> _musiquesActes = [...musiquesActesParDefaut];
-  String _sonDestiny = 'storm';
   String _musiqueDestiny = ChoixMusique.aucune;
 
   /// Le bouton « Son » de la régie (la tablette son en fenêtre).
@@ -143,7 +142,6 @@ class ReglagesDestiny extends ChangeNotifier {
   String get musiqueDebut => musiqueActe(1);
   String get ambianceActe2 => musiqueActe(3);
   String get musiqueFin => musiqueActe(4);
-  String get sonDestiny => _sonDestiny;
   String get musiqueDestiny => _musiqueDestiny;
   bool get regieSon => _regieSon;
   bool get lumiereBleue => _lumiereBleue;
@@ -183,7 +181,6 @@ class ReglagesDestiny extends ChangeNotifier {
       final brut = prefs.getString(_cle);
       if (brut == null) {
         // Reprise des anciens réglages de son du chrono (1.x).
-        _sonDestiny = prefs.getString('son_destiny') ?? _sonDestiny;
         _musiqueDestiny = prefs.getString('son_destiny_musique') ?? _musiqueDestiny;
       } else {
         _depuisJson(jsonDecode(brut) as Map<String, dynamic>);
@@ -217,7 +214,6 @@ class ReglagesDestiny extends ChangeNotifier {
         j['musique_fin'] as String? ?? _musiquesActes[3],
       ];
     }
-    _sonDestiny = j['son_destiny'] as String? ?? _sonDestiny;
     _musiqueDestiny = j['musique_destiny'] as String? ?? _musiqueDestiny;
     _regieSon = j['regie_son'] as bool? ?? _regieSon;
     _lumiereBleue = j['lumiere_bleue'] as bool? ?? _lumiereBleue;
@@ -255,7 +251,6 @@ class ReglagesDestiny extends ChangeNotifier {
         'musique_debut': musiqueActe(1),
         'ambiance_acte2': musiqueActe(3),
         'musique_fin': musiqueActe(4),
-        'son_destiny': _sonDestiny,
         'musique_destiny': _musiqueDestiny,
         'regie_son': _regieSon,
         'lumiere_bleue': _lumiereBleue,
@@ -314,7 +309,6 @@ class ReglagesDestiny extends ChangeNotifier {
   Future<void> changer({
     Declenchement? declenchement,
     String? musiqueDebut,
-    String? sonDestiny,
     String? ambianceActe2,
     String? musiqueFin,
     String? musiqueDestiny,
@@ -345,7 +339,6 @@ class ReglagesDestiny extends ChangeNotifier {
       ambianceActe2 ?? _musiquesActes[2],
       musiqueFin ?? _musiquesActes[3],
     ];
-    _sonDestiny = sonDestiny ?? _sonDestiny;
     _musiqueDestiny = musiqueDestiny ?? _musiqueDestiny;
     _regieSon = regieSon ?? _regieSon;
     _lumiereBleue = lumiereBleue ?? _lumiereBleue;
