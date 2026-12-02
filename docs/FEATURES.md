@@ -1,219 +1,192 @@
-# DestinyStory — Documentation des fonctionnalités
+# DestinyStory — Les fonctionnalités
 
-> Application Flutter (Android / iOS) pour l'**improvisation théâtrale**.
-> Tout fonctionne **hors‑ligne** à partir de fichiers JSON et d'une base SQLite locale ;
-> seuls les modes « IA » nécessitent une clé d'API.
+> Application Flutter (Android, iOS, web) pour l'**improvisation dramatique**, avec la grammaire de Destiny.
+> Tout fonctionne **hors ligne**, à partir des fichiers de l'appli et d'une base locale. Seuls les modes « avec l'IA » demandent une clé d'API.
 >
-> Version documentée : **1.5.0** — voir [CHANGELOG / Releases](https://github.com/okhamfriction-png/Destiny/releases).
+> Version documentée : **2.3.0** — voir le [CHANGELOG](../CHANGELOG.md).
 
 ## Aperçu
 
-| Accueil (Générateur) | Épisode de Campagne |
-|:---:|:---:|
-| ![Accueil](store_assets/screens/accueil.png) | ![Campagne](store_assets/screens/campagne.png) |
-| **Gestion de combat** | **Pièce du destin** |
-| ![Combat](store_assets/screens/combat.png) | ![Pièce du destin](store_assets/screens/piece_destin.png) |
+| Découvrir Destiny | Le danger et le rituel | Troupe |
+|:---:|:---:|:---:|
+| ![Découvrir Destiny](store_assets/screens_2_0/01_decouvrir.png) | ![Le danger et le rituel](store_assets/screens_2_0/02_danger_et_rituel.png) | ![Troupe](store_assets/screens_2_0/03_troupe.png) |
+| **Exercices : Destiny** | **Bibliothèque** | |
+| ![Exercices](store_assets/screens_2_0/04_exercices_destiny.png) | ![Bibliothèque](store_assets/screens_2_0/05_bibliotheque.png) | |
 
-> *Visuels représentatifs de l'interface (thème, couleurs et composants réels de la version 1.5.0).*
+> *Captures de la version web 2.0.0, en thème sombre.*
 
 ---
 
 ## 1. Vue d'ensemble
 
-DestinyStory est une **boîte à outils de meneur de jeu / d'atelier d'impro**. Elle se compose de
-quatre univers accessibles depuis la barre de navigation du bas :
+**La promesse : rien n'est écrit.** Un lieu, un groupe qui se connaît, un danger absent de l'acte 1, qui monte ensuite en trois niveaux, un par DESTINY (Il enferme, Il envahit, Il tue ; porté par la régie : les musiques et les sons du DESTINY), et Destiny entre les actes. Au spectacle, **quatre comédiens et un figurant**. Chaque personnage a un **archétype** (sa conviction face au danger : acte par acte, il est **tenté de**…), un **animal** (son vêtement et son statut de départ), un **vouloir** (ici, ce soir, qui dépend de l'autre) et un **besoin**. À l'acte 4, il paie le prix : il choisit entre son vouloir et son besoin. Les cartes donnent des directions, pas des prisons.
 
-| Onglet | Rôle |
-|--------|------|
-| **Générateur** | Tirer une situation (lieu + danger + héros) et la jouer au chrono. |
-| **Musique** | Lancer des ambiances et musiques pendant le jeu. |
-| **Histoire** | Raconter une histoire suivie : mode **IA** (interactif) ou **Campagne** (sans IA). |
-| **Scène** | Jouer une scène : **Spectacle (IA)** solo ou **Exercices** de théâtre. |
+Trois onglets en bas de l'écran :
 
-Un bouton **Réglages** (roue crantée) et un **Guide Destiny** (livre) sont accessibles depuis l'en‑tête.
+| Onglet | Pour quoi faire |
+|---|---|
+| **Jouer** | Le jeu de rôle entre humains (épisode, saison, série), ou une partie avec l'IA. |
+| **Troupe** | Préparer, jouer et débriefer un spectacle ou une répétition. L'appli s'ouvre ici. |
+| **Exercices** | Des échauffements et des jeux de théâtre, chronométrés. |
 
-**Principes de design transverses :**
-- Thème sombre unifié, **couleur porteuse de sens** (or = méchant/accent, teal = lieu/peuple,
-  corail = escalade, violet = figurants/IA, bleu = rôles).
-- **Statuts de jeu** colorés partout (haut = ambre, bas = bleu, neutre = blanc).
-- Animations signature : **cube DESTINY** (lancer du dé) et **pièce du destin** (Brave/Smart).
-- Retour **haptique** sur les actions clés.
+En haut à droite : la **Bibliothèque**, la **Musique**, les **Réglages** et le **son**.
+
+**Le design** suit la direction artistique de la grammaire : la nuit et l'or, Cinzel pour les titres, Montserrat pour le texte. Trois couleurs pour les trois familles (vert : elles tiennent le groupe ; bleu : elles interprètent le danger ; rouge : elles fissurent le groupe), le bleu Destiny pour le rituel, et le sigle jaune **KIDS** sur tout ce qui se joue avec des enfants. Thème **sombre**, **clair**, ou celui du téléphone.
 
 ---
 
-## 2. Générateur
+## 2. Découvrir Destiny et les tutos
 
-### 2.1 Réglage du tirage
-- **Modes** : `Histoire` (Théâtre — tout est permis), `Rue` (uniquement les dangers « fun »),
-  `Spin-off` (variations).
-- **Nombre de joueurs** : réglable (−/+).
-- Bouton **« Générer une histoire »**.
-- Icône **historique** : revoir les derniers tirages.
+Au premier lancement (et une fois après la 2.3.0), cinq écrans simples, **sur la Troupe seulement**, tous tirés de la grammaire :
+1. la promesse : quatre comédiens et un figurant, un lieu, un danger en quatre actes ;
+2. Préparer : la musique d'entrée (bouton « Entrée », coupée en fondu au choix du lieu), le lieu (le danger tombe au DESTINY n°1, tiré au hasard), les archétypes attribués à l'avance, le chrono ;
+3. le jeu : l'échauffement qui lance la musique de l'acte 1, les trois niveaux du danger, le rituel Destiny et la suite de la régie son ;
+4. la régie : la table de régie, DESTINY, Terminer ; le danger vient de la régie ;
+5. les personnages : les trois familles, le vouloir et le besoin, des directions pas des prisons.
 
-### 2.2 Écran de résultat
-Chaque tirage produit une fiche :
-- **Danger** (avec son style) et **Lieu**, chacun illustré par une vignette
-  (image réaliste, vectorielle ou minimale selon les réglages).
-- **Fonctions du lieu** : rôles suggérés (puces) ; toucher pour voir les sous‑espaces et le vocabulaire.
-- **Héros** : un archétype par joueur, avec tempérament · port · moteur, coloré par statut de jeu.
-- **Étapes du danger** : les 4 marches de montée en tension.
-- Boutons **Rejouer / Relancer / Effacer** et **TOP — chrono**.
-
-### 2.3 Mémoire anti‑répétition (SQLite)
-Les combinaisons **lieu × danger** déjà tirées ne reviennent pas tant que toutes les autres
-n'ont pas été vues. Un **compteur de cycle** s'incrémente à chaque épuisement du catalogue.
-
-### 2.4 Chrono « TOP »
-- Durée réglable (30 / 40 / 45 / 50 min ; 30 par défaut).
-- **3 DESTINY** minutés (curseurs de placement, par défaut 10 / 18 / 27 min sur 30 min).
-- Écran de jeu **sans défilement** (mise à l'échelle automatique) : lieu, danger, héros, étapes,
-  gros compte à rebours, rappel « DESTINY à … ».
-- Boutons **Pause · Régler/relancer · Régie son** (sur une seule ligne).
-- **Écran maintenu allumé** pendant le chrono.
-
-### 2.5 Le dé DESTINY
-À chaque DESTINY, le dé tire un **type** (Archétype / Danger / Destin) selon des **poids réglables**
-(mettre 0 pour désactiver un type). L'**animation du cube doré** joue au lancement et à chaque DESTINY
-(activée par défaut).
-
-### 2.6 Musique scénarisée automatique
-Pendant le chrono d'histoire :
-- **Commencement** au démarrage,
-- **ambiance du lieu** peu après,
-- **Conclusion** après le 3ᵉ DESTINY.
-
-### 2.7 Transcription (optionnelle)
-Interrupteur « Transcrire la scène » (si un moteur de reconnaissance vocale est disponible) :
-le téléphone écrit le texte **localement**, aucun son n'est conservé.
+On peut les passer, et les revoir depuis la Bibliothèque ou les Réglages. **Le jeu de rôle a son propre tuto**, à la première visite (un épisode comme un spectacle, le cœur et le cerveau, le grand méchant, le compte rendu de l'IA), que le bouton « ? » rouvre. Les exercices n'en ont pas.
 
 ---
 
-## 3. Musique
-Menu dédié, indépendant des effets sonores : pistes classées par catégorie, lecture simple.
-Voir aussi la **Régie son** (§7) accessible pendant le jeu.
+## 3. Troupe : le spectacle
+
+L'accueil montre la promesse et, tirée au hasard à chaque ouverture, une règle d'or ou la réplique du jour. Puis :
+
+1. **Préparer** : spectacle ou répétition, 2 à 6 joueurs. Un lieu seulement : le danger tombe au DESTINY n°1 (tiré au hasard), et le DESTINY n°3 annonce le nombre de survivants.
+   - La distribution se fait par choix concerté, tirage ou exemple tout prêt, toujours **par duels** : huit archétypes, quatre duels qui s'opposent dans leur réflexe (Alarmiste contre Dénégateur, Leader contre Tyran, Aidant contre Paranoïaque, Protecteur contre Prophète). À 3 joueurs, un duel et un archétype seul ; à 4, deux duels ; à 5, deux duels et un seul ; à 6, trois duels. Les trois couleurs (vert, bleu, rouge) sont toujours sur scène, dès 3 joueurs : à 3 et 5, l'archétype seul complète la couleur qui manque, et à 3 le duel Alarmiste-Dénégateur, tout bleu, n'est jamais tiré. Le leader n'est pas obligatoire : les duels et les trois couleurs suffisent. L'alarmiste est facultatif au spectacle (le danger vient de la régie).
+   - À côté de chaque personnage, **son adversaire** (« Contre Tyran »), et sous la liste, les duels de la distribution avec leur enjeu. Une distribution qui sort des duels est signalée, avec une phrase qui dit pourquoi et une correction en un geste (un archétype, ou tout un duel).
+   - Chaque joueur choisit son animal parmi les trois de son archétype (sur un petit téléphone, les trois puces restent sur une ligne, l'image au-dessus du nom). Sous les trois animaux, en italique, un **exemple de vouloir** dans la manière de l'animal choisi (« Exemple de vouloir : « Je veux qu'il me rende les 300 euros qu'il me doit. » » pour le Rat) : un exemple à adapter au lieu et au partenaire, jamais une consigne. Il change avec l'animal ; en mode kids, c'est l'exemple des enfants.
+2. **Le jeu** (l'écran qui porte le spectacle, sans flèche de retour) : le chrono et DESTINY, les niveaux du danger, la carte de chaque joueur, les trois questions (« Comment je me tiens ? »…), la limite (« le corps, pas l'histoire ») et un minuteur, qui lance l'histoire : la musique de l'acte 1.
+3. **Avant d'entrer en scène** : les règles d'or, les trois niveaux du danger et la phrase des débriefs. Aucune critique.
+4. **La régie** : la table de régie, en pop-up par-dessus le jeu (sa croix ramène au jeu, le spectacle continue). Le jeu montre aussi :
+   - un gros chrono (touché, il change la durée du spectacle ; les DESTINY pas encore passés suivent au prorata) et l'acte en cours, puis trois cadres : le lieu et le danger, les niveaux du danger, les archétypes à ce niveau ;
+   - le **bouton Destiny**, réservé à la régie. Il se déclenche aussi tout seul aux minutes prévues, selon le réglage ;
+   - le rituel en plein écran : le son Destiny, l'éclair et la lumière bleue, sans texte ni bouton ; puis **une seule annonce**, affichée, jamais dite : au DESTINY n°1 le danger et « Il enferme » (10 s, sur le Storm), au n°2 « Il envahit » (5 s, sur le rire du DESTINY n°2, le même pour tous les types de danger), au n°3, 12 s après le début du Storm (pendant le rire), « Il tue » et le chiffre des survivants ensemble (1, 2 ou 3, toujours moins que le nombre de protagonistes), avec sa phrase, quand le fichier « Un seul survivra / Deux survivront / Trois survivront » part (5 s). L'annonce se ferme seule et l'acte suivant repart : aucune fenêtre, aucune question, aucun choix entre les actes ;
+   - pour chaque joueur, ce que fait son archétype et le corps de son animal à ce niveau du danger (rien à l'acte 1, sans danger) ;
+   - à l'acte 4, le dilemme du danger ;
+   - la **table de régie**, en pop-up avec le chrono et DESTINY : la conduite du spectacle, la banque des émotions (des musiques) et le mixeur. Plus aucun bruitage. La **conduite son** a deux enchaînements, au choix dans la régie son :
+     - **fluide** (par défaut) : un seul bouton, « Destiny ». Le son Destiny part tout de suite et la musique d'avant sort dessous en 2 s ; la musique du nouvel acte part à la fin du son Destiny (le rire va jusqu'au bout), monte, tient au maximum (jeu muet), puis redescend à son niveau de fond. Au n°3, le fichier des survivants part 12 s après le début du Storm, pendant le rire. Un repère en grand dit où l'on en est, avec le temps qui reste : « Destiny — ralenti », « Musique — jeu muet », « Fond — on parle » ;
+     - **classique** : le son Destiny (au n°3, les survivants pendant son rire), la musique de l'acte, puis à sa fin l'ambiance du lieu à 15 % jusqu'au Destiny suivant. Avec le pack audio, chaque lieu a ses musiques ; sans pack, ce sont les musiques choisies dans les réglages et l'ambiance du lieu. Un seul pad s'allume : ce qui joue.
+5. **Terminer**, en bas du jeu : le spectacle est rangé dans l'historique, et l'on revient à l'accueil.
+6. **L'historique** des spectacles et des répétitions, chacun exportable en **PDF**.
 
 ---
 
-## 4. Histoire
+## 4. Jouer entre humains : la Série
 
-Le hub « Raconter une histoire » propose deux modes.
+- **L'épisode** : un lieu, un groupe, un danger en trois niveaux, quatre actes. Il se suffit à lui-même. **« Faire la suite »** en fait le premier épisode d'une saison.
+- **La saison** : quatre épisodes et un **méchant** qui agit dans l'ombre. Chaque danger est l'un de ses coups ; on voit d'abord ses **deux sbires** ; il n'apparaît qu'à l'épisode 4, et on le vainc par sa **faille**. Le besoin du personnage appartient à la saison : fixé à l'épisode 1, nommé à l'épisode 3, payé au final.
+- **La série** enchaîne les saisons. Entre deux saisons, un personnage qui a payé son besoin peut changer d'archétype.
+- **21 univers** (12 pour adultes, 10 pour enfants, Super-héros est des deux) avec leurs lores, leurs peuples, leurs lieux, leurs **figurants** (trois par lieu), leurs **dangers** (trois par univers) et leurs **méchants**.
+- **Les figurants et les sbires** : deux modes distincts. Un figurant peut basculer en sbire, et c'est noté au registre.
+- **Le registre** garde les figurants, les sbires, les lieux, les secrets, les promesses, les morts (adultes seulement), le traître et ce que le méchant a laissé. Au début d'un épisode, l'IA peut proposer deux ou trois éléments à ressortir. Il ne contient **jamais les prénoms des joueurs**, seulement les personnages. Il s'exporte en PDF.
+- **Aussi simple que le théâtre** (depuis la 2.2.0) : Préparer, le Jeu, la Régie, la même table de régie et la même conduite son. Chaque personnage a deux pistes : le **cœur** (en forme, blessé, mort) et le **cerveau** (lucide, ébranlé, au bord de la folie, fou). Plus de traître, de pièce du destin ni de cases de blessure.
+- **Le compte rendu de l'IA** à la fin de chaque épisode, depuis la transcription ou la trame de l'épisode et les notes du maître du jeu.
+- **La transcription** (facultative) : la reconnaissance vocale du téléphone écrit la scène pour aider au résumé ; l'appli ne garde aucun son, et l'on voit ce qui part avant tout envoi à l'IA.
 
-### 4.1 Mode IA
-Histoire interactive menée par l'IA : elle propose, le joueur décide (une partie par choix).
-**Nécessite une clé d'API** (voir Réglages → Configurer l'IA).
+### Le mode kids
 
-### 4.2 Mode Campagne (sans IA)
-Des **épisodes qui se suivent** dans un même monde, avec un méchant qui revient.
-**21 univers** (12 adultes + 9 enfants), alignés sur ceux du mode IA.
+Le jeu de rôle commence par le choix du mode, **adulte** ou **enfant** : tout le reste suit (les séries, les lieux, les dangers, les méchants, les règles et l'IA). Le théâtre se joue toujours en adulte.
 
-#### Création d'une campagne
-- **Public** : Adulte (par défaut) ou Enfant — bascule l'ensemble des univers proposés.
-- **Univers** (21), **Ton** (10 : drôle, aventureux, enquête, épique, tendre, tranquille,
-  sombre, dramatique, burlesque, mystérieux).
-- **Lore** : une couche de personnages/ambiance (10 références connues par univers).
-- **Contexte** (facultatif) : détail à garder d'un épisode à l'autre — *utilisé uniquement par l'IA
-  au moment du résumé* (badge « IA seulement »).
-
-#### Préparation d'un épisode
-- **Qui joue** : 2 à 5 joueurs. Pour chacun :
-  - **Prénom** (vide par défaut),
-  - **Peuple** — cohérent avec l'**univers ET le lore**, valeur la plus évidente par défaut, éditable,
-  - **Archétype** (animal) attribué selon la **parité des statuts** (au moins un haut, un bas, un neutre),
-    éditable,
-  - **Fonction** dans le lieu — pré‑renseignée depuis le lieu, éditable (ou saisie libre).
-  Un détail d'archétype (tempérament · port · moteur) est affiché sous chaque joueur.
-- **Le temps** : durée d'épisode (30 min par défaut). Le **danger 1 démarre l'épisode** ;
-  les dangers 2/3/4 tombent aux moments réglés (≈ 30 / 60 / 90 %) ; le chrono **vire au rouge**
-  après le dernier.
-- **Le micro** : transcription optionnelle de l'épisode.
-
-#### Écran de jeu (épisode)
-- **Lieu** + **Figurants** (chacun a sa propre affaire en cours), **Méchant** (son but, ses manœuvres,
-  ses **4 présages**, ses **sbires**), **Escalade** (les 4 dangers, révélés au fil du temps avec
-  **animation du cube**), **Rôles** (les joueurs, leur fonction, peuple et archétype).
-- **Gestion de combat par le meneur**, directement à côté de chaque personnage :
-  - **Cœur à 3 états** (distincts par la forme) : plein rouge = *en forme* → brisé = *blessé* →
-    contour = *mort*.
-  - **Malus / Bonus** (−/+) pour ajuster la force.
-  - Le **nom est barré** quand le personnage meurt.
-  - Aide contextuelle (bouton ⓘ) + retour haptique ; cibles tactiles confortables.
-- **Pièce du destin** (bouton **Destin**) : le meneur la lance à volonté — tirage aléatoire
-  **BRAVE / SMART** avec animation de flip 3D et son.
-- **Régie son** (bouton **Régie**) : ambiances en direct.
-- Indicateur de **transcription** si activée.
-
-#### Bilan & continuité
-En fin d'épisode, un **bilan** permet de demander à l'IA (si configurée) un **résumé** et une
-**accroche** pour l'épisode suivant. La campagne est **persistée** ; l'écran « Ce qui s'est passé »
-liste les épisodes joués. Suppression protégée par confirmation.
-
-#### Composition déterministe & confidentialité
-- Le **méchant** est stable sur toute la campagne ; les **figurants** sont stables ; le **lieu** et
-  les **joueurs** varient par épisode (tirage graine).
-- L'assistant de campagne est **isolé** : il ne connaît que l'univers, le ton, le contexte et la
-  transcription, et **retire les prénoms** avant tout envoi.
+- Seuls les éléments marqués **KIDS** sont proposés : lieux, dangers, méchants, sbires.
+- Chaque enfant choisit **un pouvoir**, gardé toute la saison. Il aide, il ne résout jamais tout seul.
+- **Personne ne meurt** : à « Il tue », on renonce à quelque chose, ou on se sépare un moment.
+- Le parent tient le destin : il lance le danger, fait les présages, joue les sbires et les figurants.
 
 ---
 
-## 5. Scène
+## 5. Jouer avec l'IA
 
-Le hub « Jouer une scène » propose deux modes.
+Facultatif : il faut une clé d'API (Anthropic, OpenAI ou Google), à régler dans **Réglages › IA**. Les prompts sont réunis dans `lib/application/prompts/`, versionnés et testés ; chacun contient la grammaire en version courte, générée depuis le fichier.
 
-### 5.1 Spectacle (IA)
-Une partie **solo** menée par une IA qui joue les partenaires, le régisseur et le coach.
-**Nécessite une clé d'API.**
-
-### 5.2 Exercices
-Échauffements et jeux de théâtre courts, chronométrés, pour lancer une séance.
-Classés **par thème** en onglets : **Échauffement** (par défaut), **Statut**, **Spontanéité**,
-**Écoute**, **Imagination**. Un bandeau « principe d'impro » accompagne chaque thème.
+- **L'histoire avec l'IA** : on choisit son archétype, son animal, et si on veut une blessure et un vouloir. L'IA joue les autres, avec une distribution équilibrée. Quatre chapitres, le premier sans danger, puis un niveau du danger par chapitre ; **Destiny tombe entre deux chapitres**. La **pièce du destin** tranche chaque action. Au dernier chapitre, on choisit : le vouloir ou le besoin. Le résumé suit le coach de débrief.
+- **Le spectacle avec l'IA** : quatre personnages tirés en distribution équilibrée, quatre actes, Destiny avec un bouton, et un **débrief positif** : l'histoire, ton personnage, la phrase clé, ce qui a marché, une piste pour la prochaine fois. Les règles du sparring : l'IA ne coupe jamais l'acte, relève aussi les fautes d'impro avec un conseil concret, accepte les perches, ne narre pas le danger ; l'acte 1 reste léger, la sidération de l'acte 3 est un temps.
+- Les univers viennent de `univers.json`. Chaque mode a sa version **enfant** : des frissons doux, jamais d'effroi.
+- Modèles Claude proposés : Opus 5.5 (par défaut), Sonnet 5.5, Haiku 5.5, Fable 5.1, et les précédents.
 
 ---
 
-## 6. Régie son (mixeur du régisseur)
-Panneau accessible pendant le chrono d'histoire et l'épisode de campagne :
-- Toutes les pistes classées par **catégorie colorée** (Émotions, Lieux, Ambiances, Thèmes, Univers),
-  avec des **icônes adaptées**.
-- Catégories **repliables** (par défaut seules Émotions et Lieux sont dépliées).
-- Contrôles simplifiés du régisseur : **lecture en boucle** (par défaut) et **volume**.
+## 6. Exercices
+
+- **Les thèmes du carnet** : Échauffement, Statut, Spontanéité, Écoute, Dialogue, Imagination, avec **le principe du jour**.
+- **Les 21 exercices de la grammaire** (dont « La scène 1 en duo » et « Le test du mobil-home »), en trois thèmes, chacun ouvert par son principe :
+  - **CROW** (qui, avec qui, pour quoi, où) ;
+  - **Lieu** (un seul lieu, bien installé) ;
+  - **Destiny** (le danger, les archétypes, le prix à payer).
+
+  Chaque fiche donne le but, les consignes, des exemples, la question du débrief, la variante et la source, avec le badge **« Avec Mark Jane »**. Elle propose un chrono réglé sur la durée conseillée, des **cartes à tirer** au hasard, et un lien vers la notion dans la Bibliothèque.
+- **Solo** : 50 virelangues, avec un tirage au hasard.
+- Chaque exercice se joue au **chrono**, avec une célébration à la fin. Sans score.
 
 ---
 
-## 7. Réglages
-- **Tutoriel** — comment fonctionne l'application.
-- **Gérer lieux & dangers** — ajouter, renommer, supprimer ; activer Rue / Théâtre.
-- **Détails des lieux** — sous‑espaces et vocabulaire par lieu.
-- **Antisèche de relations** — liens génériques (points de départ), éditables.
-- **Dilemmes par danger** — ajouter / modifier / supprimer des dilemmes.
-- **Catalogue de données** — parcourir lieux, dangers et archétypes (lecture seule).
-- **Apparence** — taille et écriture du Chat, **visuels des cartes** (Réaliste / Vectoriel / Minimal),
-  **affichage du résultat** (Côté / Grand / Full), durée du TOP, **poids du dé DESTINY**.
-- **Mode admin** — autorise l'édition du Guide et de la configuration (désactivé = lecture seule).
-- **Configurer l'IA** — fournisseur, modèle, jeton d'API (pour les modes IA).
-- **Base de données** — compteur d'histoires et réinitialisation.
-- **Me contacter · Crédits · À propos.**
+## 7. La Bibliothèque
+
+- **Découvrir Destiny** (les quatre écrans du début).
+- **Le livret de règles** : le but, le matériel, les rôles (quatre comédiens, le figurant, la régie), la mise en place (ce que donne le public, la distribution par duels et les quatre duels avec leur enjeu), le déroulé (les actes, le rituel et la suite de la régie son, chaque acte reprend le précédent, planter pour payer), la fin, les variantes (Série, méchants, sbires, figurants, registre, mode kids) et les dix règles d'or. Chaque règle vient de la grammaire. La mise en place a une partie **« Trouver son vouloir »** : la formule, les trois tests, ce qui ne marche pas, pourquoi c'est important, la manière que donne le vêtement, et le tableau des 24 exemples. Une **version enfants** (le bouton en haut) donne la formule « aujourd'hui » et les exemples des enfants. **Export PDF**, dans les deux versions.
+- **Les archétypes** : « des directions, pas des prisons ». Les 8 (Leader, Protecteur, Aidant ; Alarmiste, Dénégateur, Prophète ; Tyran, Paranoïaque), rangés en trois familles, avec ce qu'ils sont tentés de faire acte par acte, leurs trois animaux, leur adversaire en duel, leurs modèles dans les œuvres et leurs méchants reflets. **Cartes à imprimer en PDF**, cartes paysage de 98 × 69 mm, huit par page A4, en recto verso bord long : un recto par archétype (à gauche, sa famille, son icône, ce qu'il fait, son duel — « Leader contre Tyran : lui veut sauver le groupe, l'autre veut qu'on lui obéisse » — et sa montée acte par acte ; à droite, ses trois vêtements avec photo, port, statut, réplique et exemple de vouloir) ou par animal (24 cartes : photo, posture, réplique, exemple de vouloir, le corps acte par acte). Au verso, le dé Destiny et « Rien n'est écrit », cerclés de la couleur de la famille. L'icône de chaque archétype (le marteau de juge pour le Tyran) se retrouve sur les cartes et les puces de l'appli.
+- **Les animaux** : les 24, avec leur port, leur posture, leur statut de départ, leur réplique (et sa version kids) et leur corps à chaque niveau du danger.
+- **Vouloir et besoin** : les trois tests d'un bon vouloir (ici, ce soir ; il dépend de l'autre ; le danger peut l'empêcher), le piège (« un besoin n'est jamais un objet »), planter pour payer, le vouloir avoué (Succession), les six couches du personnage et la phrase clé ; et **« Trouver son vouloir »** (la formule, les trois tests, ce qui ne marche pas, pourquoi, le vêtement qui donne la manière, et un exemple par animal). La page Animaux et chaque fiche d'animal montrent aussi son exemple de vouloir.
+- **Les dangers** et **les lieux**, avec leurs niveaux, leurs espaces, leurs rôles et leurs figurants. **Cartes de dangers à imprimer en PDF** (le bouton imprimer de la page Dangers) : le danger et ses trois niveaux au recto, un dos commun (le dé Destiny cerclé de rouge) pour les tirer face cachée, dans le style des cartes d'archétypes, dix cartes de 95 × 55 mm par page A4, en recto verso bord long ; tous les dangers actifs du catalogue, ou les dangers kids avec le palier 4 des enfants.
+- **Les œuvres** : des séries, des pièces et des films lus avec la grammaire.
+- **Les méchants** : les 24 grands méchants et ceux des 21 univers, avec leurs sbires et leurs présages.
+- **Les figurants** (dont le figurant du spectacle), **le mode kids**, **les outils de jeu** (ceux de Mark Jane, puis ceux des séances de novembre : accepter les perches, planter pour payer) et **les mots de Destiny** (ce qu'on dit, et ce qu'on ne dit plus).
 
 ---
 
-## 8. Autres outils
+## 8. Musique et régie son
 
-- **Guide Destiny** — guide d'impro intégré (dont la section « Quand tu ne sais plus quoi faire »).
-- **Tableaux de suivi** — suivi de partie.
-- **Détails du lieu** — accès direct depuis le chrono.
-
----
-
-## 9. Confidentialité & données
-- Fonctionnement **hors‑ligne** par défaut ; catalogues en JSON, données de jeu en **SQLite local**.
-- La **transcription** reste sur l'appareil ; aucun audio conservé ; l'utilisateur voit exactement
-  ce qui part avant tout résumé IA.
-- Les modes IA n'échangent que le strict nécessaire, **sans prénoms** côté campagne.
-- Politique de confidentialité : [`docs/privacy.html`](privacy.html).
+- **Les exercices Destiny** (menu Exercices, onglet Destiny, en tête) : Duo, Impro filée en duo et Trio, minutés sur la musique d'un lieu (elle tient 20 s, descend en 10 s jusqu'à 0 %, et une cloche sonne à la fin du chrono) ; et le **Long form** (2 à 8 protagonistes, 45 min) avec ses trois DESTINY à 10, 22 et 37 min, réglables et recalculés au prorata de la durée, et les mêmes rituels qu'au spectacle (aucune parole, aucun bruitage, aucun bouton). Au départ du long form, un bouton « Entrée » lance la musique d'entrée, coupée en fondu au choix du lieu. Ses réglages (maintien, descente, fonds, durées, moments des DESTINY) sont à part de ceux de la régie.
+- **La Musique** : les pistes classées par catégorie (Émotions, Lieux, Ambiances, Thèmes, Univers), avec un lecteur. La catégorie **Spectacle** donne, pour chacun des 40 lieux, ses musiques des actes 1 à 4 et son ambiance ; une icône par musique (même icône, même musique : 21 musiques pour 40 lieux), et en haut, trois choix pour la fin d'une musique : **En boucle** (elle repart du début), **À la suite** (par défaut : acte 1, 2, 3, 4 du même lieu, puis le lieu suivant) ou **Une fois, puis stop**. À la suite, un bouton choisit si l'ambiance du lieu passe après l'acte 4 (« Ambiances jouées ») ou si on la saute (« Ambiances sautées », par défaut). La **roue crantée** règle la **descente automatique** : chaque musique du spectacle baisse à partir de X secondes jusqu'au silence en Y secondes (30 s et 10 s par défaut), puis, selon le choix, elle repart, la suivante part, ou tout s'arrête.
+- **La régie son du spectacle** (Réglages) : l'enchaînement fluide ou classique et tous ses temps (montée pendant le Destiny, maximum après le Destiny et à l'ouverture, descente, niveau de fond par acte, sortie de la musique d'avant), la musique de chaque acte, et un banc d'essai qui rejoue l'ouverture et les trois Destiny (avec le rire d'un type de danger et des survivants au hasard). Le pack audio : les musiques par lieu et par acte, et les sons des rituels posés à plat dans « Bruitages », reconnus par leur nom (« _to_delete » ignoré, le MP3 avant le .m4a).
+- **La régie son** : un mixeur accessible pendant le jeu, avec la lecture en boucle et le volume.
+- **Chaque acte a sa musique**, dans les Réglages : celle de l'acte 1 part au début du chrono, puis celle de l'acte suivant 15 secondes après chaque Destiny. S'y ajoute, si on veut, une musique importée à chaque Destiny (le son Destiny est toujours le Storm). On peut importer ses propres musiques, et retirer le bouton « Son » de la régie.
 
 ---
 
-## 10. Build & publication
-- **Android** : `flutter build appbundle --release` (.aab pour Google Play) /
-  `flutter build apk --release` (installation directe).
-- **CI/CD** : voir [`docs/cicd_setup.md`](cicd_setup.md).
-- **Fiche Play Store** : [`docs/play_store_listing.md`](play_store_listing.md).
+## 9. Réglages
+
+- **Destiny** : les chronos (durée et minute de chaque Destiny, retour aux valeurs par défaut), le déclenchement (automatique, manuel ou les deux), le rituel (lumière bleue, durée de la lumière avant l'annonce, rappels), les musiques, la distribution par défaut, le jeu de rôle (traître, registre, combat, pièce, évolution d'archétype), l'échauffement, les cartes.
+- **IA** : le fournisseur, le modèle et la clé.
+- **Apparence** : le thème (sombre, clair, comme le téléphone), les visuels des cartes, la taille et l'écriture manuscrite du texte de l'histoire.
+- **Données** : les lieux et les dangers (espaces, rôles, trois niveaux nommés comme dans l'appli, « Il tue » en version kids, sigle KIDS), les détails des lieux, l'antisèche des relations, les **dilemmes de l'acte 4**, et le rapport de synchronisation avec la grammaire.
+- **Mode admin** : la vérification de la grammaire, la lecture des archétypes, et l'éditeur des **exemples de vouloir** (adulte et enfants, pour chaque animal ; un champ vidé reprend le texte de la grammaire).
+- **Aide** : Découvrir Destiny, Me contacter, Crédits (dont les licences des polices), À propos.
+- **Accès administrateur** (un petit lien tout en bas) : réservé à la mise en scène. Avec un token GitHub (fine-grained, ce seul dépôt, Contents : lecture et écriture) et le mot de passe des notes, il ouvre **Destiny Note**. Ouvert, il montre le token masqué (ses 4 derniers caractères), l'affiche en clair contre le mot de passe, et « Verrouiller Destiny Note » efface le token et la clé de l'appareil.
+
+## 9 bis. Destiny Note (réservé à la mise en scène)
+
+- Un quatrième onglet, **Notes**, à droite, qui n'existe que si l'accès administrateur est ouvert.
+- En tête, **la prochaine séance** : date, heure et salle, puis des sous-parties qui se replient : 🎭 la répète (tour de cercle, ce qu'on travaille, l'organisation), 💬 le retour sur le dernier spectacle (copiable à part), 🏋️ les exercices, 🎒 à préparer, 🎬 le prochain spectacle (distribution, devise), 📝 notes, 📅 les séances suivantes. Ensuite **Règles en vigueur** et **Journal des décisions** (une décision remplacée reste, barrée, avec ce qui l'a remplacée). Puis **le fil** de toutes les notes, de la plus récente à la plus ancienne, filtré par type (Répétitions, Spectacles, Séances Mark Jane, Décisions, Régie, Troupe, Promo, Idées) et cherchable.
+- Une note s'ouvre en markdown, avec ses minutages ; on la modifie ou on en crée une dans l'appli. **Copier pour WhatsApp** ouvre le texte prêt à coller (*gras*, _italique_, puces), son aperçu, « Copier » et « Recréer depuis le modèle ». Trois **modèles WhatsApp**, chacun avec son allure (🎭 annonce de répète, 📝 compte rendu de répète, 🌟 compte rendu de spectacle), se modifient dans l'appli ; une partie dont le champ est vide disparaît du texte.
+- Stockage : la branche orpheline `destiny-story-data` du dépôt, dossier `notes/`, tout chiffré en AES-256-GCM (clé PBKDF2-HMAC-SHA256, 310 000 itérations, sel dans `crypto.json`), même l'index. L'appli écrit par l'API GitHub avec le `sha` ; si la note a changé ailleurs, elle montre la différence et laisse choisir. Hors ligne, un cache chiffré permet de tout lire, et les modifications partent au retour du réseau. Tirer vers le bas recharge.
+- En ligne de commande : `dart run tool/destiny_notes.dart init | pull | push`, avec le mot de passe dans `DESTINY_NOTES_PASSWORD` seulement.
+
+---
+
+## 10. Accessibilité
+
+- L'appli suit la **taille de texte du téléphone** ; les écrans principaux sont testés avec des caractères 60 % plus grands, sur un téléphone de 390 px de large.
+- Chaque bouton a un **nom lu par les lecteurs d'écran**.
+- Les couleurs du texte ont un **contraste d'au moins 4,5** en clair comme en sombre.
+- **« Réduire les animations »** calme le rituel (le réglage du téléphone est aussi suivi).
+- L'écran reste allumé pendant le jeu.
+
+---
+
+## 11. Confidentialité et données
+
+- **Hors ligne** par défaut. La régie, le rituel et la Série ne dépendent jamais du réseau.
+- Seuls les modes IA envoient du texte, avec la clé de l'utilisateur, au fournisseur choisi (Anthropic, OpenAI ou Google). En troupe et en Série, les prénoms des comédiens ne partent pas ; le registre ne garde que des personnages. Dans l'histoire avec l'IA, seul le nom donné au héros part.
+- La transcription passe par la reconnaissance vocale du système (Google ou Apple) ; l'appli ne garde aucun son, seulement le texte, sur l'appareil.
+- **Rien n'est perdu à la mise à jour** : les anciennes campagnes deviennent des séries, les anciennes histoires se relisent, les lieux et dangers modifiés sont gardés, une sauvegarde illisible n'est jamais écrasée.
+- **Destiny Note** : les notes de la mise en scène sont chiffrées avant de quitter l'appareil ; le token GitHub et la clé restent dans le coffre de l'appareil (Keychain, Keystore ; sur le web, le stockage du navigateur, chiffré). Le mot de passe n'est jamais gardé.
+- Politique de confidentialité : [`privacy.html`](privacy.html).
+
+---
+
+## 12. Build et publication
+
+- **Android** : `flutter build appbundle --release` (Google Play) ou `flutter build apk --release`.
+- **Web** : `flutter build web --release --base-href /Destiny/app/`, copié dans `docs/app` (GitHub Pages).
+- **CI/CD** : [`cicd_setup.md`](cicd_setup.md). **Fiche Play Store** : [`play_store_listing.md`](play_store_listing.md).

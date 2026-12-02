@@ -1,0 +1,355 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:destiny/application/services/audio_service.dart';
+import 'package:destiny/application/son/conduite_son.dart';
+import 'package:destiny/application/son/pack_audio.dart';
+import 'package:destiny/application/son/regie_son.dart';
+import 'package:destiny/application/son/reglages_regie_son.dart';
+import 'package:destiny/domain/son/manifeste_audio.dart';
+import 'package:destiny/domain/son/resolution_son.dart';
+import 'package:destiny/application/state/visual_settings.dart';
+import 'package:destiny/domain/entities/exercice.dart';
+import 'package:destiny/domain/grammaire/textes.dart';
+import 'package:destiny/infrastructure/datasources/grammaire_source.dart';
+import 'package:destiny/presentation/bibliotheque/bibliotheque_screen.dart';
+import 'package:destiny/presentation/bibliotheque/pages_textes.dart';
+import 'package:destiny/presentation/destiny/donnees.dart';
+import 'package:destiny/presentation/exercices/chrono_exercice_screen.dart';
+import 'package:destiny/presentation/exercices/destiny/exercice_destiny_screen.dart';
+import 'package:destiny/presentation/exercices/destiny/exercices_destiny_section.dart';
+import 'package:destiny/presentation/exercices/exercices_screen.dart';
+import 'package:destiny/presentation/exercices/fiche_exercice_screen.dart';
+import 'package:destiny/presentation/theme/destiny_theme.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'outils/grammaire_partagee.dart';
+import 'outils/textes_utilises.dart';
+import 'regie_son_test.dart' show LecteurFactice, fichiersDuManifeste;
+import 'troupe_test.dart' show CatalogueDeTest;
+
+late GrammaireChargee chargee;
+late TextesDestiny t;
+late CarnetExercices carnet;
+late ContexteBibliotheque bibliotheque;
+
+Future<void> _ouvrir(WidgetTester tester, Widget page, {bool sombre = true}) async {
+  tester.view.physicalSize = const Size(390, 844);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(MaterialApp(
+    theme: themeDestiny(chargee.grammaire, sombre: sombre),
+    builder: (context, child) => DestinyDonnees(grammaire: chargee.grammaire, textes: t, child: child!),
+    home: Scaffold(body: page),
+  ));
+  await tester.pumpAndSettle();
+}
+
+Finder _onglet(String nom) => find.descendant(of: find.byType(TabBar), matching: find.text(nom));
+
+void main() {
+  setUpAll(() async {
+    SharedPreferences.setMockInitialValues({});
+    chargee = await chargerGrammaire();
+    t = chargee.textes;
+    carnet = CarnetExercices.depuisJson(
+        jsonDecode(File('assets/data/exercices.json').readAsStringSync()) as Map<String, dynamic>);
+    final d = donneesDeTest();
+    bibliotheque = ContexteBibliotheque(
+      catalogue: CatalogueDeTest(await d.loadDangers(), await d.loadLocations()),
+      visuels: VisualSettings(),
+    );
+  });
+
+  group('le carnet', () {
+    test('les anciens thèmes restent, intacts', () {
+      // 32 exercices d'avant, et les 4 exercices Destiny (Duo, Impro filée,
+      // Trio, Long form).
+      expect(carnet.exercices, hasLength(36));
+      expect(carnet.exercices.where((e) => e.categorie != 'Destiny'), hasLength(32));
+      expect({for (final e in carnet.exercices) e.categorie},
+          {'Échauffement', 'Statut', 'Spontanéité', 'Écoute', 'Dialogue', 'Imagination', 'Destiny'});
+      expect(carnet.virelangues, hasLength(50));
+      expect(carnet.principes, isNotEmpty);
+    });
+
+    test('le principe du jour tient toute la journée et change le lendemain', () {
+      final matin = DateTime(2026, 11, 2, 8);
+      final soir = DateTime(2026, 11, 2, 23, 30);
+      expect(carnet.principeDuJour(matin), carnet.principeDuJour(soir));
+      expect(carnet.principeDuJour(matin), isNot(carnet.principeDuJour(DateTime(2026, 11, 3, 8))));
+    });
+
+    test('un carnet abîmé ne bloque rien', () {
+      final c = CarnetExercices.depuisJson({
+        'exercices': [
+          {'id': 'a', 'nom': 'A', 'consigne': 'x', 'duree': 60, 'categorie': 'Statut'},
+          {'nom': 'sans id'},
+          'pas un exercice',
+        ],
+        'principes': ['p', 3],
+      });
+      expect(c.exercices.map((e) => e.id), ['a']);
+      expect(c.principes, ['p']);
+      expect(c.virelangues, isEmpty);
+      expect(CarnetExercices.vide.principeDuJour(DateTime(2026)), '');
+    });
+
+    test('les durées de la grammaire donnent des chronos', () {
+      expect(minutesDuree('5 à 10 min'), [5, 10]);
+      expect(minutesDuree('30 min avant de jouer'), [30]);
+      expect(minutesDuree('2 à 3 min par scène, puis le débrief'), [2, 3]);
+      expect(minutesDuree('le temps qu\'il faut'), [5]);
+      for (final e in chargee.grammaire.exercices) {
+        expect(minutesDuree(e.duree), isNotEmpty, reason: e.id);
+      }
+    });
+  });
+
+  group('les exercices de la grammaire', () {
+    test('les 21 exercices sont rangés dans les trois thèmes', () {
+      final g = chargee.grammaire;
+      expect(g.exercices, hasLength(21));
+      for (final th in g.themesExercices) {
+        expect(g.exercices.where((e) => e.themeId == th.id), isNotEmpty, reason: th.id);
+        expect(th.principe, contains('Mark Jane'));
+      }
+      expect(g.exercices.every((e) => g.themesExercices.any((th) => th.id == e.themeId)), isTrue);
+    });
+
+    test('chaque exercice renvoie à une notion de la Bibliothèque', () {
+      final cles = {for (final (k, _, _) in entreesBibliotheque(bibliotheque)) k};
+      for (final e in chargee.grammaire.exercices) {
+        expect(cles, contains(notionExercice(e)), reason: e.id);
+      }
+      expect(kNotionsExercices.keys.toSet(), {for (final e in chargee.grammaire.exercices) e.id});
+    });
+
+    test('chaque texte des exercices existe', () {
+      expect(textesManquants(['lib/presentation/exercices']), isEmpty);
+    });
+  });
+
+  group('l\'écran', () {
+    for (final sombre in [true, false]) {
+      testWidgets('les trois nouveaux onglets à côté des anciens (${sombre ? 'sombre' : 'clair'})', (tester) async {
+        await _ouvrir(tester, ExercicesScreen(audioService: AudioService()..setMuted(true), carnet: carnet),
+            sombre: sombre);
+        for (final nom in ['Échauffement', 'Statut', 'Imagination', 'CROW', 'Lieu', 'Destiny', t.t('exercices.solo')]) {
+          expect(_onglet(nom), findsOneWidget, reason: nom);
+        }
+        // L'onglet ouvert d'abord : Destiny, avec les exercices Destiny en tête.
+        expect(find.byKey(const ValueKey('section_exercices_destiny')), findsOneWidget);
+        expect(_onglet('Destiny'), findsOneWidget, reason: 'un seul onglet Destiny');
+        await tester.tap(_onglet('Échauffement'));
+        await tester.pumpAndSettle();
+        expect(find.text(t.t('exercices.principe_du_jour').toUpperCase()), findsOneWidget);
+        expect(find.text(carnet.principeDuJour(DateTime.now())), findsOneWidget);
+
+        await tester.ensureVisible(_onglet('CROW'));
+        await tester.pumpAndSettle();
+        await tester.tap(_onglet('CROW'));
+        await tester.pumpAndSettle();
+        final crow = chargee.grammaire.themesExercices.firstWhere((th) => th.id == 'crow');
+        expect(find.text(crow.principe), findsOneWidget);
+        expect(find.text(crow.explication), findsOneWidget);
+        expect(find.text('Plans de genre en 10 secondes'), findsOneWidget);
+        expect(find.byType(BadgeMarkJane), findsWidgets);
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    testWidgets('un Duo Destiny en deux touches : lieu au hasard, 2 min, pause', (tester) async {
+      await _ouvrir(
+          tester,
+          ExercicesScreen(
+              audioService: AudioService()..setMuted(true), carnet: carnet, bibliotheque: bibliotheque));
+      // Les quatre exercices Destiny : le Trio et le Long form sont revenus.
+      expect(find.byKey(const ValueKey('exercice_destiny_improFilee')), findsOneWidget);
+      expect(find.byKey(const ValueKey('exercice_destiny_trio')), findsOneWidget);
+      expect(find.byKey(const ValueKey('exercice_destiny_longForm')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('exercice_destiny_duo')));
+      await tester.pumpAndSettle();
+      expect(find.byType(PreparationExerciceDestinyScreen), findsOneWidget);
+      await tester.ensureVisible(find.byKey(const ValueKey('lancer_exercice_destiny')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('lancer_exercice_destiny')));
+      await tester.pumpAndSettle();
+      expect(find.byType(ExerciceDestinyScreen), findsOneWidget);
+      expect(find.text('02:00'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 3));
+      expect(find.text('01:57'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('pause_exercice')));
+      await tester.pump(const Duration(seconds: 3));
+      expect(find.text('01:57'), findsOneWidget, reason: 'en pause, le chrono ne bouge plus');
+      expect(find.text(t.t('exercices.destiny.reprendre')), findsOneWidget);
+      final lieu = tester.widget<Text>(find.byKey(const ValueKey('lieu_exercice'))).data;
+      await tester.tap(find.byKey(const ValueKey('nouveau_lieu_exercice')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<Text>(find.byKey(const ValueKey('lieu_exercice'))).data, isNot(lieu));
+      await tester.tap(find.byKey(const ValueKey('arreter_exercice')));
+      await tester.pumpAndSettle();
+      expect(find.byType(ExerciceDestinyScreen), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets(
+        'le long form : la musique d\'entrée avant le choix du lieu (pas dans les exercices courts), '
+        'puis les DESTINY à 10, 22 et 37 min, sans fenêtre ni bouton', (tester) async {
+      final m = ManifesteAudio.depuisJson(
+          jsonDecode(File('assets/data/destiny_audio.json').readAsStringSync()) as Map<String, dynamic>);
+      final journal = <String>[];
+      final pack = PackAudio.pourTests(m, IndexPack(fichiersDuManifeste(m)));
+      final reglages = ReglagesRegieSon(ValeursRegieSon()..sansCourbes());
+      final regieSon = RegieSon(
+        pack: pack,
+        reglages: reglages,
+        conduite: ConduiteSon(
+          pack: pack,
+          reglages: reglages,
+          fabrique: (bus) => LecteurFactice(bus, journal),
+          attendre: (d) => d >= const Duration(seconds: 60) ? Completer<void>().future : Future<void>.value(),
+        ),
+      );
+      await _ouvrir(
+          tester,
+          ExercicesScreen(
+              audioService: AudioService(), carnet: carnet, bibliotheque: bibliotheque, regieSon: regieSon));
+      // Un exercice court : pas de musique d'entrée.
+      for (final court in ['duo', 'improFilee', 'trio']) {
+        final carte = find.byKey(ValueKey('exercice_destiny_$court'));
+        await tester.ensureVisible(carte);
+        await tester.tap(carte);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('bouton_entree')), findsNothing, reason: court);
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+      }
+      // Le long form : « Entrée » lance la nouvelle musique d'entrée…
+      final carte = find.byKey(const ValueKey('exercice_destiny_longForm'));
+      await tester.ensureVisible(carte);
+      await tester.tap(carte);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('bouton_entree')));
+      await tester.pump();
+      expect(journal, ['musique:jouer:Bruitages/00 - Musique Destiny.mp3']);
+      expect(regieSon.conduite.entreeEnCours, isTrue);
+      // …qui sort en fondu dès qu'on passe au choix du lieu.
+      await tester.tap(find.byKey(const ValueKey('nouveau_lieu_preparation')));
+      await tester.pump();
+      await tester.pump();
+      expect(journal.last, 'musique:arreter');
+      expect(regieSon.conduite.entreeEnCours, isFalse);
+
+      final lancer = find.byKey(const ValueKey('lancer_exercice_destiny'));
+      await tester.ensureVisible(lancer);
+      await tester.pumpAndSettle();
+      await tester.tap(lancer);
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('45:00'), findsOneWidget);
+      expect(find.text(t.t('exercices.destiny.prochain', {'n': '1', 'temps': '10:00'})), findsOneWidget);
+      for (final (n, temps) in [(1, '22:00'), (2, '37:00')]) {
+        await tester.tap(find.byKey(const ValueKey('destiny_maintenant')));
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 7));
+        expect(find.byKey(const ValueKey('rituel_destiny')), findsOneWidget, reason: 'DESTINY n°$n');
+        expect(
+            find.descendant(of: find.byKey(const ValueKey('rituel_destiny')), matching: find.byType(ButtonStyleButton)),
+            findsNothing);
+        expect(find.byType(AlertDialog), findsNothing);
+        await tester.pump(const Duration(seconds: 11));
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(find.byKey(const ValueKey('rituel_destiny')), findsNothing, reason: 'il se ferme seul');
+        expect(find.text(t.t('exercices.destiny.prochain', {'n': '${n + 1}', 'temps': temps})), findsOneWidget);
+      }
+      expect(find.byKey(const ValueKey('danger_du_soir')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('destiny_maintenant')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 14));
+      expect(find.byKey(const ValueKey('annonce_survivants')), findsOneWidget);
+      await tester.pump(const Duration(seconds: 6));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byKey(const ValueKey('rituel_destiny')), findsNothing);
+      expect(find.byKey(const ValueKey('survivants_exercice')), findsOneWidget);
+      expect(find.text(t.t('exercices.destiny.tous_passes')), findsOneWidget);
+      expect(journal.where((e) => e.startsWith('bruitage') || e.contains('_to_delete')), isEmpty);
+      await tester.tap(find.byKey(const ValueKey('fermer_exercice')));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('un exercice du carnet garde son chrono', (tester) async {
+      await _ouvrir(tester, ExercicesScreen(audioService: AudioService()..setMuted(true), carnet: carnet));
+      await tester.tap(_onglet('Échauffement'));
+      await tester.pumpAndSettle();
+      final premier = carnet.exercices.firstWhere((e) => e.categorie == 'Échauffement');
+      await tester.tap(find.text(premier.nom));
+      await tester.pumpAndSettle();
+      expect(find.byType(ChronoExerciceScreen), findsOneWidget);
+      expect(find.text(t.t('exercices.prets')), findsOneWidget);
+      await tester.tap(find.text(t.t('exercices.demarrer')));
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.text(t.t('exercices.parti')), findsOneWidget);
+      await tester.tap(find.text(t.t('exercices.pause')));
+      await tester.pump();
+      expect(find.text(t.t('exercices.prets')), findsOneWidget);
+    });
+
+    testWidgets('la fiche : cartes à tirer, débrief, chrono et Bibliothèque', (tester) async {
+      final e = chargee.grammaire.exercices.firstWhere((x) => x.id == 'trois_phrases');
+      final theme = chargee.grammaire.themesExercices.firstWhere((th) => th.id == e.themeId);
+      await _ouvrir(
+        tester,
+        FicheExerciceScreen(exercice: e, theme: theme, bibliotheque: bibliotheque),
+      );
+      expect(find.text(e.titre), findsOneWidget);
+      expect(find.byType(BadgeMarkJane), findsOneWidget);
+
+      final tirer = find.text(t.t('exercices.tirer'));
+      await tester.scrollUntilVisible(tirer, 200);
+      await tester.ensureVisible(tirer);
+      await tester.pumpAndSettle();
+      expect(find.text(t.t('exercices.cartes_vide')), findsOneWidget);
+      await tester.tap(tirer);
+      await tester.pumpAndSettle();
+      final tiree = e.cartesATirer.where((c) => find.text(c).evaluate().isNotEmpty).toList();
+      expect(tiree, hasLength(1));
+
+      // Jamais deux fois la même carte de suite.
+      for (var i = 0; i < 5; i++) {
+        final avant = e.cartesATirer.firstWhere((c) => find.text(c).evaluate().isNotEmpty);
+        await tester.tap(tirer);
+        await tester.pumpAndSettle();
+        expect(find.text(avant), findsNothing);
+      }
+
+      final debrief = find.text('« ${e.debrief} »');
+      await tester.scrollUntilVisible(debrief, 200);
+      expect(debrief, findsOneWidget);
+
+      final biblio = find.text(t.t('exercices.voir_bibliotheque'));
+      await tester.scrollUntilVisible(biblio, 200);
+      await tester.ensureVisible(biblio);
+      await tester.pumpAndSettle();
+      expect(find.text(t.t('exercices.minutes', {'n': '15'})), findsOneWidget);
+      expect(find.text(t.t('exercices.minutes', {'n': '20'})), findsOneWidget);
+      await tester.tap(biblio);
+      await tester.pumpAndSettle();
+      expect(find.byType(VouloirBesoinScreen), findsOneWidget);
+    });
+
+    testWidgets('chaque fiche tient sur un téléphone', (tester) async {
+      for (final e in chargee.grammaire.exercices) {
+        await _ouvrir(
+          tester,
+          FicheExerciceScreen(exercice: e, bibliotheque: bibliotheque),
+        );
+        expect(tester.takeException(), isNull, reason: e.id);
+      }
+    });
+  });
+}

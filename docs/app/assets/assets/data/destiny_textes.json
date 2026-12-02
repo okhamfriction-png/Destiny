@@ -902,7 +902,7 @@
       "ecouter": "Écouter",
       "arreter": "Arrêter",
       "tester": "Tester la conduite",
-      "tester_aide": "Un lieu, un type de danger, et la conduite rejouée sans chrono : l'ouverture puis les trois Destiny (le rire du type au n°2, des survivants au hasard au n°3), pour répéter la régie.",
+      "tester_aide": "Un lieu, et la conduite rejouée sans chrono : l'ouverture puis les trois Destiny (le rire du n°2, des survivants au hasard au n°3), pour répéter la régie.",
       "lieu": "Lieu",
       "par_acte": "Musique entre deux Destiny",
       "tout_enchainer": "Tout enchaîner",
@@ -931,8 +931,7 @@
       "repere_ajouter": "Ajouter un repère",
       "repere_retirer": "Retirer ce repère",
       "fin_zero": "0 % à la fin du morceau",
-      "fin_zero_aide": "Quelle que soit sa durée, la musique finit au silence, puis s'arrête.",
-      "type_danger": "Type de danger (le rire du DESTINY n°2)"
+      "fin_zero_aide": "Quelle que soit sa durée, la musique finit au silence, puis s'arrête."
     },
     "arreter_voie": "Arrêter cette voie"
   },
@@ -2038,7 +2037,21 @@
       "pourcent": "{n} %",
       "minutes": "{n} min",
       "moins": "Moins",
-      "plus": "Plus"
+      "plus": "Plus",
+      "trio": "Trio",
+      "long_form": "Long form",
+      "joueurs_long_form": "2 à 8 protagonistes",
+      "trois_destiny": "3 DESTINY",
+      "protagonistes": "Protagonistes",
+      "duree_totale": "Durée totale",
+      "moments": "Les trois DESTINY",
+      "moments_aide": "Ils suivent la durée totale, au prorata. Chacun se règle aussi à la main (en minutes).",
+      "destiny_maintenant": "DESTINY maintenant",
+      "prochain": "DESTINY n°{n} à {temps}",
+      "tous_passes": "Les trois DESTINY sont passés",
+      "fini_long_form": "Fin du long form. On applaudit !",
+      "fond_long_form": "Fond, long form",
+      "danger_du_soir": "Le danger : {nom}"
     }
   },
   "livret": {
@@ -2401,7 +2414,7 @@
     "rires": "Rires Destiny",
     "rires_aide": "Les sons Destiny, rire compris, à écouter en entier : celui de chaque DESTINY, puis les prises du DESTINY n°2, type par type (la régie en tire une au hasard).",
     "rire_destiny": "Le son Destiny · tonnerre et rire",
-    "rire_destiny2": "DESTINY n°2 · {type} · prise {n}",
+    "rire_destiny2": "DESTINY n°2 · prise {n}",
     "couper": "Couper",
     "boucle": "Boucle",
     "volume": "Volume",
@@ -2557,5 +2570,11 @@
     "survivants_1": "Un seul survivra.",
     "survivants_2": "Deux survivront.",
     "survivants_3": "Trois survivront."
+  },
+  "entree": {
+    "bouton": "Entrée",
+    "couper": "Couper l'entrée",
+    "aide": "La musique d'entrée, quand la troupe entre en scène. Elle sort en fondu dès qu'on passe au choix du lieu.",
+    "absente": "La musique d'entrée n'est pas dans le pack audio : réimporte-le."
   }
 }

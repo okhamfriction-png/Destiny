@@ -4,7 +4,7 @@ Application Flutter (Android, iOS, web) pour l'**improvisation dramatique** avec
 
 Tout fonctionne **hors ligne**. Seuls les modes « avec l'IA » demandent une clé d'API (Anthropic, OpenAI ou Google), celle de l'utilisateur.
 
-> 📖 Les fonctionnalités en détail : [`docs/FEATURES.md`](https://github.com/okhamfriction-png/Destiny/blob/claude/regie-son-spectacle/docs/FEATURES.md) · Les nouveautés : [`CHANGELOG.md`](https://github.com/okhamfriction-png/Destiny/blob/claude/regie-son-spectacle/CHANGELOG.md)
+> 📖 Les fonctionnalités en détail : [`docs/FEATURES.md`](docs/FEATURES.md) · Les nouveautés : [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Installer l'appli
 
@@ -66,10 +66,10 @@ L'appli web marche aussi sur un ordinateur, dans n'importe quel navigateur, à l
 - `lib/infrastructure` : la lecture des fichiers, le catalogue SQLite, les sauvegardes.
 - `lib/presentation` : le design system (`destiny/`, `theme/`), puis un dossier par partie (`troupe/`, `serie/`, `jouer/`, `exercices/`, `bibliotheque/`, `reglages/`, `accueil/`).
 
-La refonte 2.0 est racontée phase par phase dans [`docs/refonte-2.0/JOURNAL.md`](https://github.com/okhamfriction-png/Destiny/blob/claude/regie-son-spectacle/docs/refonte-2.0/JOURNAL.md), avec les décisions dans [`DECISIONS.md`](https://github.com/okhamfriction-png/Destiny/blob/claude/regie-son-spectacle/docs/refonte-2.0/DECISIONS.md).
+La refonte 2.0 est racontée phase par phase dans [`docs/refonte-2.0/JOURNAL.md`](docs/refonte-2.0/JOURNAL.md), avec les décisions dans [`DECISIONS.md`](docs/refonte-2.0/DECISIONS.md).
 
 ## Publication
 
 - **Android** : `.aab` (Google Play) et `.apk`. Pousser un tag `vX.Y.Z` lance le workflow `.github/workflows/apk.yml`, qui compile l'APK et le joint à la release. Voir les [Releases](https://github.com/okhamfriction-png/Destiny/releases).
 - **Web** : `flutter build web --release --no-web-resources-cdn`, copier `build/web` dans `docs/app`, puis mettre `<base href="./">` dans `docs/app/index.html` : la version web marche alors sur GitHub Pages comme depuis n'importe quel chemin (par exemple raw.githack.com pour tester une branche).
-- **CI/CD** : [`docs/cicd_setup.md`](https://github.com/okhamfriction-png/Destiny/blob/claude/regie-son-spectacle/docs/cicd_setup.md) · **Fiche Play Store** : [`docs/play_store_listing.md`](https://github.com/okhamfriction-png/Destiny/blob/claude/regie-son-spectacle/docs/play_store_listing.md).
+- **CI/CD** : [`docs/cicd_setup.md`](docs/cicd_setup.md) · **Fiche Play Store** : [`docs/play_store_listing.md`](docs/play_store_listing.md).

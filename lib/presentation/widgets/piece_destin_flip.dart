@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import 'dice_3d.dart' show DestinyOmen;
 
 /// La « Pièce du destin » : BRAVE (éclair) ou SMART (masque).
 /// Overlay lancé par le MJ ; tourne sur elle-même puis retombe sur [brave].
@@ -15,6 +14,8 @@ class PieceDestinFlip extends StatefulWidget {
     required this.brave,
     required this.onFini,
     this.size = 240,
+    this.titre,
+    this.legende,
     super.key,
   });
 
@@ -22,6 +23,14 @@ class PieceDestinFlip extends StatefulWidget {
   final bool brave;
   final double size;
   final VoidCallback onFini;
+
+  /// Le titre au-dessus de la pièce (« Lancer 1 sur 2 »), lu dans les textes
+  /// par l'écran qui la lance. Sans titre : « PIÈCE DU DESTIN ».
+  final String? titre;
+
+  /// La légende qui apparaît quand la pièce se pose. Sans légende : le nom
+  /// de la face.
+  final String? legende;
 
   @override
   State<PieceDestinFlip> createState() => _PieceDestinFlipState();
@@ -77,8 +86,9 @@ class _PieceDestinFlipState extends State<PieceDestinFlip>
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('PIÈCE DU DESTIN',
-                style: TextStyle(
+            Text(widget.titre ?? 'PIÈCE DU DESTIN',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
                     color: Colors.white70,
                     fontSize: 13,
                     letterSpacing: 4,
@@ -116,7 +126,8 @@ class _PieceDestinFlipState extends State<PieceDestinFlip>
               builder: (context, _) => Opacity(
                 opacity: _c.isCompleted ? 1 : 0,
                 child: Text(
-                  widget.brave ? 'BRAVE — le courage' : 'SMART — la ruse',
+                  widget.legende ?? (widget.brave ? 'BRAVE — le courage' : 'SMART — la ruse'),
+                  textAlign: TextAlign.center,
                   style: TextStyle(
                       color: widget.brave
                           ? const Color(0xFFF57C00)
@@ -190,4 +201,21 @@ class _Piece extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Les couleurs des deux faces de la pièce du destin.
+class DestinyOmen {
+  DestinyOmen._();
+
+  static const List<Color> braveGradient = [
+    Color(0xFFFFB347),
+    Color(0xFFF57C00),
+    Color(0xFF7A3A00),
+  ];
+
+  static const List<Color> smartGradient = [
+    Color(0xFFB388FF),
+    Color(0xFF7E3FF2),
+    Color(0xFF2A1259),
+  ];
 }

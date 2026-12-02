@@ -44,3 +44,9 @@ app.*.map.json
 
 # Config locale Claude Code (peut contenir des secrets)
 .claude/settings.local.json
+
+# Pack audio embarqué (gros binaires, préparé par tool/pack_embarque.py)
+/android/destiny_pack/src/
+
+# Destiny Note : notes déchiffrées en local (jamais commitées)
+/.destiny_notes/

@@ -1,0 +1,1485 @@
+{
+ "version": 4,
+ "description": "Pack audio du spectacle Destiny : musiques par lieu et par acte, musique d'entrée, et les sons des rituels (rire du DESTINY n°2, le même pour tous les types de danger, survivants du n°3, cloche de fin d'exercice). Plus aucun bruitage. Chemins relatifs à la racine du pack (le dossier Spectacle du NAS ShikaZero, ou sa copie importée dans l'app).",
+ "racine_nas": "/Volumes/ShikaZero/Spectacle",
+ "dossiers": {
+  "musiques": "Musiques Destiny",
+  "bruitages": "Bruitages",
+  "a_ignorer": [
+   "Bruitages/_to_delete"
+  ]
+ },
+ "convention_noms_musiques": {
+  "acte_1": "Destiny Intro NN - <Lieu>.mp3",
+  "actes_2_a_4": "Destiny Acte K - NN - <Lieu>.mp3",
+  "note": "NN = numéro du lieu sur 2 chiffres (champ numero), recherche récursive dans le dossier musiques, comparaison en Unicode NFC"
+ },
+ "convention_noms_sons": {
+  "regle": "Les sons des rituels sont posés à plat, à la racine de « Bruitages » (pas de sous-dossier). Un fichier appartient au son dont le champ « debut » commence son nom (sans tenir compte des majuscules). Quand un son a plusieurs fichiers, l'appli en tire un au hasard.",
+  "ignores": "Les sous-dossiers (dont « _to_delete ») et les fichiers qui ne commencent comme aucun son : « Destiny 1 et 3 - DestinyStorm.mp3 » (copie du Storm, déjà dans l'appli) et « 00 - Avant-spectacle … » (musique d'avant-spectacle, pour la régie seulement).",
+  "musiques": "Quand une musique existe en MP3 et en .m4a, seul le MP3 est pris."
+ },
+ "familles": {
+  "Transports": {
+   "lieu_reference": "avion",
+   "lieux": [
+    "avion",
+    "aeroport",
+    "metro",
+    "navire_croisiere",
+    "port_maritime",
+    "station_service"
+   ]
+  },
+  "Loisirs": {
+   "lieu_reference": "restaurant_gastronomique",
+   "lieux": [
+    "restaurant_gastronomique",
+    "boite_nuit",
+    "casino",
+    "hotel_luxe",
+    "centre_commercial",
+    "supermarche",
+    "salle_sport",
+    "stade",
+    "plateau_tele",
+    "theatre"
+   ]
+  },
+  "Nature": {
+   "lieu_reference": "refuge_montagne",
+   "lieux": [
+    "refuge_montagne",
+    "camping",
+    "ferme",
+    "foret",
+    "zoo",
+    "aquarium"
+   ]
+  },
+  "Science et huis clos": {
+   "lieu_reference": "sous_marin",
+   "lieux": [
+    "sous_marin",
+    "base_spatiale",
+    "laboratoire",
+    "bunker_militaire",
+    "usine",
+    "hopital"
+   ]
+  },
+  "Mystère": {
+   "lieu_reference": "eglise",
+   "lieux": [
+    "eglise",
+    "manoir_abandonne",
+    "musee",
+    "bibliotheque"
+   ]
+  },
+  "Institutions": {
+   "lieu_reference": "commissariat",
+   "lieux": [
+    "commissariat",
+    "prison",
+    "tribunal",
+    "palais_presidentiel",
+    "banque",
+    "bureau",
+    "universite",
+    "ecole"
+   ]
+  }
+ },
+ "lieux": {
+  "aeroport": {
+   "nom": "Aéroport",
+   "numero": 3,
+   "famille": "Transports",
+   "noms_attendus": {
+    "1": "Destiny Intro 03 - Aéroport.mp3",
+    "2": "Destiny Acte 2 - 03 - Aéroport.mp3",
+    "3": "Destiny Acte 3 - 03 - Aéroport.mp3",
+    "4": "Destiny Acte 4 - 03 - Aéroport.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Transports - Avion en vol/Destiny Intro 02 - Avion en vol.mp3",
+     "duree_s": 165.0,
+     "source": "famille"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Transports - Avion en vol/Destiny Acte 2 - 02 - Avion en vol.mp3",
+     "duree_s": 173.4,
+     "source": "famille"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Transports - Avion en vol/Destiny Acte 3 - 02 - Avion en vol.mp3",
+     "duree_s": 147.2,
+     "source": "famille"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Transports - Avion en vol/Destiny Acte 4 - 02 - Avion en vol.mp3",
+     "duree_s": 169.2,
+     "source": "famille"
+    }
+   }
+  },
+  "laboratoire": {
+   "nom": "Laboratoire de recherche",
+   "numero": 17,
+   "famille": "Science et huis clos",
+   "noms_attendus": {
+    "1": "Destiny Intro 17 - Laboratoire de recherche.mp3",
+    "2": "Destiny Acte 2 - 17 - Laboratoire de recherche.mp3",
+    "3": "Destiny Acte 3 - 17 - Laboratoire de recherche.mp3",
+    "4": "Destiny Acte 4 - 17 - Laboratoire de recherche.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Science et huis clos - Station spatiale/Destiny Intro 31 - Station spatiale.mp3",
+     "duree_s": 193.6,
+     "source": "famille"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Science et huis clos - Station spatiale/Destiny Acte 2 - 31 - Station spatiale.mp3",
+     "duree_s": 103.1,
+     "source": "famille"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Science et huis clos - Station spatiale/Destiny Acte 3 - 31 - Station spatiale.mp3",
+     "duree_s": 124.1,
+     "source": "famille"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Science et huis clos - Station spatiale/Destiny Acte 4 - 31 - Station spatiale.mp3",
+     "duree_s": 204.8,
+     "source": "famille"
+    }
+   }
+  },
+  "hotel_luxe": {
+   "nom": "Hôtel de luxe",
+   "numero": 16,
+   "famille": "Loisirs",
+   "noms_attendus": {
+    "1": "Destiny Intro 16 - Hôtel de luxe.mp3",
+    "2": "Destiny Acte 2 - 16 - Hôtel de luxe.mp3",
+    "3": "Destiny Acte 3 - 16 - Hôtel de luxe.mp3",
+    "4": "Destiny Acte 4 - 16 - Hôtel de luxe.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Loisirs - Restaurant gastronomique/Destiny Intro 27 - Restaurant gastronomique.mp3",
+     "duree_s": 157.7,
+     "source": "famille"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Loisirs - Restaurant gastronomique/Destiny Acte 2 - 27 - Restaurant gastronomique.mp3",
+     "duree_s": 167.1,
+     "source": "famille"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Loisirs - Restaurant gastronomique/Destiny Acte 3 - 27 - Restaurant gastronomique.mp3",
+     "duree_s": 154.0,
+     "source": "famille"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Loisirs - Restaurant gastronomique/Destiny Acte 4 - 27 - Restaurant gastronomique.mp3",
+     "duree_s": 199.2,
+     "source": "famille"
+    }
+   }
+  },
+  "ferme": {
+   "nom": "Ferme",
+   "numero": 13,
+   "famille": "Nature",
+   "noms_attendus": {
+    "1": "Destiny Intro 13 - Ferme.mp3",
+    "2": "Destiny Acte 2 - 13 - Ferme.mp3",
+    "3": "Destiny Acte 3 - 13 - Ferme.mp3",
+    "4": "Destiny Acte 4 - 13 - Ferme.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Nature - Forêt/Destiny Intro 14 - Forêt.mp3",
+     "duree_s": 118.9,
+     "source": "famille"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Nature - Forêt/Destiny Acte 2 - 14 - Forêt.mp3",
+     "duree_s": 172.8,
+     "source": "famille"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Nature - Forêt/Destiny Acte 3 - 14 - Forêt.mp3",
+     "duree_s": 99.6,
+     "source": "famille"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Nature - Forêt/Destiny Acte 4 - 14 - Forêt.mp3",
+     "duree_s": 188.8,
+     "source": "famille"
+    }
+   }
+  },
+  "bunker_militaire": {
+   "nom": "Bunker militaire",
+   "numero": 7,
+   "famille": "Science et huis clos",
+   "noms_attendus": {
+    "1": "Destiny Intro 07 - Bunker militaire.mp3",
+    "2": "Destiny Acte 2 - 07 - Bunker militaire.mp3",
+    "3": "Destiny Acte 3 - 07 - Bunker militaire.mp3",
+    "4": "Destiny Acte 4 - 07 - Bunker militaire.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Science et huis clos - Sous-marin/Destiny Intro 29 - Sous-marin.mp3",
+     "duree_s": 183.6,
+     "source": "famille"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Science et huis clos - Sous-marin/Destiny Acte 2 - 29 - Sous-marin.mp3",
+     "duree_s": 138.0,
+     "source": "famille"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Science et huis clos - Sous-marin/Destiny Acte 3 - 29 - Sous-marin.mp3",
+     "duree_s": 104.5,
+     "source": "famille"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Science et huis clos - Sous-marin/Destiny Acte 4 - 29 - Sous-marin.mp3",
+     "duree_s": 180.0,
+     "source": "famille"
+    }
+   }
+  },
+  "bibliotheque": {
+   "nom": "Bibliothèque",
+   "numero": 5,
+   "famille": "Mystère",
+   "noms_attendus": {
+    "1": "Destiny Intro 05 - Bibliothèque.mp3",
+    "2": "Destiny Acte 2 - 05 - Bibliothèque.mp3",
+    "3": "Destiny Acte 3 - 05 - Bibliothèque.mp3",
+    "4": "Destiny Acte 4 - 05 - Bibliothèque.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Mystère - Musée/Destiny Intro 19 - Musée.mp3",
+     "duree_s": 90.0,
+     "source": "famille"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Mystère - Musée/Destiny Acte 2 - 19 - Musée.mp3",
+     "duree_s": 123.6,
+     "source": "famille"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Mystère - Musée/Destiny Acte 3 - 19 - Musée.mp3",
+     "duree_s": 82.8,
+     "source": "famille"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Mystère - Musée/Destiny Acte 4 - 19 - Musée.mp3",
+     "duree_s": 170.0,
+     "source": "famille"
+    }
+   }
+  },
+  "usine": {
+   "nom": "Usine",
+   "numero": 37,
+   "famille": "Science et huis clos",
+   "noms_attendus": {
+    "1": "Destiny Intro 37 - Usine.mp3",
+    "2": "Destiny Acte 2 - 37 - Usine.mp3",
+    "3": "Destiny Acte 3 - 37 - Usine.mp3",
+    "4": "Destiny Acte 4 - 37 - Usine.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Science et huis clos - Sous-marin/Destiny Intro 29 - Sous-marin.mp3",
+     "duree_s": 183.6,
+     "source": "famille"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Science et huis clos - Sous-marin/Destiny Acte 2 - 29 - Sous-marin.mp3",
+     "duree_s": 138.0,
+     "source": "famille"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Science et huis clos - Sous-marin/Destiny Acte 3 - 29 - Sous-marin.mp3",
+     "duree_s": 104.5,
+     "source": "famille"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Science et huis clos - Sous-marin/Destiny Acte 4 - 29 - Sous-marin.mp3",
+     "duree_s": 180.0,
+     "source": "famille"
+    }
+   }
+  },
+  "restaurant_gastronomique": {
+   "nom": "Restaurant gastronomique",
+   "numero": 27,
+   "famille": "Loisirs",
+   "noms_attendus": {
+    "1": "Destiny Intro 27 - Restaurant gastronomique.mp3",
+    "2": "Destiny Acte 2 - 27 - Restaurant gastronomique.mp3",
+    "3": "Destiny Acte 3 - 27 - Restaurant gastronomique.mp3",
+    "4": "Destiny Acte 4 - 27 - Restaurant gastronomique.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Loisirs - Restaurant gastronomique/Destiny Intro 27 - Restaurant gastronomique.mp3",
+     "duree_s": 157.7,
+     "source": "lieu"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Loisirs - Restaurant gastronomique/Destiny Acte 2 - 27 - Restaurant gastronomique.mp3",
+     "duree_s": 167.1,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Loisirs - Restaurant gastronomique/Destiny Acte 3 - 27 - Restaurant gastronomique.mp3",
+     "duree_s": 154.0,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Loisirs - Restaurant gastronomique/Destiny Acte 4 - 27 - Restaurant gastronomique.mp3",
+     "duree_s": 199.2,
+     "source": "lieu"
+    }
+   }
+  },
+  "commissariat": {
+   "nom": "Commissariat",
+   "numero": 12,
+   "famille": "Institutions",
+   "noms_attendus": {
+    "1": "Destiny Intro 12 - Commissariat.mp3",
+    "2": "Destiny Acte 2 - 12 - Commissariat.mp3",
+    "3": "Destiny Acte 3 - 12 - Commissariat.mp3",
+    "4": "Destiny Acte 4 - 12 - Commissariat.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Institutions - Commissariat/Destiny Intro 12 - Commissariat.mp3",
+     "duree_s": 93.2,
+     "source": "lieu"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Institutions - Commissariat/Destiny Acte 2 - 12 - Commissariat.mp3",
+     "duree_s": 189.7,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Institutions - Commissariat/Destiny Acte 3 - 12 - Commissariat.mp3",
+     "duree_s": 154.4,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Institutions - Commissariat/Destiny Acte 4 - 12 - Commissariat.mp3",
+     "duree_s": 194.8,
+     "source": "lieu"
+    }
+   }
+  },
+  "centre_commercial": {
+   "nom": "Centre commercial",
+   "numero": 11,
+   "famille": "Loisirs",
+   "noms_attendus": {
+    "1": "Destiny Intro 11 - Centre commercial.mp3",
+    "2": "Destiny Acte 2 - 11 - Centre commercial.mp3",
+    "3": "Destiny Acte 3 - 11 - Centre commercial.mp3",
+    "4": "Destiny Acte 4 - 11 - Centre commercial.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Loisirs - Centre commercial/Destiny Intro 11 - Centre commercial.mp3",
+     "duree_s": 177.5,
+     "source": "lieu"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Loisirs - Centre commercial/Destiny Acte 2 - 11 - Centre commercial.mp3",
+     "duree_s": 81.4,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Loisirs - Centre commercial/Destiny Acte 3 - 11 - Centre commercial.mp3",
+     "duree_s": 149.2,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Loisirs - Centre commercial/Destiny Acte 4 - 11 - Centre commercial.mp3",
+     "duree_s": 202.4,
+     "source": "lieu"
+    }
+   }
+  },
+  "zoo": {
+   "nom": "Zoo",
+   "numero": 38,
+   "famille": "Nature",
+   "noms_attendus": {
+    "1": "Destiny Intro 38 - Zoo.mp3",
+    "2": "Destiny Acte 2 - 38 - Zoo.mp3",
+    "3": "Destiny Acte 3 - 38 - Zoo.mp3",
+    "4": "Destiny Acte 4 - 38 - Zoo.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Nature - Zoo/Destiny Intro 38 - Zoo.mp3",
+     "duree_s": 67.9,
+     "source": "lieu"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Nature - Zoo/Destiny Acte 2 - 38 - Zoo.mp3",
+     "duree_s": 102.7,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Nature - Zoo/Destiny Acte 3 - 38 - Zoo.mp3",
+     "duree_s": 132.8,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Nature - Zoo/Destiny Acte 4 - 38 - Zoo.mp3",
+     "duree_s": 179.9,
+     "source": "lieu"
+    }
+   }
+  },
+  "musee": {
+   "nom": "Musée",
+   "numero": 19,
+   "famille": "Mystère",
+   "noms_attendus": {
+    "1": "Destiny Intro 19 - Musée.mp3",
+    "2": "Destiny Acte 2 - 19 - Musée.mp3",
+    "3": "Destiny Acte 3 - 19 - Musée.mp3",
+    "4": "Destiny Acte 4 - 19 - Musée.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Mystère - Musée/Destiny Intro 19 - Musée.mp3",
+     "duree_s": 90.0,
+     "source": "lieu"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Mystère - Musée/Destiny Acte 2 - 19 - Musée.mp3",
+     "duree_s": 123.6,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Mystère - Musée/Destiny Acte 3 - 19 - Musée.mp3",
+     "duree_s": 82.8,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Mystère - Musée/Destiny Acte 4 - 19 - Musée.mp3",
+     "duree_s": 170.0,
+     "source": "lieu"
+    }
+   }
+  },
+  "camping": {
+   "nom": "Camping",
+   "numero": 9,
+   "famille": "Nature",
+   "noms_attendus": {
+    "1": "Destiny Intro 09 - Camping.mp3",
+    "2": "Destiny Acte 2 - 09 - Camping.mp3",
+    "3": "Destiny Acte 3 - 09 - Camping.mp3",
+    "4": "Destiny Acte 4 - 09 - Camping.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Nature - Refuge de montagne/Destiny Intro 26 - Refuge de montagne.mp3",
+     "duree_s": 151.8,
+     "source": "famille"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Nature - Refuge de montagne/Destiny Acte 2 - 26 - Refuge de montagne.mp3",
+     "duree_s": 163.9,
+     "source": "famille"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Nature - Refuge de montagne/Destiny Acte 3 - 26 - Refuge de montagne.mp3",
+     "duree_s": 148.8,
+     "source": "famille"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Nature - Refuge de montagne/Destiny Acte 4 - 26 - Refuge de montagne.mp3",
+     "duree_s": 197.6,
+     "source": "famille"
+    }
+   }
+  },
+  "plateau_tele": {
+   "nom": "Plateau télé",
+   "numero": 23,
+   "famille": "Loisirs",
+   "noms_attendus": {
+    "1": "Destiny Intro 23 - Plateau télé.mp3",
+    "2": "Destiny Acte 2 - 23 - Plateau télé.mp3",
+    "3": "Destiny Acte 3 - 23 - Plateau télé.mp3",
+    "4": "Destiny Acte 4 - 23 - Plateau télé.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Loisirs - Théâtre/Destiny Intro 34 - Théâtre.mp3",
+     "duree_s": 104.6,
+     "source": "famille"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Loisirs - Théâtre/Destiny Acte 2 - 34 - Théâtre.mp3",
+     "duree_s": 152.4,
+     "source": "famille"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Loisirs - Théâtre/Destiny Acte 3 - 34 - Théâtre.mp3",
+     "duree_s": 100.8,
+     "source": "famille"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Loisirs - Théâtre/Destiny Acte 4 - 34 - Théâtre.mp3",
+     "duree_s": 150.0,
+     "source": "famille"
+    }
+   }
+  },
+  "boite_nuit": {
+   "nom": "Boîte de nuit",
+   "numero": 6,
+   "famille": "Loisirs",
+   "noms_attendus": {
+    "1": "Destiny Intro 06 - Boîte de nuit.mp3",
+    "2": "Destiny Acte 2 - 06 - Boîte de nuit.mp3",
+    "3": "Destiny Acte 3 - 06 - Boîte de nuit.mp3",
+    "4": "Destiny Acte 4 - 06 - Boîte de nuit.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Loisirs - Boîte de nuit/Destiny Intro 06 - Boîte de nuit.mp3",
+     "duree_s": 184.1,
+     "source": "lieu"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Loisirs - Boîte de nuit/Destiny Acte 2 - 06 - Boîte de nuit.mp3",
+     "duree_s": 168.7,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Loisirs - Boîte de nuit/Destiny Acte 3 - 06 - Boîte de nuit.mp3",
+     "duree_s": 82.3,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Loisirs - Boîte de nuit/Destiny Acte 4 - 06 - Boîte de nuit.mp3",
+     "duree_s": 182.2,
+     "source": "lieu"
+    }
+   }
+  },
+  "base_spatiale": {
+   "nom": "Station spatiale",
+   "numero": 31,
+   "famille": "Science et huis clos",
+   "noms_attendus": {
+    "1": "Destiny Intro 31 - Station spatiale.mp3",
+    "2": "Destiny Acte 2 - 31 - Station spatiale.mp3",
+    "3": "Destiny Acte 3 - 31 - Station spatiale.mp3",
+    "4": "Destiny Acte 4 - 31 - Station spatiale.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Science et huis clos - Station spatiale/Destiny Intro 31 - Station spatiale.mp3",
+     "duree_s": 193.6,
+     "source": "lieu"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Science et huis clos - Station spatiale/Destiny Acte 2 - 31 - Station spatiale.mp3",
+     "duree_s": 103.1,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Science et huis clos - Station spatiale/Destiny Acte 3 - 31 - Station spatiale.mp3",
+     "duree_s": 124.1,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Science et huis clos - Station spatiale/Destiny Acte 4 - 31 - Station spatiale.mp3",
+     "duree_s": 204.8,
+     "source": "lieu"
+    }
+   }
+  },
+  "bureau": {
+   "nom": "Bureau",
+   "numero": 8,
+   "famille": "Institutions",
+   "noms_attendus": {
+    "1": "Destiny Intro 08 - Bureau.mp3",
+    "2": "Destiny Acte 2 - 08 - Bureau.mp3",
+    "3": "Destiny Acte 3 - 08 - Bureau.mp3",
+    "4": "Destiny Acte 4 - 08 - Bureau.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Institutions - Banque/Destiny Intro 04 - Banque.mp3",
+     "duree_s": 92.8,
+     "source": "famille"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Institutions - Banque/Destiny Acte 2 - 04 - Banque.mp3",
+     "duree_s": 95.0,
+     "source": "famille"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Institutions - Banque/Destiny Acte 3 - 04 - Banque.mp3",
+     "duree_s": 73.5,
+     "source": "famille"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Institutions - Banque/Destiny Acte 4 - 04 - Banque.mp3",
+     "duree_s": 209.7,
+     "source": "famille"
+    }
+   }
+  },
+  "palais_presidentiel": {
+   "nom": "Palais présidentiel",
+   "numero": 22,
+   "famille": "Institutions",
+   "noms_attendus": {
+    "1": "Destiny Intro 22 - Palais présidentiel.mp3",
+    "2": "Destiny Acte 2 - 22 - Palais présidentiel.mp3",
+    "3": "Destiny Acte 3 - 22 - Palais présidentiel.mp3",
+    "4": "Destiny Acte 4 - 22 - Palais présidentiel.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Institutions - Tribunal/Destiny Intro 35 - Tribunal.mp3",
+     "duree_s": 87.7,
+     "source": "famille"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Institutions - Tribunal/Destiny Acte 2 - 35 - Tribunal.mp3",
+     "duree_s": 118.8,
+     "source": "famille"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Institutions - Tribunal/Destiny Acte 3 - 35 - Tribunal.mp3",
+     "duree_s": 109.2,
+     "source": "famille"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Institutions - Tribunal/Destiny Acte 4 - 35 - Tribunal.mp3",
+     "duree_s": 189.9,
+     "source": "famille"
+    }
+   }
+  },
+  "manoir_abandonne": {
+   "nom": "Manoir abandonné",
+   "numero": 18,
+   "famille": "Mystère",
+   "noms_attendus": {
+    "1": "Destiny Intro 18 - Manoir abandonné.mp3",
+    "2": "Destiny Acte 2 - 18 - Manoir abandonné.mp3",
+    "3": "Destiny Acte 3 - 18 - Manoir abandonné.mp3",
+    "4": "Destiny Acte 4 - 18 - Manoir abandonné.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Mystère - Manoir abandonné/Destiny Intro 18 - Manoir abandonné.mp3",
+     "duree_s": 49.4,
+     "source": "lieu"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Mystère - Manoir abandonné/Destiny Acte 2 - 18 - Manoir abandonné.mp3",
+     "duree_s": 119.2,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Mystère - Manoir abandonné/Destiny Acte 3 - 18 - Manoir abandonné.mp3",
+     "duree_s": 92.8,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Mystère - Manoir abandonné/Destiny Acte 4 - 18 - Manoir abandonné.mp3",
+     "duree_s": 179.2,
+     "source": "lieu"
+    }
+   }
+  },
+  "prison": {
+   "nom": "Prison",
+   "numero": 25,
+   "famille": "Institutions",
+   "noms_attendus": {
+    "1": "Destiny Intro 25 - Prison.mp3",
+    "2": "Destiny Acte 2 - 25 - Prison.mp3",
+    "3": "Destiny Acte 3 - 25 - Prison.mp3",
+    "4": "Destiny Acte 4 - 25 - Prison.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Institutions - Commissariat/Destiny Intro 12 - Commissariat.mp3",
+     "duree_s": 93.2,
+     "source": "famille"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Institutions - Commissariat/Destiny Acte 2 - 12 - Commissariat.mp3",
+     "duree_s": 189.7,
+     "source": "famille"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Institutions - Commissariat/Destiny Acte 3 - 12 - Commissariat.mp3",
+     "duree_s": 154.4,
+     "source": "famille"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Institutions - Commissariat/Destiny Acte 4 - 12 - Commissariat.mp3",
+     "duree_s": 194.8,
+     "source": "famille"
+    }
+   }
+  },
+  "stade": {
+   "nom": "Stade",
+   "numero": 30,
+   "famille": "Loisirs",
+   "noms_attendus": {
+    "1": "Destiny Intro 30 - Stade.mp3",
+    "2": "Destiny Acte 2 - 30 - Stade.mp3",
+    "3": "Destiny Acte 3 - 30 - Stade.mp3",
+    "4": "Destiny Acte 4 - 30 - Stade.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Loisirs - Restaurant gastronomique/Destiny Intro 27 - Restaurant gastronomique.mp3",
+     "duree_s": 157.7,
+     "source": "famille"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Loisirs - Stade/Destiny Acte 2 - 30 - Stade.mp3",
+     "duree_s": 154.0,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Loisirs - Stade/Destiny Acte 3 - 30 - Stade.mp3",
+     "duree_s": 113.0,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Loisirs - Stade/Destiny Acte 4 - 30 - Stade.mp3",
+     "duree_s": 85.6,
+     "source": "lieu"
+    }
+   }
+  },
+  "refuge_montagne": {
+   "nom": "Refuge de montagne",
+   "numero": 26,
+   "famille": "Nature",
+   "noms_attendus": {
+    "1": "Destiny Intro 26 - Refuge de montagne.mp3",
+    "2": "Destiny Acte 2 - 26 - Refuge de montagne.mp3",
+    "3": "Destiny Acte 3 - 26 - Refuge de montagne.mp3",
+    "4": "Destiny Acte 4 - 26 - Refuge de montagne.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Nature - Refuge de montagne/Destiny Intro 26 - Refuge de montagne.mp3",
+     "duree_s": 151.8,
+     "source": "lieu"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Nature - Refuge de montagne/Destiny Acte 2 - 26 - Refuge de montagne.mp3",
+     "duree_s": 163.9,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Nature - Refuge de montagne/Destiny Acte 3 - 26 - Refuge de montagne.mp3",
+     "duree_s": 148.8,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Nature - Refuge de montagne/Destiny Acte 4 - 26 - Refuge de montagne.mp3",
+     "duree_s": 197.6,
+     "source": "lieu"
+    }
+   }
+  },
+  "banque": {
+   "nom": "Banque",
+   "numero": 4,
+   "famille": "Institutions",
+   "noms_attendus": {
+    "1": "Destiny Intro 04 - Banque.mp3",
+    "2": "Destiny Acte 2 - 04 - Banque.mp3",
+    "3": "Destiny Acte 3 - 04 - Banque.mp3",
+    "4": "Destiny Acte 4 - 04 - Banque.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Institutions - Banque/Destiny Intro 04 - Banque.mp3",
+     "duree_s": 92.8,
+     "source": "lieu"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Institutions - Banque/Destiny Acte 2 - 04 - Banque.mp3",
+     "duree_s": 95.0,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Institutions - Banque/Destiny Acte 3 - 04 - Banque.mp3",
+     "duree_s": 73.5,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Institutions - Banque/Destiny Acte 4 - 04 - Banque.mp3",
+     "duree_s": 209.7,
+     "source": "lieu"
+    }
+   }
+  },
+  "aquarium": {
+   "nom": "Aquarium",
+   "numero": 1,
+   "famille": "Nature",
+   "noms_attendus": {
+    "1": "Destiny Intro 01 - Aquarium.mp3",
+    "2": "Destiny Acte 2 - 01 - Aquarium.mp3",
+    "3": "Destiny Acte 3 - 01 - Aquarium.mp3",
+    "4": "Destiny Acte 4 - 01 - Aquarium.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Nature - Zoo/Destiny Intro 38 - Zoo.mp3",
+     "duree_s": 67.9,
+     "source": "famille"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Nature - Zoo/Destiny Acte 2 - 38 - Zoo.mp3",
+     "duree_s": 102.7,
+     "source": "famille"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Nature - Zoo/Destiny Acte 3 - 38 - Zoo.mp3",
+     "duree_s": 132.8,
+     "source": "famille"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Nature - Zoo/Destiny Acte 4 - 38 - Zoo.mp3",
+     "duree_s": 179.9,
+     "source": "famille"
+    }
+   }
+  },
+  "avion": {
+   "nom": "Avion en vol",
+   "numero": 2,
+   "famille": "Transports",
+   "noms_attendus": {
+    "1": "Destiny Intro 02 - Avion en vol.mp3",
+    "2": "Destiny Acte 2 - 02 - Avion en vol.mp3",
+    "3": "Destiny Acte 3 - 02 - Avion en vol.mp3",
+    "4": "Destiny Acte 4 - 02 - Avion en vol.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Transports - Avion en vol/Destiny Intro 02 - Avion en vol.mp3",
+     "duree_s": 165.0,
+     "source": "lieu"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Transports - Avion en vol/Destiny Acte 2 - 02 - Avion en vol.mp3",
+     "duree_s": 173.4,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Transports - Avion en vol/Destiny Acte 3 - 02 - Avion en vol.mp3",
+     "duree_s": 147.2,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Transports - Avion en vol/Destiny Acte 4 - 02 - Avion en vol.mp3",
+     "duree_s": 169.2,
+     "source": "lieu"
+    }
+   }
+  },
+  "port_maritime": {
+   "nom": "Port maritime",
+   "numero": 24,
+   "famille": "Transports",
+   "noms_attendus": {
+    "1": "Destiny Intro 24 - Port maritime.mp3",
+    "2": "Destiny Acte 2 - 24 - Port maritime.mp3",
+    "3": "Destiny Acte 3 - 24 - Port maritime.mp3",
+    "4": "Destiny Acte 4 - 24 - Port maritime.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Transports - Navire de croisière/Destiny Intro 21 - Navire de croisière.mp3",
+     "duree_s": 147.2,
+     "source": "famille"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Transports - Navire de croisière/Destiny Acte 2 - 21 - Navire de croisière.mp3",
+     "duree_s": 174.8,
+     "source": "famille"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Transports - Navire de croisière/Destiny Acte 3 - 21 - Navire de croisière.mp3",
+     "duree_s": 98.3,
+     "source": "famille"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Transports - Navire de croisière/Destiny Acte 4 - 21 - Navire de croisière.mp3",
+     "duree_s": 184.9,
+     "source": "famille"
+    }
+   }
+  },
+  "eglise": {
+   "nom": "Église",
+   "numero": 40,
+   "famille": "Mystère",
+   "noms_attendus": {
+    "1": "Destiny Intro 40 - Église.mp3",
+    "2": "Destiny Acte 2 - 40 - Église.mp3",
+    "3": "Destiny Acte 3 - 40 - Église.mp3",
+    "4": "Destiny Acte 4 - 40 - Église.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Mystère - Église/Destiny Intro 40 - Église.mp3",
+     "duree_s": 115.2,
+     "source": "lieu"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Mystère - Église/Destiny Acte 2 - 40 - Église.mp3",
+     "duree_s": 103.4,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Mystère - Église/Destiny Acte 3 - 40 - Église.mp3",
+     "duree_s": 110.0,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Mystère - Église/Destiny Acte 4 - 40 - Église.mp3",
+     "duree_s": 415.9,
+     "source": "lieu"
+    }
+   }
+  },
+  "salle_sport": {
+   "nom": "Salle de sport",
+   "numero": 28,
+   "famille": "Loisirs",
+   "noms_attendus": {
+    "1": "Destiny Intro 28 - Salle de sport.mp3",
+    "2": "Destiny Acte 2 - 28 - Salle de sport.mp3",
+    "3": "Destiny Acte 3 - 28 - Salle de sport.mp3",
+    "4": "Destiny Acte 4 - 28 - Salle de sport.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Loisirs - Restaurant gastronomique/Destiny Intro 27 - Restaurant gastronomique.mp3",
+     "duree_s": 157.7,
+     "source": "famille"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Loisirs - Stade/Destiny Acte 2 - 30 - Stade.mp3",
+     "duree_s": 154.0,
+     "source": "famille"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Loisirs - Stade/Destiny Acte 3 - 30 - Stade.mp3",
+     "duree_s": 113.0,
+     "source": "famille"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Loisirs - Stade/Destiny Acte 4 - 30 - Stade.mp3",
+     "duree_s": 85.6,
+     "source": "famille"
+    }
+   }
+  },
+  "foret": {
+   "nom": "Forêt",
+   "numero": 14,
+   "famille": "Nature",
+   "noms_attendus": {
+    "1": "Destiny Intro 14 - Forêt.mp3",
+    "2": "Destiny Acte 2 - 14 - Forêt.mp3",
+    "3": "Destiny Acte 3 - 14 - Forêt.mp3",
+    "4": "Destiny Acte 4 - 14 - Forêt.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Nature - Forêt/Destiny Intro 14 - Forêt.mp3",
+     "duree_s": 118.9,
+     "source": "lieu"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Nature - Forêt/Destiny Acte 2 - 14 - Forêt.mp3",
+     "duree_s": 172.8,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Nature - Forêt/Destiny Acte 3 - 14 - Forêt.mp3",
+     "duree_s": 99.6,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Nature - Forêt/Destiny Acte 4 - 14 - Forêt.mp3",
+     "duree_s": 188.8,
+     "source": "lieu"
+    }
+   }
+  },
+  "sous_marin": {
+   "nom": "Sous-marin",
+   "numero": 29,
+   "famille": "Science et huis clos",
+   "noms_attendus": {
+    "1": "Destiny Intro 29 - Sous-marin.mp3",
+    "2": "Destiny Acte 2 - 29 - Sous-marin.mp3",
+    "3": "Destiny Acte 3 - 29 - Sous-marin.mp3",
+    "4": "Destiny Acte 4 - 29 - Sous-marin.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Science et huis clos - Sous-marin/Destiny Intro 29 - Sous-marin.mp3",
+     "duree_s": 183.6,
+     "source": "lieu"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Science et huis clos - Sous-marin/Destiny Acte 2 - 29 - Sous-marin.mp3",
+     "duree_s": 138.0,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Science et huis clos - Sous-marin/Destiny Acte 3 - 29 - Sous-marin.mp3",
+     "duree_s": 104.5,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Science et huis clos - Sous-marin/Destiny Acte 4 - 29 - Sous-marin.mp3",
+     "duree_s": 180.0,
+     "source": "lieu"
+    }
+   }
+  },
+  "metro": {
+   "nom": "Métro",
+   "numero": 20,
+   "famille": "Transports",
+   "noms_attendus": {
+    "1": "Destiny Intro 20 - Métro.mp3",
+    "2": "Destiny Acte 2 - 20 - Métro.mp3",
+    "3": "Destiny Acte 3 - 20 - Métro.mp3",
+    "4": "Destiny Acte 4 - 20 - Métro.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Transports - Métro/Destiny Intro 20 - Métro.mp3",
+     "duree_s": 122.1,
+     "source": "lieu"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Transports - Métro/Destiny Acte 2 - 20 - Métro.mp3",
+     "duree_s": 164.9,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Transports - Métro/Destiny Acte 3 - 20 - Métro.mp3",
+     "duree_s": 144.9,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Transports - Métro/Destiny Acte 4 - 20 - Métro.mp3",
+     "duree_s": 233.2,
+     "source": "lieu"
+    }
+   }
+  },
+  "navire_croisiere": {
+   "nom": "Navire de croisière",
+   "numero": 21,
+   "famille": "Transports",
+   "noms_attendus": {
+    "1": "Destiny Intro 21 - Navire de croisière.mp3",
+    "2": "Destiny Acte 2 - 21 - Navire de croisière.mp3",
+    "3": "Destiny Acte 3 - 21 - Navire de croisière.mp3",
+    "4": "Destiny Acte 4 - 21 - Navire de croisière.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Transports - Navire de croisière/Destiny Intro 21 - Navire de croisière.mp3",
+     "duree_s": 147.2,
+     "source": "lieu"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Transports - Navire de croisière/Destiny Acte 2 - 21 - Navire de croisière.mp3",
+     "duree_s": 174.8,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Transports - Navire de croisière/Destiny Acte 3 - 21 - Navire de croisière.mp3",
+     "duree_s": 98.3,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Transports - Navire de croisière/Destiny Acte 4 - 21 - Navire de croisière.mp3",
+     "duree_s": 184.9,
+     "source": "lieu"
+    }
+   }
+  },
+  "universite": {
+   "nom": "Université",
+   "numero": 36,
+   "famille": "Institutions",
+   "noms_attendus": {
+    "1": "Destiny Intro 36 - Université.mp3",
+    "2": "Destiny Acte 2 - 36 - Université.mp3",
+    "3": "Destiny Acte 3 - 36 - Université.mp3",
+    "4": "Destiny Acte 4 - 36 - Université.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Institutions - École/Destiny Intro 39 - École.mp3",
+     "duree_s": 81.7,
+     "source": "famille"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Institutions - École/Destiny Acte 2 - 39 - École.mp3",
+     "duree_s": 98.4,
+     "source": "famille"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Institutions - École/Destiny Acte 3 - 39 - École.mp3",
+     "duree_s": 97.2,
+     "source": "famille"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Institutions - École/Destiny Acte 4 - 39 - École.mp3",
+     "duree_s": 168.0,
+     "source": "famille"
+    }
+   }
+  },
+  "hopital": {
+   "nom": "Hôpital",
+   "numero": 15,
+   "famille": "Science et huis clos",
+   "noms_attendus": {
+    "1": "Destiny Intro 15 - Hôpital.mp3",
+    "2": "Destiny Acte 2 - 15 - Hôpital.mp3",
+    "3": "Destiny Acte 3 - 15 - Hôpital.mp3",
+    "4": "Destiny Acte 4 - 15 - Hôpital.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Science et huis clos - Hôpital/Destiny Intro 15 - Hôpital.mp3",
+     "duree_s": 47.7,
+     "source": "lieu"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Science et huis clos - Hôpital/Destiny Acte 2 - 15 - Hôpital.mp3",
+     "duree_s": 130.0,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Science et huis clos - Hôpital/Destiny Acte 3 - 15 - Hôpital.mp3",
+     "duree_s": 39.8,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Science et huis clos - Hôpital/Destiny Acte 4 - 15 - Hôpital.mp3",
+     "duree_s": 173.0,
+     "source": "lieu"
+    }
+   }
+  },
+  "ecole": {
+   "nom": "École",
+   "numero": 39,
+   "famille": "Institutions",
+   "noms_attendus": {
+    "1": "Destiny Intro 39 - École.mp3",
+    "2": "Destiny Acte 2 - 39 - École.mp3",
+    "3": "Destiny Acte 3 - 39 - École.mp3",
+    "4": "Destiny Acte 4 - 39 - École.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Institutions - École/Destiny Intro 39 - École.mp3",
+     "duree_s": 81.7,
+     "source": "lieu"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Institutions - École/Destiny Acte 2 - 39 - École.mp3",
+     "duree_s": 98.4,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Institutions - École/Destiny Acte 3 - 39 - École.mp3",
+     "duree_s": 97.2,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Institutions - École/Destiny Acte 4 - 39 - École.mp3",
+     "duree_s": 168.0,
+     "source": "lieu"
+    }
+   }
+  },
+  "supermarche": {
+   "nom": "Supermarché",
+   "numero": 33,
+   "famille": "Loisirs",
+   "noms_attendus": {
+    "1": "Destiny Intro 33 - Supermarché.mp3",
+    "2": "Destiny Acte 2 - 33 - Supermarché.mp3",
+    "3": "Destiny Acte 3 - 33 - Supermarché.mp3",
+    "4": "Destiny Acte 4 - 33 - Supermarché.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Loisirs - Centre commercial/Destiny Intro 11 - Centre commercial.mp3",
+     "duree_s": 177.5,
+     "source": "famille"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Loisirs - Centre commercial/Destiny Acte 2 - 11 - Centre commercial.mp3",
+     "duree_s": 81.4,
+     "source": "famille"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Loisirs - Centre commercial/Destiny Acte 3 - 11 - Centre commercial.mp3",
+     "duree_s": 149.2,
+     "source": "famille"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Loisirs - Centre commercial/Destiny Acte 4 - 11 - Centre commercial.mp3",
+     "duree_s": 202.4,
+     "source": "famille"
+    }
+   }
+  },
+  "casino": {
+   "nom": "Casino",
+   "numero": 10,
+   "famille": "Loisirs",
+   "noms_attendus": {
+    "1": "Destiny Intro 10 - Casino.mp3",
+    "2": "Destiny Acte 2 - 10 - Casino.mp3",
+    "3": "Destiny Acte 3 - 10 - Casino.mp3",
+    "4": "Destiny Acte 4 - 10 - Casino.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Loisirs - Boîte de nuit/Destiny Intro 06 - Boîte de nuit.mp3",
+     "duree_s": 184.1,
+     "source": "famille"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Loisirs - Boîte de nuit/Destiny Acte 2 - 06 - Boîte de nuit.mp3",
+     "duree_s": 168.7,
+     "source": "famille"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Loisirs - Boîte de nuit/Destiny Acte 3 - 06 - Boîte de nuit.mp3",
+     "duree_s": 82.3,
+     "source": "famille"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Loisirs - Boîte de nuit/Destiny Acte 4 - 06 - Boîte de nuit.mp3",
+     "duree_s": 182.2,
+     "source": "famille"
+    }
+   }
+  },
+  "theatre": {
+   "nom": "Théâtre",
+   "numero": 34,
+   "famille": "Loisirs",
+   "noms_attendus": {
+    "1": "Destiny Intro 34 - Théâtre.mp3",
+    "2": "Destiny Acte 2 - 34 - Théâtre.mp3",
+    "3": "Destiny Acte 3 - 34 - Théâtre.mp3",
+    "4": "Destiny Acte 4 - 34 - Théâtre.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Loisirs - Théâtre/Destiny Intro 34 - Théâtre.mp3",
+     "duree_s": 104.6,
+     "source": "lieu"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Loisirs - Théâtre/Destiny Acte 2 - 34 - Théâtre.mp3",
+     "duree_s": 152.4,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Loisirs - Théâtre/Destiny Acte 3 - 34 - Théâtre.mp3",
+     "duree_s": 100.8,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Loisirs - Théâtre/Destiny Acte 4 - 34 - Théâtre.mp3",
+     "duree_s": 150.0,
+     "source": "lieu"
+    }
+   }
+  },
+  "tribunal": {
+   "nom": "Tribunal",
+   "numero": 35,
+   "famille": "Institutions",
+   "noms_attendus": {
+    "1": "Destiny Intro 35 - Tribunal.mp3",
+    "2": "Destiny Acte 2 - 35 - Tribunal.mp3",
+    "3": "Destiny Acte 3 - 35 - Tribunal.mp3",
+    "4": "Destiny Acte 4 - 35 - Tribunal.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Institutions - Tribunal/Destiny Intro 35 - Tribunal.mp3",
+     "duree_s": 87.7,
+     "source": "lieu"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Institutions - Tribunal/Destiny Acte 2 - 35 - Tribunal.mp3",
+     "duree_s": 118.8,
+     "source": "lieu"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Institutions - Tribunal/Destiny Acte 3 - 35 - Tribunal.mp3",
+     "duree_s": 109.2,
+     "source": "lieu"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Institutions - Tribunal/Destiny Acte 4 - 35 - Tribunal.mp3",
+     "duree_s": 189.9,
+     "source": "lieu"
+    }
+   }
+  },
+  "station_service": {
+   "nom": "Station-service",
+   "numero": 32,
+   "famille": "Transports",
+   "noms_attendus": {
+    "1": "Destiny Intro 32 - Station-service.mp3",
+    "2": "Destiny Acte 2 - 32 - Station-service.mp3",
+    "3": "Destiny Acte 3 - 32 - Station-service.mp3",
+    "4": "Destiny Acte 4 - 32 - Station-service.mp3"
+   },
+   "musiques": {
+    "1": {
+     "fichier": "Musiques Destiny/Transports - Métro/Destiny Intro 20 - Métro.mp3",
+     "duree_s": 122.1,
+     "source": "famille"
+    },
+    "2": {
+     "fichier": "Musiques Destiny/Transports - Métro/Destiny Acte 2 - 20 - Métro.mp3",
+     "duree_s": 164.9,
+     "source": "famille"
+    },
+    "3": {
+     "fichier": "Musiques Destiny/Transports - Métro/Destiny Acte 3 - 20 - Métro.mp3",
+     "duree_s": 144.9,
+     "source": "famille"
+    },
+    "4": {
+     "fichier": "Musiques Destiny/Transports - Métro/Destiny Acte 4 - 20 - Métro.mp3",
+     "duree_s": 233.2,
+     "source": "famille"
+    }
+   }
+  }
+ },
+ "sons": {
+  "INTRO_DESTINY": {
+   "nom": "Musique d'entrée",
+   "debut": "00 - Musique Destiny"
+  },
+  "DESTINY2": {
+   "nom": "Rire du DESTINY n°2",
+   "debut": "Destiny 2"
+  },
+  "SURVIVANTS_1": {
+   "nom": "Un seul survivra",
+   "debut": "Survivants 1"
+  },
+  "SURVIVANTS_2": {
+   "nom": "Deux survivront",
+   "debut": "Survivants 2"
+  },
+  "SURVIVANTS_3": {
+   "nom": "Trois survivront",
+   "debut": "Survivants 3"
+  },
+  "FIN_EXERCICE": {
+   "nom": "Cloche de fin d'exercice",
+   "debut": "Cloche de fin d'exercice"
+  }
+ },
+ "groupes_musique": {
+  "navire_croisiere": [
+   "port_maritime"
+  ],
+  "metro": [
+   "station_service"
+  ],
+  "boite_nuit": [
+   "casino"
+  ],
+  "theatre": [
+   "plateau_tele"
+  ],
+  "stade": [
+   "salle_sport"
+  ],
+  "centre_commercial": [
+   "supermarche"
+  ],
+  "foret": [
+   "ferme"
+  ],
+  "zoo": [
+   "aquarium"
+  ],
+  "base_spatiale": [
+   "laboratoire"
+  ],
+  "hopital": [],
+  "manoir_abandonne": [],
+  "musee": [
+   "bibliotheque"
+  ],
+  "tribunal": [
+   "palais_presidentiel"
+  ],
+  "banque": [
+   "bureau"
+  ],
+  "ecole": [
+   "universite"
+  ]
+ }
+}

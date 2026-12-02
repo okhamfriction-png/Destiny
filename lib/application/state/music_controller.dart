@@ -31,13 +31,23 @@ class MusicTrack {
     required this.title,
     required this.category,
     required this.loop,
+    this.source,
+    this.suivante,
   });
 
-  /// Chemin relatif au préfixe 'assets/' (ex. 'music/atm_forest.m4a').
+  /// Chemin relatif au préfixe 'assets/' (ex. 'music/atm_forest.m4a') ; pour
+  /// une piste du pack, un identifiant (la lecture passe par [source]).
   final String file;
+
+  /// D'où lire la piste, si ce n'est pas l'asset [file] (le pack audio).
+  final Source? source;
   final String title;
   final String category;
   final bool loop;
+
+  /// La piste à enchaîner quand celle-ci se termine (les musiques du
+  /// spectacle : acte suivant, puis lieu suivant). Null : on s'arrête.
+  final MusicTrack? Function()? suivante;
 
   factory MusicTrack.fromJson(Map<String, dynamic> json) {
     var title = json['title'] as String;
@@ -52,12 +62,26 @@ class MusicTrack {
   }
 }
 
+/// Ce que fait une musique du spectacle quand elle se termine.
+enum FinMusique {
+  /// Elle repart du début, sans fin.
+  boucle,
+
+  /// La suivante part : l'acte suivant du même lieu (l'ambiance seulement
+  /// est sautée, si on la saute), puis le lieu suivant.
+  suite,
+
+  /// Elle passe une fois, puis plus rien.
+  arret,
+}
+
 /// État + lecteur du menu Musique (indépendant des effets sonores).
 class MusicController extends ChangeNotifier {
   MusicController() {
     _wire();
     _load();
     _chargerImportees();
+    _chargerPreferences();
   }
 
   final AudioPlayer _player = AudioPlayer();
@@ -111,6 +135,157 @@ class MusicController extends ChangeNotifier {
     notifyListeners();
   }
 
+  static const String _kEnchainerAmbiances = 'musique_enchainer_ambiances';
+
+  /// Dans « Spectacle », l'ambiance du lieu passe après l'acte 4 (sinon on
+  /// la saute : acte 4, puis l'acte 1 du lieu suivant). Gardé sur l'appareil.
+  bool _enchainerAmbiances = false;
+  bool get enchainerAmbiances => _enchainerAmbiances;
+  Future<void> setEnchainerAmbiances(bool b) async {
+    _enchainerAmbiances = b;
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_kEnchainerAmbiances, b);
+    } catch (_) {}
+  }
+
+  static const String _kFinMusique = 'musique_fin_v1';
+
+  /// À la fin d'une musique du spectacle : en boucle, la suivante, ou stop.
+  /// Gardé sur l'appareil.
+  FinMusique _finMusique = FinMusique.suite;
+  FinMusique get finMusique => _finMusique;
+  Future<void> setFinMusique(FinMusique f) async {
+    _finMusique = f;
+    final c = _current;
+    // La piste en cours suit tout de suite le nouveau choix.
+    if (c != null && c.category == 'Spectacle') {
+      try {
+        await _player.setReleaseMode(enBoucle(c, f) ? ReleaseMode.loop : ReleaseMode.release);
+      } catch (_) {}
+    }
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_kFinMusique, f.name);
+    } catch (_) {}
+  }
+
+  /// La piste [t] tourne-t-elle en boucle avec le choix [fin] ? Le choix
+  /// compte pour les musiques du spectacle ; les autres suivent [forceLoop]
+  /// (la régie) ou leur manifeste.
+  static bool enBoucle(MusicTrack t, FinMusique fin, {bool forceLoop = false}) {
+    if (t.category == 'Spectacle') {
+      return switch (fin) {
+        FinMusique.boucle => true,
+        FinMusique.arret => false,
+        // À la suite : seule l'ambiance jouée seule (sans suivante) boucle.
+        FinMusique.suite => t.suivante == null && t.loop,
+      };
+    }
+    // Une piste qui enchaîne sur la suivante ne boucle jamais, sinon elle ne
+    // se termine pas et l'enchaînement ne part pas.
+    return t.suivante == null && (forceLoop || t.loop);
+  }
+
+  /// La piste [t] laisse-t-elle la place à la suivante avec le choix [fin] ?
+  static bool enchaine(MusicTrack t, FinMusique fin) =>
+      t.suivante != null && (t.category != 'Spectacle' || fin == FinMusique.suite);
+
+  static const String _kDescente = 'musique_descente_v1';
+
+  /// La descente automatique des musiques du spectacle : à partir de
+  /// [descenteDebutS] secondes, le volume baisse jusqu'au silence en
+  /// [descenteDureeS] secondes, puis la suivante part. Gardée sur l'appareil.
+  bool _descenteActive = false;
+  int _descenteDebutS = 30;
+  int _descenteDureeS = 10;
+  bool get descenteActive => _descenteActive;
+  int get descenteDebutS => _descenteDebutS;
+  int get descenteDureeS => _descenteDureeS;
+
+  Future<void> setDescente({bool? active, int? debutS, int? dureeS}) async {
+    _descenteActive = active ?? _descenteActive;
+    _descenteDebutS = (debutS ?? _descenteDebutS).clamp(5, 600);
+    _descenteDureeS = (dureeS ?? _descenteDureeS).clamp(1, 120);
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(
+          _kDescente, jsonEncode({'active': _descenteActive, 'debut': _descenteDebutS, 'duree': _descenteDureeS}));
+    } catch (_) {}
+  }
+
+  /// Le niveau (0 à 1) d'une musique à la position [p] : 1 avant [debutS],
+  /// puis une descente linéaire jusqu'à 0 en [dureeS] secondes.
+  static double niveauDescente(Duration p, {required int debutS, required int dureeS}) {
+    final s = p.inMilliseconds / 1000;
+    if (s <= debutS) return 1;
+    return (1 - (s - debutS) / dureeS).clamp(0.0, 1.0);
+  }
+
+  /// La descente s'applique-t-elle à la piste en cours ?
+  bool get _descenteSurPiste => _descenteActive && _current?.category == 'Spectacle';
+  bool _descenteFinie = false;
+  double _niveauApplique = 1;
+
+  /// Une piste vient de partir : on attend sa première position d'avant la
+  /// descente. Sans ça, les dernières positions de la piste d'avant (déjà au
+  /// silence) relançaient la suivante, et ça sautait des actes, voire le lieu.
+  bool _attenteDebut = false;
+
+  void _suivreDescente(Duration p) {
+    if (!_descenteSurPiste || _descenteFinie) return;
+    if (_attenteDebut) {
+      if (p.inMilliseconds >= _descenteDebutS * 1000) return;
+      _attenteDebut = false;
+    }
+    final f = niveauDescente(p, debutS: _descenteDebutS, dureeS: _descenteDureeS);
+    if ((f - _niveauApplique).abs() >= 0.01 || (f == 1 && _niveauApplique != 1)) {
+      _niveauApplique = f;
+      _player.setVolume(_volume * f).catchError((_) {});
+    }
+    if (f <= 0) {
+      _descenteFinie = true;
+      _finDePiste();
+    }
+  }
+
+  /// La musique est descendue jusqu'au silence : selon le choix, elle
+  /// repart du début, la suivante part, ou on s'arrête.
+  Future<void> _finDePiste() async {
+    final c = _current;
+    final suite = c != null && enchaine(c, _finMusique) ? c.suivante?.call() : null;
+    if (suite != null) {
+      await playTrack(suite, forceLoop: _boucle);
+    } else if (c != null && enBoucle(c, _finMusique, forceLoop: _boucle)) {
+      await playTrack(c, forceLoop: _boucle);
+    } else {
+      await _player.stop();
+      _playing = false;
+      _position = Duration.zero;
+      notifyListeners();
+    }
+  }
+
+  Future<void> _chargerPreferences() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      _enchainerAmbiances = prefs.getBool(_kEnchainerAmbiances) ?? false;
+      final fin = prefs.getString(_kFinMusique);
+      _finMusique = FinMusique.values.firstWhere((f) => f.name == fin, orElse: () => FinMusique.suite);
+      final d = prefs.getString(_kDescente);
+      if (d != null) {
+        final j = jsonDecode(d) as Map<String, dynamic>;
+        _descenteActive = j['active'] as bool? ?? false;
+        _descenteDebutS = (j['debut'] as num?)?.toInt() ?? 30;
+        _descenteDureeS = (j['duree'] as num?)?.toInt() ?? 10;
+      }
+      notifyListeners();
+    } catch (_) {}
+  }
+
   /// Sens du tri alphabétique des pistes (A→Z si vrai, Z→A sinon).
   bool _ascending = true;
   bool get ascending => _ascending;
@@ -122,6 +297,7 @@ class MusicController extends ChangeNotifier {
   void _wire() {
     _player.onPositionChanged.listen((p) {
       _position = p;
+      _suivreDescente(p);
       notifyListeners();
     });
     _player.onDurationChanged.listen((d) {
@@ -136,6 +312,10 @@ class MusicController extends ChangeNotifier {
       _playing = false;
       _position = Duration.zero;
       notifyListeners();
+      if (_descenteFinie) return;
+      final c = _current;
+      final suite = c != null && enchaine(c, _finMusique) ? c.suivante?.call() : null;
+      if (suite != null) playTrack(suite, forceLoop: _boucle);
     });
   }
 
@@ -144,13 +324,11 @@ class MusicController extends ChangeNotifier {
     try {
       final raw = await rootBundle.loadString('assets/music/manifest.json');
       final data = jsonDecode(raw) as Map<String, dynamic>;
-      tracks.addAll((data['tracks'] as List<dynamic>)
-          .map((e) => MusicTrack.fromJson(e as Map<String, dynamic>)));
+      tracks.addAll((data['tracks'] as List<dynamic>).map((e) => MusicTrack.fromJson(e as Map<String, dynamic>)));
     } catch (_) {}
     // Ambiances de lieux (téléchargées, libres de droit) → catégorie « Lieux ».
     try {
-      final raw =
-          await rootBundle.loadString('assets/audio/ambiences/manifest.json');
+      final raw = await rootBundle.loadString('assets/audio/ambiences/manifest.json');
       final data = jsonDecode(raw) as Map<String, dynamic>;
       tracks.addAll((data['ambiences'] as List<dynamic>).map((e) {
         final m = e as Map<String, dynamic>;
@@ -164,8 +342,7 @@ class MusicController extends ChangeNotifier {
     } catch (_) {}
     // Thèmes musicaux par univers d'histoire → catégorie « Univers ».
     try {
-      final raw =
-          await rootBundle.loadString('assets/audio/universes/manifest.json');
+      final raw = await rootBundle.loadString('assets/audio/universes/manifest.json');
       final data = jsonDecode(raw) as Map<String, dynamic>;
       tracks.addAll((data['universes'] as List<dynamic>).map((e) {
         final m = e as Map<String, dynamic>;
@@ -213,12 +390,10 @@ class MusicController extends ChangeNotifier {
   }
 
   /// Musique du Commencement, lancée au démarrage du chrono d'histoire.
-  Future<void> playCommencement() =>
-      _playScore('music/01_commencement.m4a', 'Commencement');
+  Future<void> playCommencement() => _playScore('music/01_commencement.m4a', 'Commencement');
 
   /// Musique de Conclusion, lancée 15 s après le 3ᵉ DESTINY.
-  Future<void> playConclusion() =>
-      _playScore('music/02_conclusionainsique.m4a', 'Conclusion');
+  Future<void> playConclusion() => _playScore('music/02_conclusionainsique.m4a', 'Conclusion');
 
   /// Joue une musique scénaristique du chrono (one-shot, sans boucle).
   Future<void> _playScore(String file, String title) => playTrack(MusicTrack(
@@ -276,9 +451,7 @@ class MusicController extends ChangeNotifier {
   Future<void> _persisterImportees() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final data = _importees
-          .map((m) => {'fichier': m.fichier, 'nom': m.nom})
-          .toList();
+      final data = _importees.map((m) => {'fichier': m.fichier, 'nom': m.nom}).toList();
       await prefs.setString(_kMusiquesImportees, jsonEncode(data));
     } catch (_) {}
   }
@@ -295,10 +468,7 @@ class MusicController extends ChangeNotifier {
       if (src == null) continue;
       // Nom de fichier unique et lisible (garde l'extension d'origine).
       final ext = p.extension(f.name);
-      final tige = p
-          .basenameWithoutExtension(f.name)
-          .replaceAll(RegExp(r'[^A-Za-z0-9À-ÿ _-]'), '_')
-          .trim();
+      final tige = p.basenameWithoutExtension(f.name).replaceAll(RegExp(r'[^A-Za-z0-9À-ÿ _-]'), '_').trim();
       var cible = p.join(dir.path, '$tige$ext');
       var n = 2;
       while (await File(cible).exists()) {
@@ -369,6 +539,24 @@ class MusicController extends ChangeNotifier {
     } catch (_) {}
   }
 
+  /// Joue un choix de musique des réglages Destiny : `aucune`, `lieu`
+  /// (l'ambiance du lieu [lieu]), ou le fichier d'une piste
+  /// (`music/…`, `audio/…`).
+  Future<void> jouerChoix(String choix, {String lieu = ''}) async {
+    if (choix.isEmpty || choix == 'aucune') return;
+    if (choix == 'lieu') {
+      await playLocationAmbience(lieu);
+      return;
+    }
+    for (final track in _tracks) {
+      if (track.file == choix) {
+        await playTrack(track);
+        return;
+      }
+    }
+    await _playScore(choix, choix.split('/').last);
+  }
+
   /// Joue l'ambiance du lieu (catégorie « Lieux ») dont le titre correspond.
   /// Sans effet si aucune ambiance ne correspond.
   Future<void> playLocationAmbience(String locationName) async {
@@ -385,13 +573,23 @@ class MusicController extends ChangeNotifier {
   Future<void> playTrack(MusicTrack track, {bool forceLoop = false}) async {
     _current = track;
     _position = Duration.zero;
+    // Pendant le changement, ni la descente ni la fin de l'ancienne piste ne
+    // déclenchent rien.
+    _descenteFinie = true;
+    _niveauApplique = 1;
     notifyListeners();
-    await _player.setReleaseMode(
-      (forceLoop || track.loop) ? ReleaseMode.loop : ReleaseMode.release,
-    );
-    await _player.stop();
-    await _player.setVolume(_volume);
-    await _player.play(AssetSource(track.file));
+    try {
+      await _player.setReleaseMode(
+          enBoucle(track, _finMusique, forceLoop: forceLoop) ? ReleaseMode.loop : ReleaseMode.release);
+      await _player.stop();
+      await _player.setVolume(_volume);
+      await _player.play(track.source ?? AssetSource(track.file));
+    } finally {
+      if (identical(_current, track)) {
+        _attenteDebut = true;
+        _descenteFinie = false;
+      }
+    }
   }
 
   /// Lecture/pause d'une piste depuis la régie (boucle selon le réglage).

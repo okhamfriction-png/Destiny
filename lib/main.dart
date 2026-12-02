@@ -1,35 +1,37 @@
+import 'dart:convert';
+
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
+import 'application/notes/acces_admin.dart';
+import 'application/notes/notes_controller.dart';
+import 'application/son/regie_son.dart';
+import 'domain/grammaire/modeles.dart' show Grammaire;
+import 'application/services/assistant_jeu.dart';
 import 'application/services/audio_service.dart';
 import 'application/services/llm_service.dart';
-import 'application/services/random_picker_service.dart';
 import 'application/state/ai_settings.dart';
-import 'application/state/campagne_store.dart';
 import 'application/state/chat_controller.dart';
-import 'application/state/generation_history.dart';
-import 'application/state/guide_content.dart';
-import 'application/state/last_generation_store.dart';
 import 'application/state/location_details.dart';
 import 'application/state/music_controller.dart';
+import 'application/state/reglages_destiny.dart';
 import 'application/state/relation_cheatsheet.dart';
-import 'application/state/tracking_store.dart';
+import 'application/state/serie_store.dart';
 import 'application/state/spectacle_controller.dart';
 import 'application/state/spectacle_store.dart';
-import 'application/state/spinoff_history.dart';
-import 'application/state/story_controller.dart';
+import 'application/state/troupe_store.dart';
 import 'application/state/visual_settings.dart';
 import 'domain/repositories/catalog_store.dart';
-import 'domain/repositories/combination_memory.dart';
-import 'domain/repositories/story_repository.dart';
-import 'domain/usecases/generate_story_usecase.dart';
+import 'infrastructure/datasources/grammaire_source.dart';
 import 'infrastructure/datasources/local_json_datasource.dart';
+import 'infrastructure/platform/base_de_donnees.dart';
 import 'infrastructure/platform/catalog_store_factory.dart';
 import 'infrastructure/platform/chat_store_factory.dart';
-import 'infrastructure/platform/combination_memory_factory.dart';
-import 'infrastructure/repositories/story_repository_impl.dart';
+import 'presentation/destiny/donnees.dart';
+import 'presentation/screens/credits_screen.dart';
 import 'presentation/screens/root_screen.dart';
-import 'presentation/theme/app_theme.dart';
+import 'presentation/theme/destiny_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -65,28 +67,11 @@ Future<void> _boot() async {
   // FFI sur desktop, défaut sur mobile, no-op sur le web.
   configureDatabasePlatform();
 
-  final dataSource = LocalJsonDataSource();
+  // La grammaire de Destiny : chargée et vérifiée une seule fois.
+  final grammaireSource = GrammaireSource();
+  final grammaire = await grammaireSource.charger();
+  final dataSource = LocalJsonDataSource(grammaire: grammaireSource);
   final catalogStore = createCatalogStore(dataSource);
-  final repository = StoryRepositoryImpl(
-    dataSource: dataSource,
-    catalogStore: catalogStore,
-  );
-  final combinationMemory = createCombinationMemory();
-  final useCase = GenerateStoryUseCase(
-    storyRepository: repository,
-    randomPickerService: RandomPickerService(),
-    combinationMemory: combinationMemory,
-  );
-  final generationHistory = GenerationHistory();
-  final spinoffHistory = SpinoffHistory();
-  final lastGenerationStore = LastGenerationStore();
-  final controller = StoryController(
-    generateStoryUseCase: useCase,
-    history: generationHistory,
-    lastStore: lastGenerationStore,
-  );
-  // Restaure la dernière scène générée (histoire / rue / dilemme).
-  await controller.restoreLast();
   final audioService = AudioService();
   final visualSettings = VisualSettings();
   final musicController = MusicController();
@@ -96,11 +81,12 @@ Future<void> _boot() async {
     chatStore: createChatStore(),
     llm: llmService,
     aiSettings: aiSettings,
-    generateStoryUseCase: useCase,
-    dataSource: dataSource,
+    catalogue: catalogStore,
+    grammaire: grammaire,
   );
   final spectacleController = SpectacleController(
-    repository: repository,
+    catalogue: catalogStore,
+    grammaire: grammaire,
     llm: llmService,
     aiSettings: aiSettings,
     store: SpectacleStore(),
@@ -108,38 +94,52 @@ Future<void> _boot() async {
   // Détecte une partie de Spectacle en cours (bouton « Reprendre »).
   await spectacleController.loadSavedSession();
 
-  // Briques « univers Destiny » : Guide, tableaux de suivi, antisèche, lieux.
-  final guideContent = GuideContent();
-  final trackingStore = TrackingStore();
   final relationCheatsheet = RelationCheatsheet();
   final locationDetails = LocationDetailsStore();
   await locationDetails.load();
-  final campagneStore =
-      CampagneStore(llm: llmService, aiSettings: aiSettings);
-  await campagneStore.load();
+  final serieStore = SerieStore(llm: llmService, aiSettings: aiSettings);
+  await serieStore.charger(grammaire: grammaire.grammaire);
+  final reglages = ReglagesDestiny();
+  await reglages.charger();
+  final troupeStore = TroupeStore();
+  await troupeStore.charger();
+
+  final assistantJeu = AssistantJeu(llm: llmService, reglages: aiSettings, grammaire: grammaire.grammaire);
+
+  // La régie son du spectacle : le pack audio importé, ses réglages, la conduite.
+  final regieSon = await RegieSon.creer(audio: audioService, musique: musicController, reglagesDestiny: reglages);
+
+  enregistrerLicencesPolices();
+
+  // Destiny Note : l'accès administrateur (token et clé dans le coffre de
+  // l'appareil) et les notes chiffrées.
+  final accesAdmin = AccesAdmin();
+  await accesAdmin.charger();
+  final notes = NotesController(acces: accesAdmin);
 
   runApp(DestinyApp(
-    controller: controller,
+    grammaire: grammaire,
     audioService: audioService,
     visualSettings: visualSettings,
     musicController: musicController,
-    repository: repository,
-    combinationMemory: combinationMemory,
     catalogStore: catalogStore,
     aiSettings: aiSettings,
     chatController: chatController,
-    generationHistory: generationHistory,
     spectacleController: spectacleController,
-    llm: llmService,
-    spinoffHistory: spinoffHistory,
-    guideContent: guideContent,
-    trackingStore: trackingStore,
     relationCheatsheet: relationCheatsheet,
     locationDetails: locationDetails,
-    campagneStore: campagneStore,
+    serieStore: serieStore,
+    troupeStore: troupeStore,
+    reglages: reglages,
+    assistantJeu: assistantJeu,
+    regieSon: regieSon,
+    accesAdmin: accesAdmin,
+    notes: notes,
   ));
 }
 
+/// Écran de secours si le démarrage échoue (affiche l'erreur au lieu d'un
+/// écran blanc).
 class _BootError extends StatelessWidget {
   const _BootError(this.message);
   final String message;
@@ -154,8 +154,7 @@ class _BootError extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(20),
             child: SingleChildScrollView(
-              child: Text('BOOT ERROR:\n$message',
-                  style: const TextStyle(color: Colors.white, fontSize: 12)),
+              child: Text('BOOT ERROR:\n$message', style: const TextStyle(color: Colors.white, fontSize: 12)),
             ),
           ),
         ),
@@ -166,71 +165,104 @@ class _BootError extends StatelessWidget {
 
 class DestinyApp extends StatelessWidget {
   const DestinyApp({
-    required this.controller,
+    required this.grammaire,
     required this.audioService,
     required this.visualSettings,
     required this.musicController,
-    required this.repository,
-    required this.combinationMemory,
     required this.catalogStore,
     required this.aiSettings,
     required this.chatController,
-    required this.generationHistory,
     required this.spectacleController,
-    required this.llm,
-    required this.spinoffHistory,
-    required this.guideContent,
-    required this.trackingStore,
     required this.relationCheatsheet,
     required this.locationDetails,
-    required this.campagneStore,
+    required this.serieStore,
+    required this.troupeStore,
+    required this.reglages,
+    this.assistantJeu,
+    this.regieSon,
+    this.accesAdmin,
+    this.notes,
     super.key,
   });
 
-  final StoryController controller;
+  final AccesAdmin? accesAdmin;
+  final NotesController? notes;
+
+  /// La grammaire de Destiny et les textes de l'appli.
+  final GrammaireChargee grammaire;
   final AudioService audioService;
   final VisualSettings visualSettings;
   final MusicController musicController;
-  final StoryRepository repository;
-  final CombinationMemory combinationMemory;
   final CatalogStore catalogStore;
   final AiSettings aiSettings;
   final ChatController chatController;
-  final GenerationHistory generationHistory;
   final SpectacleController spectacleController;
-  final LlmService llm;
-  final SpinoffHistory spinoffHistory;
-  final GuideContent guideContent;
-  final TrackingStore trackingStore;
   final RelationCheatsheet relationCheatsheet;
   final LocationDetailsStore locationDetails;
-  final CampagneStore campagneStore;
+  final SerieStore serieStore;
+  final TroupeStore troupeStore;
+  final ReglagesDestiny reglages;
+  final AssistantJeu? assistantJeu;
+  final RegieSon? regieSon;
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: reglages,
+      builder: (context, _) => _appli(),
+    );
+  }
+
+  /// La grammaire, avec les exemples de vouloir changés en mode admin (la
+  /// même instance tant qu'ils ne changent pas).
+  Grammaire _grammaireDuJour() {
+    final surcharges = reglages.exemplesVouloir;
+    final cle = jsonEncode(surcharges);
+    if (_grammaireCache?.$1 != cle || _grammaireCache?.$2 != grammaire.grammaire) {
+      _grammaireCache = (cle, grammaire.grammaire, grammaire.grammaire.avecExemplesVouloir(surcharges));
+    }
+    return _grammaireCache!.$3;
+  }
+
+  static (String, Grammaire, Grammaire)? _grammaireCache;
+
+  Widget _appli() {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'DestinyStory',
-      theme: AppTheme.darkCinematic,
+      // Sur la version web et sur ordinateur, les listes et les onglets se
+      // font aussi glisser à la souris.
+      scrollBehavior: const MaterialScrollBehavior().copyWith(dragDevices: PointerDeviceKind.values.toSet()),
+      theme: themeDestiny(grammaire.grammaire, sombre: false),
+      darkTheme: themeDestiny(grammaire.grammaire, sombre: true),
+      themeMode: switch (reglages.theme) {
+        ThemeDestiny.sombre => ThemeMode.dark,
+        ThemeDestiny.clair => ThemeMode.light,
+        ThemeDestiny.auto => ThemeMode.system,
+      },
+      builder: (context, child) => DestinyDonnees(
+        // Les exemples de vouloir changés en mode admin, par-dessus le fichier.
+        grammaire: _grammaireDuJour(),
+        textes: grammaire.textes,
+        child: child ?? const SizedBox.shrink(),
+      ),
       home: RootScreen(
-        controller: controller,
         audioService: audioService,
         visualSettings: visualSettings,
         musicController: musicController,
-        repository: repository,
-        combinationMemory: combinationMemory,
         catalogStore: catalogStore,
         aiSettings: aiSettings,
         chatController: chatController,
-        generationHistory: generationHistory,
         spectacleController: spectacleController,
-        llm: llm,
-        spinoffHistory: spinoffHistory,
-        guideContent: guideContent,
-        trackingStore: trackingStore,
         relationCheatsheet: relationCheatsheet,
         locationDetails: locationDetails,
-        campagneStore: campagneStore,
+        serieStore: serieStore,
+        troupeStore: troupeStore,
+        reglages: reglages,
+        assistantJeu: assistantJeu,
+        regieSon: regieSon,
+        accesAdmin: accesAdmin,
+        notes: notes,
       ),
     );
   }
