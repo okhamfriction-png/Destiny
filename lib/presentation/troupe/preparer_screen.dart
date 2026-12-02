@@ -62,7 +62,7 @@ class _PreparerScreenState extends State<PreparerScreen> {
       // À l'arrivée, tout est déjà tiré : on n'a plus qu'à jouer.
       if (nouvelle && _mode != 'concerte') _distribuer();
       if (s.lieuNom.isEmpty) _tirerLieu();
-      // Au début, un lieu seulement : le danger tombe au DESTINY n°1, au dé.
+      // Au début, un lieu seulement : le danger tombe au DESTINY n°1.
       if (s.destinys.isEmpty) _oublierDanger();
       _retrouverIds();
       _sauver();
@@ -749,7 +749,7 @@ class _Verdict extends StatelessWidget {
   }
 }
 
-/// À la place du danger : il tombe au DESTINY n°1, au dé.
+/// À la place du danger : il tombe au DESTINY n°1.
 class _DangerAuDestiny extends StatelessWidget {
   const _DangerAuDestiny({required this.texte});
 
@@ -768,7 +768,7 @@ class _DangerAuDestiny extends StatelessWidget {
           border: Border.all(color: c.or.withValues(alpha: 0.5), width: 1.2),
         ),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Icon(Icons.casino_outlined, size: 22, color: c.or),
+          Icon(Icons.bolt_outlined, size: 22, color: c.or),
           const SizedBox(height: 4),
           Flexible(
             child: Text(texte,
