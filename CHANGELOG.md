@@ -2,6 +2,13 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.10.0 — La musique d'entrée, le Trio et le Long form (décembre 2026)
+
+- **La musique d'entrée.** Un bouton « Entrée » lance la nouvelle musique d'entrée (« 00 - Musique Destiny », 3 min 38), quand la troupe entre en scène : sur l'écran Préparer du spectacle et au départ du long form. Elle sort en fondu dès qu'on passe au choix du lieu (« Tirer », un autre lieu, ou le lancement). Pas dans les exercices courts.
+- **Un seul rire pour le DESTINY n°2**, quel que soit le type du danger : tous les fichiers « Destiny 2 … » du pack (un au hasard). Les rires par type ont disparu.
+- **Le Trio et le Long form reviennent** dans les exercices Destiny. Le long form : de 2 à 8 protagonistes, 45 minutes, trois DESTINY à **10, 22 et 37 minutes** (le n°3 était à 40), avec les rituels du spectacle : le danger et « Il enferme », puis « Il envahit » sur le rire, puis « Il tue » et le chiffre des survivants. Rien n'est dit, aucun bruitage, aucun bouton : le jeu continue tout seul.
+- La musique d'avant-spectacle du NAS (« 00 - Avant-spectacle … ») reste pour la régie : elle n'est pas importée dans l'appli.
+
 ## 2.9.1 — Les survivants sans attendre (décembre 2026)
 
 - **DESTINY n°3 : les survivants tout de suite.** Plus d'attente jusqu'à la fin du son Destiny : 12 secondes après son début, pendant le rire, la voix annonce les survivants (« Un seul survivra », « Deux survivront », « Trois survivront ») et l'écran montre en même temps « Il tue » et le chiffre, 5 secondes. Plus d'écran « Il tue » seul pendant le rire.

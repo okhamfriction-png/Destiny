@@ -7,7 +7,6 @@ import '../../application/son/conduite_son.dart';
 import '../../application/son/regie_son.dart';
 import '../../application/son/reglages_regie_son.dart';
 import '../../application/state/music_controller.dart';
-import '../../domain/exercices/exercices_destiny.dart' show TypeDanger;
 import '../../domain/troupe/annonce_destiny.dart' show kSurvivantsMax;
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
@@ -405,7 +404,6 @@ class _BancEssai extends StatefulWidget {
 
 class _BancEssaiState extends State<_BancEssai> {
   String? _lieu;
-  TypeDanger _type = TypeDanger.catastrophe;
   double _parActe = 20;
   int _essai = 0;
   bool _enCours = false;
@@ -421,11 +419,9 @@ class _BancEssaiState extends State<_BancEssai> {
 
   void _preparer(String lieu) => _c.preparer(lieuId: lieu, dangerId: '');
 
-  /// Le DESTINY [n] du banc : au n°2, le rire du type choisi ; au n°3, un
-  /// nombre de survivants au hasard (1 à 3).
-  Future<void> _destiny(int n) => _c.destiny(n,
-      son: n == 2 ? _c.sourceDe(_type.codeDestiny2) : null,
-      survivants: n == 3 ? 1 + Random().nextInt(kSurvivantsMax) : null);
+  /// Le DESTINY [n] du banc : au n°2, le rire DESTINY2 ; au n°3, un nombre
+  /// de survivants au hasard (1 à 3).
+  Future<void> _destiny(int n) => _c.destiny(n, survivants: n == 3 ? 1 + Random().nextInt(kSurvivantsMax) : null);
 
   /// Ouverture, puis DESTINY 1 à 3, avec [_parActe] secondes de musique entre
   /// chaque. « Stop » arrête tout.
@@ -465,13 +461,6 @@ class _BancEssaiState extends State<_BancEssai> {
           onChanged: (x) => setState(() => _lieu = x),
         ),
         const SizedBox(height: 8),
-        DropdownButtonFormField<TypeDanger>(
-          initialValue: _type,
-          isExpanded: true,
-          decoration: InputDecoration(labelText: k('type_danger')),
-          items: [for (final t in TypeDanger.values) DropdownMenuItem(value: t, child: Text(t.style))],
-          onChanged: (x) => setState(() => _type = x ?? _type),
-        ),
         _Curseur(k('par_acte'), _parActe, 5, 90, 17, (x) => setState(() => _parActe = x), suffixe: 's'),
         ReperePhase(conduite: _c),
         if (_c.etape != EtapeConduite.repos)

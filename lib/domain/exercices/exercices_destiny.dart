@@ -1,6 +1,6 @@
-/// Les exercices Destiny du menu Exercices : deux exercices minutés sur la
-/// musique d'un lieu (Duo, Impro filée en duo). Et le tirage du danger du
-/// spectacle, au DESTINY n°1.
+/// Les exercices Destiny du menu Exercices : trois exercices minutés sur la
+/// musique d'un lieu (Duo, Impro filée en duo, Trio) et le long form, avec
+/// ses trois DESTINY. Et le tirage du danger, au DESTINY n°1.
 ///
 /// Ce fichier ne contient que des règles, sans son ni écran : elles se
 /// testent seules.
@@ -11,19 +11,25 @@ import 'dart:math';
 import '../grammaire/modeles.dart' show PalierId;
 import '../entities/danger.dart';
 
-/// Les deux exercices de la section Destiny. (Le Trio et le Long form ont
-/// été retirés en 2.7.0.)
+/// Les quatre exercices de la section Destiny (le Trio et le Long form,
+/// retirés en 2.7.1, sont revenus en 2.10.0).
 enum ExerciceDestiny {
   duo(joueurs: 2, idCarnet: 'destiny_duo'),
-  improFilee(joueurs: 2, idCarnet: 'destiny_impro_filee');
+  improFilee(joueurs: 2, idCarnet: 'destiny_impro_filee'),
+  trio(joueurs: 3, idCarnet: 'destiny_trio'),
+  longForm(joueurs: 4, idCarnet: 'destiny_long_form');
 
   const ExerciceDestiny({required this.joueurs, required this.idCarnet});
 
-  /// Le nombre de joueurs.
+  /// Le nombre de joueurs (le long form : par défaut, de 2 à 8).
   final int joueurs;
 
   /// L'identifiant de l'exercice dans `exercices.json` (sa consigne).
   final String idCarnet;
+
+  /// Un exercice minuté (court, sur la musique d'un lieu) ; sinon, le long
+  /// form et ses trois DESTINY.
+  bool get minute => this != longForm;
 }
 
 /// Les durées proposées sur l'écran de préparation d'un exercice minuté.
@@ -40,14 +46,24 @@ class ReglagesExercicesDestiny {
   /// …puis descend en tant de secondes…
   double descenteS = 10;
 
-  /// …jusqu'à ce niveau (0 à 1) : 0 par défaut, elle s'arrête.
+  /// …jusqu'à ce niveau (0 à 1) : 0 pour les exercices minutés (elle
+  /// s'arrête)…
   double fondMinute = 0;
+
+  /// …et 5 % pour le long form, aux quatre actes.
+  double fondLongForm = 0.05;
 
   /// La durée par défaut de chaque exercice, en secondes.
   Map<ExerciceDestiny, int> dureesS = {
     ExerciceDestiny.duo: 120,
     ExerciceDestiny.improFilee: 180,
+    ExerciceDestiny.trio: 480,
+    ExerciceDestiny.longForm: 45 * 60,
   };
+
+  /// Les moments des trois DESTINY du long form, en minutes, pour sa durée
+  /// par défaut (45 min) : 10, 22 et 37 (le n°3 était à 40 avant la 2.10.0).
+  List<double> momentsDestinyMin = [...kMomentsDestinyMin];
 
   int dureeDe(ExerciceDestiny e) => dureesS[e] ?? ReglagesExercicesDestiny().dureesS[e]!;
 
@@ -55,7 +71,10 @@ class ReglagesExercicesDestiny {
         'maintien_s': maintienS,
         'descente_s': descenteS,
         'fond_minute': fondMinute,
+        'fond_long_form_v2': fondLongForm,
         'durees_s': {for (final e in dureesS.entries) e.key.name: e.value},
+        // « _v3 » : le DESTINY n°3 passe de 40 à 37 min (2.10.0).
+        'moments_destiny_min_v3': momentsDestinyMin,
       };
 
   /// Lit des réglages enregistrés ; une valeur absente ou illisible garde sa
@@ -67,7 +86,8 @@ class ReglagesExercicesDestiny {
     r
       ..maintienS = d('maintien_s', r.maintienS, 0, 600)
       ..descenteS = d('descente_s', r.descenteS, 0, 120)
-      ..fondMinute = d('fond_minute', r.fondMinute, 0, 1);
+      ..fondMinute = d('fond_minute', r.fondMinute, 0, 1)
+      ..fondLongForm = d('fond_long_form_v2', r.fondLongForm, 0, 1);
     final durees = j['durees_s'];
     if (durees is Map) {
       for (final e in ExerciceDestiny.values) {
@@ -75,23 +95,42 @@ class ReglagesExercicesDestiny {
         if (v is num && v >= 10) r.dureesS[e] = v.toInt();
       }
     }
+    final moments = j['moments_destiny_min_v3'];
+    if (moments is List && moments.length == 3 && moments.every((x) => x is num && x > 0)) {
+      r.momentsDestinyMin = [for (final x in moments) (x as num).toDouble()];
+    }
     return r;
   }
 }
 
-/// Les trois types de danger.
-enum TypeDanger {
-  catastrophe('Catastrophe', 'DESTINY2_CATASTROPHE'),
-  thriller('Thriller', 'DESTINY2_THRILLER'),
-  survie('Survie', 'DESTINY2_SURVIE');
+/// Les moments des trois DESTINY du long form par défaut, en minutes.
+const List<double> kMomentsDestinyMin = [10, 22, 37];
 
-  const TypeDanger(this.style, this.codeDestiny2);
+/// Les moments des trois DESTINY (en secondes) pour une durée totale de
+/// [dureeS] : ceux de [momentsMin] (prévus pour [dureeReferenceS]) ramenés au
+/// prorata, dans l'ordre, chacun dans la durée.
+List<int> momentsAuProrata(List<double> momentsMin, int dureeReferenceS, int dureeS) {
+  final ratio = dureeReferenceS <= 0 ? 1.0 : dureeS / dureeReferenceS;
+  final sortie = <int>[];
+  for (final m in momentsMin) {
+    var s = (m * 60 * ratio).round();
+    if (sortie.isNotEmpty && s <= sortie.last) s = sortie.last + 1;
+    sortie.add(s.clamp(1, dureeS > 1 ? dureeS - 1 : 1));
+  }
+  return sortie;
+}
+
+/// Les trois types de danger. Le rire du DESTINY n°2 est le même pour les
+/// trois ([kCodeDestiny2]).
+enum TypeDanger {
+  catastrophe('Catastrophe'),
+  thriller('Thriller'),
+  survie('Survie');
+
+  const TypeDanger(this.style);
 
   /// Le style des dangers de ce type, dans `dangers.json`.
   final String style;
-
-  /// Le rire du DESTINY n°2 de ce type, dans le pack audio.
-  final String codeDestiny2;
 
   /// Le type d'un style de `dangers.json` (null : un autre style). L'ancien
   /// « Survie / Dilemme » est lu comme « Survie ».
@@ -104,9 +143,13 @@ enum TypeDanger {
   }
 }
 
-/// Le code du rire du DESTINY n°2 pour un danger de style [style] (null :
-/// style inconnu, on garde le son Destiny habituel).
-String? codeDestiny2(String style) => TypeDanger.deStyle(style)?.codeDestiny2;
+/// Le code du rire du DESTINY n°2, le même quel que soit le type du danger
+/// (les fichiers « Destiny 2 … » du pack).
+const String kCodeDestiny2 = 'DESTINY2';
+
+/// Le code de la musique d'entrée (« 00 - Musique Destiny »), quand la
+/// troupe entre en scène, avant le choix du lieu.
+const String kCodeEntree = 'INTRO_DESTINY';
 
 /// Le code du fichier des [n] survivants (1 à 3) : « Un seul survivra »,
 /// « Deux survivront », « Trois survivront ».

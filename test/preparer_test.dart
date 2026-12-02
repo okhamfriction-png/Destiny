@@ -1,4 +1,14 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:destiny/application/services/audio_service.dart';
+import 'package:destiny/application/son/conduite_son.dart';
+import 'package:destiny/application/son/pack_audio.dart';
+import 'package:destiny/application/son/regie_son.dart';
+import 'package:destiny/application/son/reglages_regie_son.dart';
+import 'package:destiny/domain/son/manifeste_audio.dart';
+import 'package:destiny/domain/son/resolution_son.dart';
 import 'package:destiny/application/state/music_controller.dart';
 import 'package:destiny/application/state/reglages_destiny.dart';
 import 'package:destiny/application/state/troupe_store.dart';
@@ -22,6 +32,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'outils/grammaire_partagee.dart';
 import 'outils/textes_utilises.dart';
+import 'regie_son_test.dart' show LecteurFactice, fichiersDuManifeste;
 import 'troupe_test.dart' show CatalogueDeTest;
 
 late Grammaire g;
@@ -29,7 +40,7 @@ late TextesDestiny t;
 late CatalogueDeTest catalogue;
 
 Future<(TroupeStore, SessionTroupe)> _preparer(WidgetTester tester,
-    {bool sombre = true, double echelle = 1, double hauteur = 3000}) async {
+    {bool sombre = true, double echelle = 1, double hauteur = 3000, RegieSon? regieSon}) async {
   SharedPreferences.setMockInitialValues({});
   tester.view.physicalSize = Size(390, hauteur);
   tester.view.devicePixelRatio = 1;
@@ -43,6 +54,7 @@ Future<(TroupeStore, SessionTroupe)> _preparer(WidgetTester tester,
     audio: AudioService()..setMuted(true),
     musique: MusicController(),
     visuels: VisualSettings(),
+    regieSon: regieSon,
   );
   await tester.pumpWidget(MaterialApp(
     theme: themeDestiny(g, sombre: sombre),
@@ -63,6 +75,39 @@ void main() {
     t = c.textes;
     final d = donneesDeTest();
     catalogue = CatalogueDeTest(await d.loadDangers(), await d.loadLocations());
+  });
+
+  testWidgets('la musique d\'entrée : le nouveau fichier, avant le choix du lieu, coupée en fondu par « Tirer »',
+      (tester) async {
+    final m = ManifesteAudio.depuisJson(
+        jsonDecode(File('assets/data/destiny_audio.json').readAsStringSync()) as Map<String, dynamic>);
+    final journal = <String>[];
+    final pack = PackAudio.pourTests(m, IndexPack(fichiersDuManifeste(m)));
+    final reglages = ReglagesRegieSon(ValeursRegieSon()..sansCourbes());
+    final regieSon = RegieSon(
+      pack: pack,
+      reglages: reglages,
+      conduite: ConduiteSon(
+        pack: pack,
+        reglages: reglages,
+        fabrique: (bus) => LecteurFactice(bus, journal),
+        attendre: (d) => d >= const Duration(seconds: 60) ? Completer<void>().future : Future<void>.value(),
+      ),
+    );
+    await _preparer(tester, regieSon: regieSon);
+    final entree = find.byKey(const ValueKey('bouton_entree'));
+    expect(entree, findsOneWidget);
+    await tester.tap(entree);
+    await tester.pump();
+    expect(journal, ['musique:jouer:Bruitages/00 - Musique Destiny.mp3']);
+    expect(find.text(t.t('entree.couper')), findsOneWidget);
+    // « Tirer » : on passe au choix du lieu, elle sort en fondu.
+    await tester.tap(find.text(t.t('preparer.tirer')));
+    await tester.pump();
+    await tester.pump();
+    expect(journal.last, 'musique:arreter');
+    expect(regieSon.conduite.entreeEnCours, isFalse);
+    expect(find.text(t.t('entree.bouton')), findsOneWidget);
   });
 
   testWidgets('à l\'arrivée : une répétition, tout est déjà tiré, sans prénoms', (tester) async {

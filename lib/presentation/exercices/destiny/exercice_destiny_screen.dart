@@ -4,14 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../../application/exercices/seance_exercice_destiny.dart';
-import '../../../domain/exercices/exercices_destiny.dart';
+import '../../../domain/troupe/annonce_destiny.dart';
 import '../../destiny/donnees.dart';
+import '../../destiny/rituel_destiny.dart';
 import '../../theme/destiny_theme.dart';
 import 'exercices_destiny_section.dart';
 
-String libelleType(BuildContext context, TypeDanger type) => context.textes.t('exercices.destiny.type_${type.name}');
-
-/// Un exercice Destiny en cours : le grand chrono, le lieu, les boutons.
+/// Un exercice Destiny en cours : le grand chrono, le lieu, les boutons, et
+/// pour le long form les trois DESTINY (le rituel en plein écran, qui se
+/// ferme seul : aucune parole, aucun bouton).
 class ExerciceDestinyScreen extends StatefulWidget {
   const ExerciceDestinyScreen({required this.seance, required this.titre, required this.consigne, super.key});
 
@@ -32,11 +33,16 @@ class _ExerciceDestinyScreenState extends State<ExerciceDestinyScreen> {
     super.initState();
     // L'écran reste allumé pendant l'exercice.
     WakelockPlus.enable().catchError((_) {});
+    s.auRituel = (r) {
+      if (!mounted) return;
+      unawaited(lancerRituelDestiny(context, annonce: r.annonce, momentChiffre: r.momentChiffre));
+    };
     s.lancer();
   }
 
   @override
   void dispose() {
+    s.auRituel = null;
     s.dispose();
     super.dispose();
   }
@@ -50,7 +56,7 @@ class _ExerciceDestinyScreenState extends State<ExerciceDestinyScreen> {
       listenable: s,
       builder: (context, _) {
         final etat = s.fini
-            ? k('fini')
+            ? (s.longForm ? k('fini_long_form') : k('fini'))
             : s.enPause
                 ? k('en_pause')
                 : s.lance
@@ -95,7 +101,8 @@ class _ExerciceDestinyScreenState extends State<ExerciceDestinyScreen> {
                                         color: c.texte)),
                               ),
                             ]),
-                            Text(k('acte_n', {'n': '${s.acte}'}),
+                            if (!s.longForm)
+                              Text(k('acte_n', {'n': '${s.acte}'}),
                                   style: TextStyle(fontFamily: kPoliceTexte, fontSize: 14, color: c.texteSecondaire)),
                             const SizedBox(height: 18),
                             FittedBox(
@@ -114,6 +121,34 @@ class _ExerciceDestinyScreenState extends State<ExerciceDestinyScreen> {
                             Text(etat,
                                 textAlign: TextAlign.center,
                                 style: TextStyle(fontFamily: kPoliceTexte, fontSize: 16, color: c.texteSecondaire)),
+                            if (s.longForm) ...[
+                              const SizedBox(height: 14),
+                              if (s.danger != null)
+                                Text(k('danger_du_soir', {'nom': s.danger!.name}),
+                                    key: const ValueKey('danger_du_soir'),
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                        fontFamily: kPoliceTexte,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w700,
+                                        color: c.texte)),
+                              if (s.survivants != null)
+                                Text(AnnonceDestiny.phraseSurvivants(t.t, s.survivants!),
+                                    key: const ValueKey('survivants_exercice'),
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(fontFamily: kPoliceTexte, fontSize: 15, color: c.titre)),
+                              const SizedBox(height: 6),
+                              Text(
+                                s.prochainDestiny == null
+                                    ? k('tous_passes')
+                                    : k('prochain', {
+                                        'n': '${s.destinyFaits + 1}',
+                                        'temps': minutesSecondes(s.prochainDestiny!),
+                                      }),
+                                key: const ValueKey('prochain_destiny'),
+                                style: TextStyle(fontFamily: kPoliceTexte, fontSize: 14, color: c.texteSecondaire),
+                              ),
+                            ],
                             const SizedBox(height: 18),
                             Text(widget.consigne,
                                 textAlign: TextAlign.center,
@@ -136,6 +171,17 @@ class _ExerciceDestinyScreenState extends State<ExerciceDestinyScreen> {
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 640),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                      if (s.longForm && !s.fini && s.lance && s.prochainDestiny != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: FilledButton.icon(
+                            key: const ValueKey('destiny_maintenant'),
+                            onPressed: s.enPause ? null : s.destinyMaintenant,
+                            icon: const Icon(Icons.bolt_rounded),
+                            label: Text(k('destiny_maintenant')),
+                            style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
+                          ),
+                        ),
                       if (s.fini)
                         Row(children: [
                           Expanded(
