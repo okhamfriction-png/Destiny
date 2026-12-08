@@ -55,6 +55,7 @@ L'accueil montre la promesse et, tirée au hasard à chaque ouverture, une règl
 1. **Préparer** : spectacle ou répétition, 2 à 6 joueurs. Un lieu seulement : le danger tombe au DESTINY n°1 (tiré au hasard), et le DESTINY n°3 annonce le nombre de survivants.
    - La distribution se fait par choix concerté, tirage ou exemple tout prêt, toujours **par duels** : huit archétypes, quatre duels qui s'opposent dans leur réflexe (Alarmiste contre Dénégateur, Leader contre Tyran, Aidant contre Paranoïaque, Protecteur contre Prophète). À 3 joueurs, un duel et un archétype seul ; à 4, deux duels ; à 5, deux duels et un seul ; à 6, trois duels. Les trois couleurs (vert, bleu, rouge) sont toujours sur scène, dès 3 joueurs : à 3 et 5, l'archétype seul complète la couleur qui manque, et à 3 le duel Alarmiste-Dénégateur, tout bleu, n'est jamais tiré. Le leader n'est pas obligatoire : les duels et les trois couleurs suffisent. L'alarmiste est facultatif au spectacle (le danger vient de la régie).
    - À côté de chaque personnage, **son adversaire** (« Contre Tyran »), et sous la liste, les duels de la distribution avec leur enjeu. Une distribution qui sort des duels est signalée, avec une phrase qui dit pourquoi et une correction en un geste (un archétype, ou tout un duel).
+   - **Les rôles** : dès que le lieu est là, chaque comédien reçoit un prénom, un métier et une relation (famille, amis ou collègues). Les deux joueurs de chaque duel forment un duo lié ; un lien plus léger relie les duos. On relance un élément ou tout. Ils se verrouillent au lancement de l'acte 1, et la régie les affiche. Avec le réglage « Rôles donnés par le public », on note à la place ce que la salle propose.
    - Chaque joueur choisit son animal parmi les trois de son archétype (sur un petit téléphone, les trois puces restent sur une ligne, l'image au-dessus du nom). Sous les trois animaux, en italique, un **exemple de vouloir** dans la manière de l'animal choisi (« Exemple de vouloir : « Je veux qu'il me rende les 300 euros qu'il me doit. » » pour le Rat) : un exemple à adapter au lieu et au partenaire, jamais une consigne. Il change avec l'animal ; en mode kids, c'est l'exemple des enfants.
 2. **Le jeu** (l'écran qui porte le spectacle, sans flèche de retour) : le chrono et DESTINY, les niveaux du danger, la carte de chaque joueur, les trois questions (« Comment je me tiens ? »…), la limite (« le corps, pas l'histoire ») et un minuteur, qui lance l'histoire : la musique de l'acte 1.
 3. **Avant d'entrer en scène** : les règles d'or, les trois niveaux du danger et la phrase des débriefs. Aucune critique.
@@ -108,15 +109,22 @@ Facultatif : il faut une clé d'API (Anthropic, OpenAI ou Google), à régler da
 
 ## 6. Exercices
 
-- **Les thèmes du carnet** : Échauffement, Statut, Spontanéité, Écoute, Dialogue, Imagination, avec **le principe du jour**.
-- **Les 21 exercices de la grammaire** (dont « La scène 1 en duo » et « Le test du mobil-home »), en trois thèmes, chacun ouvert par son principe :
-  - **CROW** (qui, avec qui, pour quoi, où) ;
+- **Les thèmes du carnet** : Échauffement, Statut, Spontanéité, Écoute, Dialogue, Imagination, avec **le principe du jour**. Chaque exercice du carnet ouvre le minuteur commun, réglé sur sa durée.
+- **Les 45 exercices de la grammaire**, en six thèmes (un onglet chacun), chacun ouvert par son principe :
+  - **CROW** (qui, avec qui, pour quoi, où), dont « CROW en deux répliques » ;
   - **Lieu** (un seul lieu, bien installé) ;
-  - **Destiny** (le danger, les archétypes, le prix à payer).
+  - **Destiny** (le danger, les archétypes, le prix à payer) ;
+  - **Enjeu** (8 exercices : la carte secrète, monte l'enjeu, la bombe à retardement, l'échange, la bascule de statut, la seconde qui atteint, le test A/B, la journée normale), avec les trois questions de l'enjeu ;
+  - **Scène** (trois crans, va le chercher, l'événement d'abord, le long form test) ;
+  - **Jeux** (11 jeux : Change !, la main de Dieu, le chapeau à répliques, la lettre de réclamation, l'expert mot à mot, le figé relais, la soirée des manies, les marionnettes, le mot soufflé, le retard, le grand récit).
 
-  Chaque fiche donne le but, les consignes, des exemples, la question du débrief, la variante et la source, avec le badge **« Avec Mark Jane »**. Elle propose un chrono réglé sur la durée conseillée, des **cartes à tirer** au hasard, et un lien vers la notion dans la Bibliothèque.
+  Chaque fiche, dans l'ordre : le titre, le but, les consignes (et ce qu'il ne faut pas faire), les boutons **« Tirer »** de ses banques, le lieu et **les rôles**, **le minuteur** prérempli (durée, tours, pause), les **appels du coach** en grand, puis le débrief, la variante, la source et le lien vers la notion dans la Bibliothèque.
+- **Le minuteur commun** : un seul grand minuteur, partout. Préréglages 30 s, 1, 1:30, 2, 3, 5, 10 et 20 min ; minutes et secondes réglables ; des tours avec une pause de 0 à 60 s entre eux (« Tour 2 / 4 ») ; démarrer, pause, reprendre, remettre à zéro, tour suivant. Le fond passe à l'orange dans les 30 dernières secondes et au rouge dans les 10 dernières ; la cloche sonne à la fin de chaque tour ; l'écran reste allumé. On peut quitter l'écran : une **pastille** garde le temps restant et y ramène d'une touche. Un **minuteur libre** s'ouvre depuis l'accueil et l'onglet Exercices. Les exercices Destiny (Duo, Impro filée, Trio, Long form) gardent leur propre chrono, réglé sur leurs DESTINY.
+- **Les rôles** : dès que le lieu est choisi ou tiré, chaque joueur reçoit un prénom (jamais deux fois le même, ni un prénom des 3 derniers tirages de la séance), un métier du lieu (au moins un personnage sur deux y travaille, les autres sont de passage) et une relation : famille, amis ou collègues, toujours précise, jamais en couple. F, M ou peu importe pour chaque joueur ; on relance un élément ou tout, et on **annonce en grand**. Dès que le minuteur démarre, les rôles sont **verrouillés** (cadenas) ; ils restent visibles depuis le bouton « Rôles » du minuteur. Un écran **Rôles** à part s'ouvre depuis l'accueil, avec l'historique des tirages de la séance (effaçable).
+- **Les banques** (écran « Banques », depuis l'accueil) : 174 prénoms, les métiers de chaque lieu (10 à 12, réglables dans l'éditeur des lieux) et des métiers de secours, 14 relations par type, et les banques des exercices : émotions, objets, premières répliques, répliques imposées, manies, expertises, réclamations, événements, envies de l'acte 1. Chacune a son bouton « Tirer » ; ce qu'on ajoute s'ajoute à ce que fournit l'appli.
+- **Les séances** : on compose une liste d'exercices avec leurs minutes ; à la fin de chacun, l'appli propose le suivant, minuteur prêt. Une séance toute faite : **« Répétition du dimanche — scènes »** (CROW en deux répliques 6 min, Change ! 10, Trois crans 10, Va le chercher 15, L'événement d'abord 15, Le long form test 10). On peut la copier pour la modifier.
 - **Solo** : 50 virelangues, avec un tirage au hasard.
-- Chaque exercice se joue au **chrono**, avec une célébration à la fin. Sans score.
+- Sans score.
 
 ---
 
@@ -146,7 +154,7 @@ Facultatif : il faut une clé d'API (Anthropic, OpenAI ou Google), à régler da
 
 ## 9. Réglages
 
-- **Destiny** : les chronos (durée et minute de chaque Destiny, retour aux valeurs par défaut), le déclenchement (automatique, manuel ou les deux), le rituel (lumière bleue, durée de la lumière avant l'annonce, rappels), les musiques, la distribution par défaut, le jeu de rôle (traître, registre, combat, pièce, évolution d'archétype), l'échauffement, les cartes.
+- **Destiny** : les chronos (durée et minute de chaque Destiny, retour aux valeurs par défaut), le déclenchement (automatique, manuel ou les deux), le rituel (lumière bleue, durée de la lumière avant l'annonce, rappels), les musiques, la distribution par défaut, les rôles (« Rôles tirés par l'appli », par défaut, ou « Rôles donnés par le public »), le jeu de rôle (traître, registre, combat, pièce, évolution d'archétype), l'échauffement, les cartes.
 - **IA** : le fournisseur, le modèle et la clé.
 - **Apparence** : le thème (sombre, clair, comme le téléphone), les visuels des cartes, la taille et l'écriture manuscrite du texte de l'histoire.
 - **Données** : les lieux et les dangers (espaces, rôles, trois niveaux nommés comme dans l'appli, « Il tue » en version kids, sigle KIDS), les détails des lieux, l'antisèche des relations, les **dilemmes de l'acte 4**, et le rapport de synchronisation avec la grammaire.

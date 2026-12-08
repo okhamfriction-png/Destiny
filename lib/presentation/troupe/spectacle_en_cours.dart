@@ -140,6 +140,9 @@ class SpectacleEnCours extends ChangeNotifier {
       }
     } else {
       _demarre = true;
+      // L'acte 1 est lancé : les rôles sont figés jusqu'à la fin.
+      final sess = session;
+      if (sess is SessionTroupe) sess.rolesFiges = true;
       if (conduiteActive) {
         // La musique de l'acte 1 (puis l'ambiance du lieu) ; un spectacle
         // repris en cours repart sur son acte.

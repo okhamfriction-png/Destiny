@@ -3,11 +3,14 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../../application/roles/banques_store.dart';
+import '../../application/roles/roles_controller.dart';
 import '../../application/state/visual_settings.dart';
 import '../../domain/entities/danger.dart';
 import '../../domain/entities/location.dart';
 import '../../domain/grammaire/distribution.dart';
 import '../../domain/grammaire/modeles.dart';
+import '../../domain/roles/roles.dart';
 import '../../domain/troupe/session.dart';
 import '../bibliotheque/archetypes_screen.dart';
 import '../bibliotheque/bibliotheque_screen.dart';
@@ -16,6 +19,7 @@ import '../destiny/bouton_entree.dart';
 import '../destiny/composants.dart';
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
+import '../roles/panneau_roles.dart';
 import '../theme/destiny_theme.dart';
 import 'composants_troupe.dart';
 import 'troupe_screen.dart';
@@ -41,8 +45,10 @@ class _PreparerScreenState extends State<PreparerScreen> {
   List<Location> _lieux = const [];
   List<Danger> _dangers = const [];
   bool _catalogueCharge = false;
+  RolesController? _roles;
 
   SessionTroupe get s => widget.session;
+  bool get _rolesPublic => widget.contexte.reglages.rolesParPublic;
   Grammaire get g => context.grammaire;
 
   ContexteBibliotheque get _bibliotheque => ContexteBibliotheque(
@@ -68,7 +74,54 @@ class _PreparerScreenState extends State<PreparerScreen> {
       if (s.destinys.isEmpty) _oublierDanger();
       _retrouverIds();
       _sauver();
+      _preparerRoles();
     });
+  }
+
+  /// Les rôles des comédiens : repris de la session, sinon tirés dès que
+  /// le lieu est là (sauf s'ils sont donnés par le public).
+  Future<void> _preparerRoles() async {
+    if (!BanquesStore.instance.charge) await BanquesStore.instance.charger();
+    if (!mounted) return;
+    final r = RolesController(banque: BanquesStore.instance.banque, nombre: s.personnages.length);
+    if (!s.roles.estVide) r.remplacer(s.roles);
+    if (s.rolesFiges) r.verrouiller();
+    r.addListener(() {
+      if (r.verrouille || _rolesPublic) return;
+      s.roles = r.tirage;
+      _sauver();
+    });
+    setState(() => _roles = r);
+    if (s.roles.estVide && !_rolesPublic) _tirerRoles();
+  }
+
+  /// Les duos de la distribution par duels : un archétype et son adversaire.
+  List<(int, int)> get _duos {
+    final duos = <(int, int)>[];
+    for (var i = 0; i < s.personnages.length; i++) {
+      final a = s.personnages[i].archetypeId;
+      final adv = g.distribution.duelDe(a)?.adversaire(a);
+      if (adv == null) continue;
+      final j = s.personnages.indexWhere((p) => p.archetypeId == adv);
+      if (j > i) duos.add((i, j));
+    }
+    return duos;
+  }
+
+  /// Retire les rôles (le lieu, le nombre ou la distribution ont changé).
+  void _tirerRoles() {
+    final r = _roles;
+    if (r == null || r.verrouille || _rolesPublic || s.lieuNom.isEmpty) return;
+    r.duos = _duos;
+    r.changerNombre(s.personnages.length);
+    r.definirLieu(s.lieuNom, _lieu?.roles ?? const []);
+  }
+
+  @override
+  void dispose() {
+    _couperEntree();
+    _roles?.dispose();
+    super.dispose();
   }
 
   Future<void> _chargerCatalogue() async {
@@ -144,11 +197,6 @@ class _PreparerScreenState extends State<PreparerScreen> {
     if (c != null) unawaited(c.couperEntree());
   }
 
-  @override
-  void dispose() {
-    _couperEntree();
-    super.dispose();
-  }
 
   /// « Tirer » : le lieu et la distribution, d'un seul geste.
   void _toutTirer() {
@@ -156,6 +204,7 @@ class _PreparerScreenState extends State<PreparerScreen> {
     _tirerLieu();
     if (_mode == 'exemple') _exemple++;
     if (_mode != 'concerte') _distribuer();
+    _tirerRoles();
     _sauver();
   }
 
@@ -169,6 +218,7 @@ class _PreparerScreenState extends State<PreparerScreen> {
       }
     });
     if (_mode != 'concerte') _distribuer();
+    _tirerRoles();
     _sauver();
   }
 
@@ -286,6 +336,7 @@ class _PreparerScreenState extends State<PreparerScreen> {
                   onRelancer: () {
                     _couperEntree();
                     _tirerLieu();
+                    _tirerRoles();
                     _sauver();
                   },
                   relancer: p('autre_lieu'),
@@ -296,6 +347,19 @@ class _PreparerScreenState extends State<PreparerScreen> {
               const SizedBox(width: 10),
               Expanded(child: _DangerAuDestiny(texte: p('danger_au_destiny'))),
             ]),
+        ]),
+        SectionDestiny(titre: p('roles'), enfants: [
+          if (_rolesPublic)
+            _RolesDuPublic(session: s, verrouille: s.rolesFiges, onChange: _sauver)
+          else if (_roles == null)
+            const Center(child: CircularProgressIndicator())
+          else
+            PanneauRoles(
+              key: const ValueKey('preparer_roles'),
+              controleur: _roles!,
+              reglerNombre: false,
+              nomsJoueurs: [for (final x in s.personnages) x.joueur],
+            ),
         ]),
         SectionDestiny(titre: p('archetypes'), enfants: [
           Text(p('animaux_aide'),
@@ -799,5 +863,76 @@ class _DangerAuDestiny extends StatelessWidget {
         ]),
       ),
     );
+  }
+}
+
+/// Les rôles donnés par le public : on tape, pour chaque comédien, le
+/// prénom, le métier et la relation.
+class _RolesDuPublic extends StatefulWidget {
+  const _RolesDuPublic({required this.session, required this.verrouille, required this.onChange});
+
+  final SessionTroupe session;
+  final bool verrouille;
+  final VoidCallback onChange;
+
+  @override
+  State<_RolesDuPublic> createState() => _RolesDuPublicState();
+}
+
+class _RolesDuPublicState extends State<_RolesDuPublic> {
+  SessionTroupe get s => widget.session;
+
+  String _val(int i, String champ) {
+    final t = s.roles;
+    if (champ == 'relation') return i < t.relationsLibres.length ? t.relationsLibres[i] : '';
+    if (i >= t.roles.length) return '';
+    return champ == 'prenom' ? t.roles[i].prenom : t.roles[i].metier;
+  }
+
+  void _changer(int i, String champ, String v) {
+    final n = s.personnages.length;
+    final t = s.roles;
+    final roles = [
+      for (var k = 0; k < n; k++)
+        k < t.roles.length ? t.roles[k] : const RoleTire(prenom: '', feminin: false, metier: ''),
+    ];
+    final relations = [for (var k = 0; k < n; k++) k < t.relationsLibres.length ? t.relationsLibres[k] : ''];
+    final r = roles[i];
+    if (champ == 'prenom') roles[i] = RoleTire(prenom: v, feminin: r.feminin, metier: r.metier);
+    if (champ == 'metier') roles[i] = RoleTire(prenom: r.prenom, feminin: r.feminin, metier: v);
+    if (champ == 'relation') relations[i] = v;
+    s.roles = TirageRoles(lieu: s.lieuNom, roles: roles, liens: const [], relationsLibres: relations);
+    widget.onChange();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.textes;
+    final c = context.destiny;
+    String k(String x, [Map<String, String> v = const {}]) => t.t('roles.$x', v);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Paragraphe(k('public_aide'), italique: true),
+      for (var i = 0; i < s.personnages.length; i++)
+        Container(
+          key: ValueKey('role_public_$i'),
+          margin: const EdgeInsets.only(bottom: 10),
+          padding: const EdgeInsets.all(12),
+          decoration: decorCarte(c, rayon: 14),
+          child: Column(children: [
+            for (final champ in ['prenom', 'metier', 'relation'])
+              TextFormField(
+                key: ValueKey('role_public_${i}_$champ'),
+                initialValue: _val(i, champ),
+                enabled: !widget.verrouille,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: InputDecoration(
+                  labelText: k('public_$champ', {'n': '${i + 1}'}),
+                  isDense: true,
+                ),
+                onChanged: (v) => _changer(i, champ, v.trim()),
+              ),
+          ]),
+        ),
+    ]);
   }
 }

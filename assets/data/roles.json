@@ -1,0 +1,1230 @@
+{
+ "version": 1,
+ "description": "Les banques des rôles et des exercices : prénoms, relations, et ce que tirent les exercices. Les métiers sont dans les lieux de la grammaire (champ « roles »).",
+ "prenoms": {
+  "feminins": [
+   "Julie",
+   "Mélanie",
+   "Léa",
+   "Emma",
+   "Chloé",
+   "Inès",
+   "Sarah",
+   "Manon",
+   "Clara",
+   "Jade",
+   "Louise",
+   "Alice",
+   "Lina",
+   "Yasmine",
+   "Fatou",
+   "Aïcha",
+   "Nadia",
+   "Samira",
+   "Leïla",
+   "Sofia",
+   "Maëlys",
+   "Océane",
+   "Laura",
+   "Pauline",
+   "Margaux",
+   "Juliette",
+   "Anaïs",
+   "Émilie",
+   "Céline",
+   "Sandrine",
+   "Nathalie",
+   "Isabelle",
+   "Christine",
+   "Sylvie",
+   "Martine",
+   "Françoise",
+   "Monique",
+   "Brigitte",
+   "Véronique",
+   "Valérie",
+   "Sophie",
+   "Aurélie",
+   "Élodie",
+   "Audrey",
+   "Karima",
+   "Malika",
+   "Rania",
+   "Salomé",
+   "Zoé",
+   "Rose",
+   "Ambre",
+   "Mila",
+   "Assia",
+   "Aminata",
+   "Mariam",
+   "Kenza",
+   "Lucie",
+   "Agathe",
+   "Hélène",
+   "Odile",
+   "Josiane",
+   "Ginette",
+   "Linh",
+   "Mei",
+   "Giulia",
+   "Paola",
+   "Hanna",
+   "Myriam",
+   "Fanny",
+   "Morgane",
+   "Gwenaëlle",
+   "Bintou",
+   "Khadija",
+   "Jeanne",
+   "Marion",
+   "Coralie",
+   "Estelle"
+  ],
+  "masculins": [
+   "Martin",
+   "Thomas",
+   "Lucas",
+   "Hugo",
+   "Léo",
+   "Nathan",
+   "Mehdi",
+   "Karim",
+   "Rachid",
+   "Youssef",
+   "Mamadou",
+   "Moussa",
+   "Ibrahim",
+   "Ousmane",
+   "Bilal",
+   "Samir",
+   "Nicolas",
+   "Julien",
+   "Sébastien",
+   "Guillaume",
+   "Antoine",
+   "Maxime",
+   "Alexandre",
+   "Pierre",
+   "Jean",
+   "Michel",
+   "Philippe",
+   "Patrick",
+   "Bernard",
+   "Gérard",
+   "Alain",
+   "Daniel",
+   "Christian",
+   "Thierry",
+   "Frédéric",
+   "Laurent",
+   "Olivier",
+   "Stéphane",
+   "David",
+   "Jérémy",
+   "Kévin",
+   "Dylan",
+   "Enzo",
+   "Gabriel",
+   "Raphaël",
+   "Arthur",
+   "Louis",
+   "Jules",
+   "Adam",
+   "Noah",
+   "Ethan",
+   "Malik",
+   "Hamza",
+   "Ayoub",
+   "Amine",
+   "Wassim",
+   "Théo",
+   "Paul",
+   "Victor",
+   "Baptiste",
+   "Romain",
+   "Florian",
+   "Vincent",
+   "Yann",
+   "Erwan",
+   "Marco",
+   "Diego",
+   "Minh",
+   "Dimitri",
+   "Lamine",
+   "Serge",
+   "Fabrice",
+   "Cédric",
+   "Bruno",
+   "Abdel"
+  ],
+  "mixtes": [
+   "Camille",
+   "Dominique",
+   "Claude",
+   "Alex",
+   "Sacha",
+   "Charlie",
+   "Andréa",
+   "Lou",
+   "Noa",
+   "Morgan",
+   "Eden",
+   "Ange",
+   "Yaël",
+   "Swann",
+   "Kim",
+   "Alix",
+   "Robin",
+   "Maé",
+   "Jordan",
+   "Nour",
+   "Gabi",
+   "Louison"
+  ]
+ },
+ "relations": {
+  "famille": [
+   {
+    "texte": "frère et sœur",
+    "a": {
+     "f": "sœur de {autre}",
+     "m": "frère de {autre}"
+    }
+   },
+   {
+    "texte": "jumeaux",
+    "a": {
+     "f": "jumelle de {autre}",
+     "m": "jumeau de {autre}"
+    }
+   },
+   {
+    "texte": "cousins",
+    "a": {
+     "f": "cousine de {autre}",
+     "m": "cousin de {autre}"
+    }
+   },
+   {
+    "texte": "parent et enfant",
+    "a": {
+     "f": "mère de {autre}",
+     "m": "père de {autre}"
+    },
+    "b": {
+     "f": "fille de {autre}",
+     "m": "fils de {autre}"
+    }
+   },
+   {
+    "texte": "beaux-frères et belles-sœurs",
+    "a": {
+     "f": "belle-sœur de {autre}",
+     "m": "beau-frère de {autre}"
+    }
+   },
+   {
+    "texte": "beau-parent et gendre ou belle-fille",
+    "a": {
+     "f": "belle-mère de {autre}",
+     "m": "beau-père de {autre}"
+    },
+    "b": {
+     "f": "belle-fille de {autre}",
+     "m": "gendre de {autre}"
+    }
+   },
+   {
+    "texte": "oncle ou tante et neveu ou nièce",
+    "a": {
+     "f": "tante de {autre}",
+     "m": "oncle de {autre}"
+    },
+    "b": {
+     "f": "nièce de {autre}",
+     "m": "neveu de {autre}"
+    }
+   },
+   {
+    "texte": "grand-parent et petit-enfant",
+    "a": {
+     "f": "grand-mère de {autre}",
+     "m": "grand-père de {autre}"
+    },
+    "b": {
+     "f": "petite-fille de {autre}",
+     "m": "petit-fils de {autre}"
+    }
+   },
+   {
+    "texte": "demi-frère et demi-sœur",
+    "a": {
+     "f": "demi-sœur de {autre}",
+     "m": "demi-frère de {autre}"
+    }
+   },
+   {
+    "texte": "parrain et filleul",
+    "a": {
+     "f": "marraine de {autre}",
+     "m": "parrain de {autre}"
+    },
+    "b": {
+     "f": "filleule de {autre}",
+     "m": "filleul de {autre}"
+    }
+   },
+   {
+    "texte": "aîné et cadet",
+    "a": {
+     "f": "grande sœur de {autre}",
+     "m": "grand frère de {autre}"
+    },
+    "b": {
+     "f": "petite sœur de {autre}",
+     "m": "petit frère de {autre}"
+    }
+   },
+   {
+    "texte": "cousins élevés ensemble",
+    "a": {
+     "f": "cousine de {autre}, même maison d'enfance",
+     "m": "cousin de {autre}, même maison d'enfance"
+    }
+   },
+   {
+    "texte": "famille recomposée",
+    "a": {
+     "f": "sœur par alliance de {autre} (famille recomposée)",
+     "m": "frère par alliance de {autre} (famille recomposée)"
+    }
+   },
+   {
+    "texte": "belle-famille de longue date",
+    "a": {
+     "f": "belle-sœur de {autre}, mariée à son frère depuis vingt ans",
+     "m": "beau-frère de {autre}, marié à sa sœur depuis vingt ans"
+    },
+    "b": {
+     "f": "belle-sœur de {autre} depuis vingt ans",
+     "m": "beau-frère de {autre} depuis vingt ans"
+    }
+   }
+  ],
+  "amis": [
+   {
+    "texte": "amis d'enfance",
+    "a": {
+     "f": "amie d'enfance de {autre}",
+     "m": "ami d'enfance de {autre}"
+    }
+   },
+   {
+    "texte": "colocataires",
+    "a": {
+     "f": "colocataire de {autre}",
+     "m": "colocataire de {autre}"
+    }
+   },
+   {
+    "texte": "ex-coéquipiers",
+    "a": {
+     "f": "ex-coéquipière de {autre} au handball",
+     "m": "ex-coéquipier de {autre} au handball"
+    }
+   },
+   {
+    "texte": "meilleurs amis depuis le lycée",
+    "a": {
+     "f": "meilleure amie de {autre} depuis le lycée",
+     "m": "meilleur ami de {autre} depuis le lycée"
+    }
+   },
+   {
+    "texte": "voisins devenus amis",
+    "a": {
+     "f": "voisine de palier et amie de {autre} depuis quinze ans",
+     "m": "voisin de palier et ami de {autre} depuis quinze ans"
+    }
+   },
+   {
+    "texte": "témoins de mariage",
+    "a": {
+     "f": "témoin de mariage de {autre}",
+     "m": "témoin de mariage de {autre}"
+    }
+   },
+   {
+    "texte": "amis de fac",
+    "a": {
+     "f": "amie de fac de {autre}",
+     "m": "ami de fac de {autre}"
+    }
+   },
+   {
+    "texte": "partenaires de footing",
+    "a": {
+     "f": "partenaire de footing de {autre}, tous les dimanches",
+     "m": "partenaire de footing de {autre}, tous les dimanches"
+    }
+   },
+   {
+    "texte": "le même groupe de musique",
+    "a": {
+     "f": "membre du groupe de rock de {autre} depuis vingt ans",
+     "m": "membre du groupe de rock de {autre} depuis vingt ans"
+    }
+   },
+   {
+    "texte": "amis de vacances",
+    "a": {
+     "f": "amie de vacances de {autre}, chaque été au même camping",
+     "m": "ami de vacances de {autre}, chaque été au même camping"
+    }
+   },
+   {
+    "texte": "anciens correspondants",
+    "a": {
+     "f": "ancienne correspondante de {autre}, devenue sa meilleure amie",
+     "m": "ancien correspondant de {autre}, devenu son meilleur ami"
+    }
+   },
+   {
+    "texte": "amis depuis le premier boulot",
+    "a": {
+     "f": "amie de {autre} depuis leur premier boulot",
+     "m": "ami de {autre} depuis leur premier boulot"
+    }
+   },
+   {
+    "texte": "amis de théâtre",
+    "a": {
+     "f": "amie de {autre} depuis le club de théâtre",
+     "m": "ami de {autre} depuis le club de théâtre"
+    }
+   },
+   {
+    "texte": "la baby-sitter et l'enfant",
+    "a": {
+     "f": "ancienne baby-sitter de {autre}, restée proche",
+     "m": "ancien baby-sitter de {autre}, resté proche"
+    },
+    "b": {
+     "f": "gardée enfant par {autre}, restée proche",
+     "m": "gardé enfant par {autre}, resté proche"
+    }
+   }
+  ],
+  "collegues": [
+   {
+    "texte": "binôme depuis dix ans",
+    "a": {
+     "f": "binôme de {autre} depuis dix ans",
+     "m": "binôme de {autre} depuis dix ans"
+    }
+   },
+   {
+    "texte": "chef et nouvelle recrue",
+    "a": {
+     "f": "cheffe de {autre}",
+     "m": "chef de {autre}"
+    },
+    "b": {
+     "f": "nouvelle recrue dans l'équipe de {autre}",
+     "m": "nouvelle recrue dans l'équipe de {autre}"
+    }
+   },
+   {
+    "texte": "arrivés le même jour",
+    "a": {
+     "f": "entrée dans la boîte le même jour que {autre}",
+     "m": "entré dans la boîte le même jour que {autre}"
+    }
+   },
+   {
+    "texte": "ancien mentor",
+    "a": {
+     "f": "ancienne mentore de {autre}",
+     "m": "ancien mentor de {autre}"
+    },
+    "b": {
+     "f": "ancienne stagiaire de {autre}",
+     "m": "ancien stagiaire de {autre}"
+    }
+   },
+   {
+    "texte": "bureaux face à face",
+    "a": {
+     "f": "assise en face de {autre} depuis six ans",
+     "m": "assis en face de {autre} depuis six ans"
+    }
+   },
+   {
+    "texte": "même promo d'école",
+    "a": {
+     "f": "collègue de {autre}, de la même promo d'école",
+     "m": "collègue de {autre}, de la même promo d'école"
+    }
+   },
+   {
+    "texte": "covoiturage",
+    "a": {
+     "f": "collègue de covoiturage de {autre}, chaque matin",
+     "m": "collègue de covoiturage de {autre}, chaque matin"
+    }
+   },
+   {
+    "texte": "tuteur et alternant",
+    "a": {
+     "f": "tutrice de {autre}, en alternance",
+     "m": "tuteur de {autre}, en alternance"
+    },
+    "b": {
+     "f": "alternante suivie par {autre}",
+     "m": "alternant suivi par {autre}"
+    }
+   },
+   {
+    "texte": "équipe de nuit",
+    "a": {
+     "f": "de l'équipe de nuit avec {autre} depuis trois ans",
+     "m": "de l'équipe de nuit avec {autre} depuis trois ans"
+    }
+   },
+   {
+    "texte": "associés",
+    "a": {
+     "f": "associée de {autre}",
+     "m": "associé de {autre}"
+    }
+   },
+   {
+    "texte": "le départ et la relève",
+    "a": {
+     "f": "formatrice de {autre}, qui va reprendre son poste",
+     "m": "formateur de {autre}, qui va reprendre son poste"
+    },
+    "b": {
+     "f": "va reprendre le poste de {autre}",
+     "m": "va reprendre le poste de {autre}"
+    }
+   },
+   {
+    "texte": "la pause café",
+    "a": {
+     "f": "collègue de {autre}, pause café ensemble tous les jours à 10 h",
+     "m": "collègue de {autre}, pause café ensemble tous les jours à 10 h"
+    }
+   },
+   {
+    "texte": "le comité des fêtes",
+    "a": {
+     "f": "collègue de {autre} au comité des fêtes de la boîte",
+     "m": "collègue de {autre} au comité des fêtes de la boîte"
+    }
+   },
+   {
+    "texte": "délégués du personnel",
+    "a": {
+     "f": "déléguée du personnel avec {autre}",
+     "m": "délégué du personnel avec {autre}"
+    }
+   }
+  ]
+ },
+ "relations_legeres": {
+  "famille": [
+   {
+    "texte": "cousins éloignés",
+    "a": {
+     "f": "cousine éloignée de {autre}, croisée aux mariages",
+     "m": "cousin éloigné de {autre}, croisé aux mariages"
+    }
+   },
+   {
+    "texte": "belle-famille lointaine",
+    "a": {
+     "f": "de la famille de {autre} par alliance, sans bien la connaître",
+     "m": "de la famille de {autre} par alliance, sans bien la connaître"
+    }
+   },
+   {
+    "texte": "grand-oncle et petit-neveu",
+    "a": {
+     "f": "grand-tante de {autre}, vue à Noël",
+     "m": "grand-oncle de {autre}, vu à Noël"
+    },
+    "b": {
+     "f": "petite-nièce de {autre}",
+     "m": "petit-neveu de {autre}"
+    }
+   },
+   {
+    "texte": "la marraine du frère",
+    "a": {
+     "f": "marraine du frère de {autre}",
+     "m": "parrain du frère de {autre}"
+    },
+    "b": {
+     "f": "sœur du filleul de {autre}",
+     "m": "frère du filleul de {autre}"
+    }
+   }
+  ],
+  "amis": [
+   {
+    "texte": "amis d'amis",
+    "a": {
+     "f": "amie d'une amie de {autre}",
+     "m": "ami d'un ami de {autre}"
+    }
+   },
+   {
+    "texte": "le club de sport",
+    "a": {
+     "f": "connaît {autre} du club de sport",
+     "m": "connaît {autre} du club de sport"
+    }
+   },
+   {
+    "texte": "voisins",
+    "a": {
+     "f": "voisine de {autre}, on se dit bonjour",
+     "m": "voisin de {autre}, on se dit bonjour"
+    }
+   },
+   {
+    "texte": "camarades de classe perdus de vue",
+    "a": {
+     "f": "ancienne camarade de classe de {autre}, perdue de vue",
+     "m": "ancien camarade de classe de {autre}, perdu de vue"
+    }
+   }
+  ],
+  "collegues": [
+   {
+    "texte": "la machine à café",
+    "a": {
+     "f": "croise {autre} à la machine à café",
+     "m": "croise {autre} à la machine à café"
+    }
+   },
+   {
+    "texte": "collègues d'étage différents",
+    "a": {
+     "f": "collègue de {autre}, à l'autre étage",
+     "m": "collègue de {autre}, à l'autre étage"
+    }
+   },
+   {
+    "texte": "une formation ensemble",
+    "a": {
+     "f": "a fait une formation avec {autre} l'an dernier",
+     "m": "a fait une formation avec {autre} l'an dernier"
+    }
+   },
+   {
+    "texte": "de vue",
+    "a": {
+     "f": "connaît {autre} de vue, même service",
+     "m": "connaît {autre} de vue, même service"
+    }
+   }
+  ]
+ },
+ "metiers_generiques": [
+  "responsable du lieu",
+  "employé",
+  "agent d'accueil",
+  "agent d'entretien",
+  "agent de sécurité",
+  "stagiaire",
+  "responsable des archives",
+  "technicien de maintenance",
+  "cuisinier",
+  "client",
+  "visiteur",
+  "livreur"
+ ],
+ "gens_de_passage": [
+  "visiteur",
+  "enseignant en sortie scolaire",
+  "livreur de poissons",
+  "passager",
+  "passager de classe affaires",
+  "médecin en vacances",
+  "voyageur",
+  "voyageur en correspondance",
+  "chauffeur de taxi",
+  "client",
+  "client venu demander un prêt",
+  "convoyeur de fonds",
+  "lecteur",
+  "étudiant",
+  "auteur en dédicace",
+  "client qui fête son anniversaire",
+  "livreur de boissons",
+  "inspecteur du ministère",
+  "journaliste embarqué",
+  "candidat à un entretien",
+  "technicien de la photocopieuse",
+  "livreur de repas",
+  "vacancier",
+  "voisin de tente",
+  "campeur en camping-car",
+  "joueur",
+  "tricheur",
+  "joueur qui a tout misé",
+  "client qui cherche la sortie",
+  "livreur",
+  "suspect",
+  "plaignant",
+  "avocat de permanence",
+  "vétérinaire",
+  "voisin",
+  "inspecteur sanitaire",
+  "randonneur",
+  "chasseur",
+  "campeur",
+  "cueilleur de champignons",
+  "patient",
+  "ambulancier",
+  "client fortuné",
+  "client en voyage de noces",
+  "livreur de fleurs",
+  "inspecteur",
+  "visiteur d'un laboratoire partenaire",
+  "livreur de matériel",
+  "héritier",
+  "notaire",
+  "explorateur",
+  "médium",
+  "journaliste",
+  "mécène",
+  "musicien",
+  "touriste perdu",
+  "croisiériste",
+  "croisiériste en voyage de noces",
+  "conférencier invité",
+  "diplomate",
+  "journaliste accrédité",
+  "invité d'honneur",
+  "invité",
+  "candidat",
+  "spectateur du public",
+  "pêcheur",
+  "plaisancier",
+  "routier qui attend son conteneur",
+  "détenu",
+  "avocat en visite",
+  "alpiniste",
+  "famille en randonnée",
+  "critique culinaire",
+  "adhérent",
+  "adhérent qui vient pour la première fois",
+  "ingénieur civil embarqué",
+  "supporter",
+  "supporter de l'équipe adverse",
+  "touriste de l'espace",
+  "astronaute d'une agence partenaire",
+  "routier",
+  "client qui a perdu sa liste",
+  "spectateur",
+  "critique",
+  "spectateur arrivé en retard",
+  "accusé",
+  "témoin",
+  "juré",
+  "étudiant étranger",
+  "client en visite",
+  "photographe animalier",
+  "élève",
+  "parent",
+  "livreur de la cantine",
+  "fidèle",
+  "choriste",
+  "marié du samedi",
+  "touriste"
+ ],
+ "feminins": {
+  "mots": {
+   "barman": "barmaid",
+   "suspect": "suspecte",
+   "apprenti": "apprentie",
+   "caméraman": "cadreuse",
+   "docker": "docker",
+   "pisteur": "pisteuse",
+   "commercial": "commerciale",
+   "supporter": "supportrice",
+   "principal": "principale",
+   "doyen": "doyenne",
+   "metteur": "metteuse",
+   "auteur": "autrice",
+   "steward": "hôtesse de l'air",
+   "chef": "cheffe",
+   "maître": "maîtresse",
+   "maître-nageur": "maître-nageuse",
+   "médecin": "médecin",
+   "professeur": "professeure",
+   "ingénieur": "ingénieure",
+   "procureur": "procureure",
+   "docteur": "docteure",
+   "avocat": "avocate",
+   "candidat": "candidate",
+   "soldat": "soldate",
+   "manager": "manager",
+   "voisin": "voisine",
+   "hôte": "hôtesse",
+   "videur": "videuse",
+   "chauffeur": "chauffeuse",
+   "sous-chef": "sous-cheffe",
+   "gardien-chef": "gardienne-cheffe",
+   "brigadier-chef": "brigadière-cheffe",
+   "commis": "commis",
+   "juré": "jurée",
+   "témoin": "témoin",
+   "DJ": "DJ",
+   "chercheur": "chercheuse",
+   "marin": "marin",
+   "pilote": "pilote",
+   "garde": "garde",
+   "aide-soignant": "aide-soignante",
+   "aide-gardien": "aide-gardienne",
+   "contremaître": "contremaîtresse",
+   "mécène": "mécène",
+   "routier": "routière",
+   "agent": "agente",
+   "président": "présidente",
+   "général": "générale",
+   "officier": "officière",
+   "torpilleur": "torpilleuse",
+   "accusé": "accusée",
+   "détenu": "détenue",
+   "fidèle": "fidèle",
+   "médium": "médium",
+   "interne": "interne",
+   "plongeur": "plongeuse",
+   "élève": "élève",
+   "parent": "parent",
+   "explorateur": "exploratrice",
+   "jardinier": "jardinière",
+   "crêpier": "crêpière",
+   "boucher": "bouchère",
+   "boulanger": "boulangère"
+  },
+  "roles": {
+   "contrôleur aérien": "contrôleuse aérienne",
+   "mécanicien navigant": "mécanicienne navigante",
+   "garde forestier": "garde forestière",
+   "pompier forestier": "pompière forestière",
+   "agent immobilier": "agente immobilière",
+   "médiateur culturel": "médiatrice culturelle",
+   "chef cuisinier": "cheffe cuisinière",
+   "chef étoilé": "cheffe étoilée",
+   "chef de rang": "cheffe de rang",
+   "infirmier scolaire": "infirmière scolaire",
+   "cuisinier de la cantine": "cuisinière de la cantine",
+   "steward": "hôtesse de l'air",
+   "client fortuné": "cliente fortunée",
+   "touriste perdu": "touriste perdue",
+   "client qui fête son anniversaire": "cliente qui fête son anniversaire",
+   "adhérent qui vient pour la première fois": "adhérente qui vient pour la première fois",
+   "client venu demander un prêt": "cliente venue demander un prêt",
+   "spectateur arrivé en retard": "spectatrice arrivée en retard",
+   "marié du samedi": "mariée du samedi",
+   "voyageur en correspondance": "voyageuse en correspondance",
+   "agent de l'Office national des forêts": "agente de l'Office national des forêts",
+   "étudiant étranger": "étudiante étrangère",
+   "inspecteur sanitaire": "inspectrice sanitaire",
+   "infirmier de nuit": "infirmière de nuit",
+   "joueur qui a tout misé": "joueuse qui a tout misé",
+   "journaliste accrédité": "journaliste accréditée",
+   "journaliste embarqué": "journaliste embarquée",
+   "ingénieur civil embarqué": "ingénieure civile embarquée",
+   "visiteur d'un laboratoire partenaire": "visiteuse d'un laboratoire partenaire",
+   "invité d'honneur": "invitée d'honneur",
+   "conférencier invité": "conférencière invitée",
+   "ouvreuse": "ouvreuse",
+   "valet de chambre": "femme de chambre",
+   "gouvernante": "gouvernante",
+   "médecin en vacances": "médecin en vacances"
+  }
+ },
+ "banques": {
+  "emotions": [
+   "rage",
+   "jalousie",
+   "fierté",
+   "honte",
+   "soulagement",
+   "joie",
+   "tristesse",
+   "peur",
+   "dégoût",
+   "surprise",
+   "culpabilité",
+   "tendresse",
+   "ennui",
+   "impatience",
+   "gêne",
+   "nostalgie",
+   "euphorie",
+   "mépris",
+   "admiration",
+   "inquiétude",
+   "timidité",
+   "colère froide",
+   "espoir",
+   "déception",
+   "gratitude",
+   "panique",
+   "envie",
+   "amertume",
+   "émerveillement",
+   "rancune",
+   "confiance",
+   "désespoir",
+   "excitation",
+   "solitude",
+   "méfiance"
+  ],
+  "objets": [
+   "un parapluie",
+   "un trousseau de clés",
+   "une tasse ébréchée",
+   "une carte d'anniversaire",
+   "une clé USB",
+   "des lunettes de soleil",
+   "un chargeur de téléphone",
+   "une boîte de mouchoirs",
+   "un ticket de caisse",
+   "une plante verte",
+   "une agrafeuse",
+   "un sac de courses",
+   "un thermos",
+   "une bougie parfumée",
+   "une télécommande",
+   "une gourde",
+   "une casquette",
+   "un portefeuille",
+   "un jeu de cartes",
+   "un cadenas",
+   "une enveloppe kraft",
+   "une lampe de poche",
+   "une bouteille de vin",
+   "un gâteau d'anniversaire",
+   "un rouleau de scotch",
+   "un peigne",
+   "une écharpe tricotée",
+   "une photo encadrée",
+   "un réveil",
+   "un ballon de foot",
+   "un carnet à spirale",
+   "un stylo quatre couleurs",
+   "une boîte à outils",
+   "un pot de confiture",
+   "un bouquet de fleurs",
+   "une montre",
+   "une couverture",
+   "une valise à roulettes",
+   "un casque audio",
+   "une boîte de pansements",
+   "un ticket de loto",
+   "un plateau-repas",
+   "une serpillière",
+   "une poêle",
+   "un tablier",
+   "un extincteur",
+   "un badge d'accès",
+   "une clé à molette",
+   "un tire-bouchon",
+   "un doudou",
+   "un appareil photo jetable",
+   "une horloge murale",
+   "un sachet de bonbons",
+   "un plaid",
+   "une paire de ciseaux"
+  ],
+  "premieres_repliques": [
+   "Tu as encore oublié de fermer la porte du frigo.",
+   "C'est ta tasse ou c'est la mienne, celle-là ?",
+   "Qui a laissé ses chaussures au milieu du couloir ?",
+   "Il reste une part de gâteau, on la coupe en deux ?",
+   "Tu peux me tenir l'échelle deux secondes ?",
+   "J'ai trouvé tes clés dans le bac à légumes.",
+   "On avait dit dix-huit heures, il est dix-huit heures douze.",
+   "Ne touche pas, c'est encore chaud.",
+   "C'est toi qui as pris le dernier ticket de métro ?",
+   "Regarde ce que j'ai trouvé dans le carton de Maman.",
+   "Tu as vu la taille de la file d'attente ?",
+   "Il faut qu'on parle de la machine à café.",
+   "Pousse-toi, je ne vois rien.",
+   "J'ai réservé la salle, mais pas pour nous deux.",
+   "Tu peux signer là, en bas, et là aussi.",
+   "Ton téléphone a sonné quatorze fois.",
+   "Encore un colis pour toi, et il pèse une tonne.",
+   "On recompte : il manque une chaise.",
+   "Tu as mis mon pull, là ?",
+   "Le chef a demandé après toi, trois fois.",
+   "J'ai apporté des croissants, mais pas pour tout le monde.",
+   "Tiens, c'est arrivé pour toi ce matin.",
+   "Tu n'as pas changé l'ampoule, finalement.",
+   "Assieds-toi, j'ai une surprise.",
+   "C'est le dernier jour, alors on fait les choses bien.",
+   "Arrête de tapoter sur la table.",
+   "Tu as encore rangé les dossiers par couleur ?",
+   "Je t'ai gardé une place au premier rang.",
+   "J'ai cru que tu ne viendrais jamais.",
+   "Qui a écrit « merci » sur le tableau ?",
+   "Tu peux vérifier mon nœud de cravate ?",
+   "La photocopieuse fait encore ce bruit.",
+   "On a deux minutes avant que ça commence.",
+   "Le badge ne marche plus, regarde.",
+   "Tu as pensé aux bougies ?",
+   "Je ne retrouve plus la liste.",
+   "Ça fait trois fois que je te le dis : à gauche.",
+   "Tu peux goûter ? Je ne sens plus rien.",
+   "Il a plu dans le hall, fais attention.",
+   "Ton prénom est mal écrit sur la porte.",
+   "J'ai fini le puzzle sans toi, désolé.",
+   "On t'a mis en photo sur le panneau d'affichage.",
+   "Tu as encore laissé ton vélo devant l'entrée.",
+   "C'est l'heure de ta pause, pas de la mienne.",
+   "Passe-moi le scotch, vite.",
+   "Je t'ai entendu chanter dans le vestiaire.",
+   "Ils ont livré le canapé à la mauvaise adresse.",
+   "Tu peux me prêter dix euros jusqu'à vendredi ?",
+   "Tu sais où est passée la clé de la réserve ?",
+   "On n'a toujours pas décidé qui garde le chat.",
+   "Tu as la tête de quelqu'un qui n'a pas dormi.",
+   "Regarde, il neige sur le parking."
+  ],
+  "repliques_imposees": [
+   "Je savais que tu dirais ça.",
+   "Rends-moi mon hamster.",
+   "C'est la dernière fois que je repasse tes chemises.",
+   "Personne ne parle plus de la tarte.",
+   "Même ma grand-mère court plus vite.",
+   "Le canard est au courant ?",
+   "On avait dit pas les pieds.",
+   "J'ai toujours rêvé d'être pompier.",
+   "Ça sent le chou, non ?",
+   "Tu as un truc entre les dents.",
+   "Je suis allergique au mardi.",
+   "Qui a éteint la lumière ?",
+   "C'est mon dernier jour sur Terre.",
+   "J'ai vendu la voiture.",
+   "Les pingouins, eux, ne mentent jamais.",
+   "On pourrait danser, non ?",
+   "Il me faut un stylo, tout de suite.",
+   "Je t'ai toujours trouvé suspect.",
+   "Ma mère m'avait prévenu.",
+   "Vingt-trois ans de mariage, quand même.",
+   "J'ai compté jusqu'à mille.",
+   "Ce n'est pas du ketchup.",
+   "Ne regarde pas sous le lit.",
+   "J'ai perdu mon accent.",
+   "Tu as encore laissé le chat conduire ?",
+   "Je déteste les surprises.",
+   "Ça m'apprendra à être gentil.",
+   "On l'enterre ou on l'invite ?",
+   "Il manque une chaussette.",
+   "J'ai trop mangé de fromage.",
+   "Les voisins vont nous entendre.",
+   "Je suis venu à pied depuis Lyon.",
+   "Tu as le même nez que ton père.",
+   "Encore une minute et j'explose.",
+   "Ce gâteau a un goût de regret.",
+   "J'ai toujours voulu te dire merci.",
+   "On ne parle pas la bouche pleine.",
+   "C'est un cadeau de ma tante.",
+   "Je crois que je suis amoureux du facteur.",
+   "Le wifi, c'est la vie.",
+   "Tu me dois une pizza.",
+   "Je retourne chez ma mère.",
+   "Pas devant les enfants.",
+   "C'est l'heure de ma sieste.",
+   "Range ton épée.",
+   "J'ai toujours détesté le jaune.",
+   "On était bien, avant.",
+   "Je ne suis pas ton père.",
+   "Arrête de me regarder comme ça.",
+   "J'ai gagné au loto, mais je l'ai perdu.",
+   "Ça, c'est mon parapluie.",
+   "Je ne mange plus de pain depuis 2019.",
+   "Qui a mangé le poisson rouge ?",
+   "J'ai les mains moites.",
+   "Tu chantes faux.",
+   "On recommence depuis le début.",
+   "Ce n'est pas une perruque.",
+   "Tout le monde me ment.",
+   "Je sais ce que tu as fait l'été dernier.",
+   "Il fait trop chaud pour ça."
+  ],
+  "manies": [
+   "croit que la soirée est un enterrement",
+   "est persuadé d'être invisible",
+   "répète la fin de chaque phrase des autres",
+   "a peur de tous les objets ronds",
+   "croit que l'hôte est son ex",
+   "ne peut pas s'asseoir plus de dix secondes",
+   "pense que la soirée est un entretien d'embauche",
+   "parle uniquement en chuchotant",
+   "croit être en direct à la télévision",
+   "est convaincu que la maison est hantée",
+   "veut absolument vendre des aspirateurs",
+   "ne supporte pas qu'on le regarde dans les yeux",
+   "croit être un chien très bien élevé",
+   "est persuadé que tout le monde parle de lui",
+   "compte tout ce qu'il voit à voix haute",
+   "pense que c'est son propre anniversaire",
+   "croit que la soirée est sous l'eau",
+   "ramasse tout ce qui traîne",
+   "est un agent secret en mission",
+   "joue chaque phrase comme une tragédie grecque",
+   "croit que l'hôte est sa mère",
+   "a un fou rire à chaque mot commençant par « p »",
+   "est persuadé d'être le roi d'Angleterre",
+   "n'ose rien toucher",
+   "pense que tout est comestible",
+   "commente tout comme un match de foot",
+   "croit qu'il fait moins vingt degrés",
+   "se prend pour le serveur",
+   "vient de tomber amoureux de la lampe",
+   "a peur d'être en retard pour un train",
+   "croit qu'il est en 1850",
+   "essaie de vendre la maison aux autres invités",
+   "parle à ses chaussures",
+   "est persuadé d'avoir gagné un prix ce soir",
+   "imite tout ce que fait l'hôte",
+   "croit que la soirée est un mariage, le sien",
+   "range les gens par taille",
+   "a trop mangé et ne peut plus bouger",
+   "est persuadé d'être un fantôme",
+   "cherche partout la sortie de secours",
+   "veut faire une photo de groupe toutes les deux minutes",
+   "croit être dans un film d'horreur"
+  ],
+  "expertises": [
+   "les chaussettes orphelines",
+   "la psychologie des pigeons",
+   "le bruit des portes qui grincent",
+   "les nuages en forme de lapin",
+   "le pliage des draps-housses",
+   "les files d'attente à la boulangerie",
+   "la tristesse des légumes oubliés",
+   "le sommeil des escargots",
+   "les excuses pour arriver en retard",
+   "la langue des poissons rouges",
+   "l'histoire secrète du trombone",
+   "la danse des grues de chantier",
+   "les rêves des aspirateurs",
+   "l'art de perdre ses clés",
+   "la météo intérieure des chats",
+   "les miettes de croissant",
+   "la colère des imprimantes",
+   "les chewing-gums collés sous les tables",
+   "la mode chez les fourmis",
+   "les silences au téléphone",
+   "le moral des plantes de bureau",
+   "la généalogie des cailloux",
+   "les sonneries de réveil",
+   "le courage des chaussons",
+   "les secrets des parcmètres",
+   "l'amitié entre les vaches et les trains",
+   "la cuisine des astronautes",
+   "les ronflements célèbres",
+   "le langage des clignotants",
+   "les chansons qu'on fredonne sous la douche",
+   "la vie sentimentale des pingouins"
+  ],
+  "reclamations": [
+   "un grille-pain qui ne grille qu'un côté",
+   "un parapluie qui s'ouvre tout seul dans le bus",
+   "un GPS qui donne son avis",
+   "une machine à laver qui garde une chaussette sur deux",
+   "un réveil qui sonne la veille",
+   "un canapé livré en pièces détachées sans notice",
+   "une plante en plastique qui a fané",
+   "un chat de location qui ne ronronne pas",
+   "un ascenseur qui s'arrête à tous les étages sauf le sien",
+   "un billet de train pour une gare qui n'existe pas",
+   "une pizza livrée sans fromage, ni pâte",
+   "un manteau qui rétrécit au soleil",
+   "une piscine municipale sans eau",
+   "un voisin livré avec l'appartement",
+   "un chien robot qui aboie en anglais",
+   "un gâteau d'anniversaire avec le mauvais prénom",
+   "un cours de yoga trop stressant",
+   "un séjour « tout compris » où rien n'était compris",
+   "une perceuse qui fait de la musique",
+   "une tente qui ne tient que par beau temps",
+   "un aspirateur qui recrache",
+   "une lettre arrivée avec trente ans de retard",
+   "une voiture de location avec quelqu'un dedans",
+   "un costume de mariage taille enfant",
+   "un sapin de Noël livré en juillet",
+   "une télécommande qui change de chaîne toute seule",
+   "des lunettes qui voient flou exprès",
+   "un hôtel « vue sur mer » face à un mur",
+   "un abonnement de salle de sport impossible à résilier",
+   "un lit qui grince en rythme",
+   "un frigo qui chauffe"
+  ],
+  "evenements": [
+   "un aveu",
+   "une demande",
+   "une tentation",
+   "une révélation",
+   "un choix",
+   "un départ",
+   "une arrivée",
+   "un cadeau",
+   "une dette",
+   "un secret découvert"
+  ],
+  "envies_acte1": [
+   "faire signer la carte d'anniversaire avant 18 h",
+   "récupérer sa clé USB avant la réunion",
+   "partir à l'heure pour le spectacle de fin d'année de sa fille",
+   "qu'on goûte enfin sa tarte aux pommes",
+   "obtenir la place près de la fenêtre",
+   "faire valider ses congés avant vendredi",
+   "retrouver la photo de classe pour la fête de ce soir",
+   "que le chef remarque son nouveau tableau de bord",
+   "réussir à joindre sa mère avant qu'elle prenne l'avion",
+   "gagner le pari du midi sur la date du pot de départ",
+   "caser enfin sa blague préparée depuis hier",
+   "faire réparer la machine à café avant l'inspection",
+   "qu'on lui rende son agrafeuse",
+   "annoncer ses fiançailles au bon moment",
+   "récupérer le colis avant la fermeture du point relais",
+   "faire goûter sa sauce au chef",
+   "finir le puzzle commun avant midi",
+   "avoir le dernier mot sur le choix du restaurant",
+   "convaincre les autres de participer au cadeau commun",
+   "se faire inviter au repas de samedi",
+   "qu'on reconnaisse que c'était son idée",
+   "trouver un témoin pour son mariage",
+   "vendre ses billets de tombola",
+   "faire signer la pétition pour le parking",
+   "qu'on retienne enfin son prénom",
+   "garder la grande salle pour son anniversaire",
+   "recharger son téléphone avant l'appel de 15 h",
+   "récupérer la recette secrète de la cantinière",
+   "faire passer une photo de son bébé à tout le monde",
+   "obtenir un selfie avec la nouvelle directrice",
+   "emprunter la voiture pour le week-end",
+   "que quelqu'un l'accompagne à son rendez-vous chez le dentiste",
+   "faire essayer son nouveau parfum",
+   "régler la dispute sur la température de la clim",
+   "trouver quelqu'un pour garder son chat ce week-end",
+   "qu'on admire ses nouvelles chaussures",
+   "faire répéter son discours de pot de départ",
+   "retrouver le livre qu'il a prêté il y a trois ans",
+   "avoir la dernière part du gâteau",
+   "organiser la photo de groupe avant que tout le monde parte"
+  ]
+ }
+}

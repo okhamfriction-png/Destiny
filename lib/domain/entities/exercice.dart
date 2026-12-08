@@ -1,3 +1,5 @@
+import '../minuteur/reglage_minuteur.dart';
+
 /// Un exercice d'échauffement ou un jeu de théâtre court, venu du carnet
 /// `exercices.json` (les thèmes d'avant la grammaire : Échauffement, Statut,
 /// Spontanéité, Écoute, Dialogue, Imagination).
@@ -8,6 +10,7 @@ class Exercice {
     required this.consigne,
     required this.duree,
     required this.categorie,
+    this.minuteur,
   });
 
   final String id;
@@ -22,12 +25,18 @@ class Exercice {
   /// Le thème : Échauffement, Statut, Spontanéité, Écoute, Dialogue, Imagination.
   final String categorie;
 
+  /// Le minuteur prérempli ; null : [duree], en un seul tour.
+  final ReglageMinuteur? minuteur;
+
+  ReglageMinuteur get reglageMinuteur => minuteur ?? ReglageMinuteur(dureeS: duree);
+
   factory Exercice.fromJson(Map<String, dynamic> json) => Exercice(
         id: json['id'] as String,
         nom: json['nom'] as String,
         consigne: json['consigne'] as String,
         duree: (json['duree'] as num?)?.toInt() ?? 120,
         categorie: json['categorie'] as String? ?? 'Imagination',
+        minuteur: ReglageMinuteur.depuisJson(json['minuteur']),
       );
 }
 

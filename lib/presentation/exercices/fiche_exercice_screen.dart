@@ -2,14 +2,19 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import '../../domain/entities/exercice.dart';
+import '../../application/minuteur/minuteur_controller.dart';
+import '../../application/roles/banques_store.dart';
+import '../../application/roles/roles_controller.dart';
 import '../../domain/grammaire/modeles.dart';
+import '../../domain/repositories/catalog_store.dart';
+import '../banques/banques_screen.dart';
 import '../bibliotheque/bibliotheque_screen.dart';
 import '../destiny/composants.dart';
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
+import '../minuteur/minuteur_screen.dart';
+import '../roles/panneau_roles.dart';
 import '../theme/destiny_theme.dart';
-import 'chrono_exercice_screen.dart';
 
 /// La notion de la Bibliothèque que travaille chaque exercice de la grammaire
 /// (clé d'entrée de `bibliotheque.entrees`). Un exercice absent prend la
@@ -36,9 +41,40 @@ const Map<String, String> kNotionsExercices = {
   'long_form_labo': 'regles',
   'scene_1_en_duo': 'vouloir_besoin',
   'test_du_mobil_home': 'vouloir_besoin',
+  'crow_deux_repliques': 'vouloir_besoin',
+  'carte_secrete': 'vouloir_besoin',
+  'monte_l_enjeu': 'vouloir_besoin',
+  'bombe_a_retardement': 'dangers',
+  'l_echange': 'vouloir_besoin',
+  'bascule_de_statut': 'archetypes',
+  'seconde_qui_atteint': 'vouloir_besoin',
+  'test_a_b': 'vouloir_besoin',
+  'journee_normale': 'lieux',
+  'trois_crans': 'regles',
+  'va_le_chercher': 'vouloir_besoin',
+  'evenement_d_abord': 'dangers',
+  'long_form_test': 'regles',
+  'change': 'regles',
+  'main_de_dieu': 'regles',
+  'chapeau_a_repliques': 'regles',
+  'lettre_de_reclamation': 'vouloir_besoin',
+  'expert_mot_a_mot': 'archetypes',
+  'fige_relais': 'regles',
+  'soiree_des_manies': 'archetypes',
+  'marionnettes': 'regles',
+  'mot_souffle': 'regles',
+  'le_retard': 'vouloir_besoin',
+  'grand_recit': 'oeuvres',
 };
 
-const Map<String, String> _notionsParTheme = {'crow': 'vouloir_besoin', 'lieu': 'lieux', 'destiny': 'regles'};
+const Map<String, String> _notionsParTheme = {
+  'crow': 'vouloir_besoin',
+  'lieu': 'lieux',
+  'destiny': 'regles',
+  'enjeu': 'vouloir_besoin',
+  'scene': 'regles',
+  'jeux': 'regles',
+};
 
 /// La clé de la Bibliothèque où revoir la notion de [e].
 String notionExercice(ExerciceGrammaire e) => kNotionsExercices[e.id] ?? _notionsParTheme[e.themeId] ?? 'regles';
@@ -47,6 +83,9 @@ String notionExercice(ExerciceGrammaire e) => kNotionsExercices[e.id] ?? _notion
 IconData iconeThemeExercice(String themeId) => switch (themeId) {
       'crow' => Icons.people_alt_outlined,
       'lieu' => Icons.place_outlined,
+      'enjeu' => Icons.hourglass_bottom_rounded,
+      'scene' => Icons.stairs_outlined,
+      'jeux' => Icons.celebration_outlined,
       _ => Icons.flash_on_rounded,
     };
 
@@ -108,91 +147,289 @@ class EtiquetteExercice extends StatelessWidget {
   }
 }
 
-/// La fiche d'un exercice de la grammaire : le but, les consignes, les
-/// exemples, les cartes à tirer, la question du débrief, la variante, le
-/// chrono, et le lien vers la notion dans la Bibliothèque.
-class FicheExerciceScreen extends StatelessWidget {
+/// L'étape de séance dont fait partie une fiche : la séance, et la place de
+/// l'exercice.
+class EtapeEnCours {
+  const EtapeEnCours({required this.seance, required this.index});
+
+  final SeanceExercices seance;
+  final int index;
+
+  EtapeSeance get etape => seance.etapes[index];
+  bool get derniere => index >= seance.etapes.length - 1;
+}
+
+/// La fiche d'un exercice de la grammaire, de haut en bas : le titre (et
+/// les questions du thème), le but, les consignes et les exemples, les
+/// boutons « Tirer » des banques, le lieu et les rôles tirés, le minuteur
+/// prérempli, les appels du coach en gros, le débrief. En séance,
+/// l'exercice suivant.
+class FicheExerciceScreen extends StatefulWidget {
   const FicheExerciceScreen({
     super.key,
     required this.exercice,
-    this.cloche,
     this.theme,
     this.bibliotheque,
+    this.catalogue,
+    this.etape,
+    this.minuteur,
+    this.banques,
   });
 
   final ExerciceGrammaire exercice;
   final ThemeExercice? theme;
-  /// La cloche de fin d'exercice, pour le chrono.
-  final Future<void> Function()? cloche;
   final ContexteBibliotheque? bibliotheque;
+
+  /// Les lieux du catalogue (sinon ceux de la bibliothèque, puis de la
+  /// grammaire).
+  final CatalogStore? catalogue;
+
+  /// En séance : l'étape, sa durée et la suivante.
+  final EtapeEnCours? etape;
+  final MinuteurController? minuteur;
+  final BanquesStore? banques;
+
+  @override
+  State<FicheExerciceScreen> createState() => _FicheExerciceScreenState();
+}
+
+class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
+  late final MinuteurController _m = widget.minuteur ?? MinuteurController.instance;
+  late final BanquesStore _banques = widget.banques ?? BanquesStore.instance;
+  late ReglageMinuteur _reglage = widget.etape == null
+      ? widget.exercice.minuteur
+      : widget.exercice.minuteur.pourMinutes(widget.etape!.etape.minutes);
+  List<LieuPourRoles>? _lieux;
+  RolesController? _roles;
+  LieuPourRoles? _lieuChoisi;
+  String get _lieu => _lieuChoisi?.nom ?? '';
+
+  ExerciceGrammaire get _e => widget.exercice;
+  bool get _avecLieu => _e.lieu != ModeLieu.aucun;
+  bool get _avecRoles => _e.roles && _e.nbJoueurs > 0;
+
+  /// Ce minuteur-ci (et pas celui d'un autre exercice).
+  bool get _monMinuteur => _m.titre == _e.titre && identical(_m.roles, _roles);
+
+  @override
+  void initState() {
+    super.initState();
+    _banques.charger();
+    // Revenir sur la fiche d'un exercice en cours : ses rôles.
+    if (_m.actif && _m.titre == _e.titre && _m.roles != null) _roles = _m.roles;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_avecLieu && _lieux == null) {
+      lieuxPourRoles(widget.catalogue ?? widget.bibliotheque?.catalogue, context.grammaire).then((l) {
+        if (mounted) setState(() => _lieux = l);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    // Les rôles restent au minuteur tant qu'il tourne.
+    if (!identical(_m.roles, _roles)) _roles?.dispose();
+    super.dispose();
+  }
+
+  RolesController _controleurRoles() =>
+      _roles ??= RolesController(banque: _banques.banque, nombre: _e.nbJoueurs.clamp(1, 8));
+
+  void _choisirLieu(LieuPourRoles l) {
+    setState(() => _lieuChoisi = l);
+    if (_avecRoles && _banques.charge) _controleurRoles().definirLieu(l.nom, l.metiers);
+  }
+
+  Future<void> _lancer() async {
+    final nav = Navigator.of(context);
+    final suite = _suite(nav);
+    final roles = _avecRoles ? _roles : null;
+    if (_m.actif && !_monMinuteur) {
+      final ok = await preparerMinuteur(context, _reglage, titre: _e.titre, ouvrir: false, controleur: _m);
+      if (!ok) return;
+    }
+    if (!_monMinuteur || !_m.actif) {
+      _m.preparer(
+        _reglage,
+        titre: _e.titre,
+        appels: _e.appelsCoach,
+        roles: roles,
+        auNouveauTour: _e.rolesParTour && roles != null ? (_) => roles.tirer(force: true) : null,
+        suite: suite,
+      );
+    }
+    if (mounted) await ouvrirMinuteur(context, controleur: _m);
+  }
+
+  SuiteSeance? _suite(NavigatorState nav) {
+    final etape = widget.etape;
+    if (etape == null || etape.derniere) return null;
+    final g = context.grammaire;
+    final suivante = EtapeEnCours(seance: etape.seance, index: etape.index + 1);
+    final ex = g.exercice(suivante.etape.exerciceId);
+    if (ex == null) return null;
+    return SuiteSeance(
+      libelle: ex.titre,
+      ouvrir: () => nav.pushReplacement(MaterialPageRoute<void>(
+        builder: (_) => FicheExerciceScreen(
+          exercice: ex,
+          theme: g.themeExercice(ex.themeId),
+          bibliotheque: widget.bibliotheque,
+          catalogue: widget.catalogue,
+          etape: suivante,
+          minuteur: widget.minuteur,
+          banques: widget.banques,
+        ),
+      )),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final t = context.textes;
     final c = context.destiny;
-    final e = exercice;
+    final e = _e;
     final couleur = couleurThemeExercice(context, e.themeId);
     String k(String x, [Map<String, String> v = const {}]) => t.t('exercices.$x', v);
     void ouvrir(Widget page) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+    final questions = widget.theme?.questions ?? context.grammaire.themeExercice(e.themeId)?.questions ?? const [];
+    final etape = widget.etape;
 
-    return PageDestiny(
-      titre: theme?.nom ?? e.titre,
-      enfants: [
-        BandeauAffiche(surtitre: theme?.nom, titre: e.titre, sousTitre: e.notion),
-        const SizedBox(height: 10),
-        Wrap(spacing: 12, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
-          EtiquetteExercice(icone: Icons.timer_outlined, texte: e.duree),
-          EtiquetteExercice(icone: Icons.groups_outlined, texte: e.joueurs),
-          if (avecMarkJane(context, e)) const BadgeMarkJane(),
-        ]),
-        SectionDestiny(titre: k('but'), enfants: [Paragraphe(e.but)]),
-        SectionDestiny(titre: k('consignes'), enfants: [
-          for (var i = 0; i < e.consignes.length; i++) Puce(e.consignes[i], numero: i + 1),
-        ]),
-        if (e.exemples.isNotEmpty)
-          SectionDestiny(titre: k('exemples'), enfants: [for (final x in e.exemples) Puce(x)]),
-        if (e.cartesATirer.isNotEmpty)
-          SectionDestiny(titre: k('cartes'), enfants: [TirageCartes(cartes: e.cartesATirer, couleur: couleur)]),
-        if (e.debrief.isNotEmpty)
-          SectionDestiny(titre: k('debrief'), enfants: [EncartReplique(e.debrief, couleur: couleur, taille: 14.5)]),
-        if (e.variante.isNotEmpty) SectionDestiny(titre: k('variante'), enfants: [Paragraphe(e.variante)]),
-        SectionDestiny(titre: k('chrono'), enfants: [
-          Wrap(spacing: 8, runSpacing: 8, children: [
-            for (final m in minutesDuree(e.duree))
-              FilledButton.tonalIcon(
-                onPressed: () => ouvrir(ChronoExerciceScreen(
-                  titre: e.titre,
-                  consigne: e.but,
-                  secondes: m * 60,
-                  cloche: cloche,
-                  icone: iconeThemeExercice(e.themeId),
-                  couleur: couleur,
-                )),
-                icon: const Icon(Icons.timer_outlined, size: 18),
-                label: Text(k('minutes', {'n': '$m'})),
+    return ListenableBuilder(
+      listenable: Listenable.merge([_m, _banques]),
+      builder: (context, _) {
+        if (_avecRoles && _banques.charge && _roles == null) {
+          final r = _controleurRoles();
+          final l = _lieuChoisi;
+          if (l != null) r.definirLieu(l.nom, l.metiers);
+        }
+        final enCours = _monMinuteur && _m.actif;
+        return PageDestiny(
+          titre: etape?.seance.titre ?? widget.theme?.nom ?? e.titre,
+          enfants: [
+            if (etape != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(
+                  t.t('seances.etape', {'n': '${etape.index + 1}', 'total': '${etape.seance.etapes.length}'}),
+                  key: const ValueKey('fiche_etape'),
+                  style: TextStyle(fontFamily: kPoliceTexte, fontSize: 13.5, fontWeight: FontWeight.w700, color: c.titre),
+                ),
               ),
-          ]),
-        ]),
-        if (bibliotheque != null) ...[
-          const SizedBox(height: 18),
-          OutlinedButton.icon(
-            onPressed: () {
-              final page = pageBibliotheque(notionExercice(e), bibliotheque!);
-              if (page != null) ouvrir(page);
-            },
-            icon: const Icon(Icons.menu_book_rounded, size: 18),
-            label: Text(k('voir_bibliotheque')),
-          ),
-        ],
-        if (e.source.isNotEmpty) ...[
-          const SizedBox(height: 16),
-          Text(
-            k('source', {'source': e.source}),
-            textAlign: TextAlign.center,
-            style: TextStyle(fontFamily: kPoliceTexte, fontSize: 13.5, color: c.texteSecondaire),
-          ),
-        ],
-      ],
+            BandeauAffiche(surtitre: widget.theme?.nom, titre: e.titre, sousTitre: e.notion),
+            const SizedBox(height: 10),
+            Wrap(spacing: 12, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+              EtiquetteExercice(icone: Icons.timer_outlined, texte: e.duree),
+              EtiquetteExercice(icone: Icons.groups_outlined, texte: e.joueurs),
+              if (avecMarkJane(context, e)) const BadgeMarkJane(),
+            ]),
+            if (questions.isNotEmpty) ...[
+              const SizedBox(height: 14),
+              CadreLisere(
+                key: const ValueKey('fiche_questions'),
+                couleur: couleur,
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  for (final q in questions)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 3),
+                      child: Text(q,
+                          style: TextStyle(
+                              fontFamily: kPoliceTitres, fontSize: 17, fontWeight: FontWeight.w800, color: c.texte)),
+                    ),
+                ]),
+              ),
+            ],
+            SectionDestiny(titre: k('but'), enfants: [Paragraphe(e.but)]),
+            SectionDestiny(titre: k('consignes'), enfants: [
+              for (var i = 0; i < e.consignes.length; i++) Puce(e.consignes[i], numero: i + 1),
+            ]),
+            if (e.exemples.isNotEmpty)
+              SectionDestiny(titre: k('exemples'), enfants: [for (final x in e.exemples) Puce(x)]),
+            if (e.contreExemples.isNotEmpty)
+              SectionDestiny(titre: k('contre_exemples'), enfants: [for (final x in e.contreExemples) Puce(x)]),
+            if (e.variante.isNotEmpty) SectionDestiny(titre: k('variante'), enfants: [Paragraphe(e.variante)]),
+            if (e.banques.isNotEmpty || e.cartesATirer.isNotEmpty)
+              SectionDestiny(titre: k('a_tirer'), enfants: [
+                for (final b in e.banques) TirageBanque(key: ValueKey('fiche_banque_$b'), cle: 'banques.$b', banques: _banques),
+                if (e.cartesATirer.isNotEmpty) TirageCartes(cartes: e.cartesATirer, couleur: couleur),
+              ]),
+            if (_avecLieu)
+              SectionDestiny(titre: _avecRoles ? k('lieu_et_roles') : k('lieu'), enfants: [
+                if (_lieux == null)
+                  const Center(child: CircularProgressIndicator())
+                else
+                  ChoixLieuRoles(
+                    key: const ValueKey('fiche_lieu'),
+                    lieux: _lieux!,
+                    lieu: _roles?.lieu.isNotEmpty == true ? _roles!.lieu : _lieu,
+                    tirerAuDebut: e.lieu == ModeLieu.tire && (_roles?.tirage.estVide ?? true),
+                    verrouille: _roles?.verrouille ?? false,
+                    onLieu: _choisirLieu,
+                  ),
+                if (e.lieu == ModeLieu.choisi && _lieu.isEmpty && (_roles?.tirage.estVide ?? true))
+                  Paragraphe(k('lieu_a_choisir'), italique: true),
+                if (_avecRoles && _roles != null) ...[
+                  const SizedBox(height: 12),
+                  PanneauRoles(controleur: _roles!),
+                ],
+              ]),
+            SectionDestiny(titre: k('minuteur'), enfants: [
+              if (enCours)
+                Paragraphe(k('minuteur_en_cours'), gras: true)
+              else
+                EditeurReglageMinuteur(reglage: _reglage, onChanged: (r) => setState(() => _reglage = r)),
+              const SizedBox(height: 8),
+              FilledButton.icon(
+                key: const ValueKey('fiche_lancer_minuteur'),
+                style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(54)),
+                onPressed: _lancer,
+                icon: Icon(enCours ? Icons.timer_outlined : Icons.play_arrow_rounded),
+                label: Text(enCours ? k('voir_minuteur') : k('lancer_minuteur')),
+              ),
+            ]),
+            if (e.appelsCoach.isNotEmpty) ...[
+              const SizedBox(height: 22),
+              AppelsCoach(key: const ValueKey('fiche_appels'), appels: e.appelsCoach),
+            ],
+            if (e.debrief.isNotEmpty)
+              SectionDestiny(titre: k('debrief'), enfants: [EncartReplique(e.debrief, couleur: couleur, taille: 14.5)]),
+            if (etape != null && !etape.derniere) ...[
+              const SizedBox(height: 18),
+              OutlinedButton.icon(
+                key: const ValueKey('fiche_suivant'),
+                onPressed: () => _suite(Navigator.of(context))?.ouvrir(),
+                icon: const Icon(Icons.skip_next_rounded),
+                label: Text(t.t('seances.suivant', {
+                  'titre': context.grammaire.exercice(etape.seance.etapes[etape.index + 1].exerciceId)?.titre ?? '',
+                })),
+              ),
+            ],
+            if (widget.bibliotheque != null) ...[
+              const SizedBox(height: 18),
+              OutlinedButton.icon(
+                onPressed: () {
+                  final page = pageBibliotheque(notionExercice(e), widget.bibliotheque!);
+                  if (page != null) ouvrir(page);
+                },
+                icon: const Icon(Icons.menu_book_rounded, size: 18),
+                label: Text(k('voir_bibliotheque')),
+              ),
+            ],
+            if (e.source.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              Text(
+                k('source', {'source': e.source}),
+                textAlign: TextAlign.center,
+                style: TextStyle(fontFamily: kPoliceTexte, fontSize: 13.5, color: c.texteSecondaire),
+              ),
+            ],
+          ],
+        );
+      },
     );
   }
 }

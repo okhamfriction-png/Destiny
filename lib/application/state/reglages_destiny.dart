@@ -86,6 +86,7 @@ class ReglagesDestiny extends ChangeNotifier {
   // Distribution et jeu.
   int _joueursParDefaut = 4;
   String _modeDistribution = 'tirage';
+  bool _rolesParPublic = false;
   bool _moduleTraitre = false;
   bool _kidsParDefaut = false;
   int _minuteurEchauffement = 30;
@@ -152,6 +153,10 @@ class ReglagesDestiny extends ChangeNotifier {
   bool get reduireAnimations => _reduireAnimations;
   int get joueursParDefaut => _joueursParDefaut;
   String get modeDistribution => _modeDistribution;
+
+  /// Faux : les rôles (prénom, métier, relation) sont tirés par l'appli ;
+  /// vrai : le public les donne, on les tape.
+  bool get rolesParPublic => _rolesParPublic;
   bool get moduleTraitre => _moduleTraitre;
 
   /// Ancien « public par défaut » (avant la 2.1.0) : gardé, mais l'appli ne
@@ -222,6 +227,7 @@ class ReglagesDestiny extends ChangeNotifier {
     _reduireAnimations = j['reduire_animations'] as bool? ?? _reduireAnimations;
     _joueursParDefaut = ((j['joueurs'] as num?)?.toInt() ?? _joueursParDefaut).clamp(2, 6);
     _modeDistribution = j['mode_distribution'] as String? ?? _modeDistribution;
+    _rolesParPublic = j['roles_public'] as bool? ?? _rolesParPublic;
     _moduleTraitre = j['module_traitre'] as bool? ?? _moduleTraitre;
     _kidsParDefaut = j['kids'] as bool? ?? _kidsParDefaut;
     _minuteurEchauffement = (j['echauffement'] as num?)?.toInt() ?? _minuteurEchauffement;
@@ -259,6 +265,7 @@ class ReglagesDestiny extends ChangeNotifier {
         'reduire_animations': _reduireAnimations,
         'joueurs': _joueursParDefaut,
         'mode_distribution': _modeDistribution,
+        'roles_public': _rolesParPublic,
         'module_traitre': _moduleTraitre,
         'kids': _kidsParDefaut,
         'echauffement': _minuteurEchauffement,
@@ -319,6 +326,7 @@ class ReglagesDestiny extends ChangeNotifier {
     bool? reduireAnimations,
     int? joueursParDefaut,
     String? modeDistribution,
+    bool? rolesParPublic,
     bool? moduleTraitre,
     bool? kidsParDefaut,
     int? minuteurEchauffement,
@@ -347,6 +355,7 @@ class ReglagesDestiny extends ChangeNotifier {
     _reduireAnimations = reduireAnimations ?? _reduireAnimations;
     _joueursParDefaut = (joueursParDefaut ?? _joueursParDefaut).clamp(2, 6);
     _modeDistribution = modeDistribution ?? _modeDistribution;
+    _rolesParPublic = rolesParPublic ?? _rolesParPublic;
     _moduleTraitre = moduleTraitre ?? _moduleTraitre;
     _kidsParDefaut = kidsParDefaut ?? _kidsParDefaut;
     _minuteurEchauffement = (minuteurEchauffement ?? _minuteurEchauffement).clamp(5, 90);

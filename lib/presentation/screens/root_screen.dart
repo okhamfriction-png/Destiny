@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../application/minuteur/minuteur_controller.dart';
 import '../../application/notes/acces_admin.dart';
 import '../../application/notes/notes_controller.dart';
 import '../../application/son/regie_son.dart';
@@ -101,6 +102,11 @@ class _RootScreenState extends State<RootScreen> {
   void initState() {
     super.initState();
     widget.accesAdmin?.addListener(_accesChange);
+    // La cloche de fin d'exercice, à la fin de chaque tour du minuteur.
+    MinuteurController.instance.cloche = () async {
+      if (widget.audioService.muted) return;
+      await widget.regieSon?.conduite.jouerCloche();
+    };
     // Au premier lancement, « Découvrir Destiny ». Vu une fois, même passé.
     if (!widget.reglages.decouverteVue) {
       WidgetsBinding.instance.addPostFrameCallback((_) {

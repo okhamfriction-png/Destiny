@@ -15,9 +15,12 @@ import '../../domain/grammaire/chronos.dart';
 import '../../domain/grammaire/textes.dart';
 import '../../domain/repositories/catalog_store.dart';
 import '../../domain/troupe/session.dart';
+import '../banques/banques_screen.dart';
 import '../destiny/composants.dart';
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
+import '../minuteur/minuteur_screen.dart';
+import '../roles/panneau_roles.dart';
 import '../theme/destiny_theme.dart';
 import 'debrief_screen.dart';
 import 'echauffement_screen.dart';
@@ -217,6 +220,21 @@ class TroupeScreen extends StatelessWidget {
                     onTap: versBibliotheque,
                   ),
                   ElementListe(
+                    key: const ValueKey('entree_minuteur'),
+                    titre: t.t('troupe.entrees.minuteur'),
+                    sousTitre: t.t('troupe.entrees.minuteur_aide'),
+                    devant: const Icon(Icons.timer_outlined, color: DestinyCouleurs.ambre),
+                    onTap: () => ouvrirMinuteurLibre(context),
+                  ),
+                  ElementListe(
+                    key: const ValueKey('entree_roles'),
+                    titre: t.t('troupe.entrees.roles'),
+                    sousTitre: t.t('troupe.entrees.roles_aide'),
+                    devant: const Icon(Icons.badge_outlined, color: DestinyCouleurs.rose),
+                    onTap: () => Navigator.of(context)
+                        .push(MaterialPageRoute(builder: (_) => RolesScreen(catalogue: contexte.catalogue))),
+                  ),
+                  ElementListe(
                     titre: t.t('troupe.entrees.exercice'),
                     devant: const Icon(Icons.self_improvement_rounded, color: DestinyCouleurs.turquoise),
                     onTap: versExercices,
@@ -226,6 +244,14 @@ class TroupeScreen extends StatelessWidget {
                     devant: const Icon(Icons.history_rounded, color: DestinyCouleurs.ciel),
                     onTap: () => Navigator.of(context)
                         .push(MaterialPageRoute(builder: (_) => HistoriqueScreen(contexte: contexte))),
+                  ),
+                  ElementListe(
+                    key: const ValueKey('entree_banques'),
+                    titre: t.t('troupe.entrees.banques'),
+                    sousTitre: t.t('troupe.entrees.banques_aide'),
+                    devant: const Icon(Icons.inventory_2_outlined, color: DestinyCouleurs.lavande),
+                    onTap: () => Navigator.of(context)
+                        .push(MaterialPageRoute(builder: (_) => BanquesScreen(catalogue: contexte.catalogue))),
                   ),
                 ]),
               ),

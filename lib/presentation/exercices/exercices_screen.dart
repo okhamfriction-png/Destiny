@@ -13,9 +13,10 @@ import '../bibliotheque/bibliotheque_screen.dart';
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
 import '../theme/destiny_theme.dart';
-import 'chrono_exercice_screen.dart';
 import 'destiny/exercices_destiny_section.dart';
 import 'fiche_exercice_screen.dart';
+import 'seances_screen.dart';
+import '../minuteur/minuteur_screen.dart';
 
 /// L'ordre des thèmes du carnet (le premier est l'onglet ouvert d'abord).
 const List<String> _themesCarnet = ['Échauffement', 'Statut', 'Spontanéité', 'Écoute', 'Dialogue', 'Imagination'];
@@ -121,12 +122,6 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
 
   void _ouvrir(Widget page) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
 
-  /// La cloche de fin d'exercice, si le pack audio l'a.
-  Future<void> _cloche() async {
-    if (widget.audioService.muted) return;
-    await widget.regieSon?.conduite.jouerCloche();
-  }
-
   @override
   Widget build(BuildContext context) {
     final carnet = _carnet;
@@ -161,6 +156,28 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
     return DefaultTabController(
       length: onglets.length,
       child: Column(children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 6, 12, 0),
+          child: Row(children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                key: const ValueKey('exercices_minuteur'),
+                onPressed: () => ouvrirMinuteurLibre(context),
+                icon: const Icon(Icons.timer_outlined),
+                label: Text(t.t('minuteur.libre')),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: OutlinedButton.icon(
+                key: const ValueKey('exercices_seances'),
+                onPressed: () => _ouvrir(SeancesScreen(bibliotheque: widget.bibliotheque)),
+                icon: const Icon(Icons.playlist_play_rounded),
+                label: Text(t.t('seances.bouton')),
+              ),
+            ),
+          ]),
+        ),
         TabBar(
           isScrollable: true,
           tabAlignment: TabAlignment.start,
@@ -234,14 +251,7 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
           apres: Text(t.t('exercices.minutes', {'n': '${(ex.duree / 60).round()}'}),
               style: TextStyle(
                   fontFamily: kPoliceTexte, fontSize: 13.5, fontWeight: FontWeight.w600, color: c.texteSecondaire)),
-          onTap: () => _ouvrir(ChronoExerciceScreen(
-            titre: ex.nom,
-            consigne: ex.consigne,
-            secondes: ex.duree,
-            cloche: _cloche,
-            icone: _iconeCarnet(theme),
-            couleur: couleur,
-          )),
+          onTap: () => preparerMinuteur(context, ex.reglageMinuteur, titre: ex.nom, appels: const []),
         ),
     ]);
   }
@@ -270,7 +280,6 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
           onTap: () => _ouvrir(FicheExerciceScreen(
             exercice: e,
             theme: theme,
-            cloche: _cloche,
             bibliotheque: widget.bibliotheque,
           )),
         ),

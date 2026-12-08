@@ -153,6 +153,17 @@ class ReglagesDestinyScreen extends StatelessWidget {
                     onSelected: (_) => r.changer(modeDistribution: m),
                   ),
               ]),
+              const SizedBox(height: 8),
+              Text(k('roles'), style: Theme.of(context).textTheme.titleSmall),
+              Wrap(spacing: 8, runSpacing: 6, children: [
+                for (final public in [false, true])
+                  ChoiceChip(
+                    key: ValueKey('reglage_roles_${public ? 'public' : 'appli'}'),
+                    label: Text(k(public ? 'roles_public' : 'roles_appli')),
+                    selected: r.rolesParPublic == public,
+                    onSelected: (_) => r.changer(rolesParPublic: public),
+                  ),
+              ]),
             ]),
             SectionDestiny(titre: k('jeu_de_role'), enfants: [
               _Bascule(k('registre_defaut'), r.registreParDefaut, (v) => r.changer(registreParDefaut: v)),

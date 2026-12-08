@@ -16,7 +16,8 @@ import 'package:destiny/infrastructure/datasources/grammaire_source.dart';
 import 'package:destiny/presentation/bibliotheque/bibliotheque_screen.dart';
 import 'package:destiny/presentation/bibliotheque/pages_textes.dart';
 import 'package:destiny/presentation/destiny/donnees.dart';
-import 'package:destiny/presentation/exercices/chrono_exercice_screen.dart';
+import 'package:destiny/application/minuteur/minuteur_controller.dart';
+import 'package:destiny/presentation/minuteur/minuteur_screen.dart';
 import 'package:destiny/presentation/exercices/destiny/exercice_destiny_screen.dart';
 import 'package:destiny/presentation/exercices/destiny/exercices_destiny_section.dart';
 import 'package:destiny/presentation/exercices/exercices_screen.dart';
@@ -110,12 +111,12 @@ void main() {
   });
 
   group('les exercices de la grammaire', () {
-    test('les 21 exercices sont rangés dans les trois thèmes', () {
+    test('les 45 exercices sont rangés dans les six thèmes', () {
       final g = chargee.grammaire;
-      expect(g.exercices, hasLength(21));
+      expect(g.exercices, hasLength(45));
       for (final th in g.themesExercices) {
         expect(g.exercices.where((e) => e.themeId == th.id), isNotEmpty, reason: th.id);
-        expect(th.principe, contains('Mark Jane'));
+        if (const ['crow', 'lieu', 'destiny'].contains(th.id)) expect(th.principe, contains('Mark Jane'));
       }
       expect(g.exercices.every((e) => g.themesExercices.any((th) => th.id == e.themeId)), isTrue);
     });
@@ -282,24 +283,29 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('un exercice du carnet garde son chrono', (tester) async {
+    testWidgets('un exercice du carnet ouvre le minuteur commun, prérempli', (tester) async {
+      final m = MinuteurController.instance;
+      m.remettreAZero();
       await _ouvrir(tester, ExercicesScreen(audioService: AudioService()..setMuted(true), carnet: carnet));
       await tester.tap(_onglet('Échauffement'));
       await tester.pumpAndSettle();
       final premier = carnet.exercices.firstWhere((e) => e.categorie == 'Échauffement');
       await tester.tap(find.text(premier.nom));
       await tester.pumpAndSettle();
-      expect(find.byType(ChronoExerciceScreen), findsOneWidget);
-      expect(find.text(t.t('exercices.prets')), findsOneWidget);
-      await tester.tap(find.text(t.t('exercices.demarrer')));
+      expect(find.byType(MinuteurScreen), findsOneWidget);
+      expect(m.titre, premier.nom);
+      expect(m.reglage.dureeS, premier.reglageMinuteur.dureeS);
+      await tester.tap(find.byKey(const ValueKey('minuteur_demarrer')));
       await tester.pump(const Duration(seconds: 2));
-      expect(find.text(t.t('exercices.parti')), findsOneWidget);
-      await tester.tap(find.text(t.t('exercices.pause')));
+      expect(m.tourne, isTrue);
+      await tester.tap(find.byKey(const ValueKey('minuteur_pause')));
       await tester.pump();
-      expect(find.text(t.t('exercices.prets')), findsOneWidget);
+      expect(m.enPause, isTrue);
+      m.remettreAZero();
+      await tester.pump();
     });
 
-    testWidgets('la fiche : cartes à tirer, débrief, chrono et Bibliothèque', (tester) async {
+    testWidgets('la fiche : cartes à tirer, débrief, minuteur et Bibliothèque', (tester) async {
       final e = chargee.grammaire.exercices.firstWhere((x) => x.id == 'trois_phrases');
       final theme = chargee.grammaire.themesExercices.firstWhere((th) => th.id == e.themeId);
       await _ouvrir(
@@ -335,8 +341,11 @@ void main() {
       await tester.scrollUntilVisible(biblio, 200);
       await tester.ensureVisible(biblio);
       await tester.pumpAndSettle();
-      expect(find.text(t.t('exercices.minutes', {'n': '15'})), findsOneWidget);
-      expect(find.text(t.t('exercices.minutes', {'n': '20'})), findsOneWidget);
+      // Le minuteur de la fiche est prérempli : 5 tours de 3 min, 30 s de pause.
+      expect(e.minuteur.dureeS, 180);
+      expect(e.minuteur.tours, 5);
+      expect(tester.widget<Text>(find.byKey(const ValueKey('reglage_min_valeur'))).data, '3');
+      expect(tester.widget<Text>(find.byKey(const ValueKey('reglage_tours_valeur'))).data, '5');
       await tester.tap(biblio);
       await tester.pumpAndSettle();
       expect(find.byType(VouloirBesoinScreen), findsOneWidget);

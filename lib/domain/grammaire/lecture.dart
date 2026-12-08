@@ -561,6 +561,14 @@ Grammaire lireGrammaire(
           variante: s(e['variante']),
           themeId: s(e['theme']),
           cartesATirer: ls(e['cartes_a_tirer']),
+          minuteur: ReglageMinuteur.depuisJson(e['minuteur']) ?? ReglageMinuteur.parDefaut,
+          roles: e['roles'] == true,
+          lieu: ModeLieu.depuisTexte(e['lieu'] as String?),
+          nbJoueurs: ((e['nb_joueurs'] as num?)?.toInt() ?? 2).clamp(0, 8),
+          banques: ls(e['banques']),
+          appelsCoach: ls(e['appels_coach']),
+          contreExemples: ls(e['contre_exemples']),
+          rolesParTour: e['roles_par_tour'] == true,
         ),
     ],
     themesExercices: [
@@ -571,7 +579,12 @@ Grammaire lireGrammaire(
           sousTitre: s(t['sous_titre']),
           principe: s(t['principe']),
           explication: s(t['explication']),
+          questions: ls(t['questions']),
         ),
+    ],
+    seancesExercices: [
+      for (final x in (j['seances_exercices'] as List? ?? const []))
+        if (SeanceExercices.depuisJson(x, fournie: true) case final SeanceExercices se) se,
     ],
     obsolete: ls(j['obsolete']),
     directionArtistique: DirectionArtistique(

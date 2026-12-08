@@ -5,6 +5,7 @@ library;
 
 import '../entities/danger.dart';
 import '../grammaire/migration_archetypes.dart';
+import '../roles/roles.dart';
 
 /// Le choix final de l'acte 4.
 enum ChoixFinal {
@@ -172,6 +173,8 @@ class SessionTroupe implements SceneJouee {
     List<NoteRegie>? notes,
     List<String>? ceQuiAMarche,
     this.kids = false,
+    this.roles = TirageRoles.vide,
+    this.rolesFiges = false,
   })  : personnages = personnages ?? [],
         paliers = paliers ?? [],
         objets = objets ?? ['', '', ''],
@@ -183,6 +186,13 @@ class SessionTroupe implements SceneJouee {
   final String id;
   final DateTime date;
   TypeSession type;
+
+  /// Les rôles des comédiens (prénom, métier, relations), tirés par l'appli
+  /// ou donnés par le public, dans l'ordre des personnages.
+  TirageRoles roles;
+
+  /// Figés dès que l'acte 1 est lancé.
+  bool rolesFiges;
   EtapeSession etape;
   List<PersonnageTroupe> personnages;
   @override
@@ -227,6 +237,8 @@ class SessionTroupe implements SceneJouee {
         'date': date.toIso8601String(),
         'type': type.name,
         'etape': etape.name,
+        if (!roles.estVide) 'roles': roles.versJson(),
+        if (rolesFiges) 'roles_figes': true,
         'personnages': [for (final p in personnages) p.versJson()],
         'lieu_id': lieuId,
         'lieu': lieuNom,
@@ -263,6 +275,8 @@ class SessionTroupe implements SceneJouee {
       date: DateTime.tryParse('${j['date']}') ?? DateTime.now(),
       type: enumer(TypeSession.values, j['type'], TypeSession.spectacle),
       etape: enumer(EtapeSession.values, j['etape'], EtapeSession.preparation),
+      roles: j['roles'] is Map ? TirageRoles.depuisJson(Map<String, dynamic>.from(j['roles'] as Map)) : TirageRoles.vide,
+      rolesFiges: j['roles_figes'] as bool? ?? false,
       personnages: [for (final p in ms(j['personnages'])) PersonnageTroupe.depuisJson(p)],
       lieuId: j['lieu_id'] as String? ?? '',
       lieuNom: j['lieu'] as String? ?? '',

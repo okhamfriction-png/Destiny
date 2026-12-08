@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
@@ -5,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import 'application/notes/acces_admin.dart';
+import 'application/roles/banques_store.dart';
 import 'application/notes/notes_controller.dart';
 import 'application/son/regie_son.dart';
 import 'domain/grammaire/modeles.dart' show Grammaire;
@@ -29,6 +31,7 @@ import 'infrastructure/platform/base_de_donnees.dart';
 import 'infrastructure/platform/catalog_store_factory.dart';
 import 'infrastructure/platform/chat_store_factory.dart';
 import 'presentation/destiny/donnees.dart';
+import 'presentation/minuteur/pastille_minuteur.dart';
 import 'presentation/screens/credits_screen.dart';
 import 'presentation/screens/root_screen.dart';
 import 'presentation/theme/destiny_theme.dart';
@@ -63,6 +66,9 @@ Future<void> _boot() async {
   try {
     await WakelockPlus.enable();
   } catch (_) {}
+
+  // Les banques (prénoms, relations, émotions…) : en arrière-plan.
+  unawaited(BanquesStore.instance.charger());
 
   // FFI sur desktop, défaut sur mobile, no-op sur le web.
   configureDatabasePlatform();
@@ -226,6 +232,10 @@ class DestinyApp extends StatelessWidget {
 
   static (String, Grammaire, Grammaire)? _grammaireCache;
 
+  /// Le navigateur de l'appli : la pastille du minuteur ouvre le minuteur
+  /// par-dessus n'importe quel écran.
+  static final GlobalKey<NavigatorState> _navigateur = GlobalKey<NavigatorState>();
+
   Widget _appli() {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
@@ -240,11 +250,12 @@ class DestinyApp extends StatelessWidget {
         ThemeDestiny.clair => ThemeMode.light,
         ThemeDestiny.auto => ThemeMode.system,
       },
+      navigatorKey: _navigateur,
       builder: (context, child) => DestinyDonnees(
         // Les exemples de vouloir changés en mode admin, par-dessus le fichier.
         grammaire: _grammaireDuJour(),
         textes: grammaire.textes,
-        child: child ?? const SizedBox.shrink(),
+        child: PastilleMinuteurHote(navigateur: _navigateur, child: child ?? const SizedBox.shrink()),
       ),
       home: RootScreen(
         audioService: audioService,

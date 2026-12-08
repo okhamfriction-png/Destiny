@@ -40,7 +40,7 @@ late TextesDestiny t;
 late CatalogueDeTest catalogue;
 
 Future<(TroupeStore, SessionTroupe)> _preparer(WidgetTester tester,
-    {bool sombre = true, double echelle = 1, double hauteur = 3000, RegieSon? regieSon}) async {
+    {bool sombre = true, double echelle = 1, double hauteur = 4800, RegieSon? regieSon}) async {
   SharedPreferences.setMockInitialValues({});
   tester.view.physicalSize = Size(390, hauteur);
   tester.view.devicePixelRatio = 1;

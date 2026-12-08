@@ -5,6 +5,10 @@
 /// porter les données, sans logique d'affichage.
 library;
 
+import '../minuteur/reglage_minuteur.dart';
+
+export '../minuteur/reglage_minuteur.dart';
+
 /// Les trois niveaux du danger, un par DESTINY. L'acte 1 se joue sans
 /// danger ; le DESTINY n°1 l'amène au niveau 1 (acte 2), le n°2 au niveau 2
 /// (acte 3), le n°3 au niveau 3 (acte 4).
@@ -950,6 +954,7 @@ class ThemeExercice {
     required this.sousTitre,
     required this.principe,
     required this.explication,
+    this.questions = const [],
   });
 
   final String id;
@@ -957,6 +962,24 @@ class ThemeExercice {
   final String sousTitre;
   final String principe;
   final String explication;
+
+  /// Les questions affichées en haut de chaque exercice du thème (les trois
+  /// questions de l'enjeu).
+  final List<String> questions;
+}
+
+/// D'où vient le lieu d'un exercice : tiré par l'appli, choisi (par le
+/// public), ou pas de lieu.
+enum ModeLieu {
+  tire,
+  choisi,
+  aucun;
+
+  static ModeLieu depuisTexte(String? s) => switch (s) {
+        'tire' => ModeLieu.tire,
+        'choisi' => ModeLieu.choisi,
+        _ => ModeLieu.aucun,
+      };
 }
 
 /// Un exercice venu de la grammaire.
@@ -975,6 +998,14 @@ class ExerciceGrammaire {
     required this.variante,
     required this.themeId,
     this.cartesATirer = const [],
+    this.minuteur = ReglageMinuteur.parDefaut,
+    this.roles = false,
+    this.lieu = ModeLieu.aucun,
+    this.nbJoueurs = 2,
+    this.banques = const [],
+    this.appelsCoach = const [],
+    this.contreExemples = const [],
+    this.rolesParTour = false,
   });
 
   final String id;
@@ -990,6 +1021,78 @@ class ExerciceGrammaire {
   final String variante;
   final String themeId;
   final List<String> cartesATirer;
+
+  /// Le minuteur prérempli à l'ouverture de l'exercice.
+  final ReglageMinuteur minuteur;
+
+  /// Vrai si les rôles (prénom, métier, relation) sont tirés avec le lieu.
+  final bool roles;
+  final ModeLieu lieu;
+
+  /// Le nombre de joueurs par défaut pour le tirage des rôles (0 : tout le
+  /// groupe, sans rôles).
+  final int nbJoueurs;
+
+  /// Les banques tirées sur l'écran de l'exercice (`emotions`, `objets`…).
+  final List<String> banques;
+
+  /// Ce que le coach crie pendant l'exercice (« Change ! »), en pense-bête.
+  final List<String> appelsCoach;
+
+  /// Ce qui ne marche pas.
+  final List<String> contreExemples;
+
+  /// Les rôles sont retirés à chaque nouveau tour (on change de duo).
+  final bool rolesParTour;
+}
+
+/// Une étape de séance : un exercice et sa durée en minutes.
+class EtapeSeance {
+  const EtapeSeance({required this.exerciceId, required this.minutes});
+
+  final String exerciceId;
+  final int minutes;
+
+  Map<String, dynamic> versJson() => {'exercice': exerciceId, 'minutes': minutes};
+
+  static EtapeSeance? depuisJson(Object? j) {
+    if (j is! Map) return null;
+    final id = '${j['exercice'] ?? ''}';
+    if (id.isEmpty) return null;
+    return EtapeSeance(exerciceId: id, minutes: ((j['minutes'] as num?)?.toInt() ?? 5).clamp(1, 180));
+  }
+}
+
+/// Une séance : une liste d'exercices à enchaîner dans l'ordre.
+class SeanceExercices {
+  const SeanceExercices({required this.id, required this.titre, required this.etapes, this.fournie = false});
+
+  final String id;
+  final String titre;
+  final List<EtapeSeance> etapes;
+
+  /// Une séance livrée avec l'appli (on peut la copier, pas la modifier).
+  final bool fournie;
+
+  int get minutes => etapes.fold(0, (s, e) => s + e.minutes);
+
+  Map<String, dynamic> versJson() => {
+        'id': id,
+        'titre': titre,
+        'etapes': [for (final e in etapes) e.versJson()],
+      };
+
+  static SeanceExercices? depuisJson(Object? j, {bool fournie = false}) {
+    if (j is! Map) return null;
+    return SeanceExercices(
+      id: '${j['id'] ?? ''}',
+      titre: '${j['titre'] ?? ''}',
+      etapes: [for (final e in (j['etapes'] as List? ?? const [])) EtapeSeance.depuisJson(e)]
+          .whereType<EtapeSeance>()
+          .toList(),
+      fournie: fournie,
+    );
+  }
 }
 
 /// La direction artistique.
@@ -1032,6 +1135,7 @@ class Grammaire {
     required this.scenes,
     required this.exercices,
     required this.themesExercices,
+    this.seancesExercices = const [],
     required this.obsolete,
     required this.directionArtistique,
     required this.serie,
@@ -1069,6 +1173,26 @@ class Grammaire {
   final List<SceneReference> scenes;
   final List<ExerciceGrammaire> exercices;
   final List<ThemeExercice> themesExercices;
+
+  /// Les séances d'exercices prêtes à l'emploi.
+  final List<SeanceExercices> seancesExercices;
+
+  /// L'exercice [id], s'il existe.
+  ExerciceGrammaire? exercice(String id) {
+    for (final e in exercices) {
+      if (e.id == id) return e;
+    }
+    return null;
+  }
+
+  /// Le thème d'exercices [id], s'il existe.
+  ThemeExercice? themeExercice(String id) {
+    for (final t in themesExercices) {
+      if (t.id == id) return t;
+    }
+    return null;
+  }
+
   final List<String> obsolete;
   final DirectionArtistique directionArtistique;
   final ReglesSerie serie;
@@ -1111,6 +1235,7 @@ class Grammaire {
       scenes: scenes,
       exercices: exercices,
       themesExercices: themesExercices,
+      seancesExercices: seancesExercices,
       obsolete: obsolete,
       directionArtistique: directionArtistique,
       serie: serie,
