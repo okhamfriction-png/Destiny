@@ -6835,7 +6835,14 @@
       "contre_exemples": [
         "« Je veux qu'il me respecte. »"
       ],
-      "situation": false
+      "situation": false,
+      "exemple_joue": [
+        "(La carte de Sofia : je veux qu'il me prête sa voiture, sinon je rate l'audition, avant 18 h.)",
+        "(La carte de Marc : je veux qu'elle garde maman dimanche, sinon je perds mon week-end, avant ce soir.)",
+        "Sofia | Elle est belle, ta voiture. Elle a l'air de s'ennuyer.",
+        "Marc | Moins que maman. Elle parle de toi tous les dimanches.",
+        "Sofia | Elle dit quoi, à dix-sept heures trente ?"
+      ]
     },
     {
       "id": "monte_l_enjeu",
@@ -6898,7 +6905,19 @@
       "nb_joueurs": 2,
       "banques": [],
       "appels_coach": [],
-      "situation": false
+      "situation": false,
+      "exemple_joue": [
+        "Hélène | Le traiteur arrive dans trois minutes et le gâteau est par terre.",
+        "Jules | Quelle partie du gâteau ?",
+        "Animateur | Deux minutes trente.",
+        "Hélène | La partie avec leurs prénoms.",
+        "Animateur | Une minute.",
+        "Jules | On garde « Bon », on jette le reste."
+      ],
+      "contre_exemples": [
+        "Oublier la limite de temps après la première réplique.",
+        "Courir partout au lieu de choisir."
+      ]
     },
     {
       "id": "l_echange",
@@ -6955,7 +6974,17 @@
       "nb_joueurs": 2,
       "banques": [],
       "appels_coach": [],
-      "situation": false
+      "situation": false,
+      "exemple_joue": [
+        "Cheffe | Vos carottes sont coupées n'importe comment. (elle monte)",
+        "Commis | C'est la coupe de votre livre, page douze. (il monte)",
+        "Cheffe | Vous avez lu mon livre ? (elle baisse)",
+        "Commis | Je l'ai corrigé. (il monte encore)"
+      ],
+      "contre_exemples": [
+        "Crier pour monter : on peut monter en parlant tout bas.",
+        "Garder le même statut pendant trois répliques."
+      ]
     },
     {
       "id": "seconde_qui_atteint",
@@ -6985,7 +7014,18 @@
       "appels_coach": [
         "Atteint ?"
       ],
-      "situation": false
+      "situation": false,
+      "exemple_joue": [
+        "Nour | J'ai vendu ton piano.",
+        "(Pierre la regarde. Une seconde. Ses doigts bougent sur la table.)",
+        "Pierre | Il était faux.",
+        "Coach | Atteint ?",
+        "(Nour baisse les yeux et cherche où poser ses mains.)"
+      ],
+      "contre_exemples": [
+        "Faire une pause vide : pendant la seconde, quelque chose arrive au visage.",
+        "Préparer sa réplique pendant ce temps."
+      ]
     },
     {
       "id": "test_a_b",
@@ -7014,7 +7054,20 @@
       "nb_joueurs": 2,
       "banques": [],
       "appels_coach": [],
-      "situation": false
+      "situation": false,
+      "exemple_joue": [
+        "(Duo A, sans consigne.)",
+        "Coiffeuse | Je coupe court ?",
+        "Client | Comme d'habitude.",
+        "(Duo B : il veut qu'elle l'accompagne au mariage de son ex, sinon il y va seul, samedi.)",
+        "Coiffeuse | Je coupe court ?",
+        "Client | Coupe comme pour un samedi important. Tu fais quoi, toi, samedi ?",
+        "Groupe | Dans la deuxième, on attend quelque chose !"
+      ],
+      "contre_exemples": [
+        "Raconter sa carte secrète à l'autre duo.",
+        "Juger les comédiens : on compare les scènes."
+      ]
     },
     {
       "id": "journee_normale",
@@ -7044,7 +7097,18 @@
         "envies_acte1"
       ],
       "appels_coach": [],
-      "situation": false
+      "situation": false,
+      "exemple_joue": [
+        "(La gare. Son envie : faire signer la carte de départ de Mireille avant le train de 18 h.)",
+        "Aline | Samir, tu écris petit ou gros ?",
+        "Samir | Ça dépend de la personne.",
+        "Aline | Mireille.",
+        "Samir | Alors gros. Elle a perdu ses lunettes dans mon casier."
+      ],
+      "contre_exemples": [
+        "Faire arriver un accident pour qu'il se passe quelque chose.",
+        "Garder son envie pour soi : elle se voit dans les gestes."
+      ]
     },
     {
       "id": "trois_crans",
@@ -7146,7 +7210,19 @@
         "Scène !"
       ],
       "situation": false,
-      "duos_alternes": true
+      "duos_alternes": true,
+      "exemple_joue": [
+        "(Événement secret : un aveu.)",
+        "Dalila | Tu arroses encore cette plante.",
+        "Victor | Elle a soif.",
+        "Dalila | Elle est en plastique, Victor.",
+        "Victor | Je sais. C'est moi qui ai tué la vraie. Il y a deux ans.",
+        "Coach | Scène !"
+      ],
+      "contre_exemples": [
+        "Parler de l'événement au lieu de le faire arriver.",
+        "L'annoncer au public : « J'ai un aveu à te faire. »"
+      ]
     },
     {
       "id": "long_form_test",
@@ -7177,7 +7253,19 @@
         "Va le chercher !",
         "Scène !"
       ],
-      "situation": true
+      "situation": true,
+      "exemple_joue": [
+        "Ines | Grand-père a dit non.",
+        "Coach | Va le chercher !",
+        "Grand-père | (il entre) J'ai dit non, un petit peu.",
+        "Ines | Un petit peu ?",
+        "Grand-père | Un petit peu beaucoup. Je vends la maison.",
+        "Coach | Scène !"
+      ],
+      "contre_exemples": [
+        "Faire tomber un danger : c'est un acte 1.",
+        "Jouer les trois règles à la fois : une seule suffit à relancer."
+      ]
     },
     {
       "id": "change",
@@ -7241,7 +7329,22 @@
         "objets"
       ],
       "appels_coach": [],
-      "situation": false
+      "situation": false,
+      "exemple_joue": [
+        "(Le personnage : Napoléon. L'objet : une raclette.)",
+        "(Le coach désigne Anis.)",
+        "Anis | Ce matin-là, Napoléon se réveilla avec une envie terr…",
+        "(Il désigne Flo.)",
+        "Flo | …ible de fromage fondu. Il convoqua ses géné…",
+        "(Il désigne Luce.)",
+        "Luce | …reux amis. Euh… ses généraux…",
+        "Public | DESTINY !",
+        "(Luce sort.)"
+      ],
+      "contre_exemples": [
+        "Recommencer la phrase depuis le début.",
+        "Regarder le public : on regarde la main."
+      ]
     },
     {
       "id": "chapeau_a_repliques",
@@ -7270,7 +7373,16 @@
         "repliques_imposees"
       ],
       "appels_coach": [],
-      "situation": false
+      "situation": false,
+      "exemple_joue": [
+        "Denis | Docteur, j'ai mal au genou depuis mardi.",
+        "Docteure | (elle tire une réplique) « Le cheval est d'accord. »",
+        "Denis | Je savais qu'il fallait lui demander. C'est lui qui me portait, mardi."
+      ],
+      "contre_exemples": [
+        "Dire la réplique en s'excusant : elle est normale pour ton personnage.",
+        "Passer à autre chose sans la justifier."
+      ]
     },
     {
       "id": "lettre_de_reclamation",
@@ -7300,7 +7412,17 @@
         "reclamations"
       ],
       "appels_coach": [],
-      "situation": false
+      "situation": false,
+      "exemple_joue": [
+        "(Le sujet : un parapluie qui fuit.)",
+        "A et B | Chère — entreprise — votre — parapluie — pleut — dedans — point.",
+        "A et B | Je — suis — plus — mouillé — que — la — rue — point.",
+        "C et D | Cher — client — avez — vous — essayé — de — sortir — sans — pluie ?"
+      ],
+      "contre_exemples": [
+        "Dire deux mots pour finir sa phrase à soi.",
+        "Oublier que c'est une lettre : « Cher monsieur », « Cordialement »."
+      ]
     },
     {
       "id": "expert_mot_a_mot",
@@ -7331,7 +7453,20 @@
         "expertises"
       ],
       "appels_coach": [],
-      "situation": false
+      "situation": false,
+      "exemple_joue": [
+        "Animatrice | Professeur, vous étudiez le sommeil des chaussettes. Comment dorment-elles ?",
+        "Expert | Séparées.",
+        "Animatrice | Séparées ! C'est triste. Et pourquoi ?",
+        "Expert | Divorce.",
+        "Animatrice | Vous voulez dire qu'une paire sur deux…",
+        "Expert | Machine.",
+        "Animatrice | C'est donc la machine à laver qui brise les couples !"
+      ],
+      "contre_exemples": [
+        "Donner deux mots à la fois.",
+        "L'animateur qui change de question : il construit sur chaque mot."
+      ]
     },
     {
       "id": "fige_relais",
@@ -7364,7 +7499,18 @@
       "appels_coach": [
         "Figé !"
       ],
-      "situation": false
+      "situation": false,
+      "exemple_joue": [
+        "(Émotion : la honte. Objet : une poêle.)",
+        "Karl | (la poêle levée) J'ai brûlé les crêpes de ta mère.",
+        "Manon | Figé !",
+        "(Elle tape l'épaule de Karl et prend sa place, le bras levé.)",
+        "Manon | Vingt-quatre mille pour la dame au premier rang ! Qui dit mieux ?"
+      ],
+      "contre_exemples": [
+        "Attendre d'avoir une idée avant de crier « Figé ! » : elle vient avec la position.",
+        "Continuer la scène d'avant."
+      ]
     },
     {
       "id": "soiree_des_manies",
@@ -7396,7 +7542,19 @@
         "manies"
       ],
       "appels_coach": [],
-      "situation": false
+      "situation": false,
+      "exemple_joue": [
+        "(La manie de Rachid : il croit que la soirée est un enterrement.)",
+        "Hôte | Rachid ! Entre, sers-toi.",
+        "Rachid | (il lui serre longuement la main) Il aurait aimé ces petits fours.",
+        "Hôte | Euh… qui ça ?",
+        "Rachid | Il avait l'air si vivant, jeudi.",
+        "Hôte | Tu crois que quelqu'un est mort !"
+      ],
+      "contre_exemples": [
+        "Dire sa manie : on la joue.",
+        "L'hôte qui interroge comme un policier : il reçoit des amis."
+      ]
     },
     {
       "id": "marionnettes",
@@ -7424,7 +7582,17 @@
       "nb_joueurs": 2,
       "banques": [],
       "appels_coach": [],
-      "situation": false
+      "situation": false,
+      "exemple_joue": [
+        "(Chez le dentiste. Le volontaire lève le bras de Paula.)",
+        "Paula | Vous voyez cette lampe ? C'est la dernière chose que vous verrez.",
+        "(Il plie Hugo en deux.)",
+        "Hugo | Je cherchais justement mon courage. Il a roulé sous le fauteuil."
+      ],
+      "contre_exemples": [
+        "Aider le volontaire en bougeant tout seul.",
+        "Ignorer un mouvement : chacun a une raison."
+      ]
     },
     {
       "id": "mot_souffle",
@@ -7452,7 +7620,18 @@
       "nb_joueurs": 2,
       "banques": [],
       "appels_coach": [],
-      "situation": false
+      "situation": false,
+      "exemple_joue": [
+        "Gisèle | Chérie, pour ton anniversaire, je t'ai acheté…",
+        "(Elle tape l'épaule du volontaire.)",
+        "Volontaire | Un tracteur !",
+        "Gisèle | …un tracteur ! Tu disais que tu voulais ralentir.",
+        "Oriane | Je parlais du travail, maman."
+      ],
+      "contre_exemples": [
+        "Corriger le mot : « Enfin, un petit tracteur en jouet. »",
+        "Taper l'épaule à chaque phrase : deux ou trois fois par minute suffisent."
+      ]
     },
     {
       "id": "le_retard",
@@ -7480,7 +7659,19 @@
       "nb_joueurs": 1,
       "banques": [],
       "appels_coach": [],
-      "situation": false
+      "situation": false,
+      "exemple_joue": [
+        "(La raison : il a raccompagné un pingouin à la gare.)",
+        "Patronne | Vous avez deux heures de retard, Bastien.",
+        "(Derrière elle, deux personnes marchent les bras collés au corps.)",
+        "Bastien | J'ai… accompagné… un serveur ?",
+        "(Elles font non et grelottent.)",
+        "Bastien | Un pingouin ! Il avait une valise !"
+      ],
+      "contre_exemples": [
+        "Souffler la réponse avec des mots.",
+        "Se figer quand la patronne se retourne sans trouver d'excuse : c'est le meilleur moment du jeu."
+      ]
     },
     {
       "id": "grand_recit",
@@ -7509,7 +7700,19 @@
       "nb_joueurs": 4,
       "banques": [],
       "appels_coach": [],
-      "situation": false
+      "situation": false,
+      "exemple_joue": [
+        "(Le titre : « La dernière note ».)",
+        "(La fin, d'abord.)",
+        "Clara | (seule devant un piano fermé) J'ai gagné. Il n'y a plus personne pour m'écouter.",
+        "Narrateur | Dix ans plus tôt.",
+        "Professeur | Joue moins fort, Clara. Tu couvres les autres.",
+        "Clara | C'est le but."
+      ],
+      "contre_exemples": [
+        "Inventer l'histoire dans l'ordre sans savoir où elle va : la fin est déjà connue.",
+        "Faire entrer un personnage qui ne gêne pas le héros."
+      ]
     }
   ],
   "themes_exercices": [
