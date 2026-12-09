@@ -2,6 +2,13 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.13.0 — Tous les exercices expliqués (décembre 2026)
+
+- **Chaque exercice est maintenant expliqué.** Les 82 exercices : à quoi ça sert, comment on joue, étape par étape, des exemples, ce qu'il ne faut pas faire.
+- **Un « ? » à côté de chaque exercice** ouvre l'explication sans quitter la liste.
+- **Quand on touche un exercice**, on arrive sur sa fiche : la consigne en bref, le bouton du minuteur, et toute l'explication en dessous. Avant, les exercices du carnet (Le tac au tac, Oui, et…, Le miroir…) ouvraient le minuteur sans rien expliquer.
+- **54 nouveaux exemples joués**, écrits comme un bout de texte de théâtre, et une astuce pour chaque exercice du carnet.
+
 ## 2.12.1 — Les exercices Destiny tirent tout (décembre 2026)
 
 - **Duo, Impro filée, Trio et Long form tirent tout, eux aussi.** Dès qu'on ouvre l'exercice : le lieu, un prénom et un rôle pour chacun, le lien du duo (famille ou amis) et ce qui se passe entre les deux. Au Trio, le troisième a un prénom et un rôle : son lien s'invente en jouant.

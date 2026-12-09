@@ -568,6 +568,7 @@ Grammaire lireGrammaire(
           banques: ls(e['banques']),
           appelsCoach: ls(e['appels_coach']),
           contreExemples: ls(e['contre_exemples']),
+          exempleJoue: ls(e['exemple_joue']),
           aideAppels: ls(e['aide_appels']),
           situation: e['situation'] == true,
           rolesParTour: e['roles_par_tour'] == true,

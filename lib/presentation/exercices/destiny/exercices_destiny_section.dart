@@ -21,6 +21,7 @@ import '../../destiny/donnees.dart';
 import '../../destiny/page.dart';
 import '../../roles/panneau_roles.dart';
 import '../../theme/destiny_theme.dart';
+import '../explication_exercice.dart';
 import 'exercice_destiny_screen.dart';
 
 /// Ce dont les exercices Destiny ont besoin : le pack et les réglages de la
@@ -48,13 +49,14 @@ class ContexteExercicesDestiny {
 
   bool get avecPack => regieSon?.pack.disponible ?? false;
 
-  /// La consigne d'un exercice, dans le carnet.
-  String consigne(ExerciceDestiny e) {
-    for (final x in carnet.exercices) {
-      if (x.id == e.idCarnet) return x.consigne;
-    }
-    return '';
-  }
+  /// L'exercice, dans le carnet.
+  Exercice? _duCarnet(ExerciceDestiny e) => carnet.exercices.where((x) => x.id == e.idCarnet).firstOrNull;
+
+  /// La consigne d'un exercice.
+  String consigne(ExerciceDestiny e) => _duCarnet(e)?.consigne ?? '';
+
+  /// L'explication complète d'un exercice.
+  ExplicationExercice? explication(ExerciceDestiny e) => _duCarnet(e)?.explication;
 
   /// Les lieux : les 40 du pack, sinon ceux du catalogue.
   Future<List<LieuExercice>> lieux() async {
@@ -191,6 +193,9 @@ class SectionExercicesDestiny extends StatelessWidget {
                 sousTitre: contexte.consigne(e),
                 devant: PastilleIcone(iconeExerciceDestiny(e), couleur: c.or),
                 apres: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
+                  if (contexte.explication(e) case final x?)
+                    BoutonExplication(
+                        key: ValueKey('aide_${e.idCarnet}'), nom: nomExerciceDestiny(context, e), explication: x),
                   Text(dureeLisible(context, r.dureeDe(e)),
                       style: TextStyle(
                           fontFamily: kPoliceTexte, fontSize: 13.5, fontWeight: FontWeight.w700, color: c.titre)),
@@ -410,7 +415,13 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
         ]);
 
     return Scaffold(
-      appBar: AppBar(title: Text(nomExerciceDestiny(context, widget.exercice))),
+      appBar: AppBar(title: Text(nomExerciceDestiny(context, widget.exercice)), actions: [
+        if (widget.contexte.explication(widget.exercice) case final x?)
+          BoutonExplication(
+              key: const ValueKey('aide_preparation'),
+              nom: nomExerciceDestiny(context, widget.exercice),
+              explication: x),
+      ]),
       // « Lancer » reste sous la main, quelle que soit la longueur des rôles.
       bottomNavigationBar: SafeArea(
         child: Padding(

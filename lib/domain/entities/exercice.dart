@@ -1,5 +1,47 @@
 import '../minuteur/reglage_minuteur.dart';
 
+/// L'explication d'un exercice, pour qui ne le connaît pas : à quoi il sert,
+/// comment on le joue, un exemple joué, ce qu'il faut éviter et une astuce.
+class ExplicationExercice {
+  const ExplicationExercice({
+    required this.but,
+    required this.etapes,
+    this.joueurs = '',
+    this.exemple = const [],
+    this.exemples = const [],
+    this.aEviter = const [],
+    this.astuce = '',
+    this.variante = '',
+  });
+
+  final String but;
+  final String joueurs;
+  final List<String> etapes;
+
+  /// L'exemple joué, ligne par ligne : « Nom | réplique », ou une didascalie.
+  final List<String> exemple;
+
+  /// Des exemples en une phrase (exercices de la grammaire).
+  final List<String> exemples;
+  final List<String> aEviter;
+  final String astuce;
+  final String variante;
+
+  static ExplicationExercice? depuisJson(Object? j) {
+    if (j is! Map) return null;
+    String s(String k) => j[k] as String? ?? '';
+    List<String> l(String k) => [for (final x in j[k] as List? ?? const []) if (x is String) x];
+    return ExplicationExercice(
+      but: s('but'),
+      joueurs: s('joueurs'),
+      etapes: l('etapes'),
+      exemple: l('exemple'),
+      aEviter: l('a_eviter'),
+      astuce: s('astuce'),
+    );
+  }
+}
+
 /// Un exercice d'échauffement ou un jeu de théâtre court, venu du carnet
 /// `exercices.json` (les thèmes d'avant la grammaire : Échauffement, Statut,
 /// Spontanéité, Écoute, Dialogue, Imagination).
@@ -11,6 +53,7 @@ class Exercice {
     required this.duree,
     required this.categorie,
     this.minuteur,
+    this.explication,
   });
 
   final String id;
@@ -28,6 +71,9 @@ class Exercice {
   /// Le minuteur prérempli ; null : [duree], en un seul tour.
   final ReglageMinuteur? minuteur;
 
+  /// L'explication détaillée ; null : la consigne suffit.
+  final ExplicationExercice? explication;
+
   ReglageMinuteur get reglageMinuteur => minuteur ?? ReglageMinuteur(dureeS: duree);
 
   factory Exercice.fromJson(Map<String, dynamic> json) => Exercice(
@@ -37,6 +83,7 @@ class Exercice {
         duree: (json['duree'] as num?)?.toInt() ?? 120,
         categorie: json['categorie'] as String? ?? 'Imagination',
         minuteur: ReglageMinuteur.depuisJson(json['minuteur']),
+        explication: ExplicationExercice.depuisJson(json['explication']),
       );
 }
 

@@ -20,6 +20,28 @@
         "duree_s": 120,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Poser une scène complète en deux minutes : où on est, qui on est, ce qui nous lie.",
+        "joueurs": "2 joueurs",
+        "etapes": [
+          "L'appli tire un lieu, vos prénoms, vos rôles, votre lien et la situation. Lisez la carte à voix haute.",
+          "Touchez « Lancer ». Pendant 20 secondes, la musique joue : personne ne parle. On entre, on touche les objets, on montre le lieu.",
+          "Quand la musique baisse, on parle. La première réplique dit le prénom de l'autre et le lien.",
+          "La cloche sonne : la scène est finie, même au milieu d'une phrase."
+        ],
+        "exemple": [
+          "(La boulangerie. Nadia aligne des baguettes. Karim entre et secoue son parapluie.)",
+          "Nadia | Karim, mon petit frère est en avance. Je note la date.",
+          "Karim | Ta cliente de dix-huit heures est dans la rue. Et son gâteau est toujours dans mon scooter.",
+          "Nadia | Il est dans ton scooter debout, ou dans ton scooter couché ?"
+        ],
+        "a_eviter": [
+          "Parler pendant la musique.",
+          "Attendre une minute avant de dire qui on est l'un pour l'autre.",
+          "Commencer par une dispute : on s'aime bien, au début."
+        ],
+        "astuce": "Choisis un seul objet pendant la musique et garde-le en main : il te donnera ta première phrase."
       }
     },
     {
@@ -32,6 +54,30 @@
         "duree_s": 180,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Tenir trois minutes sans trou, en transformant ce qui bloque.",
+        "joueurs": "2 joueurs, et un coach si possible",
+        "etapes": [
+          "Même départ que le Duo : l'appli tire tout, 20 secondes de musique en silence, puis on joue.",
+          "« Change » : si quelqu'un pose une question ou refuse, il redit sa phrase autrement, en affirmant quelque chose.",
+          "« Switch » : si la scène tourne en rond, on change de sujet ou on fait entrer un objet.",
+          "On ne s'arrête jamais pour réfléchir : le geste continue, la phrase viendra."
+        ],
+        "exemple": [
+          "Léo | Tu fais quoi ?",
+          "Coach | Change !",
+          "Léo | Tu repeins encore la barque de papa en jaune.",
+          "Inès | Il a toujours voulu du jaune.",
+          "Coach | Switch !",
+          "Inès | (elle sort une lettre de sa poche) Elle est arrivée ce matin. Je ne l'ai pas ouverte."
+        ],
+        "a_eviter": [
+          "Enchaîner les questions : « C'est quoi ? Pourquoi ? Tu es sûr ? »",
+          "Dire non et s'arrêter là.",
+          "Sortir de la scène pour demander au coach si c'est bien."
+        ],
+        "astuce": "Remplace chaque question par ce que tu crois être la réponse. « Tu es fâché ? » devient « Tu es fâché depuis dimanche. »"
       }
     },
     {
@@ -44,6 +90,28 @@
         "duree_s": 480,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Faire exister trois personnages sans que l'un d'eux disparaisse.",
+        "joueurs": "3 joueurs",
+        "etapes": [
+          "L'appli tire le lieu et les rôles. Les deux premiers ont un lien et une situation. Le troisième a un rôle : son lien s'invente en jouant.",
+          "20 secondes de musique en silence, chacun dans son coin du lieu.",
+          "On parle à deux. Le troisième continue une activité, il écoute, puis il entre quand il a quelque chose à changer.",
+          "« Change » et « Switch » comme dans l'Impro filée."
+        ],
+        "exemple": [
+          "(La pharmacie. Sonia range, Paul compte la caisse. Denise entre.)",
+          "Sonia | Paul, mon parrain préféré, il manque douze euros.",
+          "Paul | Ils ne manquent pas. Ils sont dans le bocal du chat.",
+          "Denise | Je viens pour les douze euros."
+        ],
+        "a_eviter": [
+          "Parler tous les trois en même temps.",
+          "Rester planté à regarder les deux autres jouer.",
+          "Faire entrer le troisième juste pour dire bonjour."
+        ],
+        "astuce": "Quand tu ne parles pas, fais une chose précise avec tes mains. Tu restes dans la scène sans rien prendre."
       }
     },
     {
@@ -56,6 +124,33 @@
         "duree_s": 2700,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Jouer tout un Destiny, avec ses trois catastrophes, comme au spectacle.",
+        "joueurs": "2 à 8 protagonistes",
+        "etapes": [
+          "Réglez le nombre de joueurs, lisez les cartes des duos, puis lancez l'acte 1.",
+          "Acte 1 : tout va bien. On installe les liens et les petites envies.",
+          "À 10 minutes, premier DESTINY : le danger tombe et nous enferme. Son nom s'affiche. On joue la réaction de chacun.",
+          "À 22 minutes, deuxième DESTINY : le danger envahit. Les liens craquent, les secrets sortent.",
+          "À 37 minutes, troisième DESTINY : il tue. L'écran dit combien survivront. À vous de choisir qui, et pourquoi."
+        ],
+        "exemple": [
+          "(Acte 1)",
+          "Maud | Tonton, ton discours fait quatorze pages.",
+          "(Après le premier DESTINY)",
+          "Maud | La porte est bloquée. Continue ton discours, les gens t'écoutent.",
+          "(Après le deuxième)",
+          "Tonton | J'ai gardé les clés. Depuis le début.",
+          "(Après le troisième)",
+          "Maud | Il reste une place. Page quatorze, tu disais quoi ?"
+        ],
+        "a_eviter": [
+          "Annoncer un danger à l'acte 1.",
+          "Se détester avant le premier DESTINY.",
+          "Arrêter de jouer quand l'écran du DESTINY s'affiche : il se ferme tout seul."
+        ],
+        "astuce": "Retiens un détail de l'acte 1 (un objet, une phrase) et ramène-le à l'acte 4."
       }
     },
     {
@@ -68,6 +163,28 @@
         "duree_s": 180,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Se mettre au même rythme et s'écouter avec tout le corps.",
+        "joueurs": "Tout le groupe, dès 4",
+        "etapes": [
+          "Un joueur va au centre et répète un geste simple avec un son, toujours pareil.",
+          "Un deuxième s'ajoute : son geste répond au premier, comme une pièce de la même machine.",
+          "Chacun entre à son tour, jusqu'au dernier.",
+          "Le coach fait accélérer, ralentir, puis tomber la machine en panne."
+        ],
+        "exemple": [
+          "Léa | (elle tire un levier) Tchac… tchac… tchac…",
+          "Omar | (il s'accroupit quand le levier descend) Pffff…",
+          "Jeanne | (elle attrape ce qui sort et le pose) Ding !",
+          "Coach | La machine fabrique quoi ?",
+          "Tous | Des excuses !"
+        ],
+        "a_eviter": [
+          "Faire un geste trop fatigant pour le tenir deux minutes.",
+          "S'ajouter à côté sans toucher au rythme des autres."
+        ],
+        "astuce": "Donnez à la machine un nom avant de commencer : « la machine à fabriquer des lundis »."
       }
     },
     {
@@ -80,6 +197,28 @@
         "duree_s": 240,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Passer d'une émotion à l'autre sans réfléchir, en partant du corps.",
+        "joueurs": "Tout le groupe",
+        "etapes": [
+          "On marche dans tout l'espace, à un rythme normal, sans se parler.",
+          "Le coach frappe dans ses mains et donne une émotion.",
+          "On change tout de suite : d'abord les pieds et le dos, ensuite le visage.",
+          "On garde l'émotion 20 secondes, puis on revient à la marche neutre."
+        ],
+        "exemple": [
+          "Coach | Fierté !",
+          "(Les épaules s'ouvrent, les pas s'allongent, quelqu'un salue une foule.)",
+          "Coach | Honte !",
+          "(Tout le monde longe les murs. Plus un regard.)",
+          "Coach | Jalousie. Et vous croisez celui qui a ce que vous voulez."
+        ],
+        "a_eviter": [
+          "Jouer seulement avec le visage.",
+          "S'arrêter de marcher pour chercher l'émotion."
+        ],
+        "astuce": "Le coach peut donner un niveau : « colère à 2 sur 10 », puis à 9."
       }
     },
     {
@@ -92,6 +231,26 @@
         "duree_s": 120,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Réveiller le corps et la voix en deux minutes.",
+        "joueurs": "Tout le groupe, en cercle",
+        "etapes": [
+          "On secoue la main droite huit fois en comptant fort, de 8 à 1. Puis la main gauche, le pied droit, le pied gauche.",
+          "On recommence les quatre membres en partant de 7, puis de 6, puis de 5.",
+          "On va de plus en plus vite, jusqu'à 1 partout.",
+          "On finit par un grand cri ensemble."
+        ],
+        "exemple": [
+          "Tous | (main droite) Huit ! Sept ! Six ! Cinq ! Quatre ! Trois ! Deux ! Un !",
+          "Tous | (main gauche) Huit ! Sept ! Six !…",
+          "Tous | (dernier tour) Un ! Un ! Un ! Un ! Ouaaais !"
+        ],
+        "a_eviter": [
+          "Compter à voix basse.",
+          "Chercher à être exact : si on se trompe, on rit et on continue."
+        ],
+        "astuce": "Regarde quelqu'un dans les yeux pendant que tu comptes. Change de personne à chaque membre."
       }
     },
     {
@@ -104,6 +263,27 @@
         "duree_s": 180,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Raconter avec la musique de la voix et le corps, sans se cacher derrière les mots.",
+        "joueurs": "1 joueur à la fois, ou en duo avec un traducteur",
+        "etapes": [
+          "On choisit une langue qui n'existe pas. On en garde la musique pendant tout l'exercice.",
+          "On raconte une histoire simple et passionnée : une chasse, un mariage raté, une recette.",
+          "Le groupe doit comprendre le début, le moment fort et la fin.",
+          "En duo : l'un parle, l'autre traduit pour le public."
+        ],
+        "exemple": [
+          "Samir | Brakadou… vélimi stropa ! Stropa, stropa, kiiiniii…",
+          "Traductrice | Il dit que le poisson était énorme.",
+          "Samir | (il montre deux centimètres) Poulichka.",
+          "Traductrice | Il dit que le poisson lui a échappé."
+        ],
+        "a_eviter": [
+          "Imiter un accent ou une vraie langue : on invente la sienne.",
+          "Dire toujours le même son, « blablabla »."
+        ],
+        "astuce": "Décide de ce que tu racontes avant d'ouvrir la bouche. Plus l'histoire est claire pour toi, plus on comprend."
       }
     },
     {
@@ -116,6 +296,28 @@
         "duree_s": 210,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Écouter, obéir au geste et bâtir un son à plusieurs.",
+        "joueurs": "Tout le groupe et un chef",
+        "etapes": [
+          "Le groupe se met en demi-cercle. Chacun choisit un son qu'il peut répéter.",
+          "Le chef pointe un joueur : il commence. Le chef ferme le poing : il se tait.",
+          "Les mains qui montent, c'est plus fort. Les mains qui descendent, c'est moins fort.",
+          "Le chef finit le morceau sur un silence net."
+        ],
+        "exemple": [
+          "(Le chef pointe Nora.)",
+          "Nora | Toum… toum… toum…",
+          "(Il pointe Hugo.)",
+          "Hugo | Tsss-ka. Tsss-ka.",
+          "(Il lève les deux mains : tout monte. Il ferme les poings : silence.)"
+        ],
+        "a_eviter": [
+          "Changer de son en route.",
+          "Regarder ses pieds : on ne quitte pas le chef des yeux."
+        ],
+        "astuce": "Donnez un thème au chef : la ferme, la gare un vendredi soir, la jalousie."
       }
     },
     {
@@ -128,6 +330,26 @@
         "duree_s": 150,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Découvrir tout ce qu'une seule phrase peut raconter.",
+        "joueurs": "Tout le groupe, chacun son tour",
+        "etapes": [
+          "On choisit une phrase banale, la même pour tous.",
+          "Chacun la dit très lentement, puis très vite, puis en chuchotant, puis comme un discours.",
+          "On cherche à chaque fois à qui on parle et pourquoi."
+        ],
+        "exemple": [
+          "(La phrase : « Il reste du gâteau. »)",
+          "Lina | (très lentement) Il… reste… du… gâteau. — On dirait une menace.",
+          "Tom | (chuchoté) Il reste du gâteau. — On dirait un secret.",
+          "Awa | (clamé) Il reste du gâteau ! — On dirait une victoire."
+        ],
+        "a_eviter": [
+          "Changer seulement le volume, sans changer l'intention.",
+          "Manger les mots quand on va vite."
+        ],
+        "astuce": "Ajoute une personne imaginaire en face : ton juge, ton enfant, ton ex."
       }
     },
     {
@@ -140,6 +362,28 @@
         "duree_s": 240,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Sentir qui domine une scène, et savoir en changer d'un coup.",
+        "joueurs": "2 joueurs, et un coach",
+        "etapes": [
+          "On choisit un sujet banal : la météo, une imprimante, un plat.",
+          "L'un joue haut : gestes lents, regard posé, phrases courtes. L'autre joue bas : il bouge, il s'excuse, il finit mal ses phrases.",
+          "Le coach crie « Top ! » : on inverse, sur la même conversation.",
+          "On fait trois ou quatre « Top ! »."
+        ],
+        "exemple": [
+          "Agnès (haut) | L'imprimante est en panne.",
+          "Yann (bas) | Oui, pardon, je… je crois que c'est moi, enfin, peut-être.",
+          "Coach | Top !",
+          "Yann (haut) | C'est moi, oui. Je l'ai débranchée.",
+          "Agnès (bas) | Ah. D'accord. Tu avais sûrement… tu veux un café ?"
+        ],
+        "a_eviter": [
+          "Crier pour faire le haut : le vrai haut n'a pas besoin de crier.",
+          "Changer de sujet en changeant de statut."
+        ],
+        "astuce": "Pour jouer haut, ne bouge pas la tête en parlant. Pour jouer bas, touche ton visage."
       }
     },
     {
@@ -152,6 +396,26 @@
         "duree_s": 210,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Montrer un statut sans le dire, juste en entrant.",
+        "joueurs": "4 à 8 joueurs",
+        "etapes": [
+          "Chacun reçoit en secret un numéro : 1 est le plus haut, le dernier est le plus bas.",
+          "On entre un par un dans une file : la boulangerie, la préfecture, les toilettes d'un mariage.",
+          "On prend sa place selon son numéro. On parle peu.",
+          "À la fin, le groupe remet tout le monde dans l'ordre, puis chacun dit son numéro."
+        ],
+        "exemple": [
+          "(Le 4 attend, son ticket serré dans les deux mains.)",
+          "(Le 1 entre, regarde la file et se place devant, sans se presser.)",
+          "Numéro 4 | Allez-y, je vous en prie. De toute façon, je ne suis pas pressé. Je suis là depuis ce matin."
+        ],
+        "a_eviter": [
+          "Annoncer son statut : « Moi, je suis le directeur. »",
+          "Tous jouer les extrêmes : les numéros du milieu sont les plus intéressants."
+        ],
+        "astuce": "Pose-toi une seule question en entrant : « Est-ce que j'ai le droit d'être ici ? »"
       }
     },
     {
@@ -164,6 +428,28 @@
         "duree_s": 240,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Jouer une prise de pouvoir invisible.",
+        "joueurs": "2 joueurs",
+        "etapes": [
+          "On choisit qui commande : une patronne et son chauffeur, un chef et son commis.",
+          "Le bas obéit à tout, avec un grand sourire.",
+          "À chaque ordre exécuté, il gagne un petit avantage : un conseil, un secret, une clé.",
+          "À la fin, c'est lui qui décide, et l'autre ne s'en est pas rendu compte."
+        ],
+        "exemple": [
+          "Madame | Mon manteau, Firmin.",
+          "Firmin | Le gris, Madame. Le bleu vous donne l'air d'avoir dormi ici.",
+          "Madame | Le gris, évidemment.",
+          "Firmin | Et nous n'irons pas chez votre sœur. Vous avez dit que c'était une perte de temps.",
+          "Madame | J'ai dit ça ? J'ai eu raison."
+        ],
+        "a_eviter": [
+          "Se révolter d'un coup : on prend le pouvoir en aidant.",
+          "Oublier l'activité : le bas a toujours quelque chose à faire."
+        ],
+        "astuce": "Le bas peut proposer deux choix, et faire en sorte que les deux l'arrangent."
       }
     },
     {
@@ -176,6 +462,27 @@
         "duree_s": 180,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Lire et montrer les rapports de force dans l'espace, en silence.",
+        "joueurs": "3 à 6 joueurs, et des chaises",
+        "etapes": [
+          "On pose des chaises différentes : une au centre, une près de la porte, une bancale.",
+          "Chacun a un statut en tête et entre sans parler.",
+          "On s'assoit, on se lève, on cède ou on prend une place.",
+          "On s'arrête quand tout le monde a trouvé la sienne."
+        ],
+        "exemple": [
+          "(Rita s'assoit au centre, pose son sac sur la chaise d'à côté.)",
+          "(Marc reste debout, regarde le sac, regarde Rita.)",
+          "(Rita retire le sac. Lentement. Marc s'assoit tout au bord.)",
+          "(Une troisième personne entre. Marc se lève avant même qu'elle le regarde.)"
+        ],
+        "a_eviter": [
+          "Se bousculer : un regard suffit.",
+          "Parler ou faire des bruits pour expliquer."
+        ],
+        "astuce": "Essaie de rester debout et de jouer le plus haut quand même."
       }
     },
     {
@@ -188,6 +495,29 @@
         "duree_s": 180,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Répondre avant d'avoir le temps de juger son idée.",
+        "joueurs": "2 joueurs, face à face",
+        "etapes": [
+          "On se met face à face, les yeux dans les yeux.",
+          "Le premier lance une phrase simple. L'autre répond tout de suite, en une seule phrase.",
+          "On enchaîne comme au ping-pong. La réponse doit partir de ce que l'autre vient de dire.",
+          "Si quelqu'un hésite plus d'une seconde, on tape dans ses mains et on repart sur une nouvelle phrase."
+        ],
+        "exemple": [
+          "Julie | Tu as mis mon pull.",
+          "Kevin | Il avait froid.",
+          "Julie | Il est en laine, il n'a jamais froid.",
+          "Kevin | C'est ce qu'il te dit à toi.",
+          "Julie | Alors garde-le, vous avez l'air heureux ensemble."
+        ],
+        "a_eviter": [
+          "Chercher la bonne blague : la première idée est la bonne.",
+          "Répondre à côté, avec une phrase préparée.",
+          "Faire deux phrases au lieu d'une."
+        ],
+        "astuce": "Respire pendant que l'autre parle. Si tu prépares ta réponse, tu ne l'écoutes plus."
       }
     },
     {
@@ -200,6 +530,27 @@
         "duree_s": 210,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Affirmer sans savoir, et faire confiance à ce qui sort.",
+        "joueurs": "1 expert, et le groupe en journalistes",
+        "etapes": [
+          "L'expert sort, ou ferme les yeux. Le groupe choisit son exploit : « Vous avez appris à nager à un cactus. »",
+          "L'expert s'installe. Il ne sait pas de quoi on parle.",
+          "Les journalistes posent des questions qui contiennent des indices.",
+          "L'expert répond à tout avec assurance, jusqu'à découvrir son exploit."
+        ],
+        "exemple": [
+          "Journaliste | Comment a-t-il réagi la première fois qu'il a touché l'eau ?",
+          "Expert | Il s'est raidi. C'est un grand timide.",
+          "Journaliste | Et les épines ?",
+          "Expert | On a commencé sans bouée. On a vite compris que c'était mieux pour la bouée."
+        ],
+        "a_eviter": [
+          "Répondre « je ne sais pas ».",
+          "Poser des questions trop vagues : chaque question doit donner un indice."
+        ],
+        "astuce": "L'expert peut gagner du temps avec du concret : un lieu, une date, un prénom."
       }
     },
     {
@@ -212,6 +563,28 @@
         "duree_s": 180,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Casser la façon automatique de dire une phrase.",
+        "joueurs": "2 joueurs ou plus, et un coach",
+        "etapes": [
+          "On choisit une phrase neutre, par exemple « Le bus est passé. »",
+          "On la dit une première fois, sans rien jouer.",
+          "À chaque « Top ! », le coach donne une émotion. On redit la phrase, mot pour mot.",
+          "On laisse l'émotion arriver dans le corps avant de parler."
+        ],
+        "exemple": [
+          "Mina | Le bus est passé.",
+          "Coach | Top ! Soulagement.",
+          "Mina | (elle s'assoit, les jambes coupées) Le bus est passé…",
+          "Coach | Top ! Jalousie.",
+          "Mina | (elle regarde quelqu'un monter) Le bus est passé."
+        ],
+        "a_eviter": [
+          "Changer les mots de la phrase.",
+          "Grimacer au lieu de ressentir."
+        ],
+        "astuce": "Pour tirer une émotion, ouvre Banques, puis Émotions."
       }
     },
     {
@@ -224,6 +597,27 @@
         "duree_s": 180,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Voir dix idées dans un seul objet, sans trier.",
+        "joueurs": "Tout le groupe, en cercle",
+        "etapes": [
+          "Un joueur sort un objet imaginaire, ou un vrai : une règle, une chaussure.",
+          "Il s'en sert pour tout autre chose, avec un geste clair et une courte phrase.",
+          "Il le passe au suivant, qui trouve un nouvel usage.",
+          "On accélère à chaque tour."
+        ],
+        "exemple": [
+          "(Un parapluie.)",
+          "Noé | (il l'ouvre au sol et pagaie) La rive est loin, capitaine.",
+          "Sara | (elle le tient à l'oreille) Je vous entends très mal.",
+          "Idir | (il le berce) Chut, il vient de s'endormir."
+        ],
+        "a_eviter": [
+          "Expliquer longtemps : le geste d'abord.",
+          "Passer son tour parce que l'idée semble nulle."
+        ],
+        "astuce": "Change la taille de l'objet dans ta tête : minuscule, il devient un bijou ; immense, un pont."
       }
     },
     {
@@ -236,6 +630,28 @@
         "duree_s": 240,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Accepter ce que l'autre propose et l'enrichir. C'est la base de toute l'impro.",
+        "joueurs": "2 joueurs",
+        "etapes": [
+          "Le premier pose une proposition simple.",
+          "L'autre commence par « Oui, et… ». Il accepte, puis il ajoute un élément nouveau.",
+          "On continue en montant d'un cran à chaque fois.",
+          "Au deuxième tour, on garde l'esprit, sans dire les mots « oui, et »."
+        ],
+        "exemple": [
+          "Anna | On part en vacances dans un sous-marin.",
+          "Bilal | Oui, et j'ai déjà repeint les hublots.",
+          "Anna | Oui, et tu les as peints de l'intérieur, donc on ne voit plus rien.",
+          "Bilal | Oui, et c'est pour ça que j'ai invité ta mère : elle connaît la route."
+        ],
+        "a_eviter": [
+          "« Oui, mais… » : c'est un non déguisé.",
+          "Dire « Oui, et » sans rien ajouter.",
+          "Partir sur une autre histoire que celle de l'autre."
+        ],
+        "astuce": "Ajoute sur ce que l'autre vient de dire, pas sur ce que tu avais prévu."
       }
     },
     {
@@ -248,6 +664,26 @@
         "duree_s": 210,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Lâcher le contrôle de l'histoire et écouter chaque mot.",
+        "joueurs": "3 joueurs ou plus, en cercle",
+        "etapes": [
+          "On donne un titre à l'histoire.",
+          "Chacun ajoute un seul mot, dans l'ordre du cercle.",
+          "Les petits mots comptent : « le », « de », « mais ».",
+          "Quand une phrase est finie, quelqu'un dit « point » et on repart."
+        ],
+        "exemple": [
+          "(Le titre : « Le facteur amoureux »)",
+          "Le groupe | Le — facteur — dormait — dans — sa — propre — sacoche — point.",
+          "Le groupe | Un — matin — il — se — livra — lui-même — point."
+        ],
+        "a_eviter": [
+          "Dire deux mots pour sauver son idée.",
+          "Attendre le mot brillant : « et » est parfois le meilleur."
+        ],
+        "astuce": "Mettez-vous épaule contre épaule et gardez le même rythme, comme une seule personne qui parle."
       }
     },
     {
@@ -260,6 +696,28 @@
         "duree_s": 240,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Observer le groupe sans en avoir l'air, et bouger ensemble.",
+        "joueurs": "6 joueurs ou plus",
+        "etapes": [
+          "Le groupe est en cercle. Un chercheur sort.",
+          "On désigne un chef en silence. Il lance un geste que tout le monde copie.",
+          "Le chercheur revient au centre. Le chef change de geste sans se faire voir.",
+          "Le chercheur a trois essais pour trouver qui mène."
+        ],
+        "exemple": [
+          "(Tout le monde tape ses genoux. Le chercheur tourne la tête à gauche.)",
+          "(Aussitôt, tout le monde se frotte les mains.)",
+          "Chercheur | C'est Malik !",
+          "Malik | J'ai juste l'air coupable.",
+          "(C'était sa voisine.)"
+        ],
+        "a_eviter": [
+          "Fixer le chef : le chercheur suit les regards.",
+          "Changer de geste trop brusquement."
+        ],
+        "astuce": "Regarde toujours la personne en face de toi : le geste fait le tour du cercle tout seul."
       }
     },
     {
@@ -272,6 +730,31 @@
         "duree_s": 180,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Se mettre dans la tête de l'autre.",
+        "joueurs": "2 joueurs, avec le groupe autour",
+        "etapes": [
+          "On compte ensemble : « un, deux, trois », et chacun dit un mot au hasard.",
+          "On cherche ce qui relie les deux mots.",
+          "On recompte et on dit tous les deux ce nouveau mot.",
+          "On continue jusqu'à dire le même, puis on fête ça comme une victoire."
+        ],
+        "exemple": [
+          "Ensemble | Un, deux, trois…",
+          "Chloé | Plage !",
+          "Idriss | Fromage !",
+          "Ensemble | Un, deux, trois…",
+          "Chloé | Pique-nique !",
+          "Idriss | Sable !",
+          "Ensemble | Un, deux, trois…",
+          "Chloé et Idriss | Sandwich !"
+        ],
+        "a_eviter": [
+          "Répéter un mot déjà dit.",
+          "Chercher longtemps : on compte tout de suite."
+        ],
+        "astuce": "Cherche le mot que l'autre va dire, pas le meilleur mot."
       }
     },
     {
@@ -284,6 +767,27 @@
         "duree_s": 180,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "S'accorder au souffle et au rythme de l'autre.",
+        "joueurs": "2 joueurs, face à face",
+        "etapes": [
+          "On se place face à face, à un mètre, les yeux dans les yeux.",
+          "L'un bouge lentement, l'autre est son reflet, au même instant.",
+          "Au bout d'une minute, le coach dit « Inversez ».",
+          "Pour finir, plus personne ne mène : on bouge ensemble."
+        ],
+        "exemple": [
+          "(Zoé lève la main droite. Malo lève la gauche, en même temps.)",
+          "(Zoé incline la tête. Malo aussi. Elle sourit, il sourit.)",
+          "Coach | Inversez.",
+          "(Le mouvement ne s'arrête pas. On ne voit pas le changement.)"
+        ],
+        "a_eviter": [
+          "Aller vite pour piéger l'autre : le but, c'est d'être ensemble.",
+          "Regarder les mains : on regarde les yeux."
+        ],
+        "astuce": "Si on devine qui mène, vous allez trop vite."
       }
     },
     {
@@ -296,6 +800,26 @@
         "duree_s": 180,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Faire voir un objet qui n'existe pas, rien qu'avec les mains.",
+        "joueurs": "Tout le groupe, en cercle",
+        "etapes": [
+          "Le premier prend un objet imaginaire et s'en sert.",
+          "Il le passe au voisin, avec son poids et sa taille.",
+          "Le voisin le reçoit tel qu'il est, puis le déforme pour en faire autre chose.",
+          "On ne parle pas. Le groupe doit toujours pouvoir dire ce que c'est."
+        ],
+        "exemple": [
+          "(Lou souffle dans une trompette, puis la tend à Adel.)",
+          "(Adel la prend à deux mains, l'aplatit, l'étale : c'est une pâte à pizza. Il la lance en l'air.)",
+          "(Fanny la rattrape, la plie en quatre et s'en éponge le front.)"
+        ],
+        "a_eviter": [
+          "Oublier le poids : un marteau et une plume ne se tiennent pas pareil.",
+          "Changer d'objet d'un coup, sans le transformer."
+        ],
+        "astuce": "Regarde l'objet avant de le toucher. Si tu le vois, on le voit."
       }
     },
     {
@@ -308,6 +832,27 @@
         "duree_s": 240,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Jouer immédiatement ce qu'on entend, et raconter ce qu'on voit.",
+        "joueurs": "1 narrateur, et 2 à 4 joueurs",
+        "etapes": [
+          "Le narrateur s'assoit sur le côté et tape sur une machine imaginaire.",
+          "Il écrit une histoire à voix haute. Les joueurs font tout ce qu'il dit.",
+          "Quand il écrit une réplique, le joueur la dit. Les joueurs peuvent aussi en inventer.",
+          "Le narrateur utilise ce que les joueurs viennent de faire."
+        ],
+        "exemple": [
+          "Narrateur | Robert entra, fier de son nouveau chapeau.",
+          "(Robert entre, le menton haut, et se cogne à la porte.)",
+          "Narrateur | Le chapeau était un peu trop grand.",
+          "Robert | Qui a éteint la lumière ?"
+        ],
+        "a_eviter": [
+          "Raconter ce que pensent les personnages : écris des actions.",
+          "Les joueurs qui attendent sans bouger."
+        ],
+        "astuce": "Laisse des silences : le narrateur s'arrête, et la scène continue."
       }
     },
     {
@@ -320,6 +865,28 @@
         "duree_s": 210,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Partir d'une image du corps pour trouver une histoire.",
+        "joueurs": "2 joueurs, et le public",
+        "etapes": [
+          "Deux joueurs tournent sur eux-mêmes. Le coach frappe : ils se figent dans la position où ils sont.",
+          "Le public propose un titre, comme au musée.",
+          "On choisit le titre le plus surprenant.",
+          "Le coach frappe de nouveau : la statue s'anime, et la scène commence dans cette position."
+        ],
+        "exemple": [
+          "(Deux joueurs figés : l'un accroupi, l'autre le doigt en l'air.)",
+          "Public | « La dernière frite » !",
+          "(Ils s'animent.)",
+          "Sam | Elle est tombée. Cinq secondes, c'est la règle.",
+          "Ève | (le doigt toujours levé) Quatre. Trois."
+        ],
+        "a_eviter": [
+          "Choisir sa pose : laisse le hasard faire.",
+          "Quitter la position dès que la scène commence."
+        ],
+        "astuce": "Demande-toi ce que ton corps est en train de vouloir."
       }
     },
     {
@@ -332,6 +899,27 @@
         "duree_s": 180,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Recevoir avec joie, et nommer précisément.",
+        "joueurs": "2 joueurs",
+        "etapes": [
+          "Le premier mime un cadeau : sa taille, son poids. Il ne dit pas ce que c'est.",
+          "L'autre l'ouvre, dit ce que c'est, et remercie avec un détail.",
+          "Celui qui a offert confirme et ajoute la raison du cadeau.",
+          "On fait trois cadeaux, puis on inverse."
+        ],
+        "exemple": [
+          "(Hawa porte quelque chose de très lourd et le pose avec soin.)",
+          "Gaël | Oh ! L'enclume de mon grand-père !",
+          "Hawa | Je l'ai retrouvée chez un antiquaire. Il pleurait en me la vendant.",
+          "Gaël | Il pleurait parce qu'il l'avait portée."
+        ],
+        "a_eviter": [
+          "Dire « Oh, merci, c'est joli » sans nommer l'objet.",
+          "Décevoir l'autre exprès : chaque cadeau est le bon."
+        ],
+        "astuce": "Fie-toi au poids : il te dit déjà la moitié de l'objet."
       }
     },
     {
@@ -344,6 +932,27 @@
         "duree_s": 210,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Trouver un regard neuf sur une scène banale.",
+        "joueurs": "3 joueurs ou plus",
+        "etapes": [
+          "On choisit une scène banale : un petit-déjeuner, une réunion.",
+          "Chacun devient un objet de cette scène et la raconte à la première personne.",
+          "L'objet a un caractère, une envie et une blessure.",
+          "On raconte la même scène, dans le même ordre."
+        ],
+        "exemple": [
+          "(Le petit-déjeuner.)",
+          "Grille-pain | Tous les matins, ils me brûlent la gorge, et c'est moi qui m'excuse.",
+          "Petite cuillère | Moi, on me plonge dans le noir et on me demande de tourner.",
+          "Chaise vide | Elle a mis deux bols. Comme avant."
+        ],
+        "a_eviter": [
+          "Décrire l'objet de l'extérieur.",
+          "Raconter une autre scène que les autres."
+        ],
+        "astuce": "Cherche ce que l'objet voit et que les humains ne remarquent pas."
       }
     },
     {
@@ -356,6 +965,28 @@
         "duree_s": 300,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Reprendre un personnage en route, sans casser la scène.",
+        "joueurs": "3 joueurs ou plus, et un coach",
+        "etapes": [
+          "Deux joueurs lancent une scène. Le troisième regarde tout : voix, position, humeur.",
+          "Le coach dit « Top ! » et nomme le joueur à remplacer.",
+          "Le troisième prend exactement sa place et finit sa phrase.",
+          "Le personnage reste le même. Seul le comédien change."
+        ],
+        "exemple": [
+          "Rose | Papa, j'ai vendu la voiture.",
+          "Luc | Quelle voit…",
+          "Coach | Top ! On remplace Luc.",
+          "Amina | (même position, même voix) …ure ? La mienne ?",
+          "Rose | Elle ne roulait plus. Enfin, elle ne roule plus ici."
+        ],
+        "a_eviter": [
+          "Arriver avec une nouvelle idée : on continue celle qui est là.",
+          "Changer l'âge ou l'humeur du personnage."
+        ],
+        "astuce": "Depuis le bord, copie la respiration du joueur. Tu seras prêt quand le « Top ! » tombera."
       }
     },
     {
@@ -368,6 +999,27 @@
         "duree_s": 180,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Partager la parole à égalité et construire à deux.",
+        "joueurs": "2 joueurs",
+        "etapes": [
+          "On choisit un titre, ou un premier lieu.",
+          "Chacun dit une phrase, une seule, puis laisse la place.",
+          "Chaque phrase part de la précédente.",
+          "On amène l'histoire à une vraie fin."
+        ],
+        "exemple": [
+          "Elsa | Monsieur Pic avait peur des escaliers.",
+          "Théo | Il habitait donc au rez-de-chaussée d'un phare.",
+          "Elsa | Un soir, la lampe s'éteignit, tout en haut.",
+          "Théo | Il enleva ses chaussures, pour que les marches ne l'entendent pas."
+        ],
+        "a_eviter": [
+          "Glisser deux phrases avec des « et puis… et puis… ».",
+          "Finir l'histoire tout seul."
+        ],
+        "astuce": "Termine ta phrase sur quelque chose d'ouvert : l'autre aura envie de continuer."
       }
     },
     {
@@ -380,6 +1032,27 @@
         "duree_s": 180,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Écouter jusqu'au dernier mot de l'autre.",
+        "joueurs": "2 joueurs",
+        "etapes": [
+          "On choisit une situation simple : deux voisins, un dîner.",
+          "Le premier parle. L'autre commence sa réplique par le dernier mot entendu.",
+          "On joue une vraie scène : le mot change de sens, mais l'histoire avance.",
+          "On ralentit si on en rate un."
+        ],
+        "exemple": [
+          "Iris | Tu as encore laissé la porte ouverte.",
+          "Paul | Ouverte, comme ton courrier. Je suis désolé, j'ai lu la lettre.",
+          "Iris | La lettre était pour maman.",
+          "Paul | Maman va l'apprendre par moi, alors."
+        ],
+        "a_eviter": [
+          "Répondre avant la fin de la phrase : tu n'auras pas le dernier mot.",
+          "Finir ses phrases par un mot impossible pour piéger l'autre."
+        ],
+        "astuce": "Laisse une seconde de silence après l'autre. Le mot fait son effet, et toi, tu trouves la suite."
       }
     },
     {
@@ -392,6 +1065,27 @@
         "duree_s": 180,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Sentir le temps qu'on prend, et laisser de la place.",
+        "joueurs": "2 joueurs, et 1 gardien",
+        "etapes": [
+          "Deux joueurs lancent une scène. Le gardien s'assoit devant eux.",
+          "Dès que l'un parle trop, le gardien claque des mains.",
+          "Celui qui parlait s'arrête net. L'autre prend la parole.",
+          "À la fin, le gardien dit qui a parlé le plus."
+        ],
+        "exemple": [
+          "Vera | Alors moi, je lui ai dit que non, parce que tu comprends, la semaine dernière, il avait déjà…",
+          "(Clac !)",
+          "Nino | Il avait déjà mangé mon dessert.",
+          "Vera | (elle hoche la tête) Le tien aussi."
+        ],
+        "a_eviter": [
+          "Se taire par peur du claquement : 50/50, ça veut dire parler autant.",
+          "Le gardien qui claque à chaque phrase."
+        ],
+        "astuce": "Celui qui parle peu peut prendre sa part autrement : un geste, une action, un silence qui pèse."
       }
     },
     {
@@ -404,6 +1098,27 @@
         "duree_s": 180,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Dire l'essentiel tout de suite : qui, où, quoi.",
+        "joueurs": "2 joueurs",
+        "etapes": [
+          "La première réplique dit qui est l'autre et où on est.",
+          "La deuxième répond et ajoute ce qui se passe.",
+          "La troisième fait tout basculer.",
+          "Noir. On change de duo et on recommence."
+        ],
+        "exemple": [
+          "Fatou | Chéri, le bateau de ton frère prend l'eau.",
+          "Rémi | C'est normal, j'ai retiré le bouchon pour l'inscription.",
+          "Fatou | Alors écris court."
+        ],
+        "a_eviter": [
+          "Commencer par « Salut, ça va ? ».",
+          "Poser une question : elle n'apporte rien.",
+          "Continuer après la troisième réplique."
+        ],
+        "astuce": "Mets un prénom ou un lien de famille dans la première phrase : le « qui » est réglé."
       }
     },
     {
@@ -416,6 +1131,27 @@
         "duree_s": 120,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Faire claquer ses phrases et encaisser celles de l'autre.",
+        "joueurs": "2 joueurs",
+        "etapes": [
+          "On choisit un sujet ridicule : la meilleure façon de plier une serviette.",
+          "Chacun son tour, une phrase courte et percutante.",
+          "Chaque phrase reprend un mot de l'autre et monte d'un cran.",
+          "Quand une phrase touche, on le montre : on recule d'un pas."
+        ],
+        "exemple": [
+          "Gaspard | Ta serviette ressemble à ta parole : elle ne tient pas debout.",
+          "Louise | La tienne tient debout parce que personne n'ose s'en servir.",
+          "Gaspard | Je l'ai pliée en cygne.",
+          "Louise | Même le cygne t'a quitté."
+        ],
+        "a_eviter": [
+          "Attaquer la personne en vrai, son physique ou sa vie : on attaque le personnage.",
+          "Crier : c'est le mot qui frappe."
+        ],
+        "astuce": "Mets le mot le plus fort à la fin de la phrase."
       }
     },
     {
@@ -428,6 +1164,27 @@
         "duree_s": 180,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Couper le gras et ne garder que ce qui compte.",
+        "joueurs": "2 joueurs",
+        "etapes": [
+          "On joue une scène normale, avec une règle : une seule phrase par réplique.",
+          "Si un joueur commence une deuxième phrase, le coach frappe. Il garde la première.",
+          "On utilise les silences et les gestes pour le reste.",
+          "Au deuxième tour, cinq mots au maximum par réplique."
+        ],
+        "exemple": [
+          "Ben | Tu pars.",
+          "Salma | Le train est à midi.",
+          "Ben | (il regarde l'horloge arrêtée) On a le temps.",
+          "Salma | Tu l'as arrêtée ce matin."
+        ],
+        "a_eviter": [
+          "Tricher avec des phrases à rallonge : « et… parce que… donc… ».",
+          "Remplir les silences."
+        ],
+        "astuce": "Après ta phrase, tais-toi et regarde. L'autre a besoin de ce moment pour être touché."
       }
     },
     {
@@ -440,6 +1197,31 @@
         "duree_s": 300,
         "tours": 1,
         "pause_s": 0
+      },
+      "explication": {
+        "but": "Trouver le cœur d'une scène en enlevant tout le reste.",
+        "joueurs": "2 joueurs, et un coach avec le minuteur",
+        "etapes": [
+          "On joue une scène d'une minute.",
+          "On la rejoue en 30 secondes, avec les mêmes moments importants.",
+          "On la rejoue en 15 secondes, puis en 7.",
+          "On se demande ce qui est resté : c'est le cœur de la scène."
+        ],
+        "exemple": [
+          "(60 secondes) Max cherche une bague, accuse Lola, fouille le canapé, et la trouve à son propre doigt.",
+          "(30 secondes)",
+          "Max | Ma bague ! C'est toi !",
+          "Lola | Ta main, Max.",
+          "(15 secondes)",
+          "Max | Voleuse ! (il voit son doigt) Pardon.",
+          "(7 secondes)",
+          "Max | (il voit son doigt) Pardon."
+        ],
+        "a_eviter": [
+          "Parler plus vite : on coupe, on n'accélère pas.",
+          "Perdre la fin."
+        ],
+        "astuce": "Avant de rejouer, dites ensemble les trois moments à garder."
       }
     }
   ],

@@ -1005,6 +1005,7 @@ class ExerciceGrammaire {
     this.banques = const [],
     this.appelsCoach = const [],
     this.contreExemples = const [],
+    this.exempleJoue = const [],
     this.aideAppels = const [],
     this.situation = false,
     this.rolesParTour = false,
@@ -1052,6 +1053,9 @@ class ExerciceGrammaire {
 
   /// Ce qui ne marche pas.
   final List<String> contreExemples;
+
+  /// Un exemple joué, ligne par ligne : « Nom | réplique », ou une didascalie.
+  final List<String> exempleJoue;
 
   /// Les rôles sont retirés à chaque nouveau tour (on change de duo).
   final bool rolesParTour;

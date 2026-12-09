@@ -15,6 +15,7 @@ import '../destiny/page.dart';
 import '../minuteur/minuteur_screen.dart';
 import '../roles/panneau_roles.dart';
 import '../theme/destiny_theme.dart';
+import 'explication_exercice.dart';
 
 /// La notion de la Bibliothèque que travaille chaque exercice de la grammaire
 /// (clé d'entrée de `bibliotheque.entrees`). Un exercice absent prend la
@@ -377,6 +378,8 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
                 titre: t.t('roles.regles_titre'),
                 enfants: const [ReglesRelation()],
               ),
+            if (e.exempleJoue.isNotEmpty)
+              SectionDestiny(titre: k('exemple_joue'), enfants: [ExempleJoue(e.exempleJoue)]),
             if (e.exemples.isNotEmpty)
               SectionDestiny(titre: k('exemples'), enfants: [for (final x in e.exemples) Puce(x)]),
             if (e.contreExemples.isNotEmpty)

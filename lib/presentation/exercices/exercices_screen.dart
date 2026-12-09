@@ -14,6 +14,7 @@ import '../destiny/donnees.dart';
 import '../destiny/page.dart';
 import '../theme/destiny_theme.dart';
 import 'destiny/exercices_destiny_section.dart';
+import 'explication_exercice.dart';
 import 'fiche_exercice_screen.dart';
 import 'seances_screen.dart';
 import '../minuteur/minuteur_screen.dart';
@@ -248,10 +249,13 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
           titre: ex.nom,
           sousTitre: ex.consigne,
           devant: PastilleIcone(_iconeCarnet(theme), couleur: couleur),
-          apres: Text(t.t('exercices.minutes', {'n': '${(ex.duree / 60).round()}'}),
-              style: TextStyle(
-                  fontFamily: kPoliceTexte, fontSize: 13.5, fontWeight: FontWeight.w600, color: c.texteSecondaire)),
-          onTap: () => preparerMinuteur(context, ex.reglageMinuteur, titre: ex.nom, appels: const []),
+          apres: Column(mainAxisSize: MainAxisSize.min, children: [
+            BoutonExplication(key: ValueKey('aide_${ex.id}'), nom: ex.nom, explication: explicationCarnet(ex)),
+            Text(t.t('exercices.minutes', {'n': minutesExercice(ex.duree)}),
+                style: TextStyle(
+                    fontFamily: kPoliceTexte, fontSize: 13.5, fontWeight: FontWeight.w600, color: c.texteSecondaire)),
+          ]),
+          onTap: () => _ouvrir(FicheCarnetScreen(exercice: ex)),
         ),
     ]);
   }
@@ -390,6 +394,8 @@ class _CarteExercice extends StatelessWidget {
                     ],
                   ]),
                 ),
+                BoutonExplication(
+                    key: ValueKey('aide_${e.id}'), nom: e.titre, explication: explicationGrammaire(e)),
                 Icon(Icons.chevron_right_rounded, color: c.texteSecondaire, size: 26),
               ]),
             ),

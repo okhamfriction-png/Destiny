@@ -21,6 +21,8 @@ import 'package:destiny/presentation/minuteur/minuteur_screen.dart';
 import 'package:destiny/presentation/exercices/destiny/exercice_destiny_screen.dart';
 import 'package:destiny/presentation/exercices/destiny/exercices_destiny_section.dart';
 import 'package:destiny/presentation/exercices/exercices_screen.dart';
+import 'package:destiny/presentation/destiny/page.dart';
+import 'package:destiny/presentation/exercices/explication_exercice.dart';
 import 'package:destiny/presentation/exercices/fiche_exercice_screen.dart';
 import 'package:destiny/presentation/theme/destiny_theme.dart';
 import 'package:flutter/material.dart';
@@ -283,14 +285,28 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('un exercice du carnet ouvre le minuteur commun, prérempli', (tester) async {
+    testWidgets('un exercice du carnet : son explication, puis le minuteur commun, prérempli', (tester) async {
       final m = MinuteurController.instance;
       m.remettreAZero();
       await _ouvrir(tester, ExercicesScreen(audioService: AudioService()..setMuted(true), carnet: carnet));
       await tester.tap(_onglet('Échauffement'));
       await tester.pumpAndSettle();
       final premier = carnet.exercices.firstWhere((e) => e.categorie == 'Échauffement');
+      // Le « ? » : l'explication en fenêtre, sans quitter la liste.
+      await tester.tap(find.byKey(ValueKey('aide_${premier.id}')));
+      await tester.pumpAndSettle();
+      expect(find.byType(ExplicationVue), findsOneWidget);
+      expect(find.text(premier.explication!.but), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('fermer_fenetre')));
+      await tester.pumpAndSettle();
+      // L'exercice : la consigne et le minuteur, l'explication en dessous.
       await tester.tap(find.text(premier.nom));
+      await tester.pumpAndSettle();
+      expect(find.byType(FicheCarnetScreen), findsOneWidget);
+      expect(find.text(premier.consigne), findsOneWidget);
+      final lancer = find.byKey(const ValueKey('fiche_lancer_minuteur'));
+      expect(tester.getTopLeft(lancer).dy, lessThan(tester.getTopLeft(find.byType(ExplicationVue)).dy));
+      await tester.tap(lancer);
       await tester.pumpAndSettle();
       expect(find.byType(MinuteurScreen), findsOneWidget);
       expect(m.titre, premier.nom);
@@ -303,6 +319,44 @@ void main() {
       expect(m.enPause, isTrue);
       m.remettreAZero();
       await tester.pump();
+    });
+
+    test('chaque exercice est expliqué : le but, les étapes, un exemple, ce qu\'il faut éviter', () {
+      void exemple(String id, List<String> lignes) {
+        expect(lignes.length, greaterThanOrEqualTo(2), reason: id);
+        for (final l in lignes) {
+          // « Nom | réplique », ou une didascalie entre parenthèses.
+          expect(l.split(' | ').length == 2 || (l.startsWith('(') && !l.contains('|')), isTrue, reason: '$id : $l');
+        }
+      }
+
+      for (final e in carnet.exercices) {
+        final x = e.explication!;
+        expect([x.but, x.joueurs, x.astuce].every((s) => s.isNotEmpty), isTrue, reason: e.id);
+        expect(x.etapes.length, greaterThanOrEqualTo(3), reason: e.id);
+        expect(x.aEviter, isNotEmpty, reason: e.id);
+        exemple(e.id, x.exemple);
+      }
+      for (final e in chargee.grammaire.exercices) {
+        expect(e.but, isNotEmpty, reason: e.id);
+        expect(e.exemples.isNotEmpty || e.exempleJoue.isNotEmpty, isTrue, reason: e.id);
+        if (e.exempleJoue.isNotEmpty) exemple(e.id, e.exempleJoue);
+      }
+    });
+
+    testWidgets('toutes les explications tiennent sur un téléphone, texte agrandi', (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      for (final page in [
+        for (final e in carnet.exercices) FicheCarnetScreen(exercice: e),
+        for (final e in chargee.grammaire.exercices)
+          PageDestiny(titre: e.titre, enfants: [ExplicationVue(explication: explicationGrammaire(e))]),
+      ]) {
+        await _ouvrir(tester,
+            MediaQuery(data: const MediaQueryData(size: Size(390, 844), textScaler: TextScaler.linear(1.6)), child: page));
+        expect(tester.takeException(), isNull);
+      }
     });
 
     testWidgets('la fiche : cartes à tirer, débrief, minuteur et Bibliothèque', (tester) async {

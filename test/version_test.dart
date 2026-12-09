@@ -4,10 +4,10 @@ import 'package:destiny/application/version.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('la version affichée est celle du pubspec : 2.12.1+59', () {
+  test('la version affichée est celle du pubspec : 2.13.0+60', () {
     final ligne = File('pubspec.yaml').readAsLinesSync().firstWhere((l) => l.startsWith('version:'));
     final version = ligne.split(':').last.trim();
-    expect(version, '2.12.1+59');
+    expect(version, '2.13.0+60');
     expect(version.split('+').first, kVersionAppli);
   });
 

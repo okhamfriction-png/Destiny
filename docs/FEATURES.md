@@ -109,7 +109,8 @@ Facultatif : il faut une clé d'API (Anthropic, OpenAI ou Google), à régler da
 
 ## 6. Exercices
 
-- **Les thèmes du carnet** : Échauffement, Statut, Spontanéité, Écoute, Dialogue, Imagination, avec **le principe du jour**. Chaque exercice du carnet ouvre le minuteur commun, réglé sur sa durée.
+- **Les thèmes du carnet** : Échauffement, Statut, Spontanéité, Écoute, Dialogue, Imagination, avec **le principe du jour**. Chaque exercice du carnet a sa fiche : la consigne en bref, le minuteur commun réglé sur sa durée, et l'explication complète en dessous.
+- **Les explications** : un « ? » à côté de chacun des 82 exercices ouvre, sans quitter la liste, à quoi il sert, comment on le joue, un exemple (souvent un petit dialogue), ce qu'il ne faut pas faire et, pour le carnet, une astuce.
 - **Les 46 exercices de la grammaire**, en six thèmes (un onglet chacun), chacun ouvert par son principe :
   - **CROW** (qui, avec qui, pour quoi, où), dont « CROW en deux répliques » et « Lieu, rôles, situation » ;
   - **Lieu** (un seul lieu, bien installé) ;
