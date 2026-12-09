@@ -15,6 +15,7 @@ import '../son/conduite_son.dart';
 import '../son/lecteur_son.dart';
 import '../son/pack_audio.dart';
 import '../son/reglages_regie_son.dart';
+import 'tour_des_lieux.dart';
 
 /// Les réglages des exercices Destiny, gardés sur l'appareil. Ils ne
 /// changent rien à la régie du spectacle.
@@ -112,9 +113,11 @@ class SeanceExerciceDestiny extends ChangeNotifier {
     this.minuteur = true,
     this.roles,
     this.rolesDuLieu,
+    TourDesLieux? tour,
   })  : _regie = regie,
         _lieuId = lieuId,
         protagonistes = protagonistes.clamp(2, 8),
+        _tour = tour ?? TourDesLieux(),
         _hasard = hasard ?? Random() {
     moments = momentsDestinyS ??
         momentsAuProrata(reglages.momentsDestinyMin, reglages.dureeDe(ExerciceDestiny.longForm), dureeS);
@@ -156,7 +159,8 @@ class SeanceExerciceDestiny extends ChangeNotifier {
   /// Le long form : les moments des trois DESTINY, en secondes.
   late List<int> moments;
 
-  /// Le long form : les rôles tirés à la préparation, figés dès l'acte 1.
+  /// Les rôles tirés à la préparation (prénoms, relation, situation), figés
+  /// dès qu'on joue.
   final RolesController? roles;
 
   /// Les rôles d'un lieu, d'après son nom (pour « Nouveau lieu »).
@@ -168,6 +172,9 @@ class SeanceExerciceDestiny extends ChangeNotifier {
   final bool minuteur;
 
   final ValeursRegieSon _regie;
+
+  /// Les lieux déjà passés : « Nouveau lieu » n'y revient pas.
+  final TourDesLieux _tour;
   final Random _hasard;
   late final _ReglagesConduiteExercice _reglagesConduite;
   late final ConduiteSon conduite;
@@ -307,10 +314,10 @@ class SeanceExerciceDestiny extends ChangeNotifier {
     await lancer();
   }
 
-  /// Un autre lieu, au hasard, puis on relance. Avec des rôles (le long
-  /// form), tout est retiré et l'on attend : on les annonce avant l'acte 1.
+  /// Un autre lieu, au hasard, puis on relance. Avec des rôles, tout est
+  /// retiré et l'on attend : on les annonce avant de jouer.
   Future<void> nouveauLieu() async {
-    _lieuId = tirerLieu(lieux, sauf: _lieuId, hasard: _hasard) ?? _lieuId;
+    _lieuId = _tour.tirer(lieux, sauf: _lieuId, hasard: _hasard) ?? _lieuId;
     final r = roles;
     if (r != null) {
       final arret = arreter();
@@ -380,11 +387,4 @@ class SeanceExerciceDestiny extends ChangeNotifier {
     conduite.dispose();
     super.dispose();
   }
-}
-
-/// Un lieu au hasard dans [lieux], autre que [sauf] s'il y en a d'autres.
-String? tirerLieu(List<LieuExercice> lieux, {String? sauf, Random? hasard}) {
-  if (lieux.isEmpty) return null;
-  final choix = lieux.length > 1 ? lieux.where((l) => l.id != sauf).toList() : lieux;
-  return choix[(hasard ?? Random()).nextInt(choix.length)].id;
 }

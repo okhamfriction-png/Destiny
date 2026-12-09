@@ -706,8 +706,8 @@
   },
   "temoins": {
    "a": {
-    "F": "{nom} est l'amie de {autre}, et l'un a été le témoin de mariage de l'autre",
-    "M": "{nom} est l'ami de {autre}, et l'un a été le témoin de mariage de l'autre"
+    "F": "{nom} est l'amie de {autre} et a été témoin à son mariage",
+    "M": "{nom} est l'ami de {autre} et a été témoin à son mariage"
    }
   },
   "groupe": {

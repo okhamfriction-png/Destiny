@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:destiny/application/exercices/seance_exercice_destiny.dart';
+import 'package:destiny/application/exercices/tour_des_lieux.dart';
 import 'package:destiny/application/minuteur/minuteur_controller.dart';
 import 'package:destiny/application/roles/banques_store.dart';
 import 'package:destiny/application/roles/roles_controller.dart';
@@ -11,6 +13,7 @@ import 'package:destiny/application/state/troupe_store.dart';
 import 'package:destiny/application/state/visual_settings.dart';
 import 'package:destiny/domain/entities/exercice.dart';
 import 'package:destiny/domain/entities/location.dart';
+import 'package:destiny/domain/exercices/exercices_destiny.dart';
 import 'package:destiny/domain/grammaire/modeles.dart';
 import 'package:destiny/domain/grammaire/textes.dart';
 import 'package:destiny/domain/roles/roles.dart';
@@ -20,6 +23,7 @@ import 'package:destiny/presentation/banques/relations_screen.dart';
 import 'package:destiny/presentation/banques/situations_screen.dart';
 import 'package:destiny/presentation/bibliotheque/bibliotheque_screen.dart';
 import 'package:destiny/presentation/destiny/donnees.dart';
+import 'package:destiny/presentation/exercices/destiny/exercices_destiny_section.dart';
 import 'package:destiny/presentation/exercices/exercices_screen.dart';
 import 'package:destiny/presentation/exercices/fiche_exercice_screen.dart';
 import 'package:destiny/presentation/roles/panneau_roles.dart';
@@ -92,6 +96,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     chargerBanquesDeTest();
     HistoriqueRoles.instance.effacer();
+    TourDesLieux.instance = TourDesLieux();
   });
 
   testWidgets('une répétition : lieu, 4 prénoms, 4 rôles et 2 relations avant l\'acte 1, figés ensuite', (tester) async {
@@ -222,10 +227,11 @@ void main() {
         ));
     await tester.tap(_cle('exercice_destiny_longForm'));
     await tester.pumpAndSettle();
-    expect(_cle('long_form_roles'), findsOneWidget);
-    final r = tester.widget<PanneauRoles>(_cle('long_form_roles')).controleur;
+    expect(_cle('exercice_roles'), findsOneWidget);
+    final r = tester.widget<PanneauRoles>(_cle('exercice_roles')).controleur;
     expect(r.tirage.roles, hasLength(4));
     expect(r.tirage.duos, hasLength(2));
+    expect(r.tirage.duos.every((d) => d.situation.isNotEmpty), isTrue);
     final lieu = (await catalogue.getLocations()).firstWhere((l) => l.name == r.lieu);
     expect(lieu.roles, containsAll([for (final x in r.tirage.roles) x.role]));
     await tester.tap(_cle('lancer_exercice_destiny'));
@@ -247,6 +253,68 @@ void main() {
     await tester.tap(_cle('fermer_exercice'));
     await tester.pumpAndSettle();
     expect(r.verrouille, isFalse);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Duo, Impro filée et Trio : prénoms, rôles, relation et situation, F ou M d\'une touche', (tester) async {
+    final carnet = CarnetExercices.depuisJson(
+        jsonDecode(File('assets/data/exercices.json').readAsStringSync()) as Map<String, dynamic>);
+    await _ouvrir(
+        tester,
+        Scaffold(
+          body: ExercicesScreen(
+            audioService: AudioService()..setMuted(true),
+            carnet: carnet,
+            bibliotheque: ContexteBibliotheque(catalogue: catalogue, visuels: VisualSettings()),
+          ),
+        ));
+    final lieux = await catalogue.getLocations();
+    final b = BanquesStore.instance.banque;
+    final passes = <String>[];
+    void complet(RolesController r, int joueurs) {
+      final x = r.tirage;
+      expect(x.roles, hasLength(joueurs));
+      expect({for (final y in x.roles) y.prenom}, hasLength(joueurs));
+      expect(lieux.firstWhere((l) => l.name == r.lieu).roles, containsAll([for (final y in x.roles) y.role]));
+      expect(x.duos, hasLength(1));
+      expect(x.duos.single.relation, isNotNull);
+      expect(x.duos.single.situation, b.situation(r.lieu, x.roles[0].role, x.roles[1].role));
+      expect(x.duos.single.situation, isNotEmpty);
+      expect(passes, isNot(contains(r.lieu)), reason: 'un lieu ne revient pas');
+      passes.add(r.lieu);
+    }
+
+    for (final (id, joueurs) in [('duo', 2), ('improFilee', 2), ('trio', 3)]) {
+      await tester.tap(_cle('exercice_destiny_$id'));
+      await tester.pumpAndSettle();
+      final r = tester.widget<PanneauRoles>(_cle('exercice_roles')).controleur;
+      complet(r, joueurs);
+      for (final (cle, feminin) in [('genre_f', true), ('genre_m', false)]) {
+        await tester.tap(find.descendant(of: _cle('genre_0'), matching: find.text(t.t('roles.$cle'))));
+        await tester.pump();
+        expect(r.tirage.roles[0].feminin, feminin);
+      }
+      await tester.tap(_cle('lancer_exercice_destiny'));
+      await tester.pumpAndSettle();
+      // Pendant le jeu : tout est sous les yeux, figé.
+      expect(r.verrouille, isTrue);
+      expect(_cle('annonce_0'), findsOneWidget);
+      expect(find.textContaining(r.tirage.duos.single.situation), findsOneWidget);
+      expect(_cle('annonce_seul'), joueurs == 3 ? findsOneWidget : findsNothing);
+      // « Nouveau lieu » : tout change, et on relance quand on est prêts.
+      await tester.tap(_cle('nouveau_lieu_exercice'));
+      await tester.pumpAndSettle();
+      complet(r, joueurs);
+      await tester.tap(_cle('lancer_acte_1'));
+      await tester.pumpAndSettle();
+      await tester.tap(_cle('fermer_exercice'));
+      await tester.pumpAndSettle();
+      // De retour à la préparation : un nouveau tirage attend déjà.
+      expect(r.verrouille, isFalse);
+      complet(r, joueurs);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
     expect(tester.takeException(), isNull);
   });
 
@@ -304,6 +372,30 @@ void main() {
     await tester.pumpAndSettle();
     expect(BanquesStore.instance.banque.situation(lieu.name, 'zouave', lieu.roles.first), 'Le zouave a perdu son chapeau.');
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('les exercices Destiny tiennent sur un téléphone, texte agrandi', (tester) async {
+    final contexte = ContexteExercicesDestiny(
+      audio: AudioService()..setMuted(true),
+      reglages: ReglagesExercicesDestinyStore(),
+      carnet: CarnetExercices.depuisJson(
+          jsonDecode(File('assets/data/exercices.json').readAsStringSync()) as Map<String, dynamic>),
+      catalogue: catalogue,
+    );
+    for (final e in ExerciceDestiny.values) {
+      await _ouvrir(
+          tester, KeyedSubtree(key: UniqueKey(), child: PreparationExerciceDestinyScreen(contexte: contexte, exercice: e)),
+          echelle: 1.6, hauteur: 844);
+      expect(tester.takeException(), isNull, reason: '${e.name} préparation');
+      await tester.tap(_cle('lancer_exercice_destiny'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: '${e.name} en jeu');
+      await tester.tap(_cle('nouveau_lieu_exercice'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: '${e.name} nouveau lieu');
+      await tester.tap(_cle('fermer_exercice'));
+      await tester.pumpAndSettle();
+    }
   });
 
   testWidgets('les nouveaux écrans tiennent sur un téléphone, texte agrandi', (tester) async {

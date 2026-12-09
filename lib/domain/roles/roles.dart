@@ -495,6 +495,7 @@ class TireurRoles {
     required List<GenreDemande> genres,
     bool situation = false,
     Set<String> prenomsExclus = const {},
+    Set<String> relationsExclues = const {},
   }) {
     final choisis = _roles(roles, genres);
     final pris = <String>{};
@@ -505,11 +506,13 @@ class TireurRoles {
       pris.add(prenom);
       tires.add(RoleTire.accorde(banque, prenom: prenom, feminin: feminin, role: choisis[i]));
     }
-    return TirageRoles(lieu: lieu, roles: tires, duos: [
-      for (var k = 0; k < tires.length ~/ 2; k++)
-        _relation().copie(
-            situation: situation ? banque.situation(lieu, tires[2 * k].role, tires[2 * k + 1].role) : ''),
-    ]);
+    final duos = <DuoTire>[];
+    for (var k = 0; k < tires.length ~/ 2; k++) {
+      final prises = {...relationsExclues, for (final d in duos) if (d.relation case final r?) r.id};
+      duos.add(_relation(sauf: prises).copie(
+          situation: situation ? banque.situation(lieu, tires[2 * k].role, tires[2 * k + 1].role) : ''));
+    }
+    return TirageRoles(lieu: lieu, roles: tires, duos: duos);
   }
 
   /// Un autre prénom pour [i], du genre demandé. Si le genre demandé ne va
@@ -544,7 +547,7 @@ class TireurRoles {
 
   /// Une autre relation pour le duo [k].
   TirageRoles relancerRelation(TirageRoles t, int k) {
-    final n = _relation(sauf: t.duos[k].relation?.id).copie(situation: t.duos[k].situation);
+    final n = _relation(sauf: {if (t.duos[k].relation case final r?) r.id}).copie(situation: t.duos[k].situation);
     return t.copie(duos: [...t.duos]..[k] = n);
   }
 
@@ -636,12 +639,13 @@ class TireurRoles {
   }
 
   /// Famille ou amis, puis la relation précise ; qui tient quel côté est
-  /// laissé au hasard (le caissier peut être le père de la manager).
-  DuoTire _relation({String? sauf}) {
+  /// laissé au hasard (le caissier peut être le père de la manager). Jamais
+  /// une relation de [sauf], tant qu'il en reste d'autres.
+  DuoTire _relation({Set<String> sauf = const {}}) {
     final types = [for (final t in TypeRelation.values) if (banque.relationsDe(t).isNotEmpty) t];
     if (types.isEmpty) return const DuoTire();
     final type = _un(types);
-    var choix = [for (final r in banque.relationsDe(type)) if (r.id != sauf) r];
+    var choix = [for (final r in banque.relationsDe(type)) if (!sauf.contains(r.id)) r];
     if (choix.isEmpty) choix = banque.relationsDe(type);
     return DuoTire(type: type, relation: _un(choix), premierEstA: _rng.nextBool());
   }

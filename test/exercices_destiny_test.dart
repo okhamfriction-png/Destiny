@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:destiny/application/exercices/seance_exercice_destiny.dart';
+import 'package:destiny/application/exercices/tour_des_lieux.dart';
 import 'package:destiny/application/services/audio_service.dart';
 import 'package:destiny/application/son/conduite_son.dart';
 import 'package:destiny/application/son/lecteur_son.dart';
@@ -17,6 +18,7 @@ import 'package:destiny/domain/son/manifeste_audio.dart';
 import 'package:destiny/domain/son/resolution_son.dart';
 import 'package:destiny/domain/troupe/session.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'regie_son_test.dart' show LecteurFactice, fichiersDuManifeste;
 
@@ -429,6 +431,24 @@ void main() {
       await laisserTourner();
       expect(x.journal.where((j) => j.startsWith('stinger')), isEmpty);
       expect(x.seance.packIncomplet, isTrue);
+    });
+
+    test('les lieux tournent : tous passent avant qu\'un seul revienne, même après un redémarrage', () async {
+      SharedPreferences.setMockInitialValues({});
+      final lieux = [for (final l in m.lieux.values) (id: l.id, nom: l.nom)];
+      final passes = <String>[];
+      var tour = TourDesLieux();
+      for (var i = 0; i < lieux.length; i++) {
+        if (i == 15) {
+          await laisserTourner();
+          tour = TourDesLieux();
+          await tour.charger();
+        }
+        passes.add(tour.tirer(lieux, sauf: passes.lastOrNull)!);
+      }
+      expect(passes.toSet(), hasLength(40));
+      // Le tour recommence, sans redonner le dernier lieu.
+      expect(tour.tirer(lieux, sauf: passes.last), isNot(passes.last));
     });
 
     test('Nouveau lieu : un autre lieu, et ça repart', () async {

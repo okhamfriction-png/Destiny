@@ -2,6 +2,14 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.12.1 — Les exercices Destiny tirent tout (décembre 2026)
+
+- **Duo, Impro filée, Trio et Long form tirent tout, eux aussi.** Dès qu'on ouvre l'exercice : le lieu, un prénom et un rôle pour chacun, le lien du duo (famille ou amis) et ce qui se passe entre les deux. Au Trio, le troisième a un prénom et un rôle : son lien s'invente en jouant.
+- **F ou M d'une touche** pour chaque comédien : le prénom change, le reste ne bouge pas. Chaque élément se relance aussi tout seul.
+- **Les lieux tournent.** Les 40 lieux passent tous avant qu'un seul revienne, d'un exercice à l'autre et d'un jour à l'autre. Les prénoms et les liens des trois derniers tirages ne reviennent pas non plus, tant qu'il en reste d'autres.
+- **Pendant l'exercice, la carte du duo reste à l'écran.** À la fin, « Nouveau lieu » retire tout pour enchaîner. De retour à la préparation, un nouveau tirage attend déjà.
+- **« Lancer » reste toujours sous la main**, en bas de l'écran de préparation.
+
 ## 2.12.0 — Les rôles par duos, une situation pour chaque paire (décembre 2026)
 
 - **Les comédiens vont par duos.** Les joueurs 1 et 2, puis 3 et 4. Chaque duo a une seule relation, **famille ou amis**, toujours précise : « Julie est la mère de Kevin. » Rien ne relie les deux duos : ce lien s'invente en jouant. « Collègues » n'existe plus, c'est le rôle qui dit le travail et le statut.

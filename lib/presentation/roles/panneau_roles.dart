@@ -281,7 +281,8 @@ class _CarteDuo extends StatelessWidget {
             ),
             relance('relancer_lien_$d', 'relation', () => r.relancerRelation(d)),
           ]),
-          if (r.avecSituation && !r.lieuSansSituation)
+          if (r.avecSituation && !r.lieuSansSituation) ...[
+            const SizedBox(height: 10),
             Row(children: [
               Expanded(
                 child: Text(
@@ -297,6 +298,7 @@ class _CarteDuo extends StatelessWidget {
               ),
               relance('relancer_situation_$d', 'situation', () => r.relancerSituation(d)),
             ]),
+          ],
         ],
       ]),
     );

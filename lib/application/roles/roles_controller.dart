@@ -41,6 +41,13 @@ class HistoriqueRoles extends ChangeNotifier {
           for (final r in e.tirage.roles) r.prenom,
       };
 
+  /// Les relations des trois derniers tirages.
+  Set<String> relationsRecentes() => {
+        for (final e in _entrees.take(3))
+          for (final d in e.tirage.duos)
+            if (d.relation case final r?) r.id,
+      };
+
   void effacer() {
     _entrees.clear();
     notifyListeners();
@@ -167,6 +174,7 @@ class RolesController extends ChangeNotifier {
       genres: _genres,
       situation: _avecSituation,
       prenomsExclus: _historique.prenomsRecents(),
+      relationsExclues: _historique.relationsRecentes(),
     );
     _entree = _historique.ajouter(_tirage);
     notifyListeners();

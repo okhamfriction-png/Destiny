@@ -29,6 +29,9 @@ class ExerciceDestinyScreen extends StatefulWidget {
 class _ExerciceDestinyScreenState extends State<ExerciceDestinyScreen> {
   SeanceExerciceDestiny get s => widget.seance;
 
+  /// Les cartes des rôles à l'écran pendant un exercice court.
+  bool get _cartes => !s.longForm && (s.lance || s.fini) && !(s.roles?.tirage.estVide ?? true);
+
   @override
   void initState() {
     super.initState();
@@ -105,10 +108,21 @@ class _ExerciceDestinyScreenState extends State<ExerciceDestinyScreen> {
                             if (!s.longForm)
                               Text(k('acte_n', {'n': '${s.acte}'}),
                                   style: TextStyle(fontFamily: kPoliceTexte, fontSize: 14, color: c.texteSecondaire)),
-                            // Un nouveau lieu tiré : les rôles d'abord, l'acte 1 ensuite.
+                            // Un nouveau lieu tiré : les rôles d'abord, on joue ensuite.
                             if (s.roles != null && !s.lance && !s.fini) ...[
                               const SizedBox(height: 14),
                               PanneauRoles(controleur: s.roles!, reglerNombre: false),
+                            ],
+                            // Les exercices courts : qui est qui, et ce qui se passe
+                            // entre eux, sous les yeux pendant qu'on joue.
+                            if (_cartes) ...[
+                              const SizedBox(height: 14),
+                              CartesDuos(
+                                tirage: s.roles!.tirage,
+                                grand: false,
+                                avecSituation: s.roles!.avecSituation,
+                                lieuSansSituation: s.roles!.lieuSansSituation,
+                              ),
                             ],
                             const SizedBox(height: 18),
                             FittedBox(
@@ -177,7 +191,7 @@ class _ExerciceDestinyScreenState extends State<ExerciceDestinyScreen> {
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 640),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                      if (s.roles != null && !s.roles!.tirage.estVide && (s.lance || s.fini))
+                      if (s.longForm && s.roles != null && !s.roles!.tirage.estVide && (s.lance || s.fini))
                         Padding(
                           padding: const EdgeInsets.only(bottom: 10),
                           child: OutlinedButton.icon(
@@ -210,6 +224,18 @@ class _ExerciceDestinyScreenState extends State<ExerciceDestinyScreen> {
                             style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
                           ),
                         ),
+                      // Un exercice court s'enchaîne : un autre lieu, d'autres rôles.
+                      if (s.fini && !s.longForm)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: FilledButton.icon(
+                            key: const ValueKey('nouveau_lieu_exercice'),
+                            onPressed: s.nouveauLieu,
+                            icon: const Icon(Icons.casino_outlined),
+                            label: Text(k('nouveau_lieu')),
+                            style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
+                          ),
+                        ),
                       if (s.fini)
                         Row(children: [
                           Expanded(
@@ -222,7 +248,7 @@ class _ExerciceDestinyScreenState extends State<ExerciceDestinyScreen> {
                           ),
                           const SizedBox(width: 10),
                           Expanded(
-                            child: FilledButton(
+                            child: FilledButton.tonal(
                               onPressed: () => Navigator.of(context).pop(),
                               child: Text(k('terminer')),
                             ),

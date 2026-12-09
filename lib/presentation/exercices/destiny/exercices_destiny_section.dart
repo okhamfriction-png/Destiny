@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../../application/exercices/seance_exercice_destiny.dart';
+import '../../../application/exercices/tour_des_lieux.dart';
 import '../../../application/roles/banques_store.dart';
 import '../../../application/roles/roles_controller.dart';
 import '../../../application/services/audio_service.dart';
@@ -33,7 +34,6 @@ class ContexteExercicesDestiny {
     this.regieSon,
     this.musique,
     this.catalogue,
-    this.situationDepart = false,
   });
 
   final AudioService audio;
@@ -42,10 +42,6 @@ class ContexteExercicesDestiny {
   final RegieSon? regieSon;
   final MusicController? musique;
   final CatalogStore? catalogue;
-
-  /// Le réglage « Situation de départ » : au long form, chaque duo reçoit la
-  /// situation de sa paire de rôles.
-  final bool situationDepart;
 
   PackAudio? _packVide;
   PackAudio get pack => regieSon?.pack ?? (_packVide ??= PackAudio());
@@ -102,6 +98,7 @@ class ContexteExercicesDestiny {
         dangers: dangers,
         roles: roles,
         rolesDuLieu: rolesDuLieu,
+        tour: TourDesLieux.instance,
         muet: () => audio.muted,
         // Une seule musique à la fois : la bibliothèque et la régie du
         // spectacle se taisent.
@@ -228,8 +225,10 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
   RolesController? _roles;
   List<LieuPourRoles> _lieuxRoles = const [];
 
-  /// null : au hasard.
   String? _lieu;
+
+  /// Vrai si le lieu a été choisi dans la liste : on le garde.
+  bool _lieuChoisi = false;
   int _acte = 1;
   late int _dureeS = widget.contexte.reglages.v.dureeDe(widget.exercice);
   int _protagonistes = 4;
@@ -247,26 +246,24 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
     super.initState();
     () async {
       final lieux = await widget.contexte.lieux();
-      if (_longForm) {
-        if (!mounted) return;
-        final g = context.grammaire;
-        _lieuxRoles = await lieuxPourRoles(widget.contexte.catalogue, g);
-        if (!BanquesStore.instance.charge) await BanquesStore.instance.charger();
-      }
+      if (!mounted) return;
+      final g = context.grammaire;
+      _lieuxRoles = await lieuxPourRoles(widget.contexte.catalogue, g);
+      if (!BanquesStore.instance.charge) await BanquesStore.instance.charger();
+      if (TourDesLieux.instance.vus.isEmpty) await TourDesLieux.instance.charger();
       final dangers = _longForm ? await widget.contexte.dangers() : const <Danger>[];
       if (!mounted) return;
       setState(() {
         _lieux = lieux;
         _dangers = dangers;
-        // Le long form : le lieu et les rôles sont là avant l'acte 1.
-        if (_longForm) {
-          _roles = RolesController(
-            banque: BanquesStore.instance.banque,
-            nombre: _protagonistes,
-            avecSituation: widget.contexte.situationDepart,
-          );
-          _choisirLieu(tirerLieu(lieux));
-        }
+        // Le lieu, les prénoms, les rôles, la relation et la situation de
+        // chaque duo sont là avant de jouer.
+        _roles = RolesController(
+          banque: BanquesStore.instance.banque,
+          nombre: _longForm ? _protagonistes : widget.exercice.joueurs,
+          avecSituation: true,
+        );
+        _choisirLieu(null);
       });
     }();
   }
@@ -279,12 +276,14 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
     return const [];
   }
 
-  /// Le lieu choisi ; au long form, ses rôles sont tirés aussitôt (« au
-  /// hasard » tire un lieu tout de suite, pour pouvoir annoncer les rôles).
+  /// Le lieu choisi, ou (null) un lieu qui n'est pas encore passé ; ses
+  /// rôles sont tirés aussitôt, pour pouvoir les annoncer.
   void _choisirLieu(String? id) {
     final lieux = _lieux ?? const <LieuExercice>[];
     final r = _roles;
-    _lieu = id ?? (r == null ? null : tirerLieu(lieux, sauf: _lieu));
+    _lieuChoisi = id != null;
+    if (id != null) TourDesLieux.instance.noter(id);
+    _lieu = id ?? TourDesLieux.instance.tirer(lieux, sauf: _lieu);
     if (r == null || _lieu == null) return;
     final nom = lieux.firstWhere((l) => l.id == _lieu).nom;
     r.definirLieu(nom, _rolesDuLieu(nom));
@@ -343,7 +342,7 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
   Future<void> _lancer() async {
     _couperEntree();
     final lieux = _lieux ?? const <LieuExercice>[];
-    final lieu = _lieu ?? tirerLieu(lieux);
+    final lieu = _lieu;
     if (lieu == null) return;
     final seance = widget.contexte.seance(
       exercice: widget.exercice,
@@ -357,7 +356,7 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
       roles: _roles,
       rolesDuLieu: _rolesDuLieu,
     );
-    // L'acte 1 est lancé : les rôles sont figés.
+    // On joue : les rôles sont figés.
     _roles?.verrouiller();
     await Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (_) => ExerciceDestinyScreen(
@@ -367,10 +366,20 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
       ),
     ));
     if (!mounted) return;
-    // De retour à la préparation : les rôles se changent de nouveau, et le
-    // lieu est celui qu'on vient de jouer.
     _roles?.deverrouiller();
-    if (_longForm) setState(() => _lieu = seance.lieuId);
+    setState(() {
+      final change = seance.lieuId != _lieu;
+      _lieu = seance.lieuId;
+      // Un long form quitté en route : on retrouve ce qu'on jouait.
+      if (_longForm && !seance.fini) return;
+      // Sinon, de quoi rejouer tout de suite : un nouveau tirage, sur le lieu
+      // choisi dans la liste ou sur un lieu pas encore passé.
+      if (_lieuChoisi && !change) {
+        _roles?.tirer();
+      } else {
+        _choisirLieu(null);
+      }
+    });
   }
 
   @override
@@ -402,6 +411,28 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
 
     return Scaffold(
       appBar: AppBar(title: Text(nomExerciceDestiny(context, widget.exercice))),
+      // « Lancer » reste sous la main, quelle que soit la longueur des rôles.
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+          child: Center(
+            heightFactor: 1,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  key: const ValueKey('lancer_exercice_destiny'),
+                  onPressed: lieux == null || lieux.isEmpty ? null : _lancer,
+                  icon: const Icon(Icons.play_arrow_rounded),
+                  label: Text(k('lancer')),
+                  style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
       body: lieux == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 32), children: [
@@ -443,21 +474,13 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
                               ? null
                               : () {
                                   _couperEntree();
-                                  setState(() => _choisirLieu(tirerLieu(lieux, sauf: _lieu)));
+                                  setState(() => _choisirLieu(null));
                                 },
                           icon: const Icon(Icons.casino_outlined, size: 18),
                           label: Text(k('nouveau_lieu')),
                         ),
                       ),
                     ]),
-                    if (!_longForm)
-                      SectionDestiny(titre: k('acte'), espace: 14, enfants: [
-                        Wrap(spacing: 8, runSpacing: 8, children: [
-                          for (var a = 1; a <= 4; a++)
-                            puce(k('acte_n', {'n': '$a'}), _acte == a, () => setState(() => _acte = a),
-                                key: ValueKey('acte_$a')),
-                        ]),
-                      ]),
                     if (_longForm)
                       SectionDestiny(titre: k('protagonistes'), espace: 14, enfants: [
                         pas(
@@ -470,7 +493,15 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
                     if (_roles != null)
                       SectionDestiny(titre: t.t('roles.titre'), espace: 14, enfants: [
                         PanneauRoles(
-                            key: const ValueKey('long_form_roles'), controleur: _roles!, reglerNombre: false),
+                            key: const ValueKey('exercice_roles'), controleur: _roles!, reglerNombre: false),
+                      ]),
+                    if (!_longForm)
+                      SectionDestiny(titre: k('acte'), espace: 14, enfants: [
+                        Wrap(spacing: 8, runSpacing: 8, children: [
+                          for (var a = 1; a <= 4; a++)
+                            puce(k('acte_n', {'n': '$a'}), _acte == a, () => setState(() => _acte = a),
+                                key: ValueKey('acte_$a')),
+                        ]),
                       ]),
                     SectionDestiny(titre: _longForm ? k('duree_totale') : k('duree'), espace: 14, enfants: [
                       if (_longForm)
@@ -519,14 +550,6 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
                             ),
                           ]),
                       ]),
-                    const SizedBox(height: 24),
-                    FilledButton.icon(
-                      key: const ValueKey('lancer_exercice_destiny'),
-                      onPressed: lieux.isEmpty ? null : _lancer,
-                      icon: const Icon(Icons.play_arrow_rounded),
-                      label: Text(k('lancer')),
-                      style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
-                    ),
                   ]),
                 ),
               ),
