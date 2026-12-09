@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../../application/exercices/seance_exercice_destiny.dart';
+import '../../../application/roles/banques_store.dart';
+import '../../../application/roles/roles_controller.dart';
 import '../../../application/services/audio_service.dart';
 import '../../../application/son/regie_son.dart';
 import '../../../application/son/pack_audio.dart';
@@ -16,6 +18,7 @@ import '../../../domain/repositories/catalog_store.dart';
 import '../../destiny/bouton_entree.dart';
 import '../../destiny/donnees.dart';
 import '../../destiny/page.dart';
+import '../../roles/panneau_roles.dart';
 import '../../theme/destiny_theme.dart';
 import 'exercice_destiny_screen.dart';
 
@@ -30,6 +33,7 @@ class ContexteExercicesDestiny {
     this.regieSon,
     this.musique,
     this.catalogue,
+    this.situationDepart = false,
   });
 
   final AudioService audio;
@@ -38,6 +42,10 @@ class ContexteExercicesDestiny {
   final RegieSon? regieSon;
   final MusicController? musique;
   final CatalogStore? catalogue;
+
+  /// Le réglage « Situation de départ » : au long form, chaque duo reçoit la
+  /// situation de sa paire de rôles.
+  final bool situationDepart;
 
   PackAudio? _packVide;
   PackAudio get pack => regieSon?.pack ?? (_packVide ??= PackAudio());
@@ -77,6 +85,8 @@ class ContexteExercicesDestiny {
     int protagonistes = 4,
     List<int>? moments,
     List<Danger> dangers = const [],
+    RolesController? roles,
+    List<String> Function(String nom)? rolesDuLieu,
   }) =>
       SeanceExerciceDestiny(
         exercice: exercice,
@@ -90,6 +100,8 @@ class ContexteExercicesDestiny {
         protagonistes: protagonistes,
         momentsDestinyS: moments,
         dangers: dangers,
+        roles: roles,
+        rolesDuLieu: rolesDuLieu,
         muet: () => audio.muted,
         // Une seule musique à la fois : la bibliothèque et la régie du
         // spectacle se taisent.
@@ -213,6 +225,8 @@ class PreparationExerciceDestinyScreen extends StatefulWidget {
 class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDestinyScreen> {
   List<LieuExercice>? _lieux;
   List<Danger> _dangers = const [];
+  RolesController? _roles;
+  List<LieuPourRoles> _lieuxRoles = const [];
 
   /// null : au hasard.
   String? _lieu;
@@ -233,13 +247,52 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
     super.initState();
     () async {
       final lieux = await widget.contexte.lieux();
+      if (_longForm) {
+        if (!mounted) return;
+        final g = context.grammaire;
+        _lieuxRoles = await lieuxPourRoles(widget.contexte.catalogue, g);
+        if (!BanquesStore.instance.charge) await BanquesStore.instance.charger();
+      }
       final dangers = _longForm ? await widget.contexte.dangers() : const <Danger>[];
       if (!mounted) return;
       setState(() {
         _lieux = lieux;
         _dangers = dangers;
+        // Le long form : le lieu et les rôles sont là avant l'acte 1.
+        if (_longForm) {
+          _roles = RolesController(
+            banque: BanquesStore.instance.banque,
+            nombre: _protagonistes,
+            avecSituation: widget.contexte.situationDepart,
+          );
+          _choisirLieu(tirerLieu(lieux));
+        }
       });
     }();
+  }
+
+  List<String> _rolesDuLieu(String nom) {
+    final cle = Grammaire.normaliser(nom);
+    for (final l in _lieuxRoles) {
+      if (Grammaire.normaliser(l.nom) == cle) return l.roles;
+    }
+    return const [];
+  }
+
+  /// Le lieu choisi ; au long form, ses rôles sont tirés aussitôt (« au
+  /// hasard » tire un lieu tout de suite, pour pouvoir annoncer les rôles).
+  void _choisirLieu(String? id) {
+    final lieux = _lieux ?? const <LieuExercice>[];
+    final r = _roles;
+    _lieu = id ?? (r == null ? null : tirerLieu(lieux, sauf: _lieu));
+    if (r == null || _lieu == null) return;
+    final nom = lieux.firstWhere((l) => l.id == _lieu).nom;
+    r.definirLieu(nom, _rolesDuLieu(nom));
+  }
+
+  void _changerProtagonistes(int n) {
+    setState(() => _protagonistes = n);
+    _roles?.changerNombre(n);
   }
 
   /// On passe au choix du lieu (ou on lance) : la musique d'entrée sort en
@@ -252,6 +305,7 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
   @override
   void dispose() {
     _couperEntree();
+    _roles?.dispose();
     super.dispose();
   }
 
@@ -286,7 +340,7 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
     if (minutes != null && minutes > 0) _changerDuree((minutes * 60).round());
   }
 
-  void _lancer() {
+  Future<void> _lancer() async {
     _couperEntree();
     final lieux = _lieux ?? const <LieuExercice>[];
     final lieu = _lieu ?? tirerLieu(lieux);
@@ -300,14 +354,23 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
       protagonistes: _protagonistes,
       moments: _longForm ? _moments : null,
       dangers: _dangers,
+      roles: _roles,
+      rolesDuLieu: _rolesDuLieu,
     );
-    Navigator.of(context).push(MaterialPageRoute<void>(
+    // L'acte 1 est lancé : les rôles sont figés.
+    _roles?.verrouiller();
+    await Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (_) => ExerciceDestinyScreen(
         seance: seance,
         titre: nomExerciceDestiny(context, widget.exercice),
         consigne: widget.contexte.consigne(widget.exercice),
       ),
     ));
+    if (!mounted) return;
+    // De retour à la préparation : les rôles se changent de nouveau, et le
+    // lieu est celui qu'on vient de jouer.
+    _roles?.deverrouiller();
+    if (_longForm) setState(() => _lieu = seance.lieuId);
   }
 
   @override
@@ -355,18 +418,22 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
                       BoutonEntree(conduite: widget.contexte.regieSon?.conduite),
                     ],
                     SectionDestiny(titre: k('lieu'), espace: 14, enfants: [
-                      DropdownButtonFormField<String?>(
-                        key: const ValueKey('choix_lieu'),
-                        initialValue: _lieu,
-                        isExpanded: true,
-                        items: [
-                          DropdownMenuItem(value: null, child: Text(k('au_hasard'))),
-                          for (final l in lieux) DropdownMenuItem(value: l.id, child: Text(l.nom)),
-                        ],
-                        onChanged: (x) {
-                          _couperEntree();
-                          setState(() => _lieu = x);
-                        },
+                      KeyedSubtree(
+                        // La liste suit le lieu tiré.
+                        key: ValueKey('lieu_$_lieu'),
+                        child: DropdownButtonFormField<String?>(
+                          key: const ValueKey('choix_lieu'),
+                          initialValue: _lieu,
+                          isExpanded: true,
+                          items: [
+                            DropdownMenuItem(value: null, child: Text(k('au_hasard'))),
+                            for (final l in lieux) DropdownMenuItem(value: l.id, child: Text(l.nom)),
+                          ],
+                          onChanged: (x) {
+                            _couperEntree();
+                            setState(() => _choisirLieu(x));
+                          },
+                        ),
                       ),
                       Align(
                         alignment: Alignment.centerLeft,
@@ -376,7 +443,7 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
                               ? null
                               : () {
                                   _couperEntree();
-                                  setState(() => _lieu = tirerLieu(lieux, sauf: _lieu));
+                                  setState(() => _choisirLieu(tirerLieu(lieux, sauf: _lieu)));
                                 },
                           icon: const Icon(Icons.casino_outlined, size: 18),
                           label: Text(k('nouveau_lieu')),
@@ -395,10 +462,15 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
                       SectionDestiny(titre: k('protagonistes'), espace: 14, enfants: [
                         pas(
                           '$_protagonistes',
-                          _protagonistes > 2 ? () => setState(() => _protagonistes--) : null,
-                          _protagonistes < 8 ? () => setState(() => _protagonistes++) : null,
+                          _protagonistes > 2 ? () => _changerProtagonistes(_protagonistes - 1) : null,
+                          _protagonistes < 8 ? () => _changerProtagonistes(_protagonistes + 1) : null,
                           key: const ValueKey('protagonistes'),
                         ),
+                      ]),
+                    if (_roles != null)
+                      SectionDestiny(titre: t.t('roles.titre'), espace: 14, enfants: [
+                        PanneauRoles(
+                            key: const ValueKey('long_form_roles'), controleur: _roles!, reglerNombre: false),
                       ]),
                     SectionDestiny(titre: _longForm ? k('duree_totale') : k('duree'), espace: 14, enfants: [
                       if (_longForm)

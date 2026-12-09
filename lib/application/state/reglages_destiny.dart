@@ -86,7 +86,8 @@ class ReglagesDestiny extends ChangeNotifier {
   // Distribution et jeu.
   int _joueursParDefaut = 4;
   String _modeDistribution = 'tirage';
-  bool _rolesParPublic = false;
+  bool _rolesParPublic = true;
+  bool _situationDepart = false;
   bool _moduleTraitre = false;
   bool _kidsParDefaut = false;
   int _minuteurEchauffement = 30;
@@ -154,9 +155,13 @@ class ReglagesDestiny extends ChangeNotifier {
   int get joueursParDefaut => _joueursParDefaut;
   String get modeDistribution => _modeDistribution;
 
-  /// Faux : les rôles (prénom, métier, relation) sont tirés par l'appli ;
-  /// vrai : le public les donne, on les tape.
+  /// Au spectacle, vrai : le public donne les rôles, duo par duo ; faux :
+  /// l'appli les tire. En répétition, c'est toujours l'appli.
   bool get rolesParPublic => _rolesParPublic;
+
+  /// Au spectacle et au long form : chaque duo reçoit la situation de sa
+  /// paire de rôles.
+  bool get situationDepart => _situationDepart;
   bool get moduleTraitre => _moduleTraitre;
 
   /// Ancien « public par défaut » (avant la 2.1.0) : gardé, mais l'appli ne
@@ -227,7 +232,9 @@ class ReglagesDestiny extends ChangeNotifier {
     _reduireAnimations = j['reduire_animations'] as bool? ?? _reduireAnimations;
     _joueursParDefaut = ((j['joueurs'] as num?)?.toInt() ?? _joueursParDefaut).clamp(2, 6);
     _modeDistribution = j['mode_distribution'] as String? ?? _modeDistribution;
-    _rolesParPublic = j['roles_public'] as bool? ?? _rolesParPublic;
+    // « _v2 » : le public par défaut depuis la 2.12.0.
+    _rolesParPublic = j['roles_public_v2'] as bool? ?? _rolesParPublic;
+    _situationDepart = j['situation_depart'] as bool? ?? _situationDepart;
     _moduleTraitre = j['module_traitre'] as bool? ?? _moduleTraitre;
     _kidsParDefaut = j['kids'] as bool? ?? _kidsParDefaut;
     _minuteurEchauffement = (j['echauffement'] as num?)?.toInt() ?? _minuteurEchauffement;
@@ -265,7 +272,8 @@ class ReglagesDestiny extends ChangeNotifier {
         'reduire_animations': _reduireAnimations,
         'joueurs': _joueursParDefaut,
         'mode_distribution': _modeDistribution,
-        'roles_public': _rolesParPublic,
+        'roles_public_v2': _rolesParPublic,
+        'situation_depart': _situationDepart,
         'module_traitre': _moduleTraitre,
         'kids': _kidsParDefaut,
         'echauffement': _minuteurEchauffement,
@@ -327,6 +335,7 @@ class ReglagesDestiny extends ChangeNotifier {
     int? joueursParDefaut,
     String? modeDistribution,
     bool? rolesParPublic,
+    bool? situationDepart,
     bool? moduleTraitre,
     bool? kidsParDefaut,
     int? minuteurEchauffement,
@@ -356,6 +365,7 @@ class ReglagesDestiny extends ChangeNotifier {
     _joueursParDefaut = (joueursParDefaut ?? _joueursParDefaut).clamp(2, 6);
     _modeDistribution = modeDistribution ?? _modeDistribution;
     _rolesParPublic = rolesParPublic ?? _rolesParPublic;
+    _situationDepart = situationDepart ?? _situationDepart;
     _moduleTraitre = moduleTraitre ?? _moduleTraitre;
     _kidsParDefaut = kidsParDefaut ?? _kidsParDefaut;
     _minuteurEchauffement = (minuteurEchauffement ?? _minuteurEchauffement).clamp(5, 90);

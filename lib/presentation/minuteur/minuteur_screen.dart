@@ -168,6 +168,36 @@ class _MinuteurScreenState extends State<MinuteurScreen> {
                                   fontWeight: FontWeight.w900,
                                   color: Colors.white)),
                         ),
+                      // Pendant la pause, la carte du duo qui va jouer.
+                      if (m.phase == PhaseMinuteur.pause && m.roles != null && !m.roles!.tirage.estVide)
+                        ListenableBuilder(
+                          listenable: m.roles!,
+                          builder: (context, _) => Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: Column(children: [
+                              if (m.roles!.tirage.lieu.isNotEmpty)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 8),
+                                  child: Text(m.roles!.tirage.lieu,
+                                      key: const ValueKey('minuteur_lieu'),
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                          fontFamily: kPoliceTitres,
+                                          fontSize: 24,
+                                          fontWeight: FontWeight.w900,
+                                          color: encre)),
+                                ),
+                              CarteDuoAnnonce(
+                                key: const ValueKey('minuteur_duo_suivant'),
+                                tirage: m.roles!.tirage,
+                                duo: m.roles!.tirage.duos.isEmpty ? null : m.roles!.duoActif ?? 0,
+                                actif: m.roles!.duoActif != null,
+                                grand: false,
+                                situationAttendue: m.roles!.avecSituation,
+                              ),
+                            ]),
+                          ),
+                        ),
                       _Commandes(m: m, encre: encre),
                       if (m.appels.isNotEmpty) ...[
                         const SizedBox(height: 18),
@@ -289,9 +319,12 @@ class _Commandes extends StatelessWidget {
 
 /// Les appels du coach, en gros, comme pense-bête.
 class AppelsCoach extends StatelessWidget {
-  const AppelsCoach({super.key, required this.appels, this.couleur});
+  const AppelsCoach({super.key, required this.appels, this.aides = const [], this.couleur});
 
   final List<String> appels;
+
+  /// Ce que veut dire chaque appel, en petit, dans le même ordre.
+  final List<String> aides;
   final Color? couleur;
 
   @override
@@ -309,15 +342,21 @@ class AppelsCoach extends StatelessWidget {
               color: encre.withValues(alpha: 0.75))),
       const SizedBox(height: 8),
       Wrap(alignment: WrapAlignment.center, spacing: 10, runSpacing: 10, children: [
-        for (final a in appels)
+        for (final (i, a) in appels.indexed)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: c.or, width: 2),
             ),
-            child: Text(a,
-                style: TextStyle(fontFamily: kPoliceTitres, fontSize: 30, fontWeight: FontWeight.w900, color: encre)),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Text(a,
+                  style: TextStyle(fontFamily: kPoliceTitres, fontSize: 30, fontWeight: FontWeight.w900, color: encre)),
+              if (i < aides.length)
+                Text(aides[i],
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontFamily: kPoliceTexte, fontSize: 13.5, color: encre.withValues(alpha: 0.8))),
+            ]),
           ),
       ]),
     ]);

@@ -51,8 +51,16 @@ class MinuteurController extends ChangeNotifier {
   /// Les rôles de l'exercice : verrouillés tant que le minuteur tourne.
   RolesController? roles;
 
-  /// Appelé au début de chaque nouveau tour (à partir du 2e).
+  /// Appelé une fois par nouveau tour (à partir du 2e) : dès la pause qui le
+  /// précède, pour que le duo suivant lise sa carte avant de jouer.
   void Function(int tour)? auNouveauTour;
+
+  /// Les duos jouent l'un après l'autre : à chaque tour, la carte du duo
+  /// suivant passe en avant.
+  bool duosAlternes = false;
+
+  /// Le dernier tour préparé (rôles retirés, duo mis en avant).
+  int _tourPrepare = 1;
 
   /// L'exercice suivant de la séance en cours.
   SuiteSeance? suite;
@@ -119,6 +127,7 @@ class MinuteurController extends ChangeNotifier {
     List<String> appels = const [],
     RolesController? roles,
     void Function(int tour)? auNouveauTour,
+    bool duosAlternes = false,
     SuiteSeance? suite,
   }) {
     _arreterTimer();
@@ -127,6 +136,7 @@ class MinuteurController extends ChangeNotifier {
     this.appels = appels;
     this.roles = roles;
     this.auNouveauTour = auNouveauTour;
+    this.duosAlternes = duosAlternes;
     this.suite = suite;
     _reglage = reglage;
     _remise();
@@ -145,8 +155,22 @@ class MinuteurController extends ChangeNotifier {
     _phase = PhaseMinuteur.pret;
     _enPause = false;
     _tour = 1;
+    _tourPrepare = 1;
     _resteMs = _reglage.dureeS * 1000;
     _fin = null;
+    roles?.mettreEnAvant(duosAlternes ? 0 : null);
+  }
+
+  /// Prépare le tour [n] : les rôles retirés si l'exercice le veut, puis le
+  /// duo qui va jouer.
+  void _preparerTour(int n) {
+    if (_tourPrepare >= n) return;
+    _tourPrepare = n;
+    auNouveauTour?.call(n);
+    final r = roles;
+    if (duosAlternes && r != null && r.tirage.duos.isNotEmpty) {
+      r.mettreEnAvant((n - 1) % r.tirage.duos.length);
+    }
   }
 
   /// Lance le premier tour (ou relance après la fin). Les rôles se
@@ -216,6 +240,7 @@ class MinuteurController extends ChangeNotifier {
         } else if (_reglage.pauseS > 0) {
           _phase = PhaseMinuteur.pause;
           _fin = finEchue.add(Duration(seconds: _reglage.pauseS));
+          _preparerTour(_tour + 1);
         } else {
           _nouveauTour(finEchue);
         }
@@ -232,7 +257,7 @@ class MinuteurController extends ChangeNotifier {
     _phase = PhaseMinuteur.jeu;
     _fin = debut.add(Duration(seconds: _reglage.dureeS));
     _resteMs = _fin!.difference(_horloge()).inMilliseconds;
-    auNouveauTour?.call(_tour);
+    _preparerTour(_tour);
   }
 
   void _finir() {

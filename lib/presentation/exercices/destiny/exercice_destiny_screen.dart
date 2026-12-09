@@ -7,6 +7,7 @@ import '../../../application/exercices/seance_exercice_destiny.dart';
 import '../../../domain/troupe/annonce_destiny.dart';
 import '../../destiny/donnees.dart';
 import '../../destiny/rituel_destiny.dart';
+import '../../roles/panneau_roles.dart';
 import '../../theme/destiny_theme.dart';
 import 'exercices_destiny_section.dart';
 
@@ -104,6 +105,11 @@ class _ExerciceDestinyScreenState extends State<ExerciceDestinyScreen> {
                             if (!s.longForm)
                               Text(k('acte_n', {'n': '${s.acte}'}),
                                   style: TextStyle(fontFamily: kPoliceTexte, fontSize: 14, color: c.texteSecondaire)),
+                            // Un nouveau lieu tiré : les rôles d'abord, l'acte 1 ensuite.
+                            if (s.roles != null && !s.lance && !s.fini) ...[
+                              const SizedBox(height: 14),
+                              PanneauRoles(controleur: s.roles!, reglerNombre: false),
+                            ],
                             const SizedBox(height: 18),
                             FittedBox(
                               child: Text(
@@ -171,6 +177,28 @@ class _ExerciceDestinyScreenState extends State<ExerciceDestinyScreen> {
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 640),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                      if (s.roles != null && !s.roles!.tirage.estVide && (s.lance || s.fini))
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: OutlinedButton.icon(
+                            key: const ValueKey('roles_exercice'),
+                            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                                builder: (_) => AnnonceRolesScreen(controleur: s.roles!))),
+                            icon: const Icon(Icons.lock_rounded, size: 18),
+                            label: Text(t.t('roles.titre')),
+                          ),
+                        ),
+                      if (s.roles != null && !s.lance && !s.fini)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: FilledButton.icon(
+                            key: const ValueKey('lancer_acte_1'),
+                            onPressed: s.lancer,
+                            icon: const Icon(Icons.play_arrow_rounded),
+                            label: Text(k('lancer')),
+                            style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
+                          ),
+                        ),
                       if (s.longForm && !s.fini && s.lance && s.prochainDestiny != null)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 10),

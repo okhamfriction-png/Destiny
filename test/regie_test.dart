@@ -619,7 +619,8 @@ void main() {
         expect(find.text(q), findsNothing, reason: q);
       }
       expect(find.text(g.personnage.echauffement.limite), findsNothing);
-      expect(find.byType(OutlinedButton), findsNWidgets(2), reason: 'le minuteur et « Terminer »');
+      expect(find.byType(OutlinedButton), findsNWidgets(4),
+          reason: 'le minuteur, « Terminer », et les rôles (les annoncer, en changer un)');
       expect(find.text(_rg('terminer')), findsOneWidget);
     });
 

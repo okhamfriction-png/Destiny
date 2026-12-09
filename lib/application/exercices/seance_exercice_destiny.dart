@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../roles/roles_controller.dart';
 import '../../domain/entities/danger.dart';
 import '../../domain/exercices/exercices_destiny.dart';
 import '../../domain/grammaire/modeles.dart' show PalierId;
@@ -109,6 +110,8 @@ class SeanceExerciceDestiny extends ChangeNotifier {
     Future<void> Function(Duration)? attendre,
     Random? hasard,
     this.minuteur = true,
+    this.roles,
+    this.rolesDuLieu,
   })  : _regie = regie,
         _lieuId = lieuId,
         protagonistes = protagonistes.clamp(2, 8),
@@ -152,6 +155,12 @@ class SeanceExerciceDestiny extends ChangeNotifier {
 
   /// Le long form : les moments des trois DESTINY, en secondes.
   late List<int> moments;
+
+  /// Le long form : les rôles tirés à la préparation, figés dès l'acte 1.
+  final RolesController? roles;
+
+  /// Les rôles d'un lieu, d'après son nom (pour « Nouveau lieu »).
+  final List<String> Function(String nom)? rolesDuLieu;
 
   bool get longForm => exercice == ExerciceDestiny.longForm;
 
@@ -221,6 +230,7 @@ class SeanceExerciceDestiny extends ChangeNotifier {
   Future<void> lancer() async {
     _timer?.cancel();
     _reglagesConduite.remplacer(_valeurs());
+    roles?.verrouiller();
     _reste = dureeS;
     _lance = true;
     _enPause = false;
@@ -297,9 +307,21 @@ class SeanceExerciceDestiny extends ChangeNotifier {
     await lancer();
   }
 
-  /// Un autre lieu, au hasard, puis on relance.
+  /// Un autre lieu, au hasard, puis on relance. Avec des rôles (le long
+  /// form), tout est retiré et l'on attend : on les annonce avant l'acte 1.
   Future<void> nouveauLieu() async {
     _lieuId = tirerLieu(lieux, sauf: _lieuId, hasard: _hasard) ?? _lieuId;
+    final r = roles;
+    if (r != null) {
+      final arret = arreter();
+      r
+        ..deverrouiller()
+        ..definirLieu(nomLieu, rolesDuLieu?.call(nomLieu) ?? const []);
+      _reste = dureeS;
+      notifyListeners();
+      await arret;
+      return;
+    }
     notifyListeners();
     if (_lance) await relancer();
   }

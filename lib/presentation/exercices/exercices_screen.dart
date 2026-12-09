@@ -6,6 +6,7 @@ import '../../application/exercices/seance_exercice_destiny.dart';
 import '../../application/services/audio_service.dart';
 import '../../application/son/regie_son.dart';
 import '../../application/state/music_controller.dart';
+import '../../application/state/reglages_destiny.dart';
 import '../../domain/entities/exercice.dart';
 import '../../domain/grammaire/modeles.dart';
 import '../../infrastructure/datasources/exercices_source.dart';
@@ -80,6 +81,7 @@ class ExercicesScreen extends StatefulWidget {
     this.regieSon,
     this.musique,
     this.reglagesDestiny,
+    this.reglages,
     super.key,
   });
 
@@ -93,6 +95,9 @@ class ExercicesScreen extends StatefulWidget {
 
   /// Les réglages des exercices Destiny (tests) ; sinon lus sur l'appareil.
   final ReglagesExercicesDestinyStore? reglagesDestiny;
+
+  /// Les réglages de l'appli (« Situation de départ » au long form).
+  final ReglagesDestiny? reglages;
 
   /// Pour revoir la notion d'un exercice dans la Bibliothèque.
   final ContexteBibliotheque? bibliotheque;
@@ -265,6 +270,7 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
           regieSon: widget.regieSon,
           musique: widget.musique,
           catalogue: widget.bibliotheque?.catalogue,
+          situationDepart: widget.reglages?.situationDepart ?? false,
         ),
       );
 

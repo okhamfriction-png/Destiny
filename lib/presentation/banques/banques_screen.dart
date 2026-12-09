@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 
 import '../../application/roles/banques_store.dart';
 import '../../domain/repositories/catalog_store.dart';
+import '../../domain/roles/roles.dart';
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
-import '../reglages/editeur_catalogue_screen.dart';
 import '../theme/destiny_theme.dart';
+import 'relations_screen.dart';
+import 'situations_screen.dart';
 
 /// Le nom d'une banque (`banques.emotions` → « Émotions »).
 String nomBanque(BuildContext context, String cle) {
@@ -16,13 +18,13 @@ String nomBanque(BuildContext context, String cle) {
   return nom.isEmpty ? cle : nom;
 }
 
-/// Les banques : les prénoms, les relations, les métiers et tout ce que
-/// tirent les exercices. Chacune a son bouton « Tirer », et on peut y
-/// ajouter des éléments sans toucher au code.
+/// Les banques : les prénoms, les relations, les rôles et les situations des
+/// lieux, et tout ce que tirent les exercices. Tout se modifie ici, sans
+/// toucher au code.
 class BanquesScreen extends StatelessWidget {
   const BanquesScreen({super.key, this.catalogue, this.banques});
 
-  /// Pour modifier les métiers d'un lieu (l'éditeur des lieux).
+  /// Pour modifier les rôles et les situations d'un lieu.
   final CatalogStore? catalogue;
   final BanquesStore? banques;
 
@@ -47,17 +49,24 @@ class BanquesScreen extends StatelessWidget {
           Paragraphe(t.t('banques.aide')),
           SectionDestiny(titre: t.t('banques.section_roles'), enfants: [
             for (final cle in ['prenoms.feminins', 'prenoms.masculins', 'prenoms.mixtes']) entree(cle, Icons.badge_outlined),
-            for (final cle in ['relations.famille', 'relations.amis', 'relations.collegues'])
-              entree(cle, Icons.diversity_3_outlined),
+            for (final type in TypeRelation.values)
+              ElementListe(
+                key: ValueKey('banque_relations.${type.name}'),
+                titre: t.t('banques.noms.relations_${type.name}'),
+                sousTitre: t.t('banques.nombre', {'n': '${store.banque.relationsDe(type).length}'}),
+                devant: const Icon(Icons.diversity_3_outlined),
+                onTap: () => ouvrir(RelationsScreen(type: type, banques: store)),
+              ),
             if (catalogue != null)
               ElementListe(
-                key: const ValueKey('banque_metiers_lieux'),
-                titre: t.t('banques.metiers_lieux'),
-                sousTitre: t.t('banques.metiers_lieux_aide'),
-                devant: const Icon(Icons.work_outline_rounded),
-                onTap: () => ouvrir(EditeurCatalogueScreen(catalogue: catalogue!)),
+                key: const ValueKey('banque_roles_situations'),
+                titre: t.t('banques.roles_situations'),
+                sousTitre: t.t('banques.roles_situations_aide'),
+                devant: const Icon(Icons.place_outlined),
+                onTap: () => ouvrir(RolesSituationsScreen(catalogue: catalogue!, banques: store)),
               ),
-            entree('metiers_generiques', Icons.work_outline_rounded),
+            entree('roles_secours', Icons.work_outline_rounded),
+            entree('roles_feminins', Icons.female_rounded),
           ]),
           SectionDestiny(titre: t.t('banques.section_exercices'), enfants: [
             for (final id in store.banquesExercices) entree('banques.$id', Icons.style_outlined),
@@ -68,8 +77,8 @@ class BanquesScreen extends StatelessWidget {
   }
 }
 
-/// Une banque : un tirage, la liste, et ce qu'on y ajoute (ce qu'on a
-/// ajouté peut être retiré).
+/// Une banque : un tirage, la liste, et de quoi ajouter, modifier ou retirer
+/// un élément ; « Rétablir » rend la liste de l'appli.
 class BanqueScreen extends StatefulWidget {
   const BanqueScreen({super.key, required this.cle, this.banques});
 
@@ -97,6 +106,32 @@ class _BanqueScreenState extends State<BanqueScreen> {
     _champ.clear();
   }
 
+  Future<void> _modifier(String ancien) async {
+    final t = context.textes;
+    final ctrl = TextEditingController(text: ancien);
+    final v = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(t.t('banques.modifier')),
+        content: TextField(
+          key: const ValueKey('banque_modifier_champ'),
+          controller: ctrl,
+          autofocus: true,
+          minLines: 1,
+          maxLines: 4,
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(t.t('roles.annuler'))),
+          FilledButton(
+              key: const ValueKey('banque_modifier_valider'),
+              onPressed: () => Navigator.of(ctx).pop(ctrl.text),
+              child: Text(t.t('roles.valider'))),
+        ],
+      ),
+    );
+    if (v != null) await _store.modifier(widget.cle, ancien, v);
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = context.textes;
@@ -105,7 +140,6 @@ class _BanqueScreenState extends State<BanqueScreen> {
       listenable: _store,
       builder: (context, _) {
         final contenu = _store.contenu(widget.cle);
-        final ajouts = _store.ajoutsDe(widget.cle).toSet();
         return PageDestiny(
           titre: nomBanque(context, widget.cle),
           enfants: [
@@ -130,16 +164,31 @@ class _BanqueScreenState extends State<BanqueScreen> {
               ]),
             ]),
             SectionDestiny(titre: t.t('banques.contenu', {'n': '${contenu.length}'}), enfants: [
-              for (final x in contenu)
+              for (final (i, x) in contenu.indexed)
                 Row(children: [
                   Expanded(child: Puce(x)),
-                  if (ajouts.contains(x))
-                    IconButton(
-                      tooltip: t.t('banques.retirer'),
-                      icon: Icon(Icons.close_rounded, color: c.texteSecondaire),
-                      onPressed: () => _store.retirer(widget.cle, x),
-                    ),
+                  IconButton(
+                    key: ValueKey('banque_modifier_$i'),
+                    tooltip: t.t('banques.modifier'),
+                    visualDensity: VisualDensity.compact,
+                    icon: Icon(Icons.edit_outlined, size: 20, color: c.texteSecondaire),
+                    onPressed: () => _modifier(x),
+                  ),
+                  IconButton(
+                    key: ValueKey('banque_retirer_$i'),
+                    tooltip: t.t('banques.retirer'),
+                    visualDensity: VisualDensity.compact,
+                    icon: Icon(Icons.close_rounded, color: c.texteSecondaire),
+                    onPressed: () => _store.retirer(widget.cle, x),
+                  ),
                 ]),
+              if (_store.modifiee(widget.cle))
+                TextButton.icon(
+                  key: const ValueKey('banque_retablir'),
+                  onPressed: () => _store.retablir(widget.cle),
+                  icon: const Icon(Icons.restore_rounded),
+                  label: Text(t.t('banques.retablir')),
+                ),
             ]),
           ],
         );

@@ -2,7 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../application/roles/banques_store.dart';
+import '../../application/roles/roles_session.dart';
 import '../../domain/entities/dilemma.dart';
+import '../../domain/entities/location.dart';
 import '../../domain/grammaire/distribution.dart';
 import '../../domain/grammaire/modeles.dart';
 import '../../domain/troupe/session.dart';
@@ -10,6 +13,8 @@ import '../destiny/bouton_ia.dart';
 import '../destiny/composants.dart';
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
+import '../roles/panneau_roles.dart';
+import '../roles/roles_public.dart';
 import '../theme/destiny_theme.dart';
 import 'composants_troupe.dart';
 import '../regie_son/table_regie.dart';
@@ -43,6 +48,51 @@ class _EchauffementScreenState extends State<EchauffementScreen> {
   );
   bool _regieOuverte = false;
   List<Dilemma> _tousDilemmes = const [];
+  List<Location> _lieux = const [];
+  RolesSession? _roles;
+
+  List<String> get _rolesDuLieu {
+    final s = widget.session;
+    for (final l in _lieux) {
+      if (l.id == s.lieuId || (s.lieuId.isEmpty && l.name == s.lieuNom)) return l.roles;
+    }
+    return const [];
+  }
+
+  /// Les rôles, annoncés en grand avant l'acte 1, puis sous le cadenas.
+  Future<void> _preparerRoles() async {
+    if (!BanquesStore.instance.charge) await BanquesStore.instance.charger();
+    final lieux = await widget.contexte.catalogue.getLocations();
+    if (!mounted) return;
+    _lieux = lieux;
+    final r = RolesSession(
+      session: widget.session,
+      reglages: widget.contexte.reglages,
+      banque: BanquesStore.instance.banque,
+      rolesDuLieu: () => _rolesDuLieu,
+      sauver: () => widget.contexte.store.enregistrer(widget.session),
+    )..accorder();
+    r.controleur.addListener(_maj);
+    setState(() => _roles = r);
+  }
+
+  /// Relancer un élément (ou corriger ce qu'a donné le public), tant que
+  /// l'acte 1 n'est pas lancé.
+  void _changerRoles(RolesSession r) => ouvrirEnFenetre(
+        context,
+        Builder(
+          builder: (context) => PageDestiny(titre: context.textes.t('preparer.roles'), enfants: [
+            if (r.parPublic)
+              PanneauRolesPublic(controleur: r.controleur, rolesDuLieu: _rolesDuLieu)
+            else
+              PanneauRoles(
+                controleur: r.controleur,
+                reglerNombre: false,
+                nomsJoueurs: [for (final x in widget.session.personnages) x.joueur],
+              ),
+          ]),
+        ),
+      );
 
   /// Les dilemmes du danger : il peut n'être tiré qu'au DESTINY n°1.
   List<Dilemma> get _dilemmes => [
@@ -54,6 +104,7 @@ class _EchauffementScreenState extends State<EchauffementScreen> {
   void initState() {
     super.initState();
     _sp.addListener(_maj);
+    _preparerRoles();
     widget.contexte.catalogue.getDilemmas().then((d) {
       if (!mounted) return;
       setState(() => _tousDilemmes = d);
@@ -67,6 +118,8 @@ class _EchauffementScreenState extends State<EchauffementScreen> {
   }
 
   void _maj() {
+    // L'acte 1 est lancé : les rôles passent sous le cadenas.
+    if (widget.session.rolesFiges) _roles?.controleur.verrouiller();
     if (mounted) setState(() {});
   }
 
@@ -130,6 +183,8 @@ class _EchauffementScreenState extends State<EchauffementScreen> {
   void dispose() {
     _sp.removeListener(_maj);
     _sp.dispose();
+    _roles?.controleur.removeListener(_maj);
+    _roles?.dispose();
     super.dispose();
   }
 
@@ -216,6 +271,32 @@ class _EchauffementScreenState extends State<EchauffementScreen> {
             label: Text(t.t('echauffement.ouvrir_regie')),
           ),
         ]),
+        if (_roles case final r? when !r.controleur.tirage.estVide)
+          SectionDestiny(key: const ValueKey('jeu_roles'), titre: t.t('preparer.roles'), enfants: [
+            if (r.controleur.verrouille) const CadenasRoles(),
+            CartesDuos(
+              tirage: r.controleur.tirage,
+              grand: false,
+              avecSituation: r.controleur.avecSituation,
+              lieuSansSituation: r.controleur.lieuSansSituation,
+            ),
+            Wrap(spacing: 10, runSpacing: 8, children: [
+              OutlinedButton.icon(
+                key: const ValueKey('roles_annonce'),
+                onPressed: () => Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => AnnonceRolesScreen(controleur: r.controleur))),
+                icon: const Icon(Icons.campaign_outlined),
+                label: Text(t.t('roles.annonce')),
+              ),
+              if (!r.controleur.verrouille)
+                OutlinedButton.icon(
+                  key: const ValueKey('jeu_changer_roles'),
+                  onPressed: () => _changerRoles(r),
+                  icon: const Icon(Icons.refresh_rounded),
+                  label: Text(t.t('roles.changer')),
+                ),
+            ]),
+          ]),
         const SizedBox(height: 18),
         Paragraphe(t.t('echauffement.intro')),
         Center(

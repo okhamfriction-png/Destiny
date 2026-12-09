@@ -1005,7 +1005,11 @@ class ExerciceGrammaire {
     this.banques = const [],
     this.appelsCoach = const [],
     this.contreExemples = const [],
+    this.aideAppels = const [],
+    this.situation = false,
     this.rolesParTour = false,
+    this.lieuParTour = false,
+    this.duosAlternes = false,
   });
 
   final String id;
@@ -1025,8 +1029,12 @@ class ExerciceGrammaire {
   /// Le minuteur prérempli à l'ouverture de l'exercice.
   final ReglageMinuteur minuteur;
 
-  /// Vrai si les rôles (prénom, métier, relation) sont tirés avec le lieu.
+  /// Vrai si les rôles (prénom, rôle du lieu, relation du duo) sont tirés
+  /// avec le lieu.
   final bool roles;
+
+  /// Vrai si chaque duo reçoit aussi sa situation de départ.
+  final bool situation;
   final ModeLieu lieu;
 
   /// Le nombre de joueurs par défaut pour le tirage des rôles (0 : tout le
@@ -1039,11 +1047,21 @@ class ExerciceGrammaire {
   /// Ce que le coach crie pendant l'exercice (« Change ! »), en pense-bête.
   final List<String> appelsCoach;
 
+  /// Ce que veut dire chaque appel, dans le même ordre (facultatif).
+  final List<String> aideAppels;
+
   /// Ce qui ne marche pas.
   final List<String> contreExemples;
 
   /// Les rôles sont retirés à chaque nouveau tour (on change de duo).
   final bool rolesParTour;
+
+  /// Le lieu aussi est retiré à chaque tour.
+  final bool lieuParTour;
+
+  /// Les duos jouent l'un après l'autre : la carte de celui qui joue est
+  /// mise en avant.
+  final bool duosAlternes;
 }
 
 /// Une étape de séance : un exercice et sa durée en minutes.

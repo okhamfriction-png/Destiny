@@ -13,6 +13,7 @@ import '../destiny/donnees.dart';
 import '../destiny/page.dart';
 import '../regie_son/apparence_sons.dart';
 import '../regie_son/table_regie.dart';
+import '../roles/cartes_duos.dart';
 import '../theme/destiny_theme.dart';
 import 'composants_troupe.dart';
 import 'spectacle_en_cours.dart';
@@ -264,11 +265,11 @@ class _RegieScreenState extends State<RegieScreen> {
         _Cadre(titre: rg('paliers'), enfants: [FrisePaliers(textes: s.paliers, courant: _palier)]),
         if (!s.roles.estVide)
           _Cadre(titre: rg('roles'), enfants: [
-            for (var i = 0; i < s.roles.roles.length; i++)
+            for (final (i, phrase) in resumeTirage(context, s.roles).indexed)
               Padding(
                 key: ValueKey('regie_role_$i'),
                 padding: const EdgeInsets.only(bottom: 6),
-                child: Text(s.roles.annonce(i),
+                child: Text(phrase,
                     style: TextStyle(fontFamily: kPoliceTexte, fontSize: 16, height: 1.35, color: c.texte)),
               ),
           ]),

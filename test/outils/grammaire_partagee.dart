@@ -17,11 +17,11 @@ Future<GrammaireChargee> chargerGrammaire() {
   return sourceDeTest.charger();
 }
 
-/// Les banques des rôles (`assets/data/roles.json`), lues depuis le disque
+/// Les banques des rôles (`roles.json` et `roles_evenements.json`), lues depuis le disque
 /// sans attendre : les écrans qui tirent des rôles les trouvent prêtes.
 void chargerBanquesDeTest() {
-  final json = jsonDecode(File(BanquesStore.asset).readAsStringSync()) as Map<String, dynamic>;
-  BanquesStore.instance.chargerDepuis(json);
+  Map<String, dynamic> lire(String chemin) => jsonDecode(File(chemin).readAsStringSync()) as Map<String, dynamic>;
+  BanquesStore.instance.chargerDepuis(lire(BanquesStore.asset), lire(BanquesStore.assetEvenements));
 }
 
 /// La source de données du catalogue, branchée sur la vraie grammaire.

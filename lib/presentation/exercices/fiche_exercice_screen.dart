@@ -42,6 +42,7 @@ const Map<String, String> kNotionsExercices = {
   'scene_1_en_duo': 'vouloir_besoin',
   'test_du_mobil_home': 'vouloir_besoin',
   'crow_deux_repliques': 'vouloir_besoin',
+  'lieu_roles_situation': 'vouloir_besoin',
   'carte_secrete': 'vouloir_besoin',
   'monte_l_enjeu': 'vouloir_besoin',
   'bombe_a_retardement': 'dangers',
@@ -237,11 +238,33 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
   }
 
   RolesController _controleurRoles() =>
-      _roles ??= RolesController(banque: _banques.banque, nombre: _e.nbJoueurs.clamp(1, 8));
+      _roles ??= RolesController(
+        banque: _banques.banque,
+        nombre: _e.nbJoueurs.clamp(1, RolesController.nombreMax),
+        avecSituation: _e.situation,
+      );
+
+  /// Un nouveau tour : les rôles sont retirés, et le lieu aussi si
+  /// l'exercice le veut.
+  void Function(int)? _nouveauTour(RolesController? roles) {
+    if (roles == null || !(_e.rolesParTour || _e.lieuParTour)) return null;
+    final lieux = _lieux ?? const <LieuPourRoles>[];
+    final rng = Random();
+    final lieuParTour = _e.lieuParTour;
+    return (_) {
+      final autres = [for (final l in lieux) if (l.nom != roles.lieu) l];
+      if (lieuParTour && autres.isNotEmpty) {
+        final l = autres[rng.nextInt(autres.length)];
+        roles.definirLieu(l.nom, l.roles, force: true);
+      } else {
+        roles.tirer(force: true);
+      }
+    };
+  }
 
   void _choisirLieu(LieuPourRoles l) {
     setState(() => _lieuChoisi = l);
-    if (_avecRoles && _banques.charge) _controleurRoles().definirLieu(l.nom, l.metiers);
+    if (_avecRoles && _banques.charge) _controleurRoles().definirLieu(l.nom, l.roles);
   }
 
   Future<void> _lancer() async {
@@ -258,7 +281,8 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
         titre: _e.titre,
         appels: _e.appelsCoach,
         roles: roles,
-        auNouveauTour: _e.rolesParTour && roles != null ? (_) => roles.tirer(force: true) : null,
+        auNouveauTour: _nouveauTour(roles),
+        duosAlternes: _e.duosAlternes,
         suite: suite,
       );
     }
@@ -305,7 +329,7 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
         if (_avecRoles && _banques.charge && _roles == null) {
           final r = _controleurRoles();
           final l = _lieuChoisi;
-          if (l != null) r.definirLieu(l.nom, l.metiers);
+          if (l != null) r.definirLieu(l.nom, l.roles);
         }
         final enCours = _monMinuteur && _m.actif;
         return PageDestiny(
@@ -347,6 +371,12 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
             SectionDestiny(titre: k('consignes'), enfants: [
               for (var i = 0; i < e.consignes.length; i++) Puce(e.consignes[i], numero: i + 1),
             ]),
+            if (e.situation)
+              SectionDestiny(
+                key: const ValueKey('fiche_regles'),
+                titre: t.t('roles.regles_titre'),
+                enfants: const [ReglesRelation()],
+              ),
             if (e.exemples.isNotEmpty)
               SectionDestiny(titre: k('exemples'), enfants: [for (final x in e.exemples) Puce(x)]),
             if (e.contreExemples.isNotEmpty)
@@ -393,7 +423,7 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
             ]),
             if (e.appelsCoach.isNotEmpty) ...[
               const SizedBox(height: 22),
-              AppelsCoach(key: const ValueKey('fiche_appels'), appels: e.appelsCoach),
+              AppelsCoach(key: const ValueKey('fiche_appels'), appels: e.appelsCoach, aides: e.aideAppels),
             ],
             if (e.debrief.isNotEmpty)
               SectionDestiny(titre: k('debrief'), enfants: [EncartReplique(e.debrief, couleur: couleur, taille: 14.5)]),

@@ -31,11 +31,13 @@ class ReglageMinuteur {
   int get totalS => dureeS * tours + pauseS * (tours - 1);
 
   /// Le même minuteur pour une étape de séance de [minutes] : la durée d'un
-  /// tour ne change pas, le nombre de tours s'ajuste (au moins un).
+  /// tour ne change pas, le nombre de tours s'ajuste, pauses comprises. Les
+  /// tours de l'exercice restent s'ils remplissent déjà l'étape.
   ReglageMinuteur pourMinutes(int minutes) {
-    final t = ((minutes * 60) / dureeS).round();
-    if (t < 1) return copie(dureeS: minutes * 60, tours: 1);
-    return copie(tours: t);
+    final total = minutes * 60;
+    if (dureeS * tours <= total && dureeS * (tours + 1) + pauseS * tours > total) return this;
+    if (dureeS > total) return copie(dureeS: total, tours: 1);
+    return copie(tours: (total + pauseS) ~/ (dureeS + pauseS));
   }
 
   static ReglageMinuteur? depuisJson(Object? j) {

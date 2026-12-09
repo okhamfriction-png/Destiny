@@ -1,0 +1,322 @@
+{
+ "aquarium": [
+  "biologiste",
+  "soigneur",
+  "guide",
+  "visiteur",
+  "technicien",
+  "directeur"
+ ],
+ "avion_en_vol": [
+  "commandant de bord",
+  "copilote",
+  "chef de cabine",
+  "passager",
+  "steward",
+  "agent de sécurité"
+ ],
+ "aeroport": [
+  "pilote",
+  "hôtesse",
+  "agent de sûreté",
+  "voyageur",
+  "douanier",
+  "bagagiste"
+ ],
+ "banque": [
+  "directeur d'agence",
+  "conseiller",
+  "client",
+  "vigile",
+  "caissier",
+  "auditeur"
+ ],
+ "bibliotheque": [
+  "bibliothécaire",
+  "lecteur",
+  "étudiant",
+  "gardien",
+  "archiviste",
+  "auteur"
+ ],
+ "boite_de_nuit": [
+  "DJ",
+  "videur",
+  "client",
+  "barman",
+  "gérant",
+  "performeur"
+ ],
+ "bunker_militaire": [
+  "général",
+  "soldat",
+  "technicien radio",
+  "médecin",
+  "recrue",
+  "logisticien"
+ ],
+ "bureau": [
+  "directeur",
+  "manager",
+  "employé",
+  "stagiaire",
+  "comptable",
+  "agent d'accueil"
+ ],
+ "camping": [
+  "gérant",
+  "animateur",
+  "vacancier",
+  "maître-nageur",
+  "voisin de tente",
+  "gardien de nuit"
+ ],
+ "casino": [
+  "croupier",
+  "joueur",
+  "directeur",
+  "vigile",
+  "serveur",
+  "tricheur"
+ ],
+ "centre_commercial": [
+  "gérant",
+  "vendeur",
+  "client",
+  "agent de sécurité",
+  "agent d'entretien",
+  "animateur"
+ ],
+ "commissariat": [
+  "commissaire",
+  "inspecteur",
+  "agent",
+  "suspect",
+  "plaignant",
+  "standardiste"
+ ],
+ "ferme": [
+  "agriculteur",
+  "vétérinaire",
+  "ouvrier agricole",
+  "voisin",
+  "livreur",
+  "inspecteur sanitaire"
+ ],
+ "foret": [
+  "garde forestier",
+  "randonneur",
+  "chasseur",
+  "botaniste",
+  "bûcheron",
+  "campeur"
+ ],
+ "hopital": [
+  "chirurgien",
+  "infirmier",
+  "patient",
+  "urgentiste",
+  "directeur",
+  "brancardier"
+ ],
+ "hotel_de_luxe": [
+  "directeur",
+  "concierge",
+  "client fortuné",
+  "femme de chambre",
+  "voiturier",
+  "agent de sécurité"
+ ],
+ "laboratoire_de_recherche": [
+  "chef de labo",
+  "scientifique",
+  "technicien",
+  "stagiaire",
+  "inspecteur",
+  "médecin"
+ ],
+ "manoir_abandonne": [
+  "héritier",
+  "notaire",
+  "gardien",
+  "explorateur",
+  "médium",
+  "domestique"
+ ],
+ "musee": [
+  "conservateur",
+  "guide",
+  "visiteur",
+  "agent de sécurité",
+  "restaurateur",
+  "journaliste"
+ ],
+ "metro": [
+  "conducteur",
+  "agent de station",
+  "voyageur",
+  "musicien",
+  "contrôleur",
+  "agent de sécurité"
+ ],
+ "navire_de_croisiere": [
+  "commandant",
+  "croisiériste",
+  "steward",
+  "animateur",
+  "médecin de bord",
+  "chef cuisinier"
+ ],
+ "palais_presidentiel": [
+  "président",
+  "conseiller",
+  "garde du corps",
+  "secrétaire",
+  "diplomate",
+  "majordome"
+ ],
+ "plateau_tele": [
+  "présentateur",
+  "invité",
+  "caméraman",
+  "producteur",
+  "régisseur",
+  "maquilleur"
+ ],
+ "port_maritime": [
+  "capitaine de port",
+  "marin",
+  "docker",
+  "douanier",
+  "armateur",
+  "pêcheur"
+ ],
+ "prison": [
+  "directeur",
+  "gardien",
+  "détenu",
+  "avocat",
+  "visiteur",
+  "médecin"
+ ],
+ "refuge_de_montagne": [
+  "gardien",
+  "guide",
+  "randonneur",
+  "secouriste",
+  "cuisinier",
+  "météorologue"
+ ],
+ "restaurant_gastronomique": [
+  "chef étoilé",
+  "maître d'hôtel",
+  "client",
+  "sommelier",
+  "commis",
+  "critique culinaire"
+ ],
+ "salle_de_sport": [
+  "coach",
+  "adhérent",
+  "réceptionniste",
+  "kinésithérapeute",
+  "gérant",
+  "agent d'entretien"
+ ],
+ "sous_marin": [
+  "commandant",
+  "navigateur",
+  "sonariste",
+  "technicien",
+  "médecin de bord",
+  "officier"
+ ],
+ "stade": [
+  "entraîneur",
+  "joueur",
+  "arbitre",
+  "supporter",
+  "commentateur",
+  "agent de sécurité"
+ ],
+ "station_spatiale": [
+  "commandant",
+  "astronaute",
+  "ingénieur",
+  "médecin",
+  "officier de liaison",
+  "technicien"
+ ],
+ "station_service": [
+  "gérant",
+  "caissier",
+  "client",
+  "livreur",
+  "mécanicien",
+  "agent de sécurité"
+ ],
+ "supermarche": [
+  "manager",
+  "caissier",
+  "client",
+  "agent de sécurité",
+  "réassortisseur",
+  "livreur"
+ ],
+ "theatre": [
+  "metteur en scène",
+  "comédien",
+  "régisseur",
+  "costumier",
+  "ouvreuse",
+  "producteur"
+ ],
+ "tribunal": [
+  "juge",
+  "procureur",
+  "avocat",
+  "accusé",
+  "greffier",
+  "huissier"
+ ],
+ "universite": [
+  "doyen",
+  "professeur",
+  "étudiant",
+  "chercheur",
+  "assistant",
+  "agent d'accueil"
+ ],
+ "usine": [
+  "contremaître",
+  "ouvrier",
+  "ingénieur",
+  "syndicaliste",
+  "inspecteur",
+  "vigile"
+ ],
+ "zoo": [
+  "soigneur",
+  "vétérinaire",
+  "directeur",
+  "visiteur",
+  "agent de sécurité",
+  "dresseur"
+ ],
+ "ecole": [
+  "professeur",
+  "élève",
+  "principal",
+  "surveillant",
+  "parent",
+  "concierge"
+ ],
+ "eglise": [
+  "prêtre",
+  "fidèle",
+  "sacristain",
+  "choriste",
+  "organiste",
+  "bedeau"
+ ]
+}

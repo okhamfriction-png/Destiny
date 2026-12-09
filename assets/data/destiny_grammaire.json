@@ -1326,15 +1326,11 @@
         "biologiste",
         "soigneur",
         "guide",
+        "visiteur",
         "technicien",
         "directeur",
-        "agent d'accueil",
-        "plongeur d'entretien",
-        "vétérinaire",
-        "vendeur de la boutique",
-        "visiteur",
-        "enseignant en sortie scolaire",
-        "livreur de poissons"
+        "stagiaire",
+        "plongeur"
       ],
       "kids": true,
       "figurants": [
@@ -1383,14 +1379,11 @@
         "commandant de bord",
         "copilote",
         "chef de cabine",
-        "steward",
-        "agent de bord",
-        "agent de sécurité",
-        "mécanicien navigant",
-        "pilote stagiaire",
         "passager",
-        "passager de classe affaires",
-        "médecin en vacances"
+        "steward",
+        "agent de sécurité",
+        "passager VIP",
+        "médecin passager"
       ],
       "kids": true,
       "figurants": [
@@ -1437,16 +1430,12 @@
       ],
       "roles": [
         "pilote",
-        "hôte d'accueil",
+        "hôtesse",
         "agent de sûreté",
+        "voyageur",
         "douanier",
         "bagagiste",
         "agent d'escale",
-        "contrôleur aérien",
-        "agent d'entretien",
-        "vendeur du duty free",
-        "voyageur",
-        "voyageur en correspondance",
         "chauffeur de taxi"
       ],
       "kids": true,
@@ -1495,15 +1484,12 @@
       "roles": [
         "directeur d'agence",
         "conseiller",
+        "client",
         "vigile",
         "caissier",
         "auditeur",
-        "chargé d'accueil",
         "stagiaire",
-        "responsable des coffres",
-        "client",
-        "client venu demander un prêt",
-        "convoyeur de fonds"
+        "agent d'entretien"
       ],
       "kids": true,
       "figurants": [
@@ -1550,16 +1536,13 @@
       ],
       "roles": [
         "bibliothécaire",
-        "gardien",
-        "archiviste",
-        "agent de prêt",
-        "médiateur numérique",
-        "directeur de la médiathèque",
-        "agent d'entretien",
-        "responsable du fonds jeunesse",
         "lecteur",
         "étudiant",
-        "auteur en dédicace"
+        "gardien",
+        "archiviste",
+        "auteur",
+        "enfant",
+        "directrice"
       ],
       "kids": true,
       "figurants": [
@@ -1607,15 +1590,12 @@
       "roles": [
         "DJ",
         "videur",
+        "client",
         "barman",
         "gérant",
         "performeur",
-        "préposé au vestiaire",
-        "serveur",
-        "ingénieur lumière",
-        "client",
-        "client qui fête son anniversaire",
-        "livreur de boissons"
+        "dame du vestiaire",
+        "organisateur d'anniversaire"
       ],
       "kids": false,
       "figurants": [
@@ -1668,10 +1648,7 @@
         "recrue",
         "logisticien",
         "cuisinier",
-        "officier de renseignement",
-        "sentinelle",
-        "inspecteur du ministère",
-        "journaliste embarqué"
+        "officier de liaison"
       ],
       "kids": false,
       "figurants": [
@@ -1723,12 +1700,8 @@
         "stagiaire",
         "comptable",
         "agent d'accueil",
-        "responsable des ressources humaines",
         "informaticien",
-        "assistant de direction",
-        "candidat à un entretien",
-        "technicien de la photocopieuse",
-        "livreur de repas"
+        "nouvelle recrue"
       ],
       "kids": true,
       "figurants": [
@@ -1776,15 +1749,12 @@
       "roles": [
         "gérant",
         "animateur",
-        "maître-nageur",
-        "gardien de nuit",
-        "agent d'entretien",
-        "réceptionniste",
-        "responsable du snack",
-        "jardinier",
         "vacancier",
+        "maître-nageur",
         "voisin de tente",
-        "campeur en camping-car"
+        "gardien de nuit",
+        "réceptionniste",
+        "enfant du club"
       ],
       "kids": true,
       "figurants": [
@@ -1831,16 +1801,13 @@
       ],
       "roles": [
         "croupier",
+        "joueur",
         "directeur",
         "vigile",
         "serveur",
-        "physionomiste",
-        "caissier",
-        "chef de table",
-        "barman",
-        "joueur",
         "tricheur",
-        "joueur qui a tout misé"
+        "physionomiste",
+        "chanteuse de la revue"
       ],
       "kids": false,
       "figurants": [
@@ -1888,15 +1855,12 @@
       "roles": [
         "gérant",
         "vendeur",
+        "client",
         "agent de sécurité",
         "agent d'entretien",
         "animateur",
-        "hôte d'accueil",
-        "responsable de la galerie",
-        "crêpier du stand",
-        "client",
-        "client qui cherche la sortie",
-        "livreur"
+        "Père Noël",
+        "influenceuse"
       ],
       "kids": true,
       "figurants": [
@@ -1945,14 +1909,11 @@
         "commissaire",
         "inspecteur",
         "agent",
-        "standardiste",
-        "agent d'accueil",
-        "brigadier-chef",
-        "technicien de la police scientifique",
-        "agent d'entretien",
         "suspect",
         "plaignant",
-        "avocat de permanence"
+        "standardiste",
+        "avocat",
+        "témoin"
       ],
       "kids": true,
       "figurants": [
@@ -1999,17 +1960,13 @@
       ],
       "roles": [
         "agriculteur",
-        "ouvrier agricole",
-        "associé de la ferme",
-        "apprenti",
-        "saisonnier",
-        "responsable de la vente à la ferme",
-        "mécanicien agricole",
-        "éleveur",
         "vétérinaire",
+        "ouvrier agricole",
         "voisin",
         "livreur",
-        "inspecteur sanitaire"
+        "inspecteur sanitaire",
+        "jeune repreneur",
+        "touriste"
       ],
       "kids": true,
       "figurants": [
@@ -2056,17 +2013,13 @@
       ],
       "roles": [
         "garde forestier",
-        "bûcheron",
-        "botaniste",
-        "élagueur",
-        "agent de l'Office national des forêts",
-        "pompier forestier",
-        "guide nature",
-        "gardien du refuge",
         "randonneur",
         "chasseur",
+        "botaniste",
+        "bûcheron",
         "campeur",
-        "cueilleur de champignons"
+        "photographe animalier",
+        "guide de survie"
       ],
       "kids": true,
       "figurants": [
@@ -2114,16 +2067,12 @@
       "roles": [
         "chirurgien",
         "infirmier",
+        "patient",
         "urgentiste",
         "directeur",
         "brancardier",
-        "infirmier de nuit",
         "interne",
-        "agent d'accueil",
-        "aide-soignant",
-        "patient",
-        "visiteur",
-        "ambulancier"
+        "visiteur"
       ],
       "kids": true,
       "figurants": [
@@ -2171,16 +2120,12 @@
       "roles": [
         "directeur",
         "concierge",
-        "valet de chambre",
+        "client fortuné",
+        "femme de chambre",
         "voiturier",
         "agent de sécurité",
-        "réceptionniste",
-        "chef de rang",
-        "gouvernante",
-        "bagagiste",
-        "client fortuné",
-        "client en voyage de noces",
-        "livreur de fleurs"
+        "chef pâtissier",
+        "star incognito"
       ],
       "kids": true,
       "figurants": [
@@ -2230,13 +2175,10 @@
         "scientifique",
         "technicien",
         "stagiaire",
-        "médecin",
-        "doctorant",
-        "responsable de la sécurité",
-        "agent d'entretien",
         "inspecteur",
-        "visiteur d'un laboratoire partenaire",
-        "livreur de matériel"
+        "médecin",
+        "investisseur",
+        "cobaye volontaire"
       ],
       "kids": true,
       "figurants": [
@@ -2282,18 +2224,14 @@
         "cave"
       ],
       "roles": [
-        "gardien",
-        "domestique",
-        "jardinier",
-        "cuisinier",
-        "intendant",
-        "majordome",
-        "agent immobilier",
-        "déménageur",
         "héritier",
         "notaire",
+        "gardien",
         "explorateur",
-        "médium"
+        "médium",
+        "domestique",
+        "agent immobilier",
+        "historienne"
       ],
       "kids": true,
       "figurants": [
@@ -2341,14 +2279,11 @@
       "roles": [
         "conservateur",
         "guide",
+        "visiteur",
         "agent de sécurité",
         "restaurateur",
-        "agent d'accueil",
-        "régisseur des œuvres",
-        "médiateur culturel",
-        "vendeur de la librairie",
-        "visiteur",
         "journaliste",
+        "artiste exposé",
         "mécène"
       ],
       "kids": true,
@@ -2397,15 +2332,12 @@
       "roles": [
         "conducteur",
         "agent de station",
-        "contrôleur",
-        "agent de sécurité",
-        "agent d'entretien",
-        "régulateur",
-        "technicien de maintenance",
-        "vendeur du kiosque",
         "voyageur",
         "musicien",
-        "touriste perdu"
+        "contrôleur",
+        "agent de sécurité",
+        "touriste",
+        "agent de nettoyage"
       ],
       "kids": true,
       "figurants": [
@@ -2452,17 +2384,13 @@
       ],
       "roles": [
         "commandant",
+        "croisiériste",
         "steward",
         "animateur",
         "médecin de bord",
         "chef cuisinier",
-        "officier de pont",
-        "barman",
-        "valet de chambre",
-        "mécanicien",
-        "croisiériste",
-        "croisiériste en voyage de noces",
-        "conférencier invité"
+        "officier en second",
+        "chanteur du bord"
       ],
       "kids": true,
       "figurants": [
@@ -2512,13 +2440,10 @@
         "conseiller",
         "garde du corps",
         "secrétaire",
-        "majordome",
-        "chef du protocole",
-        "cuisinier",
-        "attaché de presse",
         "diplomate",
+        "majordome",
         "journaliste accrédité",
-        "invité d'honneur"
+        "cuisinier du palais"
       ],
       "kids": true,
       "figurants": [
@@ -2565,16 +2490,13 @@
       ],
       "roles": [
         "présentateur",
+        "invité",
         "caméraman",
         "producteur",
         "régisseur",
         "maquilleur",
-        "chauffeur de salle",
-        "ingénieur du son",
-        "scripte",
-        "invité",
         "candidat",
-        "spectateur du public"
+        "chauffeur de salle"
       ],
       "kids": true,
       "figurants": [
@@ -2625,12 +2547,9 @@
         "docker",
         "douanier",
         "armateur",
-        "grutier",
-        "agent de sûreté",
-        "mécanicien",
         "pêcheur",
-        "plaisancier",
-        "routier qui attend son conteneur"
+        "poissonnière",
+        "plaisancier"
       ],
       "kids": true,
       "figurants": [
@@ -2678,15 +2597,12 @@
       "roles": [
         "directeur",
         "gardien",
-        "médecin",
-        "cuisinier",
-        "conseiller de réinsertion",
-        "aumônier",
-        "gardien-chef",
-        "infirmier",
         "détenu",
-        "avocat en visite",
-        "visiteur"
+        "avocat",
+        "visiteur",
+        "médecin",
+        "aumônier",
+        "cuisinier de la cantine"
       ],
       "kids": false,
       "figurants": [
@@ -2734,15 +2650,12 @@
       "roles": [
         "gardien",
         "guide",
+        "randonneur",
         "secouriste",
         "cuisinier",
         "météorologue",
-        "aide-gardien",
-        "pisteur",
-        "pilote d'hélicoptère",
-        "randonneur",
-        "alpiniste",
-        "famille en randonnée"
+        "alpiniste célèbre",
+        "berger"
       ],
       "kids": true,
       "figurants": [
@@ -2790,15 +2703,12 @@
       "roles": [
         "chef étoilé",
         "maître d'hôtel",
+        "client",
         "sommelier",
         "commis",
-        "chef de rang",
-        "pâtissier",
-        "plongeur",
-        "sous-chef",
-        "client",
         "critique culinaire",
-        "livreur de poissons"
+        "plongeur",
+        "fournisseur"
       ],
       "kids": true,
       "figurants": [
@@ -2845,16 +2755,13 @@
       ],
       "roles": [
         "coach",
+        "adhérent",
         "réceptionniste",
         "kinésithérapeute",
         "gérant",
         "agent d'entretien",
-        "professeur de yoga",
-        "maître-nageur",
-        "commercial",
-        "adhérent",
-        "adhérent qui vient pour la première fois",
-        "livreur de boissons"
+        "culturiste",
+        "professeur de yoga"
       ],
       "kids": true,
       "figurants": [
@@ -2906,11 +2813,8 @@
         "technicien",
         "médecin de bord",
         "officier",
-        "cuisinier",
-        "mécanicien",
-        "torpilleur",
-        "ingénieur civil embarqué",
-        "journaliste embarqué"
+        "cuisinier du bord",
+        "jeune recrue"
       ],
       "kids": true,
       "figurants": [
@@ -2959,14 +2863,11 @@
         "entraîneur",
         "joueur",
         "arbitre",
+        "supporter",
         "commentateur",
         "agent de sécurité",
-        "jardinier de la pelouse",
-        "kinésithérapeute",
-        "vendeur de buvette",
-        "supporter",
-        "supporter de l'équipe adverse",
-        "journaliste"
+        "mascotte",
+        "président du club"
       ],
       "kids": true,
       "figurants": [
@@ -3018,10 +2919,8 @@
         "médecin",
         "officier de liaison",
         "technicien",
-        "biologiste",
-        "pilote",
         "touriste de l'espace",
-        "astronaute d'une agence partenaire"
+        "biologiste"
       ],
       "kids": true,
       "figurants": [
@@ -3069,15 +2968,12 @@
       "roles": [
         "gérant",
         "caissier",
-        "mécanicien",
-        "agent de sécurité",
-        "laveur de voitures",
-        "agent d'entretien",
-        "pompiste",
-        "vendeur de la boutique",
         "client",
         "livreur",
-        "routier"
+        "mécanicien",
+        "agent de sécurité",
+        "routier",
+        "auto-stoppeur"
       ],
       "kids": true,
       "figurants": [
@@ -3125,15 +3021,12 @@
       "roles": [
         "manager",
         "caissier",
+        "client",
         "agent de sécurité",
         "réassortisseur",
-        "boucher",
-        "boulanger",
-        "hôte d'accueil",
-        "chef de rayon",
-        "client",
         "livreur",
-        "client qui a perdu sa liste"
+        "démonstratrice",
+        "boucher"
       ],
       "kids": true,
       "figurants": [
@@ -3185,12 +3078,8 @@
         "costumier",
         "ouvreuse",
         "producteur",
-        "éclairagiste",
-        "machiniste",
-        "directeur du théâtre",
-        "spectateur",
-        "critique",
-        "spectateur arrivé en retard"
+        "souffleur",
+        "spectateur"
       ],
       "kids": true,
       "figurants": [
@@ -3239,15 +3128,11 @@
         "juge",
         "procureur",
         "avocat",
+        "accusé",
         "greffier",
         "huissier",
-        "agent d'accueil",
-        "interprète",
-        "agent de sécurité",
-        "accusé",
         "témoin",
-        "juré",
-        "plaignant"
+        "juré"
       ],
       "kids": false,
       "figurants": [
@@ -3295,15 +3180,12 @@
       "roles": [
         "doyen",
         "professeur",
+        "étudiant",
         "chercheur",
         "assistant",
         "agent d'accueil",
         "bibliothécaire",
-        "secrétaire pédagogique",
-        "technicien de laboratoire",
-        "étudiant",
-        "étudiant étranger",
-        "conférencier invité"
+        "président du BDE"
       ],
       "kids": true,
       "figurants": [
@@ -3353,14 +3235,10 @@
         "ouvrier",
         "ingénieur",
         "syndicaliste",
-        "vigile",
-        "cariste",
-        "responsable qualité",
-        "intérimaire",
-        "directeur du site",
         "inspecteur",
-        "livreur",
-        "client en visite"
+        "vigile",
+        "directrice des ressources humaines",
+        "intérimaire"
       ],
       "kids": true,
       "figurants": [
@@ -3409,14 +3287,11 @@
         "soigneur",
         "vétérinaire",
         "directeur",
+        "visiteur",
         "agent de sécurité",
         "dresseur",
-        "guide",
-        "agent d'accueil",
-        "vendeur de la boutique",
-        "visiteur",
-        "enseignant en sortie scolaire",
-        "photographe animalier"
+        "guide du zoo",
+        "photographe"
       ],
       "kids": true,
       "figurants": [
@@ -3463,16 +3338,13 @@
       ],
       "roles": [
         "professeur",
+        "élève",
         "principal",
         "surveillant",
-        "concierge",
-        "cuisinier de la cantine",
-        "infirmier scolaire",
-        "conseiller d'éducation",
-        "agent d'entretien",
-        "élève",
         "parent",
-        "livreur de la cantine"
+        "concierge",
+        "infirmière scolaire",
+        "cuisinière de la cantine"
       ],
       "kids": true,
       "figurants": [
@@ -3519,16 +3391,12 @@
       ],
       "roles": [
         "prêtre",
+        "fidèle",
         "sacristain",
+        "choriste",
         "organiste",
         "bedeau",
-        "diacre",
-        "responsable de la chorale",
-        "sonneur de cloches",
-        "bénévole de l'accueil",
-        "fidèle",
-        "choriste",
-        "marié du samedi",
+        "mariée",
         "touriste"
       ],
       "kids": true,
@@ -6188,7 +6056,8 @@
       "roles": false,
       "nb_joueurs": 0,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "trois_phrases",
@@ -6232,7 +6101,8 @@
       "roles": false,
       "nb_joueurs": 2,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "tout_va_bien",
@@ -6243,7 +6113,7 @@
       "notion": "l'acte 1 dans le déni, le vouloir et le besoin",
       "but": "Installer deux personnages dans le quotidien, sans conflit, et laisser le vouloir et le besoin apparaître tout seuls.",
       "consignes": [
-        "Deux comédiens, un lieu, une relation (des frères, des collègues…). Tout va bien : aucun conflit, aucun danger.",
+        "Deux comédiens, un lieu, une relation (des frères, des amis…). Tout va bien : aucun conflit, aucun danger.",
         "On joue deux à trois minutes, les mains occupées par une activité concrète du lieu.",
         "Personne n'annonce rien. À la fin, la salle formule pour chaque personnage : « il veut… mais il a besoin de… »."
       ],
@@ -6264,7 +6134,8 @@
       "roles": true,
       "nb_joueurs": 2,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "crow_30_secondes",
@@ -6294,7 +6165,8 @@
       "roles": true,
       "nb_joueurs": 2,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "tout_le_monde_se_connait",
@@ -6326,7 +6198,8 @@
       "roles": true,
       "nb_joueurs": 2,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "vouloir_en_deux_minutes",
@@ -6357,7 +6230,8 @@
       "roles": true,
       "nb_joueurs": 2,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "relais_a_quatre",
@@ -6390,7 +6264,8 @@
       "roles": true,
       "nb_joueurs": 4,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "installer_le_lieu",
@@ -6421,7 +6296,8 @@
       "roles": true,
       "nb_joueurs": 4,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "mains_occupees",
@@ -6452,7 +6328,8 @@
       "roles": true,
       "nb_joueurs": 2,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "lieu_trois_niveaux",
@@ -6482,7 +6359,8 @@
       "roles": true,
       "nb_joueurs": 4,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "deuxieme_lieu",
@@ -6513,7 +6391,8 @@
       "roles": true,
       "nb_joueurs": 4,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "archetypes_du_desastre",
@@ -6547,7 +6426,8 @@
       "roles": true,
       "nb_joueurs": 2,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "sideration",
@@ -6577,7 +6457,8 @@
       "roles": true,
       "nb_joueurs": 4,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "echauffement_archetype",
@@ -6607,7 +6488,8 @@
       "roles": false,
       "nb_joueurs": 0,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "phrase_de_blessure",
@@ -6637,7 +6519,8 @@
       "roles": true,
       "nb_joueurs": 2,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "fige_du_besoin",
@@ -6668,7 +6551,8 @@
       "roles": true,
       "nb_joueurs": 4,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "appuyer_ou_ca_fait_mal",
@@ -6697,7 +6581,8 @@
       "roles": true,
       "nb_joueurs": 2,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "choix_seul",
@@ -6727,7 +6612,8 @@
       "roles": false,
       "nb_joueurs": 1,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "long_form_labo",
@@ -6761,7 +6647,8 @@
       "roles": true,
       "nb_joueurs": 4,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "scene_1_en_duo",
@@ -6793,7 +6680,8 @@
       "roles": true,
       "nb_joueurs": 2,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "test_du_mobil_home",
@@ -6825,7 +6713,8 @@
       "roles": true,
       "nb_joueurs": 2,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "crow_deux_repliques",
@@ -6833,16 +6722,16 @@
       "source": "Spectacle du 3 décembre 2026 et Shoot From The Hip",
       "duree": "6 tours de 1 min",
       "joueurs": "en duo",
-      "notion": "le prénom, la place et la relation",
-      "but": "Poser le prénom de l'autre, sa place dans le lieu et ce qu'il est pour nous dès les deux premières répliques.",
+      "notion": "le prénom, le rôle et la relation",
+      "but": "Poser le prénom de l'autre, son rôle dans le lieu et la relation précise dès les deux premières répliques.",
       "consignes": [
         "L'animateur annonce les rôles à voix haute.",
-        "Dans les deux premières répliques, on doit entendre le prénom de l'autre, sa place dans le lieu et ce qu'il est pour nous.",
+        "Dans les deux premières répliques, on doit entendre le prénom de l'autre, son rôle dans le lieu et la relation précise.",
         "La première réplique contient aussi un geste qui fait le personnage.",
         "À la fin de la minute, on change de duo et on retire les rôles."
       ],
       "exemples": [
-        "« Julie, t'as encore piqué mes ficelles ! Dix ans qu'on trie le courrier ensemble et tu ne demandes jamais. »"
+        "« Julie, t'as encore piqué mes ficelles ! Ma propre sœur, au tri du courrier, et tu ne demandes jamais. »"
       ],
       "debrief": "Au bout de combien de répliques savait-on qui était qui ?",
       "variante": "",
@@ -6860,7 +6749,61 @@
       "contre_exemples": [
         "« C'est normal ? — Oui. — Midi moins dix… » (25 répliques avant le premier prénom, au spectacle du 3 décembre)."
       ],
-      "roles_par_tour": true
+      "roles_par_tour": true,
+      "situation": true,
+      "duos_alternes": true
+    },
+    {
+      "id": "lieu_roles_situation",
+      "titre": "Lieu, rôles, situation",
+      "source": "Répétitions de décembre 2026, CROW et Shoot From The Hip",
+      "duree": "4 tours de 3 min",
+      "joueurs": "4, en 2 duos qui jouent l'un après l'autre",
+      "notion": "le statut, le lien et la situation",
+      "but": "Jouer un acte 1 à deux : le statut donné par les rôles, le lien donné par la relation, et la situation qui dit pourquoi c'est aujourd'hui. Pas d'archétypes, pas de danger.",
+      "consignes": [
+        "L'animateur lit la carte du duo en mode annonce : prénoms, rôles, relation précise, situation.",
+        "Première réplique : le prénom de l'autre et la relation précise, et on entre directement dans la situation.",
+        "Deuxième réplique : l'autre confirme et répond depuis son rôle.",
+        "On joue le statut (les rôles) et le lien (la relation) en même temps, surtout quand ils se contredisent.",
+        "On joue la situation, on ne la raconte pas. Chacun veut une petite chose qui compte énormément, et c'est aujourd'hui.",
+        "Écouter, retenir, recycler : un détail posé au début revient avant la fin.",
+        "On finit sur un tournant : quelque chose a changé entre les deux, mais le lien tient encore."
+      ],
+      "exemples": [
+        "Supermarché, manager et caissier, la manager est la mère du caissier : « Kevin, mon chéri, ce sourire, c'est un sourire de caissier ou un sourire de fils ? J'ai un chronomètre. — Maman, c'est le sourire d'un caissier qui veut sa pause. »"
+      ],
+      "debrief": "Au bout de combien de répliques connaissait-on la relation précise ? La situation a-t-elle été jouée ou racontée ? Le statut et le lien ont-ils joué ensemble ? Quel détail est revenu ?",
+      "variante": "Au spectacle : le public choisit le lieu, puis, duo par duo, les rôles, les prénoms et le type de relation. Le comédien dit la relation précise dans sa première réplique.",
+      "theme": "crow",
+      "minuteur": {
+        "duree_s": 180,
+        "tours": 4,
+        "pause_s": 20
+      },
+      "roles": true,
+      "lieu": "tire",
+      "nb_joueurs": 4,
+      "banques": [],
+      "appels_coach": [
+        "Relation !",
+        "Joue-le !",
+        "Aujourd'hui !"
+      ],
+      "aide_appels": [
+        "dis-la plus précisément",
+        "tu racontes, montre-le",
+        "pourquoi maintenant ?"
+      ],
+      "contre_exemples": [
+        "Raconter la relation : « Comme tu le sais, on est frères et on travaille ici depuis dix ans… »",
+        "Se détester dès le début.",
+        "Inventer un danger."
+      ],
+      "roles_par_tour": true,
+      "lieu_par_tour": true,
+      "duos_alternes": true,
+      "situation": true
     },
     {
       "id": "carte_secrete",
@@ -6891,7 +6834,8 @@
       "appels_coach": [],
       "contre_exemples": [
         "« Je veux qu'il me respecte. »"
-      ]
+      ],
+      "situation": false
     },
     {
       "id": "monte_l_enjeu",
@@ -6924,7 +6868,8 @@
       ],
       "contre_exemples": [
         "Ajouter un nouveau problème au lieu de faire monter celui qui est là."
-      ]
+      ],
+      "situation": false
     },
     {
       "id": "bombe_a_retardement",
@@ -6952,7 +6897,8 @@
       "lieu": "tire",
       "nb_joueurs": 2,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "l_echange",
@@ -6963,8 +6909,7 @@
       "notion": "ce que l'autre peut donner",
       "but": "Chacun tient ce que l'autre veut : la scène est une négociation.",
       "consignes": [
-        "Chacun possède ce que l'autre veut.",
-        "Ni l'un ni l'autre ne cède trop vite."
+        "Chacun possède ce que l'autre veut, et aucun des deux ne cède trop vite."
       ],
       "exemples": [
         "La croisière du 6 décembre : la surprise contre le poste des aérations."
@@ -6981,7 +6926,8 @@
       "lieu": "tire",
       "nb_joueurs": 2,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "bascule_de_statut",
@@ -6992,22 +6938,24 @@
       "notion": "le statut",
       "but": "Faire bouger le statut à chaque réplique.",
       "consignes": [
-        "Chaque réplique fait monter ou baisser le statut de l'un par rapport à l'autre."
+        "Chaque réplique fait monter ou baisser le statut de l'un par rapport à l'autre.",
+        "Les rôles donnent le statut de départ."
       ],
       "exemples": [],
       "debrief": "",
-      "variante": "A commence en haut, finit en bas.",
+      "variante": "A commence en haut et finit en bas.",
       "theme": "enjeu",
       "minuteur": {
         "duree_s": 180,
         "tours": 1,
         "pause_s": 0
       },
-      "roles": false,
-      "lieu": "aucun",
+      "roles": true,
+      "lieu": "tire",
       "nb_joueurs": 2,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "seconde_qui_atteint",
@@ -7018,7 +6966,7 @@
       "notion": "se laisser toucher",
       "but": "Laisser chaque réplique de l'autre nous atteindre avant de répondre.",
       "consignes": [
-        "Avant chaque réplique, une seconde où l'on regarde l'autre et où l'on se laisse toucher.",
+        "Avant chaque réplique, on prend une seconde pour regarder l'autre et se laisser toucher.",
         "Le coach peut crier « Atteint ? » : le comédien montre sans parler ce que la phrase lui a fait."
       ],
       "exemples": [],
@@ -7036,7 +6984,8 @@
       "banques": [],
       "appels_coach": [
         "Atteint ?"
-      ]
+      ],
+      "situation": false
     },
     {
       "id": "test_a_b",
@@ -7064,7 +7013,8 @@
       "lieu": "tire",
       "nb_joueurs": 2,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "journee_normale",
@@ -7075,7 +7025,7 @@
       "notion": "l'acte 1 de Destiny",
       "but": "Jouer un acte 1 où chacun veut une petite chose qui compte énormément.",
       "consignes": [
-        "Acte 1 de Destiny : pas de danger, pas de dispute.",
+        "C'est l'acte 1 de Destiny : pas de danger, pas de dispute.",
         "Chacun veut une petite chose qui compte énormément pour lui."
       ],
       "exemples": [],
@@ -7093,7 +7043,8 @@
       "banques": [
         "envies_acte1"
       ],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "trois_crans",
@@ -7105,8 +7056,7 @@
       "but": "Faire monter un échange cran par cran, jusqu'à ce que la relation change.",
       "consignes": [
         "A dit une phrase qui touche B.",
-        "B reprend le mot clé et monte d'un cran.",
-        "A reprend et monte encore.",
+        "B reprend le mot clé et monte d'un cran, puis A reprend et monte encore.",
         "Au troisième cran, la relation a changé."
       ],
       "exemples": [
@@ -7129,7 +7079,8 @@
       ],
       "contre_exemples": [
         "Répéter au même niveau."
-      ]
+      ],
+      "situation": false
     },
     {
       "id": "va_le_chercher",
@@ -7160,7 +7111,8 @@
       "banques": [],
       "appels_coach": [
         "Va le chercher !"
-      ]
+      ],
+      "situation": false
     },
     {
       "id": "evenement_d_abord",
@@ -7188,11 +7140,13 @@
       "lieu": "tire",
       "nb_joueurs": 2,
       "banques": [
-        "evenements"
+        "evenements_scene"
       ],
       "appels_coach": [
         "Scène !"
-      ]
+      ],
+      "situation": false,
+      "duos_alternes": true
     },
     {
       "id": "long_form_test",
@@ -7203,7 +7157,7 @@
       "notion": "les trois règles ensemble",
       "but": "Jouer un acte 1 de Destiny avec les trois règles de la scène.",
       "consignes": [
-        "Un acte 1 de Destiny avec les trois règles actives : Trois crans, Va le chercher, L'événement d'abord."
+        "C'est un acte 1 de Destiny avec les trois règles actives : monter d'un cran, aller chercher le personnage dont on parle, et faire arriver un événement."
       ],
       "exemples": [],
       "debrief": "",
@@ -7222,7 +7176,8 @@
         "Cran !",
         "Va le chercher !",
         "Scène !"
-      ]
+      ],
+      "situation": true
     },
     {
       "id": "change",
@@ -7231,16 +7186,16 @@
       "duree": "2 min",
       "joueurs": "en duo",
       "notion": "lâcher sa première idée",
-      "but": "Lâcher sa première idée, accepter d'en changer sans résister.",
+      "but": "Lâcher sa première idée et accepter d'en changer sans résister.",
       "consignes": [
-        "Le coach crie « Change ! » quand il veut : le comédien qui vient de parler (ou d'agir) revient en arrière et propose autre chose à la place.",
+        "Le coach crie « Change ! » quand il veut : le comédien qui vient de parler (ou d'agir) revient en arrière et propose autre chose.",
         "On peut enchaîner plusieurs « Change ! » sur la même réplique."
       ],
       "exemples": [
         "« Regarde tous ces jolis canards. — Change ! — Regarde tous ces jolis gens. — Change ! — J'ai un peu peur, Jérémy. »"
       ],
       "debrief": "",
-      "variante": "C'est aussi notre mot-code de répète : à utiliser sur une question ou un refus pour ne pas casser le rythme.",
+      "variante": "C'est aussi notre mot-code de répétition, à utiliser sur une question ou un refus pour ne pas casser le rythme.",
       "theme": "jeux",
       "minuteur": {
         "duree_s": 120,
@@ -7253,7 +7208,8 @@
       "banques": [],
       "appels_coach": [
         "Change !"
-      ]
+      ],
+      "situation": false
     },
     {
       "id": "main_de_dieu",
@@ -7264,8 +7220,8 @@
       "notion": "l'écoute",
       "but": "Raconter une seule histoire à plusieurs, sans jamais perdre le fil.",
       "consignes": [
-        "Le public donne un personnage connu et un objet sans rapport.",
-        "Les joueurs racontent une seule histoire : ne parle que celui que le coach désigne de la main, et il reprend exactement où le précédent s'est arrêté, même au milieu d'un mot.",
+        "Le public donne un personnage connu et un objet sans rapport. Les joueurs racontent une seule histoire.",
+        "Ne parle que celui que le coach désigne de la main, et il reprend exactement là où le précédent s'est arrêté, même au milieu d'un mot.",
         "Si un joueur bafouille ou se contredit, le public crie ensemble « DESTINY ! » et il sort.",
         "Le dernier joueur raconte le dernier chapitre."
       ],
@@ -7284,7 +7240,8 @@
       "banques": [
         "objets"
       ],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "chapeau_a_repliques",
@@ -7295,12 +7252,11 @@
       "notion": "justifier",
       "but": "Justifier n'importe quelle réplique dans la scène.",
       "consignes": [
-        "Quand il le veut, un comédien tire une réplique (sur l'écran) et la dit telle quelle.",
-        "L'autre doit la justifier dans la scène."
+        "Quand il le veut, un comédien tire une réplique sur l'écran et la dit telle quelle, et l'autre doit la justifier dans la scène."
       ],
       "exemples": [],
       "debrief": "",
-      "variante": "Le livre : un comédien ne parle qu'avec des phrases lues dans un livre ouvert à une page choisie par le public, l'autre parle librement.",
+      "variante": "Le livre : un comédien ne parle qu'avec des phrases lues dans un livre ouvert à une page choisie par le public, et l'autre parle librement.",
       "theme": "jeux",
       "minuteur": {
         "duree_s": 180,
@@ -7313,7 +7269,8 @@
       "banques": [
         "repliques_imposees"
       ],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "lettre_de_reclamation",
@@ -7342,7 +7299,8 @@
       "banques": [
         "reclamations"
       ],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "expert_mot_a_mot",
@@ -7354,8 +7312,8 @@
       "but": "Construire un discours d'expert un mot à la fois.",
       "consignes": [
         "L'animateur reçoit un expert dans son émission.",
-        "L'expert ne parle qu'un mot à la fois, l'animateur relance.",
-        "Fin : deux ou trois questions du public."
+        "L'expert ne dit qu'un mot à la fois, et l'animateur relance.",
+        "À la fin, deux ou trois questions du public."
       ],
       "exemples": [],
       "debrief": "",
@@ -7372,7 +7330,8 @@
       "banques": [
         "expertises"
       ],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "fige_relais",
@@ -7404,7 +7363,8 @@
       ],
       "appels_coach": [
         "Figé !"
-      ]
+      ],
+      "situation": false
     },
     {
       "id": "soiree_des_manies",
@@ -7417,8 +7377,8 @@
       "consignes": [
         "L'hôte sort.",
         "Le public (ou l'appli) donne une manie à chaque invité.",
-        "L'hôte revient, reçoit ses invités et doit deviner les manies.",
-        "Les invités jouent de plus en plus gros tant que l'hôte n'a pas trouvé."
+        "L'hôte revient, reçoit ses invités et doit deviner leurs manies.",
+        "Tant que l'hôte n'a pas trouvé, les invités jouent de plus en plus gros."
       ],
       "exemples": [],
       "debrief": "",
@@ -7435,7 +7395,8 @@
       "banques": [
         "manies"
       ],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "marionnettes",
@@ -7462,7 +7423,8 @@
       "lieu": "tire",
       "nb_joueurs": 2,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "mot_souffle",
@@ -7489,7 +7451,8 @@
       "lieu": "tire",
       "nb_joueurs": 2,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "le_retard",
@@ -7516,7 +7479,8 @@
       "lieu": "aucun",
       "nb_joueurs": 1,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     },
     {
       "id": "grand_recit",
@@ -7528,9 +7492,8 @@
       "but": "Construire une histoire longue à partir de sa fin.",
       "consignes": [
         "Le public donne le titre d'une histoire.",
-        "Comme dans « Beetroots and Murder », on commence par la fin : le personnage principal en paie le prix.",
-        "Puis on revient en arrière pour voir comment on en est arrivé là.",
-        "Une seule question centrale, une phrase-thème dite tôt et reprise à la fin, et chaque personnage qui entre est une épreuve pour le héros."
+        "Comme dans « Beetroots and Murder », on commence par la fin (le personnage principal en paie le prix), puis on revient en arrière pour voir comment on en est arrivé là.",
+        "Il y a une seule question centrale, une phrase-thème dite tôt et reprise à la fin, et chaque personnage qui entre est une épreuve pour le héros."
       ],
       "exemples": [],
       "debrief": "",
@@ -7545,7 +7508,8 @@
       "lieu": "aucun",
       "nb_joueurs": 4,
       "banques": [],
-      "appels_coach": []
+      "appels_coach": [],
+      "situation": false
     }
   ],
   "themes_exercices": [
@@ -7641,6 +7605,10 @@
           "minutes": 6
         },
         {
+          "exercice": "lieu_roles_situation",
+          "minutes": 15
+        },
+        {
           "exercice": "change",
           "minutes": 10
         },
@@ -7650,7 +7618,7 @@
         },
         {
           "exercice": "va_le_chercher",
-          "minutes": 15
+          "minutes": 12
         },
         {
           "exercice": "evenement_d_abord",

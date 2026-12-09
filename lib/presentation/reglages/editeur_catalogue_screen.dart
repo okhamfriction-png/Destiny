@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../domain/grammaire/modeles.dart' show PalierId;
+import '../../application/roles/banques_store.dart';
 import '../../domain/entities/danger.dart';
 import '../../domain/entities/location.dart';
 import '../../domain/repositories/catalog_store.dart';
@@ -290,6 +291,9 @@ class _FicheLieuEditeurState extends State<FicheLieuEditeur> {
     }
     final base = widget.lieu ??
         Location(id: identifiantDepuis(nom, widget.existants, defaut: 'lieu'), name: nom, roles: const []);
+    if (widget.lieu != null && BanquesStore.instance.charge) {
+      await BanquesStore.instance.renommerLieu(widget.lieu!.name, nom);
+    }
     await widget.catalogue.saveLocation(base.copyWith(
       name: nom,
       espaces: _lignes(_espaces.text),

@@ -2,6 +2,17 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.12.0 — Les rôles par duos, une situation pour chaque paire (décembre 2026)
+
+- **Les comédiens vont par duos.** Les joueurs 1 et 2, puis 3 et 4. Chaque duo a une seule relation, **famille ou amis**, toujours précise : « Julie est la mère de Kevin. » Rien ne relie les deux duos : ce lien s'invente en jouant. « Collègues » n'existe plus, c'est le rôle qui dit le travail et le statut.
+- **8 rôles par lieu, et une situation pour chaque paire.** 1 120 situations de départ, 28 par lieu : « Le manager veut que le caissier sourie davantage, et il a un chronomètre. » Elles s'affichent dans les exercices qui s'en servent, et au spectacle avec le réglage « Situation de départ ».
+- **En répétition, l'appli tire tout avant l'acte 1** : le lieu, les prénoms, les rôles et une relation par duo, à relancer un par un, puis sous le cadenas dès l'acte 1. Aussi dans l'exercice Long form.
+- **En spectacle, le public choisit, duo par duo.** Les 8 rôles du lieu, les deux prénoms, la question en gros, et deux gros boutons : Famille et Amis. L'appli souffle une relation précise en petit ; c'est le comédien qui la dit. C'est le nouveau réglage par défaut.
+- **L'annonce en grand montre une carte par duo.** Quand les duos jouent l'un après l'autre, la carte de celui qui joue est mise en avant, et le minuteur montre la suivante pendant la pause.
+- **Un nouvel exercice : « Lieu, rôles, situation »**, et les cinq règles de la relation sur les fiches et dans l'aide des rôles. « CROW en deux répliques », « La bascule de statut », « Va le chercher » et « Le long form test » sont mis à jour.
+- **La séance « Répétition du dimanche — scènes »** passe à 78 minutes, avec le nouvel exercice.
+- **Les Banques se modifient vraiment** : ajouter, changer ou retirer un prénom, une relation, un rôle, une situation. Un 9e rôle dans un lieu ? L'appli montre les paires à écrire.
+
 ## 2.11.0 — Un seul minuteur, des rôles tirés au hasard, 24 nouveaux exercices (décembre 2026)
 
 - **Un minuteur commun, partout.** Le même grand minuteur pour tous les exercices (et un minuteur libre depuis l'accueil). Préréglages de 30 s à 20 min, minutes et secondes réglables, des tours avec une pause entre eux (« Tour 2 / 4 »). Démarrer, pause, reprendre, remettre à zéro, tour suivant. Le fond passe à l'orange dans les 30 dernières secondes, au rouge dans les 10 dernières, et la cloche sonne à la fin de chaque tour. On peut quitter l'écran : une pastille garde le temps et y ramène d'une touche. Les anciens chronos des exercices du carnet sont remplacés ; les exercices Destiny (Duo, Impro filée, Trio, Long form) gardent le leur.

@@ -47,17 +47,22 @@ class HistoriqueRoles extends ChangeNotifier {
   }
 }
 
-/// Les rôles d'un exercice, d'une impro libre ou d'un spectacle : le tirage,
-/// les relances d'un seul élément, le verrou une fois le jeu lancé.
+/// Les rôles d'un exercice, d'une impro libre, d'un long form ou d'un
+/// spectacle : le tirage, les relances d'un seul élément, le verrou une fois
+/// le jeu lancé. Les joueurs vont par duos, dans l'ordre : 1 et 2, 3 et 4…
 class RolesController extends ChangeNotifier {
   RolesController({
     required BanqueRoles banque,
     int nombre = 2,
+    bool avecSituation = false,
     Random? hasard,
     HistoriqueRoles? historique,
   })  : _tireur = TireurRoles(banque, hasard: hasard),
         _historique = historique ?? HistoriqueRoles.instance,
-        _genres = List.filled(nombre.clamp(1, 8), GenreDemande.peuImporte);
+        _avecSituation = avecSituation,
+        _genres = List.filled(nombre.clamp(1, nombreMax), GenreDemande.peuImporte);
+
+  static const int nombreMax = 8;
 
   final TireurRoles _tireur;
   final HistoriqueRoles _historique;
@@ -74,38 +79,76 @@ class RolesController extends ChangeNotifier {
 
   String _lieu = '';
   String get lieu => _lieu;
-  List<String> _metiers = const [];
+  List<String> _roles = const [];
 
-  /// Les duos imposés (la distribution par duels du spectacle).
-  List<(int, int)>? duos;
+  /// Vrai si chaque duo reçoit la situation de sa paire de rôles.
+  bool _avecSituation;
+  bool get avecSituation => _avecSituation;
+
+  /// Vrai si on joue avec une situation et que ce lieu n'en a aucune (un
+  /// lieu tapé à la main) : à inventer.
+  bool get lieuSansSituation => _avecSituation && _lieu.isNotEmpty && !banque.aDesSituations(_lieu);
+
+  /// Le duo qui joue, quand ils passent l'un après l'autre (null : tous).
+  int? _duoActif;
+  int? get duoActif => _duoActif != null && _duoActif! < _tirage.duos.length ? _duoActif : null;
+
+  void mettreEnAvant(int? duo) {
+    if (_duoActif == duo) return;
+    _duoActif = duo;
+    notifyListeners();
+  }
 
   bool _verrouille = false;
 
   /// Verrouillés dès que le minuteur (ou l'acte 1) est lancé.
   bool get verrouille => _verrouille;
 
-  /// Le lieu et ses métiers ; on retire tout.
-  void definirLieu(String nom, List<String> metiers) {
-    if (_verrouille) return;
+  /// Le lieu et ses rôles ; on retire tout. [force] : même verrouillé (un
+  /// nouveau tour qui change de lieu).
+  void definirLieu(String nom, List<String> roles, {bool force = false}) {
+    if (_verrouille && !force) return;
     _lieu = nom;
-    _metiers = metiers;
-    tirer();
+    _roles = roles;
+    tirer(force: force);
+  }
+
+  /// Le lieu et ses rôles d'un tirage déjà fait (repris d'une session) :
+  /// rien n'est retiré.
+  void reprendreLieu(String nom, List<String> roles) {
+    _lieu = nom;
+    _roles = roles;
   }
 
   void changerNombre(int n) {
     if (_verrouille) return;
-    final m = n.clamp(1, 8);
+    final m = n.clamp(1, nombreMax);
     if (m == _genres.length) return;
     _genres = [for (var i = 0; i < m; i++) i < _genres.length ? _genres[i] : GenreDemande.peuImporte];
     tirer();
   }
 
-  /// Le genre du prénom de [i] : on retire son prénom.
+  /// Le nombre de comédiens, sans rien retirer.
+  void ajusterNombre(int n) {
+    if (_verrouille) return;
+    final m = n.clamp(1, nombreMax);
+    _genres = [for (var i = 0; i < m; i++) i < _genres.length ? _genres[i] : GenreDemande.peuImporte];
+  }
+
+  /// Avec ou sans situation de départ.
+  void changerSituation(bool avec) {
+    if (_verrouille || _avecSituation == avec) return;
+    _avecSituation = avec;
+    _maj(_tireur.avecSituations(_tirage, avec));
+  }
+
+  /// Le genre du prénom de [i] : on retire son prénom (et son rôle, s'il ne
+  /// va pas avec).
   void changerGenre(int i, GenreDemande g) {
     if (_verrouille || i >= _genres.length) return;
     _genres = [..._genres]..[i] = g;
-    if (!_tirage.estVide && i < _tirage.roles.length) {
-      _maj(_tireur.relancerPrenom(_tirage, i, g, prenomsExclus: _exclus()));
+    if (i < _tirage.roles.length) {
+      relancerPrenom(i);
     } else {
       notifyListeners();
     }
@@ -120,9 +163,9 @@ class RolesController extends ChangeNotifier {
     _entree = null;
     _tirage = _tireur.tirer(
       lieu: _lieu,
-      metiers: _metiers,
+      roles: _roles,
       genres: _genres,
-      duos: duos,
+      situation: _avecSituation,
       prenomsExclus: _historique.prenomsRecents(),
     );
     _entree = _historique.ajouter(_tirage);
@@ -131,24 +174,30 @@ class RolesController extends ChangeNotifier {
 
   void relancerPrenom(int i) {
     if (_verrouille || i >= _tirage.roles.length) return;
-    _maj(_tireur.relancerPrenom(_tirage, i, _genres[i], prenomsExclus: _exclus()));
+    _maj(_tireur.relancerPrenom(_tirage, i, _genres[i],
+        roles: _roles, situation: _avecSituation, prenomsExclus: _exclus()));
   }
 
-  void relancerMetier(int i) {
+  void relancerRole(int i) {
     if (_verrouille || i >= _tirage.roles.length) return;
-    _maj(_tireur.relancerMetier(_tirage, i, _metiers));
+    _maj(_tireur.relancerRole(_tirage, i, _roles, situation: _avecSituation));
   }
 
-  void relancerLien(int k) {
-    if (_verrouille || k >= _tirage.liens.length) return;
-    _maj(_tireur.relancerLien(_tirage, k));
+  void relancerRelation(int duo) {
+    if (_verrouille || duo >= _tirage.duos.length) return;
+    _maj(_tireur.relancerRelation(_tirage, duo));
   }
 
-  /// Remplace le tirage (rôles donnés par le public, ou repris d'une
-  /// session).
+  void relancerSituation(int duo) {
+    if (_verrouille || !_avecSituation || duo >= _tirage.duos.length) return;
+    _maj(_tireur.relancerSituation(_tirage, duo, _roles));
+  }
+
+  /// Remplace le tirage (repris d'une session).
   void remplacer(TirageRoles t) {
     if (_verrouille) return;
     _tirage = t;
+    if (_lieu.isEmpty) _lieu = t.lieu;
     if (t.roles.isNotEmpty && t.roles.length != _genres.length) {
       _genres = [for (var i = 0; i < t.roles.length; i++) i < _genres.length ? _genres[i] : GenreDemande.peuImporte];
     }
