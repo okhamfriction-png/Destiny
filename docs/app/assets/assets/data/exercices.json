@@ -13,7 +13,7 @@
     {
       "id": "destiny_duo",
       "nom": "Duo",
-      "consigne": "Deux joueurs. Pendant les 20 secondes de musique, on se tait : on pose le lieu, les objets et le décor. Quand la musique baisse, on joue. On doit savoir tout de suite si vous êtes de la même famille, amis ou collègues.",
+      "consigne": "Deux joueurs. Pendant les 20 secondes de musique, on se tait : on pose le lieu, les objets et le décor. Quand la musique baisse, on joue. On doit savoir tout de suite si vous êtes de la même famille ou amis.",
       "duree": 120,
       "categorie": "Destiny",
       "minuteur": {
@@ -25,7 +25,7 @@
     {
       "id": "destiny_impro_filee",
       "nom": "Impro filée en duo",
-      "consigne": "Deux joueurs, 3 minutes. Pendant les 20 secondes de musique, on se tait : on pose le lieu, les objets et le décor. Quand la musique baisse, on joue. On sait tout de suite si vous êtes de la même famille, amis ou collègues. Change : sur une question ou un refus, on transforme pour ne pas casser le rythme. Switch : on change de sujet ou on apporte un objet.",
+      "consigne": "Deux joueurs, 3 minutes. Pendant les 20 secondes de musique, on se tait : on pose le lieu, les objets et le décor. Quand la musique baisse, on joue. On sait tout de suite si vous êtes de la même famille ou amis. Change : sur une question ou un refus, on transforme pour ne pas casser le rythme. Switch : on change de sujet ou on apporte un objet.",
       "duree": 180,
       "categorie": "Destiny",
       "minuteur": {
@@ -37,7 +37,7 @@
     {
       "id": "destiny_trio",
       "nom": "Trio",
-      "consigne": "Trois joueurs, 8 minutes. Pendant les 20 secondes de musique, on se tait : on pose le lieu, les objets et le décor. Quand la musique baisse, on joue. On sait tout de suite qui est de la même famille, amis ou collègues. Change : sur une question ou un refus, on transforme pour ne pas casser le rythme. Switch : on change de sujet ou on apporte un objet.",
+      "consigne": "Trois joueurs, 8 minutes. Pendant les 20 secondes de musique, on se tait : on pose le lieu, les objets et le décor. Quand la musique baisse, on joue. On sait tout de suite qui est de la même famille ou amis. Change : sur une question ou un refus, on transforme pour ne pas casser le rythme. Switch : on change de sujet ou on apporte un objet.",
       "duree": 480,
       "categorie": "Destiny",
       "minuteur": {
