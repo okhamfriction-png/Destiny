@@ -18,6 +18,7 @@ import '../roles/panneau_roles.dart';
 import '../theme/destiny_theme.dart';
 import 'conduite_vues.dart';
 import 'explication_exercice.dart';
+import 'repertoire_exercices.dart';
 
 /// La notion de la Bibliothèque que travaille chaque exercice de la grammaire
 /// (clé d'entrée de `bibliotheque.entrees`). Un exercice absent prend la
@@ -89,17 +90,6 @@ const Map<String, String> _notionsParTheme = {
 
 /// La clé de la Bibliothèque où revoir la notion de [e].
 String notionExercice(ExerciceGrammaire e) => kNotionsExercices[e.id] ?? _notionsParTheme[e.themeId] ?? 'regles';
-
-/// Icône d'un thème d'exercices de la grammaire.
-IconData iconeThemeExercice(String themeId) => switch (themeId) {
-      'crow' => Icons.people_alt_outlined,
-      'lieu' => Icons.place_outlined,
-      'enjeu' => Icons.hourglass_bottom_rounded,
-      'scene' => Icons.stairs_outlined,
-      'jeux' => Icons.celebration_outlined,
-      'danger' => Icons.warning_amber_rounded,
-      _ => Icons.flash_on_rounded,
-    };
 
 /// Couleur d'un thème d'exercices de la grammaire : l'or, et le bleu Destiny
 /// pour le thème Destiny (tout ce qui touche au rituel).
@@ -181,6 +171,7 @@ class FicheExerciceScreen extends StatefulWidget {
     super.key,
     required this.exercice,
     this.theme,
+    this.rubrique,
     this.bibliotheque,
     this.catalogue,
     this.etape,
@@ -190,6 +181,9 @@ class FicheExerciceScreen extends StatefulWidget {
 
   final ExerciceGrammaire exercice;
   final ThemeExercice? theme;
+
+  /// La sous-catégorie du menu d'où l'on vient (en titre) ; sinon, le thème.
+  final String? rubrique;
   final ContexteBibliotheque? bibliotheque;
 
   /// Les lieux du catalogue (sinon ceux de la bibliothèque, puis de la
@@ -374,7 +368,8 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
             ? const SizedBox.shrink()
             : ListenableBuilder(listenable: Listenable.merge([conduite, _roles]), builder: (_, __) => f(conduite));
         return PageDestiny(
-          titre: etape?.seance.titre ?? widget.theme?.nom ?? e.titre,
+          titre: etape?.seance.titre ?? widget.rubrique ?? widget.theme?.nom ?? e.titre,
+          actions: [BoutonFavori(id: e.id, nom: e.titre)],
           enfants: [
             if (etape != null)
               Padding(
@@ -385,7 +380,7 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
                   style: TextStyle(fontFamily: kPoliceTexte, fontSize: 13.5, fontWeight: FontWeight.w700, color: c.titre),
                 ),
               ),
-            BandeauAffiche(surtitre: widget.theme?.nom, titre: e.titre, sousTitre: e.notion),
+            BandeauAffiche(surtitre: widget.rubrique ?? widget.theme?.nom, titre: e.titre, sousTitre: e.notion),
             const SizedBox(height: 10),
             Wrap(spacing: 12, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
               EtiquetteExercice(icone: Icons.timer_outlined, texte: e.duree),

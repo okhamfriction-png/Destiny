@@ -1,3 +1,4 @@
+import '../exercices/rangement.dart';
 import '../minuteur/reglage_minuteur.dart';
 
 /// L'explication d'un exercice, pour qui ne le connaît pas : à quoi il sert,
@@ -88,13 +89,20 @@ class Exercice {
 }
 
 /// Le carnet d'exercices : les exercices d'avant la grammaire, les principes
-/// d'impro (un par jour) et les virelangues de l'onglet Solo.
+/// d'impro (un par jour), les virelangues, et le rangement du menu (celui des
+/// exercices de la grammaire compris).
 class CarnetExercices {
-  const CarnetExercices({this.exercices = const [], this.principes = const [], this.virelangues = const []});
+  const CarnetExercices({
+    this.exercices = const [],
+    this.principes = const [],
+    this.virelangues = const [],
+    this.rangement = RangementExercices.vide,
+  });
 
   final List<Exercice> exercices;
   final List<String> principes;
   final List<String> virelangues;
+  final RangementExercices rangement;
 
   static const vide = CarnetExercices();
 
@@ -111,6 +119,7 @@ class CarnetExercices {
       exercices: exercices,
       principes: textes(json['principes']),
       virelangues: textes(json['virelangues']),
+      rangement: RangementExercices.depuisJson(json['rangement']),
     );
   }
 

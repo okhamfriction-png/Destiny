@@ -109,9 +109,19 @@ Facultatif : il faut une clé d'API (Anthropic, OpenAI ou Google), à régler da
 
 ## 6. Exercices
 
-- **Les thèmes du carnet** : Échauffement, Statut, Spontanéité, Écoute, Dialogue, Imagination, avec **le principe du jour**. Chaque exercice du carnet a sa fiche : la consigne en bref, le minuteur commun réglé sur sa durée, et l'explication complète en dessous.
+- **Le menu**, en deux onglets :
+  - **Catégories** : une recherche (par nom, par compétence, par nombre de joueurs, sans accents) et six grandes catégories, dans l'ordre d'une répétition, avec **le principe du jour** en dessous :
+    - **S'échauffer** : Corps et voix, Spontanéité, Diction (dont 50 virelangues, avec un tirage au hasard) ;
+    - **Jouer ensemble** : Écoute, Accepter et construire, Dialogue ;
+    - **Le personnage** : Statut, Vouloir, Blessure, besoin et choix ;
+    - **Construire une scène** : Bien démarrer, Le lieu, L'enjeu, Faire avancer ;
+    - **Face au danger** : Réagir, Faire monter ;
+    - **Formats et jeux** : Scènes en musique, Histoires longues, Jeux courts.
+  - **Favoris** : les exercices dont on a touché le cœur (dans la liste ou sur la fiche), gardés sur l'appareil. Au départ : Duo, Impro filée en duo, Trio et Long form.
+- **Ce que chaque exercice travaille** : une ou deux icônes avec leur mot (Corps, Voix, Écoute, Spontanéité, Imagination, Personnage, Statut, Relation, Émotion, Lieu, Enjeu, Danger, Histoire). Dans une catégorie, des puces ne gardent qu'une sous-catégorie, et une ampoule donne le principe du thème. Tout le rangement est dans `assets/data/exercices.json` (`rangement`) : déplacer un exercice ne touche pas au code, et un exercice oublié va dans « Autres exercices ».
+- **Les 36 exercices du carnet** ont chacun leur fiche : la consigne en bref, le minuteur commun réglé sur sa durée, et l'explication complète en dessous.
 - **Les explications** : un « ? » à côté de chacun des 88 exercices ouvre, sans quitter la liste, à quoi il sert, comment on le joue, un exemple (souvent un petit dialogue), ce qu'il ne faut pas faire et, pour le carnet, une astuce.
-- **Les 52 exercices de la grammaire**, en sept thèmes (un onglet chacun), chacun ouvert par son principe :
+- **Les 52 exercices de la grammaire**, en sept thèmes (dans les données ; le menu les range par catégorie) :
   - **CROW** (qui, avec qui, pour quoi, où), dont « CROW en deux répliques » et « Lieu, rôles, situation » ;
   - **Lieu** (un seul lieu, bien installé) ;
   - **Destiny** (le danger, les archétypes, le prix à payer) ;
@@ -132,7 +142,6 @@ Facultatif : il faut une clé d'API (Anthropic, OpenAI ou Google), à régler da
 - **Les quatre exercices Destiny** (Duo, Impro filée, Trio, Long form) tirent le lieu, les prénoms, les rôles, une relation et une situation par duo dès la préparation ; F ou M se change d'une touche. Tout est verrouillé au lancement, et la carte du duo reste à l'écran pendant les exercices courts. « Nouveau lieu » retire tout et attend qu'on relance. **Les lieux tournent** : les 40 passent avant qu'un seul revienne, même d'un jour à l'autre ; les prénoms et les relations des trois derniers tirages ne reviennent pas.
 - **Les banques** (écran « Banques », depuis l'accueil) : 174 prénoms, 26 relations précises (12 en famille, 14 entre amis), les 8 rôles et les 28 situations de chaque lieu (1 120 en tout), 12 rôles de secours, et les banques des exercices : émotions, objets, premières répliques, répliques imposées, manies de soirée, expertises, réclamations, événements de scène, envies de l'acte 1, réactions au stress, tâches réelles, raisons personnelles. Chacune a son bouton « Tirer ». On peut **ajouter, modifier et retirer** partout, et revenir à la liste de l'appli. Un rôle ajouté à un lieu fait apparaître ses paires sans situation, à écrire ; un rôle renommé garde les siennes.
 - **Les séances** : on compose une liste d'exercices avec leurs minutes ; à la fin de chacun, l'appli propose le suivant, minuteur prêt (le nombre de tours tient compte des pauses). Une séance toute faite de 78 min : **« Répétition du dimanche — scènes »** (CROW en deux répliques 6 min, Lieu, rôles, situation 15, Change ! 10, Trois crans 10, Va le chercher 12, L'événement d'abord 15, Le long form test 10). Une autre de 54 min : **« Répétition — réactions au danger »** (Les quatre réactions 10 min, La prise de conscience 8, Les niveaux de danger 8, Le ralenti 8, Le statut sous la menace 10, Le coup à la porte 10). On peut les copier pour les modifier.
-- **Solo** : 50 virelangues, avec un tirage au hasard.
 - Sans score.
 
 ---
@@ -153,7 +162,7 @@ Facultatif : il faut une clé d'API (Anthropic, OpenAI ou Google), à régler da
 
 ## 8. Musique et régie son
 
-- **Les exercices Destiny** (menu Exercices, onglet Destiny, en tête) : Duo, Impro filée en duo et Trio, minutés sur la musique d'un lieu (elle tient 20 s, descend en 10 s jusqu'à 0 %, et une cloche sonne à la fin du chrono) ; et le **Long form** (2 à 8 protagonistes, 45 min) avec ses trois DESTINY à 10, 22 et 37 min, réglables et recalculés au prorata de la durée, et les mêmes rituels qu'au spectacle (aucune parole, aucun bruitage, aucun bouton). Au départ du long form, un bouton « Entrée » lance la musique d'entrée, coupée en fondu au choix du lieu. Ses réglages (maintien, descente, fonds, durées, moments des DESTINY) sont à part de ceux de la régie.
+- **Les scènes en musique et le long form** (dans Formats et jeux, et dans les favoris de départ) : Duo, Impro filée en duo et Trio, minutés sur la musique d'un lieu (elle tient 20 s, descend en 10 s jusqu'à 0 %, et une cloche sonne à la fin du chrono) ; et le **Long form** (2 à 8 protagonistes, 45 min) avec ses trois DESTINY à 10, 22 et 37 min, réglables et recalculés au prorata de la durée, et les mêmes rituels qu'au spectacle (aucune parole, aucun bruitage, aucun bouton). Au départ du long form, un bouton « Entrée » lance la musique d'entrée, coupée en fondu au choix du lieu. Leurs réglages (maintien, descente, fonds, durées, moments des DESTINY) s'ouvrent depuis l'écran de préparation et sont à part de ceux de la régie.
 - **La Musique** : les pistes classées par catégorie (Émotions, Lieux, Ambiances, Thèmes, Univers), avec un lecteur. La catégorie **Spectacle** donne, pour chacun des 40 lieux, ses musiques des actes 1 à 4 et son ambiance ; une icône par musique (même icône, même musique : 21 musiques pour 40 lieux), et en haut, trois choix pour la fin d'une musique : **En boucle** (elle repart du début), **À la suite** (par défaut : acte 1, 2, 3, 4 du même lieu, puis le lieu suivant) ou **Une fois, puis stop**. À la suite, un bouton choisit si l'ambiance du lieu passe après l'acte 4 (« Ambiances jouées ») ou si on la saute (« Ambiances sautées », par défaut). La **roue crantée** règle la **descente automatique** : chaque musique du spectacle baisse à partir de X secondes jusqu'au silence en Y secondes (30 s et 10 s par défaut), puis, selon le choix, elle repart, la suivante part, ou tout s'arrête.
 - **La régie son du spectacle** (Réglages) : l'enchaînement fluide ou classique et tous ses temps (montée pendant le Destiny, maximum après le Destiny et à l'ouverture, descente, niveau de fond par acte, sortie de la musique d'avant), la musique de chaque acte, et un banc d'essai qui rejoue l'ouverture et les trois Destiny (avec le rire d'un type de danger et des survivants au hasard). Le pack audio : les musiques par lieu et par acte, et les sons des rituels posés à plat dans « Bruitages », reconnus par leur nom (« _to_delete » ignoré, le MP3 avant le .m4a).
 - **La régie son** : un mixeur accessible pendant le jeu, avec la lecture en boucle et le volume.

@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:destiny/application/exercices/favoris_exercices_store.dart';
+import 'package:destiny/application/exercices/seance_exercice_destiny.dart';
 import 'package:destiny/application/services/audio_service.dart';
 import 'package:destiny/application/son/conduite_son.dart';
 import 'package:destiny/application/son/pack_audio.dart';
@@ -11,6 +13,7 @@ import 'package:destiny/domain/son/manifeste_audio.dart';
 import 'package:destiny/domain/son/resolution_son.dart';
 import 'package:destiny/application/state/visual_settings.dart';
 import 'package:destiny/domain/entities/exercice.dart';
+import 'package:destiny/domain/exercices/rangement.dart';
 import 'package:destiny/domain/grammaire/textes.dart';
 import 'package:destiny/infrastructure/datasources/grammaire_source.dart';
 import 'package:destiny/presentation/bibliotheque/bibliotheque_screen.dart';
@@ -20,7 +23,10 @@ import 'package:destiny/application/minuteur/minuteur_controller.dart';
 import 'package:destiny/presentation/minuteur/minuteur_screen.dart';
 import 'package:destiny/presentation/exercices/destiny/exercice_destiny_screen.dart';
 import 'package:destiny/presentation/exercices/destiny/exercices_destiny_section.dart';
+import 'package:destiny/presentation/exercices/categorie_screen.dart';
+import 'package:destiny/presentation/exercices/diction_screen.dart';
 import 'package:destiny/presentation/exercices/exercices_screen.dart';
+import 'package:destiny/presentation/exercices/repertoire_exercices.dart';
 import 'package:destiny/presentation/destiny/page.dart';
 import 'package:destiny/presentation/exercices/explication_exercice.dart';
 import 'package:destiny/presentation/exercices/fiche_exercice_screen.dart';
@@ -51,7 +57,10 @@ Future<void> _ouvrir(WidgetTester tester, Widget page, {bool sombre = true}) asy
   await tester.pumpAndSettle();
 }
 
-Finder _onglet(String nom) => find.descendant(of: find.byType(TabBar), matching: find.text(nom));
+Future<void> _favoris(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey('onglet_favoris')));
+  await tester.pumpAndSettle();
+}
 
 void main() {
   setUpAll(() async {
@@ -65,6 +74,11 @@ void main() {
       catalogue: CatalogueDeTest(await d.loadDangers(), await d.loadLocations()),
       visuels: VisualSettings(),
     );
+  });
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    FavorisExercicesStore.instance = FavorisExercicesStore();
   });
 
   group('le carnet', () {
@@ -112,8 +126,40 @@ void main() {
     });
   });
 
+  group('le rangement du menu', () {
+    test('chaque exercice a une place, et une seule', () {
+      final r = carnet.rangement;
+      final places = [for (final c in r.categories) for (final s in c.sousCategories) for (final p in s.exercices) p];
+      expect(places.map((p) => p.id).toList()..sort(), [
+        for (final e in carnet.exercices) e.id,
+        for (final e in chargee.grammaire.exercices) e.id,
+        'virelangues',
+      ]..sort());
+      final connues = {for (final c in r.competences) c.id};
+      for (final p in places) {
+        expect(p.travaille, isNotEmpty, reason: p.id);
+        expect(p.travaille.length, lessThanOrEqualTo(2), reason: p.id);
+        expect(connues, containsAll(p.travaille), reason: p.id);
+      }
+      for (final s in [for (final c in r.categories) ...c.sousCategories]) {
+        if (s.theme != null) expect(chargee.grammaire.themeExercice(s.theme!), isNotNull, reason: s.id);
+      }
+    });
+
+    test('un rangement abîmé ne bloque rien', () {
+      expect(RangementExercices.depuisJson('x').categories, isEmpty);
+      final r = RangementExercices.depuisJson({
+        'categories': [
+          3,
+          {'id': 'a', 'nom': 'A', 'sous_categories': [{'nom': 'sans id'}, {'id': 'b', 'nom': 'B', 'exercices': ['x']}]},
+        ],
+      });
+      expect(r.categories.single.sousCategories.single.exercices, isEmpty);
+    });
+  });
+
   group('les exercices de la grammaire', () {
-    test('les 46 exercices sont rangés dans les six thèmes', () {
+    test('les 52 exercices sont rangés dans les sept thèmes', () {
       final g = chargee.grammaire;
       expect(g.exercices, hasLength(52));
       for (final th in g.themesExercices) {
@@ -138,42 +184,148 @@ void main() {
 
   group('l\'écran', () {
     for (final sombre in [true, false]) {
-      testWidgets('les trois nouveaux onglets à côté des anciens (${sombre ? 'sombre' : 'clair'})', (tester) async {
+      testWidgets('deux onglets : les catégories et les favoris (${sombre ? 'sombre' : 'clair'})', (tester) async {
         await _ouvrir(tester, ExercicesScreen(audioService: AudioService()..setMuted(true), carnet: carnet),
             sombre: sombre);
-        for (final nom in ['Échauffement', 'Statut', 'Imagination', 'CROW', 'Lieu', 'Destiny', t.t('exercices.solo')]) {
-          expect(_onglet(nom), findsOneWidget, reason: nom);
+        expect(find.descendant(of: find.byType(TabBar), matching: find.byType(Tab)), findsNWidgets(2));
+        for (final c in carnet.rangement.categories) {
+          await tester.scrollUntilVisible(find.byKey(ValueKey('categorie_${c.id}')), 100,
+              scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first);
         }
-        // L'onglet ouvert d'abord : Destiny, avec les exercices Destiny en tête.
-        expect(find.byKey(const ValueKey('section_exercices_destiny')), findsOneWidget);
-        expect(_onglet('Destiny'), findsOneWidget, reason: 'un seul onglet Destiny');
-        await tester.tap(_onglet('Échauffement'));
+        await tester.drag(find.byType(ListView), const Offset(0, -600));
         await tester.pumpAndSettle();
-        expect(find.text(t.t('exercices.principe_du_jour').toUpperCase()), findsOneWidget);
         expect(find.text(carnet.principeDuJour(DateTime.now())), findsOneWidget);
 
-        await tester.ensureVisible(_onglet('CROW'));
+        await tester.drag(find.byType(ListView), const Offset(0, 900));
         await tester.pumpAndSettle();
-        await tester.tap(_onglet('CROW'));
+
+        // Une catégorie : ses sous-catégories, qu'on peut filtrer.
+        await tester.tap(find.byKey(const ValueKey('categorie_scene')));
         await tester.pumpAndSettle();
+        expect(find.byType(CategorieScreen), findsOneWidget);
+        expect(find.byKey(const ValueKey('sous_demarrer')), findsOneWidget);
+        expect(find.byKey(const ValueKey('exercice_crow_deux_repliques')), findsOneWidget);
+        // Le principe du thème se lit dans une fenêtre.
         final crow = chargee.grammaire.themesExercices.firstWhere((th) => th.id == 'crow');
+        await tester.tap(find.byKey(const ValueKey('principe_demarrer')));
+        await tester.pumpAndSettle();
         expect(find.text(crow.principe), findsOneWidget);
         expect(find.text(crow.explication), findsOneWidget);
-        expect(find.text('Plans de genre en 10 secondes'), findsOneWidget);
-        expect(find.byType(BadgeMarkJane), findsWidgets);
+        await tester.tap(find.byKey(const ValueKey('fermer_fenetre')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('filtre_enjeu')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('sous_demarrer')), findsNothing);
+        await tester.tap(find.byKey(const ValueKey('exercice_carte_secrete')));
+        await tester.pumpAndSettle();
+        expect(find.byType(FicheExerciceScreen), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }
+
+    testWidgets('les favoris : ceux de départ, un cœur les ajoute ou les enlève, et ils sont gardés', (tester) async {
+      await _ouvrir(tester, ExercicesScreen(audioService: AudioService()..setMuted(true), carnet: carnet));
+      await _favoris(tester);
+      for (final id in ['destiny_duo', 'destiny_impro_filee', 'destiny_trio', 'destiny_long_form']) {
+        expect(find.byKey(ValueKey('exercice_$id')), findsOneWidget, reason: id);
+      }
+      await tester.tap(find.byKey(const ValueKey('favori_destiny_trio')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('exercice_destiny_trio')), findsNothing);
+      // Depuis une catégorie, puis depuis la fiche.
+      await tester.tap(find.byKey(const ValueKey('onglet_categories')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('categorie_ensemble')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('favori_miroir')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('exercice_meme_mot')));
+      await tester.pumpAndSettle();
+      expect(find.byType(FicheCarnetScreen), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('favori_meme_mot')));
+      await tester.pumpAndSettle();
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await _favoris(tester);
+      expect(find.byKey(const ValueKey('exercice_miroir')), findsOneWidget);
+      // Relus sur l'appareil : le même ordre, et pas le retour du Trio.
+      final relus = FavorisExercicesStore();
+      await relus.charger(depart: carnet.rangement.favorisDeDepart);
+      expect(relus.ids, ['destiny_duo', 'destiny_impro_filee', 'destiny_long_form', 'miroir', 'meme_mot']);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('la recherche : par nom, par compétence, sans accents', (tester) async {
+      await _ouvrir(tester, ExercicesScreen(audioService: AudioService()..setMuted(true), carnet: carnet));
+      final champ = find.byKey(const ValueKey('exercices_recherche'));
+      await tester.enterText(champ, 'tac au');
+      await tester.pumpAndSettle();
+      expect(find.byType(CarteExercice), findsOneWidget);
+      expect(find.byKey(const ValueKey('exercice_tac_au_tac')), findsOneWidget);
+      await tester.enterText(champ, 'SPONTANEITE');
+      await tester.pumpAndSettle();
+      expect(find.byType(CarteExercice), findsAtLeastNWidgets(2));
+      await tester.enterText(champ, 'xyz');
+      await tester.pumpAndSettle();
+      expect(find.text(t.t('exercices.menu.aucun_resultat')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('exercices_effacer')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('categorie_scene')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('les virelangues : dans Diction, en une page', (tester) async {
+      await _ouvrir(tester, ExercicesScreen(audioService: AudioService()..setMuted(true), carnet: carnet));
+      await tester.tap(find.byKey(const ValueKey('categorie_echauffer')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('filtre_diction')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('exercice_virelangues')));
+      await tester.pumpAndSettle();
+      expect(find.byType(DictionScreen), findsOneWidget);
+      await tester.tap(find.text(t.t('exercices.au_hasard')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('/ 50'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('chaque catégorie tient sur un petit téléphone, texte agrandi', (tester) async {
+      late RepertoireExercices repertoire;
+      await _ouvrir(
+          tester,
+          Builder(builder: (context) {
+            repertoire = RepertoireExercices.construire(context,
+                carnet: carnet,
+                destiny: ContexteExercicesDestiny(
+                    audio: AudioService(), reglages: ReglagesExercicesDestinyStore(), carnet: carnet));
+            return const SizedBox.shrink();
+          }));
+      expect(repertoire.categories, hasLength(6), reason: 'rien dans « Autres »');
+      expect(repertoire.toutes, hasLength(89));
+      for (final c in repertoire.categories) {
+        await _ouvrir(
+            tester,
+            MediaQuery(
+                data: const MediaQueryData(size: Size(390, 844), textScaler: TextScaler.linear(1.6)),
+                child: CategorieScreen(categorie: c, repertoire: repertoire)));
+        await tester.drag(find.byType(ListView), const Offset(0, -2500));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: c.nom);
+      }
+    });
 
     testWidgets('un Duo Destiny en deux touches : lieu au hasard, 2 min, pause', (tester) async {
       await _ouvrir(
           tester,
           ExercicesScreen(
               audioService: AudioService()..setMuted(true), carnet: carnet, bibliotheque: bibliotheque));
-      // Les quatre exercices Destiny : le Trio et le Long form sont revenus.
-      expect(find.byKey(const ValueKey('exercice_destiny_improFilee')), findsOneWidget);
+      // Les quatre scènes en musique sont dans les favoris de départ.
+      await _favoris(tester);
+      expect(find.byKey(const ValueKey('exercice_destiny_impro_filee')), findsOneWidget);
       expect(find.byKey(const ValueKey('exercice_destiny_trio')), findsOneWidget);
-      expect(find.byKey(const ValueKey('exercice_destiny_longForm')), findsOneWidget);
+      expect(find.byKey(const ValueKey('exercice_destiny_long_form')), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('exercice_destiny_duo')));
       await tester.pumpAndSettle();
       expect(find.byType(PreparationExerciceDestinyScreen), findsOneWidget);
@@ -221,8 +373,9 @@ void main() {
           tester,
           ExercicesScreen(
               audioService: AudioService(), carnet: carnet, bibliotheque: bibliotheque, regieSon: regieSon));
+      await _favoris(tester);
       // Un exercice court : pas de musique d'entrée.
-      for (final court in ['duo', 'improFilee', 'trio']) {
+      for (final court in ['duo', 'impro_filee', 'trio']) {
         final carte = find.byKey(ValueKey('exercice_destiny_$court'));
         await tester.ensureVisible(carte);
         await tester.tap(carte);
@@ -232,7 +385,7 @@ void main() {
         await tester.pumpAndSettle();
       }
       // Le long form : « Entrée » lance la nouvelle musique d'entrée…
-      final carte = find.byKey(const ValueKey('exercice_destiny_longForm'));
+      final carte = find.byKey(const ValueKey('exercice_destiny_long_form'));
       await tester.ensureVisible(carte);
       await tester.tap(carte);
       await tester.pumpAndSettle();
@@ -289,14 +442,16 @@ void main() {
       final m = MinuteurController.instance;
       m.remettreAZero();
       await _ouvrir(tester, ExercicesScreen(audioService: AudioService()..setMuted(true), carnet: carnet));
-      await tester.tap(_onglet('Échauffement'));
+      await tester.tap(find.byKey(const ValueKey('categorie_echauffer')));
       await tester.pumpAndSettle();
-      final premier = carnet.exercices.firstWhere((e) => e.categorie == 'Échauffement');
+      final id = carnet.rangement.categories.first.sousCategories.first.exercices.first.id;
+      final premier = carnet.exercices.firstWhere((e) => e.id == id);
       // Le « ? » : l'explication en fenêtre, sans quitter la liste.
       await tester.tap(find.byKey(ValueKey('aide_${premier.id}')));
       await tester.pumpAndSettle();
       expect(find.byType(ExplicationVue), findsOneWidget);
-      expect(find.text(premier.explication!.but), findsOneWidget);
+      expect(find.descendant(of: find.byType(ExplicationVue), matching: find.text(premier.explication!.but)),
+          findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('fermer_fenetre')));
       await tester.pumpAndSettle();
       // L'exercice : la consigne et le minuteur, l'explication en dessous.

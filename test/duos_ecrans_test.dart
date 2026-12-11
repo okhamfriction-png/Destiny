@@ -225,7 +225,9 @@ void main() {
             bibliotheque: ContexteBibliotheque(catalogue: catalogue, visuels: VisualSettings()),
           ),
         ));
-    await tester.tap(_cle('exercice_destiny_longForm'));
+    await tester.tap(_cle('onglet_favoris'));
+    await tester.pumpAndSettle();
+    await tester.tap(_cle('exercice_destiny_long_form'));
     await tester.pumpAndSettle();
     expect(_cle('exercice_roles'), findsOneWidget);
     final r = tester.widget<PanneauRoles>(_cle('exercice_roles')).controleur;
@@ -284,7 +286,9 @@ void main() {
       passes.add(r.lieu);
     }
 
-    for (final (id, joueurs) in [('duo', 2), ('improFilee', 2), ('trio', 3)]) {
+    await tester.tap(_cle('onglet_favoris'));
+    await tester.pumpAndSettle();
+    for (final (id, joueurs) in [('duo', 2), ('impro_filee', 2), ('trio', 3)]) {
       await tester.tap(_cle('exercice_destiny_$id'));
       await tester.pumpAndSettle();
       final r = tester.widget<PanneauRoles>(_cle('exercice_roles')).controleur;

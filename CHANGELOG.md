@@ -2,6 +2,16 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.15.0 — Les exercices rangés (décembre 2026)
+
+- **Le menu des Exercices est rangé.** Fini les 14 onglets à faire défiler : six grandes catégories, dans l'ordre d'une répétition. S'échauffer, Jouer ensemble, Le personnage, Construire une scène, Face au danger, Formats et jeux.
+- **Des sous-catégories dans chacune**, avec des puces en haut pour n'en garder qu'une : Écoute, Statut, Bien démarrer, Le lieu, L'enjeu, Jeux courts…
+- **Une icône dit ce que chaque exercice travaille** : écoute, spontanéité, corps, voix, statut, relation, enjeu, danger… une ou deux par exercice.
+- **Un onglet Favoris.** Le cœur, dans la liste ou sur la fiche, y met n'importe quel exercice ou l'enlève. Duo, Impro filée, Trio et Long form y sont déjà.
+- **Une recherche** : par nom, par compétence ou par nombre de joueurs (« écoute », « duo », « statut »).
+- **Plus d'onglet Destiny à part** : ses exercices sont rangés avec les autres. Les réglages des scènes en musique s'ouvrent depuis l'écran de préparation de Duo, Impro filée, Trio et Long form.
+- **Composer une séance** suit le même rangement.
+
 ## 2.14.0 — Réagir au danger (décembre 2026)
 
 - **Un nouvel onglet « Danger » dans les Exercices**, pour travailler la façon dont chaque archétype réagit quand le danger tombe. Six exercices : Les quatre réactions, Les niveaux de danger, La prise de conscience, Le ralenti, Le statut sous la menace, Le coup à la porte.

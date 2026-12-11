@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../application/exercices/seances_store.dart';
+import '../../domain/exercices/rangement.dart';
 import '../../domain/grammaire/modeles.dart';
 import '../bibliotheque/bibliotheque_screen.dart';
 import '../destiny/donnees.dart';
@@ -27,10 +28,13 @@ void lancerSeance(BuildContext context, SeanceExercices s, {ContexteBibliotheque
 
 /// Les séances : celles livrées avec l'appli et celles qu'on compose soi-même.
 class SeancesScreen extends StatefulWidget {
-  const SeancesScreen({super.key, this.bibliotheque, this.store});
+  const SeancesScreen({super.key, this.bibliotheque, this.store, this.rangement = RangementExercices.vide});
 
   final ContexteBibliotheque? bibliotheque;
   final SeancesStore? store;
+
+  /// Le rangement du menu, repris pour choisir un exercice.
+  final RangementExercices rangement;
 
   @override
   State<SeancesScreen> createState() => _SeancesScreenState();
@@ -66,12 +70,13 @@ class _SeancesScreenState extends State<SeancesScreen> {
                 titre: s.titre,
                 sousTitre: k('resume', {'n': '${s.etapes.length}', 'minutes': '${s.minutes}'}),
                 devant: Icon(s.fournie ? Icons.star_rounded : Icons.playlist_play_rounded),
-                onTap: () => _ouvrir(SeanceScreen(seance: s, bibliotheque: widget.bibliotheque, store: _store)),
+                onTap: () => _ouvrir(SeanceScreen(
+                    seance: s, bibliotheque: widget.bibliotheque, store: _store, rangement: widget.rangement)),
               ),
             const SizedBox(height: 12),
             FilledButton.icon(
               key: const ValueKey('seance_nouvelle'),
-              onPressed: () => _ouvrir(EditeurSeanceScreen(store: _store)),
+              onPressed: () => _ouvrir(EditeurSeanceScreen(store: _store, rangement: widget.rangement)),
               icon: const Icon(Icons.add_rounded),
               label: Text(k('nouvelle')),
             ),
@@ -85,11 +90,18 @@ class _SeancesScreenState extends State<SeancesScreen> {
 /// Une séance : ses exercices dans l'ordre, « Commencer », et la modifier
 /// (une séance livrée se copie d'abord).
 class SeanceScreen extends StatelessWidget {
-  const SeanceScreen({super.key, required this.seance, this.bibliotheque, required this.store});
+  const SeanceScreen({
+    super.key,
+    required this.seance,
+    this.bibliotheque,
+    required this.store,
+    this.rangement = RangementExercices.vide,
+  });
 
   final SeanceExercices seance;
   final ContexteBibliotheque? bibliotheque;
   final SeancesStore store;
+  final RangementExercices rangement;
 
   @override
   Widget build(BuildContext context) {
@@ -126,6 +138,7 @@ class SeanceScreen extends StatelessWidget {
           key: const ValueKey('seance_modifier'),
           onPressed: () => ouvrir(EditeurSeanceScreen(
             store: store,
+            rangement: rangement,
             seance: seance.fournie
                 ? SeanceExercices(
                     id: 'seance_${DateTime.now().millisecondsSinceEpoch}',
@@ -145,9 +158,10 @@ class SeanceScreen extends StatelessWidget {
 /// Composer une séance : un titre, des exercices dans l'ordre, la durée de
 /// chacun.
 class EditeurSeanceScreen extends StatefulWidget {
-  const EditeurSeanceScreen({super.key, required this.store, this.seance});
+  const EditeurSeanceScreen({super.key, required this.store, this.seance, this.rangement = RangementExercices.vide});
 
   final SeancesStore store;
+  final RangementExercices rangement;
   final SeanceExercices? seance;
 
   @override
@@ -167,6 +181,21 @@ class _EditeurSeanceScreenState extends State<EditeurSeanceScreen> {
 
   bool get _existe => widget.store.seances.any((s) => s.id == _id);
 
+  /// Les exercices à choisir, rangés comme dans le menu (sinon par thème).
+  List<(String, List<ExerciceGrammaire>)> _groupes(Grammaire g) {
+    final categories = widget.rangement.categories;
+    if (categories.isEmpty) {
+      return [
+        for (final th in g.themesExercices) (th.nom, [for (final e in g.exercices) if (e.themeId == th.id) e]),
+      ];
+    }
+    return [
+      for (final c in categories)
+        for (final s in c.sousCategories)
+          ('${c.nom} · ${s.nom}', [for (final p in s.exercices) if (g.exercice(p.id) case final e?) e]),
+    ];
+  }
+
   Future<void> _ajouter() async {
     final g = context.grammaire;
     final t = context.textes;
@@ -181,19 +210,20 @@ class _EditeurSeanceScreenState extends State<EditeurSeanceScreen> {
             padding: const EdgeInsets.all(16),
             child: Text(t.t('seances.choisir'), style: Theme.of(ctx).textTheme.titleLarge),
           ),
-          for (final th in g.themesExercices) ...[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-              child: Text(th.nom.toUpperCase(), style: Theme.of(ctx).textTheme.labelLarge),
-            ),
-            for (final e in g.exercices.where((e) => e.themeId == th.id))
-              ListTile(
-                key: ValueKey('choisir_${e.id}'),
-                title: Text(e.titre),
-                subtitle: Text(e.duree),
-                onTap: () => Navigator.of(ctx).pop(e),
+          for (final (titre, exercices) in _groupes(g))
+            if (exercices.isNotEmpty) ...[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                child: Text(titre, style: Theme.of(ctx).textTheme.labelLarge),
               ),
-          ],
+              for (final e in exercices)
+                ListTile(
+                  key: ValueKey('choisir_${e.id}'),
+                  title: Text(e.titre),
+                  subtitle: Text(e.duree),
+                  onTap: () => Navigator.of(ctx).pop(e),
+                ),
+            ],
         ]),
       ),
     );

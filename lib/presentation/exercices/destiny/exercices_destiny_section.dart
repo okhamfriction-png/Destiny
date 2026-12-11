@@ -22,6 +22,7 @@ import '../../destiny/page.dart';
 import '../../roles/panneau_roles.dart';
 import '../../theme/destiny_theme.dart';
 import '../explication_exercice.dart';
+import '../repertoire_exercices.dart';
 import 'exercice_destiny_screen.dart';
 
 /// Ce dont les exercices Destiny ont besoin : le pack et les réglages de la
@@ -129,89 +130,12 @@ String minutesSecondes(int secondes) {
   return '${(s ~/ 60).toString().padLeft(2, '0')}:${(s % 60).toString().padLeft(2, '0')}';
 }
 
-IconData iconeExerciceDestiny(ExerciceDestiny e) => switch (e) {
-      ExerciceDestiny.duo => Icons.people_alt_rounded,
-      ExerciceDestiny.improFilee => Icons.swap_horiz_rounded,
-      ExerciceDestiny.trio => Icons.groups_rounded,
-      ExerciceDestiny.longForm => Icons.theater_comedy_rounded,
-    };
-
 String nomExerciceDestiny(BuildContext context, ExerciceDestiny e) => context.textes.t('exercices.destiny.${switch (e) {
       ExerciceDestiny.duo => 'duo',
       ExerciceDestiny.improFilee => 'impro_filee',
       ExerciceDestiny.trio => 'trio',
       ExerciceDestiny.longForm => 'long_form',
     }}');
-
-/// La section Destiny, en tête des Exercices : les quatre exercices et leurs
-/// réglages.
-class SectionExercicesDestiny extends StatelessWidget {
-  const SectionExercicesDestiny({required this.contexte, super.key});
-
-  final ContexteExercicesDestiny contexte;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.textes;
-    final c = context.destiny;
-    String k(String x, [Map<String, String> v = const {}]) => t.t('exercices.destiny.$x', v);
-    return ListenableBuilder(
-      listenable: contexte.reglages,
-      builder: (context, _) {
-        final r = contexte.reglages.v;
-        return CadreLisere(
-          couleur: c.or,
-          marge: 16,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Row(children: [
-              PastilleIcone(Icons.bolt_rounded, couleur: c.or, taille: 40),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(k('titre'),
-                    style: TextStyle(
-                        fontFamily: kPoliceTitres, fontSize: 21, fontWeight: FontWeight.w900, color: c.titre)),
-              ),
-              IconButton(
-                key: const ValueKey('reglages_exercices_destiny'),
-                tooltip: k('reglages'),
-                icon: Icon(Icons.tune_rounded, color: c.texteSecondaire),
-                onPressed: () => showModalBottomSheet<void>(
-                  context: context,
-                  isScrollControlled: true,
-                  builder: (_) => ReglagesExercicesDestinySheet(store: contexte.reglages),
-                ),
-              ),
-            ]),
-            Padding(
-              padding: const EdgeInsets.only(top: 6, bottom: 10),
-              child: Text(k('aide'), style: TextStyle(fontFamily: kPoliceTexte, fontSize: 14, color: c.texteSecondaire)),
-            ),
-            for (final e in ExerciceDestiny.values)
-              ElementListe(
-                key: ValueKey('exercice_destiny_${e.name}'),
-                titre: nomExerciceDestiny(context, e),
-                sousTitre: contexte.consigne(e),
-                devant: PastilleIcone(iconeExerciceDestiny(e), couleur: c.or),
-                apres: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
-                  if (contexte.explication(e) case final x?)
-                    BoutonExplication(
-                        key: ValueKey('aide_${e.idCarnet}'), nom: nomExerciceDestiny(context, e), explication: x),
-                  Text(dureeLisible(context, r.dureeDe(e)),
-                      style: TextStyle(
-                          fontFamily: kPoliceTexte, fontSize: 13.5, fontWeight: FontWeight.w700, color: c.titre)),
-                  Text(e == ExerciceDestiny.longForm ? k('trois_destiny') : k('joueurs', {'n': '${e.joueurs}'}),
-                      style: TextStyle(fontFamily: kPoliceTexte, fontSize: 12.5, color: c.texteSecondaire)),
-                ]),
-                onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                  builder: (_) => PreparationExerciceDestinyScreen(contexte: contexte, exercice: e),
-                )),
-              ),
-          ]),
-        );
-      },
-    );
-  }
-}
 
 /// L'écran de préparation : réglé pour lancer tout de suite.
 class PreparationExerciceDestinyScreen extends StatefulWidget {
@@ -318,6 +242,20 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
         if (_longForm) _moments = _momentsAuProrata();
       });
 
+  /// Les réglages communs aux scènes en musique ; une durée par défaut
+  /// changée s'applique tout de suite, sauf si on en a déjà choisi une autre.
+  Future<void> _regler() async {
+    final store = widget.contexte.reglages;
+    final avant = store.v.dureeDe(widget.exercice);
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => ReglagesExercicesDestinySheet(store: store),
+    );
+    final apres = store.v.dureeDe(widget.exercice);
+    if (mounted && apres != avant && _dureeS == avant) _changerDuree(apres);
+  }
+
   Future<void> _dureeLibre() async {
     final t = context.textes;
     final champ = TextEditingController(text: (_dureeS / 60).toStringAsFixed(_dureeS % 60 == 0 ? 0 : 1));
@@ -416,11 +354,18 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
 
     return Scaffold(
       appBar: AppBar(title: Text(nomExerciceDestiny(context, widget.exercice)), actions: [
+        BoutonFavori(id: widget.exercice.idCarnet, nom: nomExerciceDestiny(context, widget.exercice)),
         if (widget.contexte.explication(widget.exercice) case final x?)
           BoutonExplication(
               key: const ValueKey('aide_preparation'),
               nom: nomExerciceDestiny(context, widget.exercice),
               explication: x),
+        IconButton(
+          key: const ValueKey('reglages_exercices_destiny'),
+          tooltip: k('reglages'),
+          icon: Icon(Icons.tune_rounded, color: c.texteSecondaire),
+          onPressed: _regler,
+        ),
       ]),
       // « Lancer » reste sous la main, quelle que soit la longueur des rôles.
       bottomNavigationBar: SafeArea(

@@ -7,6 +7,7 @@ import '../destiny/donnees.dart';
 import '../destiny/page.dart';
 import '../minuteur/minuteur_screen.dart';
 import '../theme/destiny_theme.dart';
+import 'repertoire_exercices.dart';
 
 /// L'explication d'un exercice du carnet : la sienne, sinon sa consigne.
 ExplicationExercice explicationCarnet(Exercice e) =>
@@ -120,15 +121,18 @@ class ExempleJoue extends StatelessWidget {
 /// La fiche d'un exercice du carnet : la consigne en bref et le minuteur,
 /// puis l'explication complète en dessous.
 class FicheCarnetScreen extends StatelessWidget {
-  const FicheCarnetScreen({super.key, required this.exercice});
+  const FicheCarnetScreen({super.key, required this.exercice, this.rubrique});
 
   final Exercice exercice;
+
+  /// La sous-catégorie du menu d'où l'on vient (en titre).
+  final String? rubrique;
 
   @override
   Widget build(BuildContext context) {
     final t = context.textes;
     final e = exercice;
-    return PageDestiny(titre: e.categorie, enfants: [
+    return PageDestiny(titre: rubrique ?? e.categorie, actions: [BoutonFavori(id: e.id, nom: e.nom)], enfants: [
       BandeauAffiche(titre: e.nom),
       const SizedBox(height: 12),
       Paragraphe(e.consigne, gras: true),
