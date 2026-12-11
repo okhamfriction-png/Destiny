@@ -7713,6 +7713,300 @@
         "Inventer l'histoire dans l'ordre sans savoir où elle va : la fin est déjà connue.",
         "Faire entrer un personnage qui ne gêne pas le héros."
       ]
+    },
+    {
+      "id": "quatre_reactions",
+      "titre": "Les quatre réactions",
+      "source": "Les quatre réponses humaines au stress (fuir, combattre, se figer, amadouer)",
+      "duree": "3 tours de 3 min",
+      "joueurs": "4",
+      "notion": "l'archétype et la manière de réagir",
+      "but": "L'archétype ne décide pas de la réaction, il décide de la manière de réagir.",
+      "etapes": [
+        "Chacun découvre son archétype en secret.",
+        "Tour 1, sans parole. Les joueurs marchent dans le lieu, chacun dans son archétype.",
+        "Le coach révèle le danger en une phrase, puis compte jusqu'à 3.",
+        "Au 3, chacun choisit une des quatre réactions (fuir, combattre, se figer, amadouer) et la joue avec tout le corps, à la manière de son archétype.",
+        "Le coach crie « Figé ! ». Le public devine l'archétype de chacun.",
+        "Tour 2, contre-nature. L'appli tire pour chaque joueur une des quatre réactions, qu'il doit jouer à la manière de son archétype, même si elle ne lui ressemble pas.",
+        "Tour 3, avec une seule réplique chacun : la première phrase de l'archétype au moment où le danger tombe."
+      ],
+      "exemples": [
+        "Le Leader qui doit fuir organise la fuite : « Tout le monde derrière moi, on sort par la cuisine ! »",
+        "Le Dénégateur qui doit combattre se bat contre l'alarme, pas contre le danger."
+      ],
+      "contre_exemples": [
+        "Tout le monde joue la même panique."
+      ],
+      "debrief": "À quoi a-t-on reconnu l'archétype, alors que la réaction était imposée ?",
+      "variante": "",
+      "theme": "danger",
+      "minuteur": {
+        "duree_s": 180,
+        "tours": 3,
+        "pause_s": 20
+      },
+      "roles": false,
+      "situation": false,
+      "lieu": "tire",
+      "nb_joueurs": 4,
+      "archetypes": "secret",
+      "danger": true,
+      "banques": [
+        "reactions_stress"
+      ],
+      "appels_coach": [
+        "Danger !",
+        "Figé !"
+      ],
+      "outil": "reactions",
+      "tour_reactions": 2,
+      "etapes_des_tours": [
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "niveaux_de_danger",
+      "titre": "Les niveaux de danger",
+      "source": "Les sept niveaux de tension de Jacques Lecoq",
+      "duree": "8 min",
+      "joueurs": "en duo",
+      "notion": "la montée du danger",
+      "but": "Faire monter la réaction au danger palier par palier, au lieu de tout jouer d'un coup.",
+      "etapes": [
+        "Le duo joue une scène d'acte 1 avec sa situation.",
+        "Le coach révèle le danger.",
+        "Pendant la scène, le coach crie un niveau de 1 à 7 (1 : je ne remarque rien ; 7 : panique totale).",
+        "On monte de 2 niveaux au plus à chaque appel, et on joue chaque palier avant d'aller plus haut."
+      ],
+      "exemples": [],
+      "contre_exemples": [],
+      "debrief": "",
+      "variante": "Un niveau différent pour chaque comédien. Par exemple, l'Alarmiste est à 6 pendant que le Dénégateur reste à 1, et l'écart entre eux fait la scène.",
+      "theme": "danger",
+      "minuteur": {
+        "duree_s": 480,
+        "tours": 1,
+        "pause_s": 0
+      },
+      "roles": true,
+      "situation": true,
+      "lieu": "tire",
+      "nb_joueurs": 2,
+      "archetypes": "annonce",
+      "danger": true,
+      "banques": [],
+      "appels_coach": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "exemple_joue": [
+        "(La cuisine du restaurant. Danger : une fuite de gaz.)",
+        "Coach | Deux !",
+        "Nora | Tu ne trouves pas que ça sent l'œuf ?",
+        "Sami | C'est une cuisine, Nora.",
+        "Coach | Quatre !",
+        "Nora | (elle éteint tout, une main sur la bouche) Ouvre la fenêtre. Ouvre-la maintenant.",
+        "Sami | Elle est bloquée. Elle n'a jamais été bloquée."
+      ],
+      "outil": "niveaux",
+      "reperes": [
+        "Acte 2 : niveaux 2 à 3",
+        "Acte 3 : niveaux 4 à 5",
+        "Acte 4 : niveaux 6 à 7"
+      ]
+    },
+    {
+      "id": "prise_de_conscience",
+      "titre": "La prise de conscience",
+      "source": "Le « take » de l'impro américaine",
+      "duree": "6 tours de 1 min",
+      "joueurs": "en duo, on inverse A et B à chaque tour",
+      "notion": "le moment où on comprend",
+      "but": "Montrer le danger qui arrive dans le corps avant de dire le premier mot.",
+      "etapes": [
+        "A fait une activité calme dans son rôle (par exemple compter la caisse).",
+        "B entre et apporte le danger en une seule phrase (« Il y a de la fumée sous la porte. »).",
+        "A ne répond pas tout de suite. Il passe par trois temps, sans parler : entendre (rien ne bouge), comprendre (le souffle change, puis le regard), décider (le premier geste de son archétype).",
+        "Seulement après, A dit sa première réplique.",
+        "Le coach crie « Encore ! » : on rejoue le même moment en petit, puis en moyen, puis en très grand.",
+        "Au tour suivant, on inverse A et B."
+      ],
+      "exemples": [],
+      "contre_exemples": [
+        "Répondre aussitôt, comme si on avait déjà compris avant d'entendre."
+      ],
+      "debrief": "A-t-on vu le danger arriver sur le visage avant d'entendre un mot ?",
+      "variante": "",
+      "theme": "danger",
+      "minuteur": {
+        "duree_s": 60,
+        "tours": 6,
+        "pause_s": 15
+      },
+      "roles": true,
+      "situation": false,
+      "lieu": "tire",
+      "nb_joueurs": 2,
+      "archetypes": "annonce",
+      "danger": true,
+      "banques": [],
+      "appels_coach": [
+        "Encore !",
+        "Petit !",
+        "Moyen !",
+        "Grand !"
+      ],
+      "exemple_joue": [
+        "(Paul compte la caisse. Il est Protecteur. Inès entre.)",
+        "Inès | Il y a de la fumée sous la porte.",
+        "(Paul garde un billet en l'air. Rien ne bouge.)",
+        "(Il respire plus court. Ses yeux vont à la porte.)",
+        "(Il repousse la caisse et se place entre Inès et la porte.)",
+        "Paul | Reste derrière moi."
+      ],
+      "outil": "trois_temps",
+      "inverse_par_tour": true
+    },
+    {
+      "id": "le_ralenti",
+      "titre": "Le ralenti",
+      "source": "",
+      "duree": "8 min",
+      "joueurs": "4",
+      "notion": "la pensée intérieure",
+      "but": "Transformer la pensée intérieure de l'archétype en action.",
+      "etapes": [
+        "Les 4 jouent 1 minute d'acte 1, à vitesse normale.",
+        "Le coach crie « Ralenti ! » et révèle le danger (« Les lumières s'éteignent. »).",
+        "Tout le monde réagit à 10 % de la vitesse normale.",
+        "Pendant le ralenti, le coach tape l'épaule d'un joueur. Celui-ci se fige et dit à voix haute, à vitesse normale, une seule pensée de son archétype. Il reprend ensuite le ralenti, et le coach passe à un autre joueur.",
+        "Le coach crie « Normal ! » : la scène reprend à vitesse normale, et chacun doit jouer la pensée qu'il a dite."
+      ],
+      "exemples": [
+        "Le Prophète pense « Je savais que ça arriverait aujourd'hui », puis, une fois revenu à vitesse normale, il rassemble les autres autour de son signe."
+      ],
+      "contre_exemples": [],
+      "debrief": "",
+      "variante": "",
+      "theme": "danger",
+      "minuteur": {
+        "duree_s": 480,
+        "tours": 1,
+        "pause_s": 0
+      },
+      "roles": true,
+      "situation": true,
+      "lieu": "tire",
+      "nb_joueurs": 4,
+      "archetypes": "annonce",
+      "danger": true,
+      "banques": [],
+      "appels_coach": [
+        "Ralenti !",
+        "Normal !"
+      ],
+      "outil": "ralenti"
+    },
+    {
+      "id": "statut_sous_la_menace",
+      "titre": "Le statut sous la menace",
+      "source": "Keith Johnstone",
+      "duree": "3 tours de 3 min",
+      "joueurs": "4",
+      "notion": "la bascule de statut",
+      "but": "Les archétypes donnent déjà le statut : travailler le moment où il bascule.",
+      "etapes": [
+        "Avant la scène, les 4 se placent en ligne, du statut le plus haut au plus bas, tel qu'ils le voient à l'acte 1. Le coach reporte cet ordre dans l'appli en faisant glisser les cartes des joueurs.",
+        "Ils jouent l'acte 1.",
+        "Le coach révèle le danger, puis crie « Réordonnez-vous ! ».",
+        "Au moins deux joueurs doivent changer de place, mais par le jeu : c'est une réplique ou une action qui fait monter ou tomber quelqu'un, pas un déplacement.",
+        "À la fin du tour, ils se remettent en ligne. Le coach reporte le nouvel ordre dans l'appli, qui affiche l'ordre d'avant et l'ordre d'après côte à côte."
+      ],
+      "exemples": [
+        "Le Dénégateur était en haut parce qu'il rassurait, et il tombe quand le danger est confirmé.",
+        "Le Prophète était en bas, et il monte avec « je vous l'avais dit »."
+      ],
+      "contre_exemples": [
+        "Changer de place sans que la scène l'ait justifié."
+      ],
+      "debrief": "Quelle réplique a fait basculer le statut ?",
+      "variante": "",
+      "theme": "danger",
+      "minuteur": {
+        "duree_s": 180,
+        "tours": 3,
+        "pause_s": 30
+      },
+      "roles": true,
+      "situation": false,
+      "lieu": "tire",
+      "nb_joueurs": 4,
+      "archetypes": "annonce",
+      "danger": true,
+      "banques": [],
+      "appels_coach": [
+        "Réordonnez-vous !"
+      ],
+      "outil": "statut"
+    },
+    {
+      "id": "coup_a_la_porte",
+      "titre": "Le coup à la porte",
+      "source": "Sanford Meisner",
+      "duree": "4 tours de 4 min",
+      "joueurs": "en duo, on inverse A et B à chaque tour",
+      "notion": "réagir à ce qui est là",
+      "but": "Réagir au danger qui est là, pas au plan qu'on avait en tête.",
+      "etapes": [
+        "A choisit une vraie tâche difficile (par exemple construire une tour de gobelets) et une raison personnelle de la finir (« Si je ne la finis pas, mon frère gagne le pari. »). L'appli lui propose une tâche et une raison, qu'il peut relancer.",
+        "B sort. Il découvre en secret son archétype et le danger.",
+        "A commence sa tâche pour de vrai.",
+        "B frappe et entre avec le danger.",
+        "A ne lâche sa tâche que si ce que fait B l'y force vraiment. Les deux réagissent seulement à ce que l'autre fait réellement.",
+        "Au tour suivant, on inverse A et B."
+      ],
+      "exemples": [],
+      "contre_exemples": [],
+      "debrief": "À quel moment A a-t-il vraiment lâché sa tâche, et pourquoi ?",
+      "variante": "",
+      "theme": "danger",
+      "minuteur": {
+        "duree_s": 240,
+        "tours": 4,
+        "pause_s": 30
+      },
+      "roles": false,
+      "situation": false,
+      "lieu": "aucun",
+      "nb_joueurs": 2,
+      "archetypes": "secret",
+      "danger": true,
+      "banques": [
+        "taches_reelles",
+        "raisons_personnelles"
+      ],
+      "appels_coach": [
+        "Tu l'as entendu ?"
+      ],
+      "exemple_joue": [
+        "(A empile des gobelets. Il en est au septième étage. B, Alarmiste, frappe et entre.)",
+        "B | L'eau est dans l'escalier.",
+        "A | (sans lever les yeux) Marche doucement, ça tremble.",
+        "B | (il regarde ses chaussures) Elle est déjà à la troisième marche.",
+        "(A voit les chaussures mouillées. Sa main s'arrête.)",
+        "Coach | Tu l'as entendu ?"
+      ],
+      "tirage_auto": true,
+      "inverse_par_tour": true,
+      "archetypes_pour_b": true
     }
   ],
   "themes_exercices": [
@@ -7736,6 +8030,13 @@
       "sous_titre": "Le danger, les archétypes, le prix à payer",
       "principe": "« Comme la tension monte, la vérité commence à sortir. » (Mark Jane)",
       "explication": "Le danger monte en trois niveaux, un par Destiny ; chaque archétype y réagit ; le besoin sort et l'acte 4 fait choisir."
+    },
+    {
+      "id": "danger",
+      "nom": "Danger",
+      "sous_titre": "Réagir quand le danger tombe",
+      "principe": "« L'archétype ne décide pas de la réaction, il décide de la manière de réagir. »",
+      "explication": "Le passage de l'acte 1 à l'acte 2. L'appli tire un archétype par joueur et garde le danger caché : c'est le coach qui le révèle, au bon moment."
     },
     {
       "id": "enjeu",
@@ -7829,6 +8130,36 @@
         },
         {
           "exercice": "long_form_test",
+          "minutes": 10
+        }
+      ]
+    },
+    {
+      "id": "repetition_reactions_danger",
+      "titre": "Répétition — réactions au danger",
+      "etapes": [
+        {
+          "exercice": "quatre_reactions",
+          "minutes": 10
+        },
+        {
+          "exercice": "prise_de_conscience",
+          "minutes": 8
+        },
+        {
+          "exercice": "niveaux_de_danger",
+          "minutes": 8
+        },
+        {
+          "exercice": "le_ralenti",
+          "minutes": 8
+        },
+        {
+          "exercice": "statut_sous_la_menace",
+          "minutes": 10
+        },
+        {
+          "exercice": "coup_a_la_porte",
           "minutes": 10
         }
       ]
