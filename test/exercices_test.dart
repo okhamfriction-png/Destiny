@@ -115,7 +115,7 @@ void main() {
   group('les exercices de la grammaire', () {
     test('les 46 exercices sont rangés dans les six thèmes', () {
       final g = chargee.grammaire;
-      expect(g.exercices, hasLength(46));
+      expect(g.exercices, hasLength(52));
       for (final th in g.themesExercices) {
         expect(g.exercices.where((e) => e.themeId == th.id), isNotEmpty, reason: th.id);
         if (const ['crow', 'lieu', 'destiny'].contains(th.id)) expect(th.principe, contains('Mark Jane'));

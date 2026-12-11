@@ -982,6 +982,51 @@ enum ModeLieu {
       };
 }
 
+/// Comment un exercice donne les archétypes : montrés à chacun en secret
+/// (on passe le téléphone), annoncés sur la carte du joueur, ou aucun.
+enum ModeArchetypes {
+  secret,
+  annonce,
+  aucun;
+
+  static ModeArchetypes depuisTexte(String? s) => switch (s) {
+        'secret' => ModeArchetypes.secret,
+        'annonce' => ModeArchetypes.annonce,
+        _ => ModeArchetypes.aucun,
+      };
+}
+
+/// L'outil du coach sur l'écran du minuteur : ce que ses appels déclenchent.
+enum OutilCoach {
+  aucun(''),
+
+  /// Une réaction au stress imposée à chaque joueur.
+  reactions('reactions'),
+
+  /// La barre des niveaux, de 1 à 7.
+  niveaux('niveaux'),
+
+  /// « Entendre — Comprendre — Décider », en gros.
+  troisTemps('trois_temps'),
+
+  /// Les boutons « Ralenti » et « Normal ».
+  ralenti('ralenti'),
+
+  /// L'ordre des statuts, avant et après le danger.
+  statut('statut');
+
+  const OutilCoach(this.cle);
+
+  final String cle;
+
+  static OutilCoach depuisTexte(String? s) {
+    for (final o in values) {
+      if (o.cle == s) return o;
+    }
+    return aucun;
+  }
+}
+
 /// Un exercice venu de la grammaire.
 class ExerciceGrammaire {
   const ExerciceGrammaire({
@@ -1011,6 +1056,16 @@ class ExerciceGrammaire {
     this.rolesParTour = false,
     this.lieuParTour = false,
     this.duosAlternes = false,
+    this.etapes = const [],
+    this.etapesDesTours = const [],
+    this.archetypes = ModeArchetypes.aucun,
+    this.archetypesPourB = false,
+    this.danger = false,
+    this.inverseParTour = false,
+    this.outil = OutilCoach.aucun,
+    this.reperes = const [],
+    this.tourReactions = 0,
+    this.tirageAuto = false,
   });
 
   final String id;
@@ -1066,6 +1121,37 @@ class ExerciceGrammaire {
   /// Les duos jouent l'un après l'autre : la carte de celui qui joue est
   /// mise en avant.
   final bool duosAlternes;
+
+  /// Les étapes de l'exercice, dans l'ordre : affichées une par une pour
+  /// animer sans relire la fiche.
+  final List<String> etapes;
+
+  /// L'étape (à partir de 1) où commence chaque tour ; un tour absent
+  /// reprend à la première.
+  final List<int> etapesDesTours;
+  final ModeArchetypes archetypes;
+
+  /// L'archétype et le danger sont seulement pour B (secrets).
+  final bool archetypesPourB;
+
+  /// Un danger de la grammaire est tiré, caché jusqu'à ce qu'on le révèle.
+  final bool danger;
+
+  /// Au tour suivant, A et B s'inversent.
+  final bool inverseParTour;
+  final OutilCoach outil;
+
+  /// Les repères affichés avec l'outil (« Acte 2 : niveaux 2 à 3 »).
+  final List<String> reperes;
+
+  /// Le tour où les réactions sont imposées (0 : jamais tout seul).
+  final int tourReactions;
+
+  /// Les [banques] sont tirées d'office, à chaque tour.
+  final bool tirageAuto;
+
+  /// Vrai si l'exercice se conduit pas à pas (étapes, archétypes, danger).
+  bool get conduit => etapes.isNotEmpty || danger || archetypes != ModeArchetypes.aucun;
 }
 
 /// Une étape de séance : un exercice et sa durée en minutes.

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../../domain/minuteur/reglage_minuteur.dart';
+import '../exercices/conduite_exercice.dart';
 import '../roles/roles_controller.dart';
 
 /// Où en est le minuteur : prêt à partir, un tour en cours, la pause entre
@@ -50,6 +51,10 @@ class MinuteurController extends ChangeNotifier {
 
   /// Les rôles de l'exercice : verrouillés tant que le minuteur tourne.
   RolesController? roles;
+
+  /// La conduite de l'exercice (étapes, archétypes, danger, outil du coach) :
+  /// ses archétypes se verrouillent avec les rôles.
+  ConduiteExercice? conduite;
 
   /// Appelé une fois par nouveau tour (à partir du 2e) : dès la pause qui le
   /// précède, pour que le duo suivant lise sa carte avant de jouer.
@@ -126,15 +131,18 @@ class MinuteurController extends ChangeNotifier {
     String titre = '',
     List<String> appels = const [],
     RolesController? roles,
+    ConduiteExercice? conduite,
     void Function(int tour)? auNouveauTour,
     bool duosAlternes = false,
     SuiteSeance? suite,
   }) {
     _arreterTimer();
     this.roles?.deverrouiller();
+    this.conduite?.deverrouiller();
     this.titre = titre;
     this.appels = appels;
     this.roles = roles;
+    this.conduite = conduite;
     this.auNouveauTour = auNouveauTour;
     this.duosAlternes = duosAlternes;
     this.suite = suite;
@@ -167,6 +175,7 @@ class MinuteurController extends ChangeNotifier {
     if (_tourPrepare >= n) return;
     _tourPrepare = n;
     auNouveauTour?.call(n);
+    conduite?.preparerTour(n);
     final r = roles;
     if (duosAlternes && r != null && r.tirage.duos.isNotEmpty) {
       r.mettreEnAvant((n - 1) % r.tirage.duos.length);
@@ -180,9 +189,11 @@ class MinuteurController extends ChangeNotifier {
       if (_enPause) reprendre();
       return;
     }
+    if (_phase == PhaseMinuteur.fini) conduite?.recommencer();
     _remise();
     _phase = PhaseMinuteur.jeu;
     roles?.verrouiller();
+    conduite?.verrouiller();
     _fin = _horloge().add(Duration(milliseconds: _resteMs));
     _lancerTimer();
     notifyListeners();
@@ -209,6 +220,9 @@ class MinuteurController extends ChangeNotifier {
     _arreterTimer();
     _remise();
     roles?.deverrouiller();
+    conduite
+      ?..recommencer()
+      ..deverrouiller();
     notifyListeners();
   }
 
@@ -258,6 +272,7 @@ class MinuteurController extends ChangeNotifier {
     _fin = debut.add(Duration(seconds: _reglage.dureeS));
     _resteMs = _fin!.difference(_horloge()).inMilliseconds;
     _preparerTour(_tour);
+    conduite?.commencerTour(_tour);
   }
 
   void _finir() {
@@ -267,6 +282,9 @@ class MinuteurController extends ChangeNotifier {
     _fin = null;
     _arreterTimer();
     roles?.deverrouiller();
+    conduite
+      ?..finir()
+      ..deverrouiller();
   }
 
   void _sonner() {

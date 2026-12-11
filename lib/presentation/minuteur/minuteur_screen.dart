@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 
 import '../../application/minuteur/minuteur_controller.dart';
-import '../../domain/minuteur/reglage_minuteur.dart';
+import '../../domain/grammaire/modeles.dart';
 import '../destiny/donnees.dart';
+import '../exercices/conduite_vues.dart';
 import '../roles/panneau_roles.dart';
 import '../theme/destiny_theme.dart';
 
 /// Les couleurs de fond des dernières secondes (lisibles de loin).
 const Color kOrangeMinuteur = Color(0xFFE8710A);
 const Color kRougeMinuteur = Color(0xFFC62828);
+
+/// Le fond pendant « Ralenti ! ».
+const Color kBleuRalenti = Color(0xFF0B1F3F);
 
 /// Ouvre le minuteur de l'appli.
 Future<void> ouvrirMinuteur(BuildContext context, {MinuteurController? controleur}) =>
@@ -89,12 +93,18 @@ class _MinuteurScreenState extends State<MinuteurScreen> {
     final c = context.destiny;
     String k(String x, [Map<String, String> v = const {}]) => t.t('minuteur.$x', v);
     return ListenableBuilder(
-      listenable: _m,
+      listenable: Listenable.merge([_m, _m.conduite, _m.roles]),
       builder: (context, _) {
         final m = _m;
-        final fond = switch (m.urgence) { 2 => kRougeMinuteur, 1 => kOrangeMinuteur, _ => c.fond };
-        final encre = m.urgence > 0 ? Colors.white : c.texte;
-        final doux = m.urgence > 0 ? Colors.white70 : c.texteSecondaire;
+        final x = m.conduite;
+        final ralenti = x?.ralenti ?? false;
+        final fond = ralenti
+            ? kBleuRalenti
+            : switch (m.urgence) { 2 => kRougeMinuteur, 1 => kOrangeMinuteur, _ => c.fond };
+        final colore = ralenti || m.urgence > 0;
+        final encre = colore ? Colors.white : c.texte;
+        final doux = colore ? Colors.white70 : c.texteSecondaire;
+        final lieu = x == null ? '' : (m.roles?.lieu ?? x.lieu);
         final r = m.reglage;
         final etat = switch (m.phase) {
           PhaseMinuteur.pause => k('pause_entre', {'n': '${m.tour + 1}'}),
@@ -139,12 +149,18 @@ class _MinuteurScreenState extends State<MinuteurScreen> {
                                 fontSize: 30,
                                 fontWeight: FontWeight.w900,
                                 color: m.phase == PhaseMinuteur.pause ? c.bleuTexte : encre)),
+                      if (lieu.isNotEmpty)
+                        Text(lieu,
+                            key: const ValueKey('minuteur_lieu_exercice'),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                fontFamily: kPoliceTexte, fontSize: 17, fontWeight: FontWeight.w700, color: doux)),
                       SizedBox(
                         height: large ? box.maxHeight * 0.45 : box.maxWidth * 0.5,
                         width: double.infinity,
                         child: FittedBox(
                           child: Text(
-                            formatMinuteur(m.reste),
+                            ralenti ? t.t('exercices.coach.ralenti_chrono') : formatMinuteur(m.reste),
                             key: const ValueKey('minuteur_temps'),
                             style: TextStyle(
                               fontFamily: kPoliceTitres,
@@ -155,6 +171,15 @@ class _MinuteurScreenState extends State<MinuteurScreen> {
                           ),
                         ),
                       ),
+                      // Au ralenti, le temps continue, en petit.
+                      if (ralenti)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: Text(formatMinuteur(m.reste),
+                              key: const ValueKey('minuteur_temps_ralenti'),
+                              style: TextStyle(
+                                  fontFamily: kPoliceTitres, fontSize: 30, fontWeight: FontWeight.w900, color: doux)),
+                        ),
                       if (m.alerte)
                         Container(
                           key: const ValueKey('minuteur_alerte'),
@@ -169,7 +194,7 @@ class _MinuteurScreenState extends State<MinuteurScreen> {
                                   color: Colors.white)),
                         ),
                       // Pendant la pause, la carte du duo qui va jouer.
-                      if (m.phase == PhaseMinuteur.pause && m.roles != null && !m.roles!.tirage.estVide)
+                      if (x == null && m.phase == PhaseMinuteur.pause && m.roles != null && !m.roles!.tirage.estVide)
                         ListenableBuilder(
                           listenable: m.roles!,
                           builder: (context, _) => Padding(
@@ -199,7 +224,28 @@ class _MinuteurScreenState extends State<MinuteurScreen> {
                           ),
                         ),
                       _Commandes(m: m, encre: encre),
-                      if (m.appels.isNotEmpty) ...[
+                      if (x != null) ...[
+                        const SizedBox(height: 18),
+                        Center(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 620),
+                            child: Column(children: [
+                              if (OutilDuCoach.remplaceAppels(x.exercice.outil)) OutilDuCoach(conduite: x),
+                              // Sous le pouce du coach pendant le jeu.
+                              PanneauDanger(conduite: x),
+                              PanneauEtapes(conduite: x),
+                              if (!OutilDuCoach.remplaceAppels(x.exercice.outil)) OutilDuCoach(conduite: x),
+                              QuiAQuiB(conduite: x),
+                              PanneauTirages(conduite: x),
+                              if (PanneauArchetypes.utile(x))
+                                PanneauArchetypes(conduite: x)
+                              else if (x.exercice.outil != OutilCoach.statut)
+                                RappelArchetypes(conduite: x),
+                            ]),
+                          ),
+                        ),
+                      ],
+                      if (m.appels.isNotEmpty && !(x != null && OutilDuCoach.remplaceAppels(x.exercice.outil))) ...[
                         const SizedBox(height: 18),
                         AppelsCoach(appels: m.appels, couleur: encre),
                       ],
@@ -238,7 +284,7 @@ class _MinuteurScreenState extends State<MinuteurScreen> {
                           foregroundColor: encre,
                           side: BorderSide(color: doux)),
                       onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                          builder: (_) => AnnonceRolesScreen(controleur: m.roles!))),
+                          builder: (_) => AnnonceRolesScreen(controleur: m.roles!, conduite: x))),
                       icon: Icon(m.roles!.verrouille ? Icons.lock_rounded : Icons.badge_outlined),
                       label: Text(k('voir_roles')),
                     ),

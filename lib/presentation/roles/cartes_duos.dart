@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../application/exercices/conduite_exercice.dart';
 import '../../application/roles/roles_controller.dart';
 import '../../domain/roles/roles.dart';
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
+import '../exercices/conduite_vues.dart';
 import '../theme/destiny_theme.dart';
 
 /// « Julie, manager », ou ce qu'on en sait déjà.
@@ -59,6 +61,7 @@ class CarteDuoAnnonce extends StatelessWidget {
     this.actif = false,
     this.grand = true,
     this.situationAttendue = false,
+    this.conduite,
   });
 
   final TirageRoles tirage;
@@ -72,6 +75,9 @@ class CarteDuoAnnonce extends StatelessWidget {
 
   /// On joue avec une situation : sans elle, on dit de l'inventer.
   final bool situationAttendue;
+
+  /// Les archétypes annoncés avec les rôles, s'il y en a.
+  final ConduiteExercice? conduite;
 
   @override
   Widget build(BuildContext context) {
@@ -139,6 +145,15 @@ class CarteDuoAnnonce extends StatelessWidget {
                   fontStyle: situation.isEmpty ? FontStyle.italic : FontStyle.normal,
                   color: situation.isEmpty ? c.texteSecondaire : c.texte)),
         ],
+        if (conduite case final x? when !x.secret) ...[
+          const SizedBox(height: 10),
+          for (final i in seul ? [tirage.seul!] : [2 * k, 2 * k + 1])
+            if (x.archetypeVisible(i) case final a?)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: LigneArchetype(nom: tirage.roles[i].prenom, archetype: a, taille: taille - 5),
+              ),
+        ],
       ]),
     );
   }
@@ -146,7 +161,15 @@ class CarteDuoAnnonce extends StatelessWidget {
 
 /// Toutes les cartes d'un tirage, une par duo, et le joueur seul.
 class CartesDuos extends StatelessWidget {
-  const CartesDuos({super.key, required this.tirage, this.duoActif, this.grand = true, this.avecSituation = false, this.lieuSansSituation = false});
+  const CartesDuos({
+    super.key,
+    required this.tirage,
+    this.duoActif,
+    this.grand = true,
+    this.avecSituation = false,
+    this.lieuSansSituation = false,
+    this.conduite,
+  });
 
   final TirageRoles tirage;
   final int? duoActif;
@@ -155,6 +178,7 @@ class CartesDuos extends StatelessWidget {
 
   /// Un lieu tapé à la main : aucune situation, à inventer.
   final bool lieuSansSituation;
+  final ConduiteExercice? conduite;
 
   @override
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -168,24 +192,26 @@ class CartesDuos extends StatelessWidget {
             actif: duoActif == k,
             grand: grand,
             situationAttendue: avecSituation && !lieuSansSituation,
+            conduite: conduite,
           ),
-        if (tirage.seul != null) CarteDuoAnnonce(key: const ValueKey('annonce_seul'), tirage: tirage, grand: grand),
+        if (tirage.seul != null) CarteDuoAnnonce(key: const ValueKey('annonce_seul'), tirage: tirage, grand: grand, conduite: conduite),
       ]);
 }
 
 /// L'annonce des rôles : une carte par duo, en très gros, à lire à voix
 /// haute. Le cadenas dit que les rôles sont figés.
 class AnnonceRolesScreen extends StatelessWidget {
-  const AnnonceRolesScreen({super.key, required this.controleur});
+  const AnnonceRolesScreen({super.key, required this.controleur, this.conduite});
 
   final RolesController controleur;
+  final ConduiteExercice? conduite;
 
   @override
   Widget build(BuildContext context) {
     final t = context.textes;
     final c = context.destiny;
     return ListenableBuilder(
-      listenable: controleur,
+      listenable: Listenable.merge([controleur, conduite]),
       builder: (context, _) {
         final tirage = controleur.tirage;
         return Scaffold(
@@ -209,6 +235,7 @@ class AnnonceRolesScreen extends StatelessWidget {
                 duoActif: controleur.duoActif,
                 avecSituation: controleur.avecSituation,
                 lieuSansSituation: controleur.lieuSansSituation,
+                conduite: conduite,
               ),
             ]),
           ),

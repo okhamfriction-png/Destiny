@@ -87,8 +87,8 @@ void main() {
       final g = (await chargerGrammaire()).grammaire;
       expect(g.oeuvres, hasLength(21));
       expect(g.scenes, hasLength(3));
-      expect(g.exercices, hasLength(46));
-      expect(g.themesExercices.map((t) => t.id), ['crow', 'lieu', 'destiny', 'enjeu', 'scene', 'jeux']);
+      expect(g.exercices, hasLength(52));
+      expect(g.themesExercices.map((t) => t.id), ['crow', 'lieu', 'destiny', 'danger', 'enjeu', 'scene', 'jeux']);
       expect(g.modelesDe('alarmiste'), isNotEmpty);
       expect(g.directionDe('leader'), isNotNull);
     });

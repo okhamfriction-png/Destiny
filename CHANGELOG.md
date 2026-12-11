@@ -2,6 +2,16 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.14.0 — Réagir au danger (décembre 2026)
+
+- **Un nouvel onglet « Danger » dans les Exercices**, pour travailler la façon dont chaque archétype réagit quand le danger tombe. Six exercices : Les quatre réactions, Les niveaux de danger, La prise de conscience, Le ralenti, Le statut sous la menace, Le coup à la porte.
+- **Les étapes une par une.** « Étape suivante » affiche la consigne du moment en gros, sur la fiche et sur le minuteur : on anime sans relire toute la fiche.
+- **Les archétypes tirés, un par joueur, jamais deux fois le même.** En secret : on passe le téléphone, un tap montre l'archétype, un autre le cache. Ou annoncés, sur la carte du joueur avec son rôle. Ils se relancent comme les rôles et se verrouillent quand le minuteur part.
+- **Le danger reste caché** jusqu'à « Révéler le danger ». Il s'affiche alors en très gros, avec la phrase à annoncer. Un autre danger est tiré à chaque tour.
+- **Les outils du coach, sur l'écran du minuteur** : la barre des niveaux de 1 à 7 (commune, ou une par joueur), les boutons « Ralenti » et « Normal » qui changent tout l'écran, « Entendre — Comprendre — Décider » en gros, l'ordre des statuts avant et après le danger, côte à côte.
+- **Trois nouvelles banques** : les réactions au stress, 24 tâches réelles et 23 raisons personnelles.
+- **Une séance toute prête de 54 min** : « Répétition — réactions au danger ».
+
 ## 2.13.0 — Tous les exercices expliqués (décembre 2026)
 
 - **Chaque exercice est maintenant expliqué.** Les 82 exercices : à quoi ça sert, comment on joue, étape par étape, des exemples, ce qu'il ne faut pas faire.

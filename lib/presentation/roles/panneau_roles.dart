@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../../application/exercices/conduite_exercice.dart';
 import '../../application/roles/banques_store.dart';
 import '../../application/roles/roles_controller.dart';
 import '../../domain/grammaire/modeles.dart';
@@ -9,6 +10,7 @@ import '../../domain/repositories/catalog_store.dart';
 import '../../domain/roles/roles.dart';
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
+import '../exercices/conduite_vues.dart';
 import '../theme/destiny_theme.dart';
 import 'cartes_duos.dart';
 
@@ -47,6 +49,7 @@ class PanneauRoles extends StatelessWidget {
     this.nombreMin = 1,
     this.nombreMax = 8,
     this.nomsJoueurs = const [],
+    this.conduite,
   });
 
   final RolesController controleur;
@@ -57,13 +60,16 @@ class PanneauRoles extends StatelessWidget {
   /// Le nom du comédien de chaque rôle (au spectacle), sinon « Comédien n ».
   final List<String> nomsJoueurs;
 
+  /// Les archétypes annoncés avec les rôles, s'il y en a.
+  final ConduiteExercice? conduite;
+
   @override
   Widget build(BuildContext context) {
     final t = context.textes;
     final c = context.destiny;
     String k(String x, [Map<String, String> v = const {}]) => t.t('roles.$x', v);
     return ListenableBuilder(
-      listenable: controleur,
+      listenable: Listenable.merge([controleur, conduite]),
       builder: (context, _) {
         final r = controleur;
         final tirage = r.tirage;
@@ -100,15 +106,20 @@ class PanneauRoles extends StatelessWidget {
             if (r.lieuSansSituation)
               Paragraphe(k('sans_situation'), key: const ValueKey('sans_situation'), italique: true),
             for (var d = 0; d < tirage.duos.length; d++)
-              _CarteDuo(key: ValueKey('duo_$d'), controleur: r, duo: d, joueur: joueur),
-            if (tirage.seul != null) _CarteDuo(key: const ValueKey('duo_seul'), controleur: r, joueur: joueur),
+              _CarteDuo(key: ValueKey('duo_$d'), controleur: r, duo: d, joueur: joueur, conduite: conduite),
+            if (tirage.seul != null) _CarteDuo(key: const ValueKey('duo_seul'), controleur: r, joueur: joueur, conduite: conduite),
           ],
           const SizedBox(height: 10),
           Wrap(spacing: 10, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
             if (!fige)
               FilledButton.tonalIcon(
                 key: const ValueKey('roles_tout_relancer'),
-                onPressed: r.lieu.isEmpty && tirage.estVide ? null : () => r.tirer(),
+                onPressed: r.lieu.isEmpty && tirage.estVide
+                    ? null
+                    : () {
+                        r.tirer();
+                        conduite?.tirerArchetypes();
+                      },
                 icon: const Icon(Icons.shuffle_rounded),
                 label: Text(k('tout_relancer')),
               ),
@@ -116,7 +127,7 @@ class PanneauRoles extends StatelessWidget {
               OutlinedButton.icon(
                 key: const ValueKey('roles_annonce'),
                 onPressed: () => Navigator.of(context)
-                    .push(MaterialPageRoute<void>(builder: (_) => AnnonceRolesScreen(controleur: r))),
+                    .push(MaterialPageRoute<void>(builder: (_) => AnnonceRolesScreen(controleur: r, conduite: conduite))),
                 icon: const Icon(Icons.campaign_outlined),
                 label: Text(k('annonce')),
               ),
@@ -160,11 +171,12 @@ class CadenasRoles extends StatelessWidget {
 /// La carte d'un duo (ou du joueur seul, [duo] null) : ses comédiens, sa
 /// relation, sa situation, chacun avec son bouton « Relancer ».
 class _CarteDuo extends StatelessWidget {
-  const _CarteDuo({super.key, required this.controleur, required this.joueur, this.duo});
+  const _CarteDuo({super.key, required this.controleur, required this.joueur, this.duo, this.conduite});
 
   final RolesController controleur;
   final int? duo;
   final String Function(int) joueur;
+  final ConduiteExercice? conduite;
 
   @override
   Widget build(BuildContext context) {
@@ -235,6 +247,12 @@ class _CarteDuo extends StatelessWidget {
           ),
           relance('relancer_metier_$i', 'role', () => r.relancerRole(i)),
         ]),
+        if (conduite case final x? when !x.secret)
+          if (x.archetypeVisible(i) case final a?)
+            Row(children: [
+              Expanded(child: LigneArchetype(key: ValueKey('archetype_$i'), nom: '', archetype: a, taille: 16.5)),
+              relance('relancer_archetype_$i', 'archetype', () => x.relancerArchetype(i)),
+            ]),
       ]);
     }
 

@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../../application/exercices/conduite_exercice.dart';
 import '../../application/minuteur/minuteur_controller.dart';
 import '../../application/roles/banques_store.dart';
 import '../../application/roles/roles_controller.dart';
@@ -15,6 +16,7 @@ import '../destiny/page.dart';
 import '../minuteur/minuteur_screen.dart';
 import '../roles/panneau_roles.dart';
 import '../theme/destiny_theme.dart';
+import 'conduite_vues.dart';
 import 'explication_exercice.dart';
 
 /// La notion de la Bibliothèque que travaille chaque exercice de la grammaire
@@ -67,6 +69,12 @@ const Map<String, String> kNotionsExercices = {
   'mot_souffle': 'regles',
   'le_retard': 'vouloir_besoin',
   'grand_recit': 'oeuvres',
+  'quatre_reactions': 'archetypes',
+  'niveaux_de_danger': 'dangers',
+  'prise_de_conscience': 'dangers',
+  'le_ralenti': 'archetypes',
+  'statut_sous_la_menace': 'archetypes',
+  'coup_a_la_porte': 'dangers',
 };
 
 const Map<String, String> _notionsParTheme = {
@@ -76,6 +84,7 @@ const Map<String, String> _notionsParTheme = {
   'enjeu': 'vouloir_besoin',
   'scene': 'regles',
   'jeux': 'regles',
+  'danger': 'archetypes',
 };
 
 /// La clé de la Bibliothèque où revoir la notion de [e].
@@ -88,6 +97,7 @@ IconData iconeThemeExercice(String themeId) => switch (themeId) {
       'enjeu' => Icons.hourglass_bottom_rounded,
       'scene' => Icons.stairs_outlined,
       'jeux' => Icons.celebration_outlined,
+      'danger' => Icons.warning_amber_rounded,
       _ => Icons.flash_on_rounded,
     };
 
@@ -203,6 +213,9 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
       : widget.exercice.minuteur.pourMinutes(widget.etape!.etape.minutes);
   List<LieuPourRoles>? _lieux;
   RolesController? _roles;
+
+  /// Les étapes, les archétypes et le danger, partagés avec le minuteur.
+  ConduiteExercice? _conduite;
   LieuPourRoles? _lieuChoisi;
   String get _lieu => _lieuChoisi?.nom ?? '';
 
@@ -211,14 +224,17 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
   bool get _avecRoles => _e.roles && _e.nbJoueurs > 0;
 
   /// Ce minuteur-ci (et pas celui d'un autre exercice).
-  bool get _monMinuteur => _m.titre == _e.titre && identical(_m.roles, _roles);
+  bool get _monMinuteur => _m.titre == _e.titre && identical(_m.roles, _roles) && identical(_m.conduite, _conduite);
 
   @override
   void initState() {
     super.initState();
     _banques.charger();
     // Revenir sur la fiche d'un exercice en cours : ses rôles.
-    if (_m.actif && _m.titre == _e.titre && _m.roles != null) _roles = _m.roles;
+    if (_m.actif && _m.titre == _e.titre) {
+      _roles = _m.roles;
+      _conduite = _m.conduite;
+    }
   }
 
   @override
@@ -234,6 +250,7 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
   @override
   void dispose() {
     // Les rôles restent au minuteur tant qu'il tourne.
+    if (!identical(_m.conduite, _conduite)) _conduite?.dispose();
     if (!identical(_m.roles, _roles)) _roles?.dispose();
     super.dispose();
   }
@@ -244,6 +261,17 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
         nombre: _e.nbJoueurs.clamp(1, RolesController.nombreMax),
         avecSituation: _e.situation,
       );
+
+  ConduiteExercice _creerConduite() {
+    final g = context.grammaire;
+    return ConduiteExercice(
+      exercice: _e,
+      archetypes: g.archetypes,
+      dangers: g.dangers,
+      banques: {for (final b in _e.banques) b: _banques.contenu('banques.$b')},
+      roles: _roles,
+    );
+  }
 
   /// Un nouveau tour : les rôles sont retirés, et le lieu aussi si
   /// l'exercice le veut.
@@ -265,6 +293,7 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
 
   void _choisirLieu(LieuPourRoles l) {
     setState(() => _lieuChoisi = l);
+    _conduite?.lieu = l.nom;
     if (_avecRoles && _banques.charge) _controleurRoles().definirLieu(l.nom, l.roles);
   }
 
@@ -272,6 +301,7 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
     final nav = Navigator.of(context);
     final suite = _suite(nav);
     final roles = _avecRoles ? _roles : null;
+    _conduite?.cacherSecrets();
     if (_m.actif && !_monMinuteur) {
       final ok = await preparerMinuteur(context, _reglage, titre: _e.titre, ouvrir: false, controleur: _m);
       if (!ok) return;
@@ -282,6 +312,7 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
         titre: _e.titre,
         appels: _e.appelsCoach,
         roles: roles,
+        conduite: _conduite,
         auNouveauTour: _nouveauTour(roles),
         duosAlternes: _e.duosAlternes,
         suite: suite,
@@ -323,6 +354,7 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
     void ouvrir(Widget page) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
     final questions = widget.theme?.questions ?? context.grammaire.themeExercice(e.themeId)?.questions ?? const [];
     final etape = widget.etape;
+    final banquesConduites = e.tirageAuto || e.outil == OutilCoach.reactions;
 
     return ListenableBuilder(
       listenable: Listenable.merge([_m, _banques]),
@@ -332,7 +364,15 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
           final l = _lieuChoisi;
           if (l != null) r.definirLieu(l.nom, l.roles);
         }
+        if (_e.conduit && _banques.charge && _conduite == null) {
+          _conduite = _creerConduite()..lieu = _lieu;
+        }
         final enCours = _monMinuteur && _m.actif;
+        final conduite = _conduite;
+        // Un panneau du coach, rafraîchi tout seul.
+        Widget panneau(Widget Function(ConduiteExercice) f) => conduite == null
+            ? const SizedBox.shrink()
+            : ListenableBuilder(listenable: Listenable.merge([conduite, _roles]), builder: (_, __) => f(conduite));
         return PageDestiny(
           titre: etape?.seance.titre ?? widget.theme?.nom ?? e.titre,
           enfants: [
@@ -370,8 +410,25 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
             ],
             SectionDestiny(titre: k('but'), enfants: [Paragraphe(e.but)]),
             SectionDestiny(titre: k('consignes'), enfants: [
-              for (var i = 0; i < e.consignes.length; i++) Puce(e.consignes[i], numero: i + 1),
+              if (e.etapes.isEmpty)
+                for (var i = 0; i < e.consignes.length; i++) Puce(e.consignes[i], numero: i + 1)
+              else ...[
+                panneau((x) => PanneauEtapes(conduite: x)),
+                Theme(
+                  data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+                  child: ExpansionTile(
+                    key: const ValueKey('toutes_etapes'),
+                    tilePadding: EdgeInsets.zero,
+                    childrenPadding: EdgeInsets.zero,
+                    title: Text(k('coach.toutes_etapes', {'n': '${e.etapes.length}'}),
+                        style: TextStyle(fontFamily: kPoliceTexte, fontSize: 14.5, color: c.texteSecondaire)),
+                    children: [for (final (i, x) in e.etapes.indexed) Puce(x, numero: i + 1)],
+                  ),
+                ),
+              ],
             ]),
+            if (e.outil == OutilCoach.niveaux && e.reperes.isNotEmpty)
+              SectionDestiny(titre: k('coach.niveau'), enfants: [ReperesNiveaux(e.reperes)]),
             if (e.situation)
               SectionDestiny(
                 key: const ValueKey('fiche_regles'),
@@ -385,9 +442,11 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
             if (e.contreExemples.isNotEmpty)
               SectionDestiny(titre: k('contre_exemples'), enfants: [for (final x in e.contreExemples) Puce(x)]),
             if (e.variante.isNotEmpty) SectionDestiny(titre: k('variante'), enfants: [Paragraphe(e.variante)]),
-            if (e.banques.isNotEmpty || e.cartesATirer.isNotEmpty)
+            // Les banques tirées d'office ou par joueur ont leur propre panneau.
+            if ((e.banques.isNotEmpty && !banquesConduites) || e.cartesATirer.isNotEmpty)
               SectionDestiny(titre: k('a_tirer'), enfants: [
-                for (final b in e.banques) TirageBanque(key: ValueKey('fiche_banque_$b'), cle: 'banques.$b', banques: _banques),
+                if (!banquesConduites)
+                  for (final b in e.banques) TirageBanque(key: ValueKey('fiche_banque_$b'), cle: 'banques.$b', banques: _banques),
                 if (e.cartesATirer.isNotEmpty) TirageCartes(cartes: e.cartesATirer, couleur: couleur),
               ]),
             if (_avecLieu)
@@ -407,10 +466,27 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
                   Paragraphe(k('lieu_a_choisir'), italique: true),
                 if (_avecRoles && _roles != null) ...[
                   const SizedBox(height: 12),
-                  PanneauRoles(controleur: _roles!),
+                  PanneauRoles(
+                    controleur: _roles!,
+                    conduite: conduite,
+                    // A et B : toujours deux.
+                    reglerNombre: !e.inverseParTour,
+                    // Jamais plus de joueurs que d'archétypes.
+                    nombreMax: e.archetypes == ModeArchetypes.aucun
+                        ? RolesController.nombreMax
+                        : min(RolesController.nombreMax, context.grammaire.archetypes.length),
+                  ),
                 ],
               ]),
+            if (e.conduit)
+              SectionDestiny(titre: k('coach.preparer'), enfants: [
+                panneau((x) => QuiAQuiB(conduite: x)),
+                panneau((x) => PanneauTirages(conduite: x)),
+                panneau((x) => PanneauArchetypes(conduite: x)),
+                panneau((x) => PanneauDanger(conduite: x)),
+              ]),
             SectionDestiny(titre: k('minuteur'), enfants: [
+              if (e.conduit) Paragraphe(k('coach.outils_minuteur'), italique: true),
               if (enCours)
                 Paragraphe(k('minuteur_en_cours'), gras: true)
               else

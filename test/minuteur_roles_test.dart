@@ -469,7 +469,9 @@ void main() {
     });
 
     test('tout exercice avec un lieu a des rôles', () {
-      for (final e in g.exercices.where((e) => e.lieu != ModeLieu.aucun && e.id != 'marionnettes')) {
+      // Sauf les marionnettes, et les quatre réactions (des archétypes seuls).
+      const sansRoles = {'marionnettes', 'quatre_reactions'};
+      for (final e in g.exercices.where((e) => e.lieu != ModeLieu.aucun && !sansRoles.contains(e.id))) {
         expect(e.roles, isTrue, reason: e.id);
       }
     });
@@ -539,9 +541,9 @@ void main() {
       });
     });
 
-    test('la situation de départ : trois exercices seulement', () {
+    test('la situation de départ : cinq exercices seulement', () {
       expect([for (final e in g.exercices) if (e.situation) e.id],
-          ['crow_deux_repliques', 'lieu_roles_situation', 'long_form_test']);
+          ['crow_deux_repliques', 'lieu_roles_situation', 'long_form_test', 'niveaux_de_danger', 'le_ralenti']);
       expect(t.liste('roles.regles'), hasLength(5));
     });
 
