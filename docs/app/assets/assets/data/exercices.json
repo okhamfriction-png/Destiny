@@ -1276,5 +1276,862 @@
     "Bonjour Madame Sans-Souci, combien sont ces six saucissons-ci ?",
     "Lili lit le livre dans le lit.",
     "Blés brûlés, bruns blés brûlés."
-  ]
+  ],
+  "rangement": {
+    "competences": [
+      {
+        "id": "corps",
+        "nom": "Corps"
+      },
+      {
+        "id": "voix",
+        "nom": "Voix"
+      },
+      {
+        "id": "ecoute",
+        "nom": "Écoute"
+      },
+      {
+        "id": "spontaneite",
+        "nom": "Spontanéité"
+      },
+      {
+        "id": "imagination",
+        "nom": "Imagination"
+      },
+      {
+        "id": "personnage",
+        "nom": "Personnage"
+      },
+      {
+        "id": "statut",
+        "nom": "Statut"
+      },
+      {
+        "id": "relation",
+        "nom": "Relation"
+      },
+      {
+        "id": "emotion",
+        "nom": "Émotion"
+      },
+      {
+        "id": "lieu",
+        "nom": "Lieu"
+      },
+      {
+        "id": "enjeu",
+        "nom": "Enjeu"
+      },
+      {
+        "id": "danger",
+        "nom": "Danger"
+      },
+      {
+        "id": "histoire",
+        "nom": "Histoire"
+      }
+    ],
+    "favoris_de_depart": [
+      "destiny_duo",
+      "destiny_impro_filee",
+      "destiny_trio",
+      "destiny_long_form"
+    ],
+    "categories": [
+      {
+        "id": "echauffer",
+        "nom": "S'échauffer",
+        "resume": "Le corps, la voix et les réflexes, avant de jouer.",
+        "sous_categories": [
+          {
+            "id": "corps_voix",
+            "nom": "Corps et voix",
+            "resume": "On se met en route tous ensemble.",
+            "exercices": [
+              {
+                "id": "sept_huit",
+                "travaille": [
+                  "corps",
+                  "voix"
+                ]
+              },
+              {
+                "id": "machine",
+                "travaille": [
+                  "corps",
+                  "ecoute"
+                ]
+              },
+              {
+                "id": "marche_etats",
+                "travaille": [
+                  "corps",
+                  "emotion"
+                ]
+              },
+              {
+                "id": "orchestre",
+                "travaille": [
+                  "voix",
+                  "ecoute"
+                ]
+              },
+              {
+                "id": "grommelot",
+                "travaille": [
+                  "voix",
+                  "corps"
+                ]
+              },
+              {
+                "id": "echauffement_archetype",
+                "travaille": [
+                  "personnage",
+                  "corps"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "spontaneite",
+            "nom": "Spontanéité",
+            "resume": "Répondre avant de réfléchir.",
+            "exercices": [
+              {
+                "id": "tac_au_tac",
+                "travaille": [
+                  "spontaneite",
+                  "ecoute"
+                ]
+              },
+              {
+                "id": "change",
+                "travaille": [
+                  "spontaneite",
+                  "imagination"
+                ]
+              },
+              {
+                "id": "objets_detournes",
+                "travaille": [
+                  "imagination",
+                  "spontaneite"
+                ]
+              },
+              {
+                "id": "conference",
+                "travaille": [
+                  "spontaneite",
+                  "personnage"
+                ]
+              },
+              {
+                "id": "une_emotion",
+                "travaille": [
+                  "emotion",
+                  "spontaneite"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diction",
+            "nom": "Diction",
+            "resume": "Articuler, poser et varier sa voix.",
+            "exercices": [
+              {
+                "id": "virelangues",
+                "travaille": [
+                  "voix"
+                ]
+              },
+              {
+                "id": "phrase_elastique",
+                "travaille": [
+                  "voix",
+                  "emotion"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ensemble",
+        "nom": "Jouer ensemble",
+        "resume": "Écouter l'autre, accepter ses idées, partager la parole.",
+        "sous_categories": [
+          {
+            "id": "ecoute",
+            "nom": "Écoute",
+            "resume": "Se caler sur l'autre, et se laisser toucher.",
+            "exercices": [
+              {
+                "id": "miroir",
+                "travaille": [
+                  "ecoute",
+                  "corps"
+                ]
+              },
+              {
+                "id": "meme_mot",
+                "travaille": [
+                  "ecoute",
+                  "spontaneite"
+                ]
+              },
+              {
+                "id": "chef_secret",
+                "travaille": [
+                  "ecoute",
+                  "corps"
+                ]
+              },
+              {
+                "id": "dernier_mot",
+                "travaille": [
+                  "ecoute"
+                ]
+              },
+              {
+                "id": "seconde_qui_atteint",
+                "travaille": [
+                  "ecoute",
+                  "emotion"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "construire",
+            "nom": "Accepter et construire",
+            "resume": "Prendre ce que l'autre propose, et en ajouter.",
+            "exercices": [
+              {
+                "id": "oui_et",
+                "travaille": [
+                  "ecoute",
+                  "imagination"
+                ]
+              },
+              {
+                "id": "trois_cadeaux",
+                "travaille": [
+                  "imagination",
+                  "relation"
+                ]
+              },
+              {
+                "id": "objet_transforme",
+                "travaille": [
+                  "imagination",
+                  "corps"
+                ]
+              },
+              {
+                "id": "un_mot",
+                "travaille": [
+                  "ecoute",
+                  "histoire"
+                ]
+              },
+              {
+                "id": "phrase_chacun",
+                "travaille": [
+                  "ecoute",
+                  "histoire"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "dialogue",
+            "nom": "Dialogue",
+            "resume": "Parler peu, parler juste, laisser de la place.",
+            "exercices": [
+              {
+                "id": "trois_repliques",
+                "travaille": [
+                  "relation",
+                  "spontaneite"
+                ]
+              },
+              {
+                "id": "repliques_une_phrase",
+                "travaille": [
+                  "ecoute",
+                  "spontaneite"
+                ]
+              },
+              {
+                "id": "gardien_5050",
+                "travaille": [
+                  "ecoute"
+                ]
+              },
+              {
+                "id": "joute_verbale",
+                "travaille": [
+                  "spontaneite",
+                  "voix"
+                ]
+              },
+              {
+                "id": "demi_vie",
+                "travaille": [
+                  "histoire",
+                  "ecoute"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "personnage",
+        "nom": "Le personnage",
+        "resume": "Qui il est, ce qu'il veut, ce qui lui fait mal.",
+        "sous_categories": [
+          {
+            "id": "statut",
+            "nom": "Statut",
+            "resume": "Qui domine, qui cède, et quand ça bascule.",
+            "exercices": [
+              {
+                "id": "jeu_statuts",
+                "travaille": [
+                  "statut"
+                ]
+              },
+              {
+                "id": "file_attente",
+                "travaille": [
+                  "statut",
+                  "corps"
+                ]
+              },
+              {
+                "id": "maitre_valet",
+                "travaille": [
+                  "statut",
+                  "relation"
+                ]
+              },
+              {
+                "id": "les_chaises",
+                "travaille": [
+                  "statut",
+                  "corps"
+                ]
+              },
+              {
+                "id": "bascule_de_statut",
+                "travaille": [
+                  "statut",
+                  "ecoute"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "vouloir",
+            "nom": "Vouloir",
+            "resume": "Une envie claire, dite ou montrée.",
+            "exercices": [
+              {
+                "id": "vouloir_en_deux_minutes",
+                "travaille": [
+                  "personnage",
+                  "enjeu"
+                ]
+              },
+              {
+                "id": "trois_phrases",
+                "travaille": [
+                  "personnage",
+                  "imagination"
+                ]
+              },
+              {
+                "id": "tout_va_bien",
+                "travaille": [
+                  "personnage",
+                  "relation"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "blessure",
+            "nom": "Blessure, besoin et choix",
+            "resume": "Ce qui se cache sous le vouloir, et le prix à payer.",
+            "theme": "destiny",
+            "exercices": [
+              {
+                "id": "phrase_de_blessure",
+                "travaille": [
+                  "emotion",
+                  "ecoute"
+                ]
+              },
+              {
+                "id": "appuyer_ou_ca_fait_mal",
+                "travaille": [
+                  "emotion",
+                  "relation"
+                ]
+              },
+              {
+                "id": "fige_du_besoin",
+                "travaille": [
+                  "emotion",
+                  "personnage"
+                ]
+              },
+              {
+                "id": "test_du_mobil_home",
+                "travaille": [
+                  "personnage",
+                  "emotion"
+                ]
+              },
+              {
+                "id": "choix_seul",
+                "travaille": [
+                  "personnage",
+                  "enjeu"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "scene",
+        "nom": "Construire une scène",
+        "resume": "Bien démarrer, installer le lieu, faire avancer.",
+        "sous_categories": [
+          {
+            "id": "demarrer",
+            "nom": "Bien démarrer",
+            "resume": "Qui, avec qui, pour quoi, où : tout de suite.",
+            "theme": "crow",
+            "exercices": [
+              {
+                "id": "crow_deux_repliques",
+                "travaille": [
+                  "relation",
+                  "lieu"
+                ]
+              },
+              {
+                "id": "crow_30_secondes",
+                "travaille": [
+                  "relation",
+                  "lieu"
+                ]
+              },
+              {
+                "id": "scene_1_en_duo",
+                "travaille": [
+                  "relation",
+                  "personnage"
+                ]
+              },
+              {
+                "id": "lieu_roles_situation",
+                "travaille": [
+                  "relation",
+                  "statut"
+                ]
+              },
+              {
+                "id": "tout_le_monde_se_connait",
+                "travaille": [
+                  "relation"
+                ]
+              },
+              {
+                "id": "plans_de_genre",
+                "travaille": [
+                  "imagination",
+                  "corps"
+                ]
+              },
+              {
+                "id": "statues",
+                "travaille": [
+                  "corps",
+                  "imagination"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "lieu",
+            "nom": "Le lieu",
+            "resume": "Un seul lieu, bien installé, qui sert jusqu'à la fin.",
+            "theme": "lieu",
+            "exercices": [
+              {
+                "id": "installer_le_lieu",
+                "travaille": [
+                  "lieu",
+                  "corps"
+                ]
+              },
+              {
+                "id": "mains_occupees",
+                "travaille": [
+                  "lieu",
+                  "corps"
+                ]
+              },
+              {
+                "id": "deuxieme_lieu",
+                "travaille": [
+                  "lieu",
+                  "histoire"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "enjeu",
+            "nom": "L'enjeu",
+            "resume": "Ce qu'on perd, pour quand, et qui peut le donner.",
+            "theme": "enjeu",
+            "exercices": [
+              {
+                "id": "carte_secrete",
+                "travaille": [
+                  "enjeu",
+                  "personnage"
+                ]
+              },
+              {
+                "id": "test_a_b",
+                "travaille": [
+                  "enjeu",
+                  "personnage"
+                ]
+              },
+              {
+                "id": "journee_normale",
+                "travaille": [
+                  "enjeu",
+                  "relation"
+                ]
+              },
+              {
+                "id": "monte_l_enjeu",
+                "travaille": [
+                  "enjeu",
+                  "histoire"
+                ]
+              },
+              {
+                "id": "l_echange",
+                "travaille": [
+                  "enjeu",
+                  "relation"
+                ]
+              },
+              {
+                "id": "bombe_a_retardement",
+                "travaille": [
+                  "enjeu",
+                  "danger"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "avancer",
+            "nom": "Faire avancer",
+            "resume": "Il se passe quelque chose, et la relation change.",
+            "theme": "scene",
+            "exercices": [
+              {
+                "id": "trois_crans",
+                "travaille": [
+                  "relation",
+                  "emotion"
+                ]
+              },
+              {
+                "id": "va_le_chercher",
+                "travaille": [
+                  "relation",
+                  "enjeu"
+                ]
+              },
+              {
+                "id": "evenement_d_abord",
+                "travaille": [
+                  "histoire",
+                  "spontaneite"
+                ]
+              },
+              {
+                "id": "remplacement",
+                "travaille": [
+                  "ecoute",
+                  "personnage"
+                ]
+              },
+              {
+                "id": "point_de_vue",
+                "travaille": [
+                  "imagination",
+                  "personnage"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "danger",
+        "nom": "Face au danger",
+        "resume": "Le moment où tout bascule, de l'acte 1 à l'acte 2.",
+        "sous_categories": [
+          {
+            "id": "reagir",
+            "nom": "Réagir",
+            "resume": "La première réaction, quand le danger tombe.",
+            "theme": "danger",
+            "exercices": [
+              {
+                "id": "prise_de_conscience",
+                "travaille": [
+                  "danger",
+                  "corps"
+                ]
+              },
+              {
+                "id": "sideration",
+                "travaille": [
+                  "danger",
+                  "corps"
+                ]
+              },
+              {
+                "id": "quatre_reactions",
+                "travaille": [
+                  "danger",
+                  "personnage"
+                ]
+              },
+              {
+                "id": "archetypes_du_desastre",
+                "travaille": [
+                  "danger",
+                  "personnage"
+                ]
+              },
+              {
+                "id": "coup_a_la_porte",
+                "travaille": [
+                  "danger",
+                  "ecoute"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "monter",
+            "nom": "Faire monter",
+            "resume": "Palier par palier, sans tout jouer d'un coup.",
+            "exercices": [
+              {
+                "id": "niveaux_de_danger",
+                "travaille": [
+                  "danger",
+                  "emotion"
+                ]
+              },
+              {
+                "id": "lieu_trois_niveaux",
+                "travaille": [
+                  "danger",
+                  "lieu"
+                ]
+              },
+              {
+                "id": "statut_sous_la_menace",
+                "travaille": [
+                  "statut",
+                  "danger"
+                ]
+              },
+              {
+                "id": "le_ralenti",
+                "travaille": [
+                  "danger",
+                  "corps"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "formats",
+        "nom": "Formats et jeux",
+        "resume": "Pour jouer une scène entière, une histoire longue ou un jeu court.",
+        "sous_categories": [
+          {
+            "id": "musique",
+            "nom": "Scènes en musique",
+            "resume": "L'appli tire tout et lance la musique du lieu.",
+            "exercices": [
+              {
+                "id": "destiny_duo",
+                "travaille": [
+                  "lieu",
+                  "relation"
+                ]
+              },
+              {
+                "id": "destiny_impro_filee",
+                "travaille": [
+                  "ecoute",
+                  "relation"
+                ]
+              },
+              {
+                "id": "destiny_trio",
+                "travaille": [
+                  "relation",
+                  "lieu"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "long",
+            "nom": "Histoires longues",
+            "resume": "Plusieurs scènes, une seule histoire.",
+            "exercices": [
+              {
+                "id": "relais_a_quatre",
+                "travaille": [
+                  "personnage",
+                  "lieu"
+                ]
+              },
+              {
+                "id": "long_form_test",
+                "travaille": [
+                  "histoire",
+                  "relation"
+                ]
+              },
+              {
+                "id": "grand_recit",
+                "travaille": [
+                  "histoire",
+                  "imagination"
+                ]
+              },
+              {
+                "id": "long_form_labo",
+                "travaille": [
+                  "histoire",
+                  "danger"
+                ]
+              },
+              {
+                "id": "destiny_long_form",
+                "travaille": [
+                  "histoire",
+                  "danger"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "jeux",
+            "nom": "Jeux courts",
+            "resume": "Rythmés, drôles, avec le public.",
+            "theme": "jeux",
+            "exercices": [
+              {
+                "id": "main_de_dieu",
+                "travaille": [
+                  "ecoute",
+                  "histoire"
+                ]
+              },
+              {
+                "id": "lettre_de_reclamation",
+                "travaille": [
+                  "ecoute",
+                  "spontaneite"
+                ]
+              },
+              {
+                "id": "expert_mot_a_mot",
+                "travaille": [
+                  "ecoute",
+                  "personnage"
+                ]
+              },
+              {
+                "id": "fige_relais",
+                "travaille": [
+                  "spontaneite",
+                  "corps"
+                ]
+              },
+              {
+                "id": "chapeau_a_repliques",
+                "travaille": [
+                  "spontaneite",
+                  "imagination"
+                ]
+              },
+              {
+                "id": "mot_souffle",
+                "travaille": [
+                  "spontaneite",
+                  "ecoute"
+                ]
+              },
+              {
+                "id": "marionnettes",
+                "travaille": [
+                  "corps",
+                  "imagination"
+                ]
+              },
+              {
+                "id": "machine_ecrire",
+                "travaille": [
+                  "histoire",
+                  "corps"
+                ]
+              },
+              {
+                "id": "le_retard",
+                "travaille": [
+                  "corps",
+                  "imagination"
+                ]
+              },
+              {
+                "id": "soiree_des_manies",
+                "travaille": [
+                  "personnage",
+                  "corps"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

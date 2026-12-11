@@ -1968,9 +1968,25 @@
     "situation_depart": "Situation de départ pour chaque duo"
   },
   "exercices": {
+    "menu": {
+      "categories": "Catégories",
+      "favoris": "Favoris",
+      "favoris_n": "Favoris ({n})",
+      "chercher": "Chercher un exercice",
+      "effacer": "Effacer la recherche",
+      "resultats": "{n} exercices trouvés",
+      "resultat": "1 exercice trouvé",
+      "aucun_resultat": "Aucun exercice trouvé. Essaie un autre mot : « écoute », « duo », « statut »…",
+      "favoris_vide": "Aucun favori pour l’instant. Touche le cœur à côté d’un exercice pour le retrouver ici.",
+      "favoris_aide": "Touche le cœur d’un exercice pour l’ajouter ici ou l’enlever.",
+      "ajouter_favori": "Ajouter « {nom} » aux favoris",
+      "retirer_favori": "Retirer « {nom} » des favoris",
+      "tout": "Tout",
+      "autres": "Autres exercices",
+      "principe": "Le principe",
+      "virelangues": "Virelangues"
+    },
     "principe_du_jour": "Le principe du jour",
-    "vide": "Aucun exercice dans ce thème pour l'instant.",
-    "nombre": "{n} exercices",
     "minutes": "{n} min",
     "solo": "Solo",
     "diction": "Diction · virelangues",
@@ -2012,9 +2028,7 @@
     "terminer": "Terminer",
     "fermer": "Fermer",
     "destiny": {
-      "titre": "Les exercices Destiny",
-      "aide": "Un lieu et sa musique, des prénoms, des rôles, un lien et ce qui se passe entre vous. Tout est tiré, il suffit de lancer.",
-      "reglages": "Réglages des exercices Destiny",
+      "reglages": "Réglages des scènes en musique",
       "duo": "Duo",
       "impro_filee": "Impro filée en duo",
       "joueurs": "{n} joueurs",
