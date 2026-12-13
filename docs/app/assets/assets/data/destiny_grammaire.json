@@ -6138,37 +6138,6 @@
       "situation": false
     },
     {
-      "id": "crow_30_secondes",
-      "theme": "crow",
-      "titre": "CROW en 30 secondes",
-      "source": "Troupe Destiny, novembre 2026",
-      "duree": "1 min par scène",
-      "joueurs": "en duo",
-      "notion": "le personnage, la relation, le vouloir, le lieu",
-      "but": "Poser les quatre éléments dans les trente premières secondes, sans les annoncer.",
-      "consignes": [
-        "Un duo commence une scène. Au bout de trente secondes, l'animateur coupe.",
-        "La salle dit qui ils sont, ce qu'ils sont l'un pour l'autre, ce que chacun veut, et où ils sont.",
-        "Ce qui manque, on le pose dans la scène suivante."
-      ],
-      "exemples": [
-        "Dans la banque du 1er novembre, en quelques répliques : une grande sœur et son petit frère (« Arrête de t'inquiéter, petit frère »), un guichet, et un vouloir (le prêt)."
-      ],
-      "debrief": "Lequel des quatre a manqué ? Comment l'aurait-on montré sans le dire ?",
-      "variante": "Une seule réplique chacun, et la salle devine les quatre.",
-      "minuteur": {
-        "duree_s": 30,
-        "tours": 6,
-        "pause_s": 30
-      },
-      "lieu": "tire",
-      "roles": true,
-      "nb_joueurs": 2,
-      "banques": [],
-      "appels_coach": [],
-      "situation": false
-    },
-    {
       "id": "tout_le_monde_se_connait",
       "theme": "crow",
       "titre": "Tout le monde se connaît",
@@ -6616,74 +6585,6 @@
       "situation": false
     },
     {
-      "id": "long_form_labo",
-      "titre": "Le long form du laboratoire (tout assembler)",
-      "source": "Séance avec Mark Jane, 27 octobre 2026",
-      "duree": "25 min de jeu, puis le débrief",
-      "joueurs": "4",
-      "notion": "la première moitié d'un spectacle Destiny",
-      "but": "Assembler le relais, le lieu unique, le déni, l'annonce, la bascule et les vérités.",
-      "consignes": [
-        "Le public choisit un lieu dans la liste. Tout le monde se connaît.",
-        "Dix minutes de relais : tout va bien, on pose les personnages.",
-        "La régie annonce la fin de l'acte 1 : on est bloqués, mais ce n'est pas encore grave.",
-        "Entrées et sorties libres, seul, à deux ou à quatre. On creuse là où ça fait mal, chez soi et chez les autres.",
-        "La régie déclenche la bascule : chacun passe dans sa réaction de désastre, et les vérités sortent."
-      ],
-      "exemples": [
-        "Un laboratoire de recherche, bloqué par une tempête de neige. Un mari organise l'anniversaire de sa femme Sophie : champagne, traiteur, cadeau. Bloqué, il avoue que Sophie est distante et que ça lui fait peur. Un ami appuie : « tu vois qu'il y a un truc entre Sophie et Daniel ? ». Après la bascule, ça éclate : « tout le monde est au courant ! ». Mark : « ça fait woah ».",
-        "Mark au débrief : « comme la tension monte, la vérité commence à sortir ». Si le groupe oublie la menace, un personnage doit la rappeler.",
-        "Pour la fin, Mark propose un moment seul : une courte réflexion, puis le personnage fait son choix."
-      ],
-      "debrief": "Qui a dit son vouloir, où était la blessure, qui a nommé le besoin ? Chacun porte 20 % de l'histoire, pas 100 % : si tu n'as pas trouvé ton besoin, pars de ce que les autres ont joué.",
-      "variante": "Ajouter les actes 3 et 4 pour jouer un spectacle complet, avec le rituel Destiny.",
-      "theme": "destiny",
-      "minuteur": {
-        "duree_s": 1500,
-        "tours": 1,
-        "pause_s": 0
-      },
-      "lieu": "choisi",
-      "roles": true,
-      "nb_joueurs": 4,
-      "banques": [],
-      "appels_coach": [],
-      "situation": false
-    },
-    {
-      "id": "scene_1_en_duo",
-      "titre": "La scène 1 en duo",
-      "source": "Séances de novembre 2026",
-      "duree": "15 à 20 min",
-      "joueurs": "tout le groupe, par deux",
-      "notion": "nom, rôle, lien, vouloir",
-      "but": "Savoir répondre aux quatre questions (nom, rôle, lien, vouloir) avant de passer au long form.",
-      "consignes": [
-        "Tout le groupe joue en même temps, par deux. On change de partenaire à chaque tour.",
-        "L'animateur donne un lieu et lance la musique.",
-        "Le duo pose le lieu et des objets, se donne un prénom et un rôle, dit sa relation avec le mot (en 50-50), et finit par un « je veux » envers l'autre, pour ce soir."
-      ],
-      "exemples": [
-        "Une laverie, tard le soir.",
-        "La cuisine d'un restaurant avant le service.",
-        "Le vestiaire d'un club de foot."
-      ],
-      "debrief": "Pour chaque duo : son nom, son rôle, son lien, son vouloir. Qu'est-ce qui manquait ?",
-      "variante": "Ajouter un troisième qui entre, rebondit sur un élément posé et dit son lien avec l'un des deux.",
-      "theme": "crow",
-      "minuteur": {
-        "duree_s": 180,
-        "tours": 6,
-        "pause_s": 20
-      },
-      "lieu": "tire",
-      "roles": true,
-      "nb_joueurs": 2,
-      "banques": [],
-      "appels_coach": [],
-      "situation": false
-    },
-    {
       "id": "test_du_mobil_home",
       "titre": "Le test du mobil-home",
       "source": "Succession, saison 4",
@@ -6752,58 +6653,6 @@
       "roles_par_tour": true,
       "situation": true,
       "duos_alternes": true
-    },
-    {
-      "id": "lieu_roles_situation",
-      "titre": "Lieu, rôles, situation",
-      "source": "Répétitions de décembre 2026, CROW et Shoot From The Hip",
-      "duree": "4 tours de 3 min",
-      "joueurs": "4, en 2 duos qui jouent l'un après l'autre",
-      "notion": "le statut, le lien et la situation",
-      "but": "Jouer un acte 1 à deux : le statut donné par les rôles, le lien donné par la relation, et la situation qui dit pourquoi c'est aujourd'hui. Pas d'archétypes, pas de danger.",
-      "consignes": [
-        "L'animateur lit la carte du duo en mode annonce : prénoms, rôles, relation précise, situation.",
-        "Première réplique : le prénom de l'autre et la relation précise, et on entre directement dans la situation.",
-        "Deuxième réplique : l'autre confirme et répond depuis son rôle.",
-        "On joue le statut (les rôles) et le lien (la relation) en même temps, surtout quand ils se contredisent.",
-        "On joue la situation, on ne la raconte pas. Chacun veut une petite chose qui compte énormément, et c'est aujourd'hui.",
-        "Écouter, retenir, recycler : un détail posé au début revient avant la fin.",
-        "On finit sur un tournant : quelque chose a changé entre les deux, mais le lien tient encore."
-      ],
-      "exemples": [
-        "Supermarché, manager et caissier, la manager est la mère du caissier : « Kevin, mon chéri, ce sourire, c'est un sourire de caissier ou un sourire de fils ? J'ai un chronomètre. — Maman, c'est le sourire d'un caissier qui veut sa pause. »"
-      ],
-      "debrief": "Au bout de combien de répliques connaissait-on la relation précise ? La situation a-t-elle été jouée ou racontée ? Le statut et le lien ont-ils joué ensemble ? Quel détail est revenu ?",
-      "variante": "Au spectacle : le public choisit le lieu, puis, duo par duo, les rôles, les prénoms et le type de relation. Le comédien dit la relation précise dans sa première réplique.",
-      "theme": "crow",
-      "minuteur": {
-        "duree_s": 180,
-        "tours": 4,
-        "pause_s": 20
-      },
-      "roles": true,
-      "lieu": "tire",
-      "nb_joueurs": 4,
-      "banques": [],
-      "appels_coach": [
-        "Relation !",
-        "Joue-le !",
-        "Aujourd'hui !"
-      ],
-      "aide_appels": [
-        "dis-la plus précisément",
-        "tu racontes, montre-le",
-        "pourquoi maintenant ?"
-      ],
-      "contre_exemples": [
-        "Raconter la relation : « Comme tu le sais, on est frères et on travaille ici depuis dix ans… »",
-        "Se détester dès le début.",
-        "Inventer un danger."
-      ],
-      "roles_par_tour": true,
-      "lieu_par_tour": true,
-      "duos_alternes": true,
-      "situation": true
     },
     {
       "id": "carte_secrete",
@@ -8380,8 +8229,10 @@
           "minutes": 6
         },
         {
-          "exercice": "lieu_roles_situation",
-          "minutes": 15
+          "titre": "Duo",
+          "minutes": 15,
+          "exercice_lie": "destiny_duo",
+          "note": "Ouvre le Duo avec le bouton ci-dessous : l'appli tire le lieu, les prénoms, les rôles, la relation et la situation. Faites passer les duos l'un après l'autre, puis reviens ici."
         },
         {
           "exercice": "change",
