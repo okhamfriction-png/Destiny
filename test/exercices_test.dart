@@ -15,6 +15,7 @@ import 'package:destiny/application/state/visual_settings.dart';
 import 'package:destiny/domain/entities/exercice.dart';
 import 'package:destiny/domain/exercices/rangement.dart';
 import 'package:destiny/domain/grammaire/textes.dart';
+import 'package:destiny/domain/minuteur/reglage_minuteur.dart';
 import 'package:destiny/infrastructure/datasources/grammaire_source.dart';
 import 'package:destiny/presentation/bibliotheque/bibliotheque_screen.dart';
 import 'package:destiny/presentation/bibliotheque/pages_textes.dart';
@@ -439,7 +440,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('un exercice du carnet : son explication, puis le minuteur commun, prérempli', (tester) async {
+    testWidgets('un exercice du carnet : son titre et son chrono, l\'explication dans la bulle d\'aide', (tester) async {
       final m = MinuteurController.instance;
       m.remettreAZero();
       await _ouvrir(tester, ExercicesScreen(audioService: AudioService()..setMuted(true), carnet: carnet));
@@ -455,26 +456,32 @@ void main() {
           findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('fermer_fenetre')));
       await tester.pumpAndSettle();
-      // L'exercice : la consigne et le minuteur, l'explication en dessous.
+      // L'exercice : son titre et son chrono, rien d'autre.
       await tester.tap(find.text(premier.nom));
       await tester.pumpAndSettle();
       expect(find.byType(FicheCarnetScreen), findsOneWidget);
-      expect(find.text(premier.consigne), findsOneWidget);
-      final lancer = find.byKey(const ValueKey('fiche_lancer_minuteur'));
-      expect(tester.getTopLeft(lancer).dy, lessThan(tester.getTopLeft(find.byType(ExplicationVue)).dy));
-      await tester.tap(lancer);
-      await tester.pumpAndSettle();
-      expect(find.byType(MinuteurScreen), findsOneWidget);
+      expect(find.text(premier.consigne), findsNothing);
+      expect(find.byType(ExplicationVue), findsNothing);
+      expect(find.byKey(const ValueKey('reglage_tours_valeur')), findsNothing, reason: 'pas de tours');
+      await tester.tap(find.byKey(const ValueKey('chrono_demarrer')));
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.byType(MinuteurScreen), findsNothing, reason: 'le chrono est sur la fiche');
       expect(m.titre, premier.nom);
       expect(m.reglage.dureeS, premier.reglageMinuteur.dureeS);
-      await tester.tap(find.byKey(const ValueKey('minuteur_demarrer')));
-      await tester.pump(const Duration(seconds: 2));
+      expect(m.reglage.tours, 1);
       expect(m.tourne, isTrue);
-      await tester.tap(find.byKey(const ValueKey('minuteur_pause')));
+      await tester.tap(find.byKey(const ValueKey('chrono_pause')));
       await tester.pump();
       expect(m.enPause, isTrue);
-      m.remettreAZero();
+      await tester.tap(find.byKey(const ValueKey('chrono_zero')));
       await tester.pump();
+      expect(m.actif, isFalse);
+      expect(find.text(formatMinuteur(premier.reglageMinuteur.dureeS)), findsOneWidget);
+      // L'explication : dans la bulle d'aide.
+      await tester.tap(find.byKey(const ValueKey('aide_exercice')));
+      await tester.pumpAndSettle();
+      expect(find.descendant(of: find.byType(ExplicationVue), matching: find.text(premier.explication!.but)),
+          findsOneWidget);
     });
 
     test('chaque exercice est expliqué : le but, les étapes, un exemple, ce qu\'il faut éviter', () {
@@ -515,7 +522,7 @@ void main() {
       }
     });
 
-    testWidgets('la fiche : cartes à tirer, débrief, minuteur et Bibliothèque', (tester) async {
+    testWidgets('la fiche : cartes à tirer et chrono ; débrief et Bibliothèque dans la bulle d\'aide', (tester) async {
       final e = chargee.grammaire.exercices.firstWhere((x) => x.id == 'trois_phrases');
       final theme = chargee.grammaire.themesExercices.firstWhere((th) => th.id == e.themeId);
       await _ouvrir(
@@ -523,7 +530,7 @@ void main() {
         FicheExerciceScreen(exercice: e, theme: theme, bibliotheque: bibliotheque),
       );
       expect(find.text(e.titre), findsOneWidget);
-      expect(find.byType(BadgeMarkJane), findsOneWidget);
+      expect(find.text(e.but), findsNothing, reason: 'le but est dans la bulle d\'aide');
 
       final tirer = find.text(t.t('exercices.tirer'));
       await tester.scrollUntilVisible(tirer, 200);
@@ -543,19 +550,23 @@ void main() {
         expect(find.text(avant), findsNothing);
       }
 
-      final debrief = find.text('« ${e.debrief} »');
-      await tester.scrollUntilVisible(debrief, 200);
-      expect(debrief, findsOneWidget);
-
-      final biblio = find.text(t.t('exercices.voir_bibliotheque'));
-      await tester.scrollUntilVisible(biblio, 200);
-      await tester.ensureVisible(biblio);
-      await tester.pumpAndSettle();
-      // Le minuteur de la fiche est prérempli : 5 tours de 3 min, 30 s de pause.
+      // Le chrono : 3 min, un seul temps, sans tours.
       expect(e.minuteur.dureeS, 180);
-      expect(e.minuteur.tours, 5);
-      expect(tester.widget<Text>(find.byKey(const ValueKey('reglage_min_valeur'))).data, '3');
-      expect(tester.widget<Text>(find.byKey(const ValueKey('reglage_tours_valeur'))).data, '5');
+      final min = find.byKey(const ValueKey('reglage_min_valeur'));
+      await tester.scrollUntilVisible(min, 200);
+      expect(tester.widget<Text>(min).data, '3');
+      expect(find.byKey(const ValueKey('reglage_tours_valeur')), findsNothing);
+      expect(find.text('« ${e.debrief} »'), findsNothing);
+
+      await tester.tap(find.byKey(const ValueKey('aide_exercice')));
+      await tester.pumpAndSettle();
+      expect(find.byType(BadgeMarkJane), findsNothing);
+      final debrief = find.text('« ${e.debrief} »');
+      await tester.scrollUntilVisible(debrief, 200, scrollable: find.descendant(of: find.byType(BottomSheet), matching: find.byType(Scrollable)).first);
+      expect(debrief, findsOneWidget);
+      final biblio = find.text(t.t('exercices.voir_bibliotheque'));
+      await tester.scrollUntilVisible(biblio, 200, scrollable: find.descendant(of: find.byType(BottomSheet), matching: find.byType(Scrollable)).first);
+      await tester.pumpAndSettle();
       await tester.tap(biblio);
       await tester.pumpAndSettle();
       expect(find.byType(VouloirBesoinScreen), findsOneWidget);

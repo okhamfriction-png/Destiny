@@ -8,6 +8,7 @@ import '../destiny/donnees.dart';
 import '../destiny/page.dart';
 import '../theme/destiny_theme.dart';
 import 'etapes_seance.dart';
+import 'explication_exercice.dart';
 import 'fiche_exercice_screen.dart';
 
 /// La page d'un exercice du menu, par identifiant (pour le Long form d'une
@@ -122,19 +123,23 @@ class SeanceScreen extends StatelessWidget {
     final c = context.destiny;
     String k(String x, [Map<String, String> v = const {}]) => t.t('seances.$x', v);
     void ouvrir(Widget page) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+    final regles = g.regles(seance.regles);
     return PageDestiny(
       titre: seance.titre,
+      actions: [
+        // Ce qui explique la séance et ses règles : dans la bulle d'aide.
+        if (seance.aide.isNotEmpty || regles != null)
+          BoutonAide(
+            nom: seance.titre,
+            contenu: (_) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              if (seance.aide.isNotEmpty) Paragraphe(seance.aide),
+              if (regles != null) CarteReglesDeJeu(regles: regles, ouverte: true),
+            ]),
+          ),
+      ],
       enfants: [
         Text(k('resume', {'n': '${seance.etapes.length}', 'minutes': '${seance.minutes}'}),
             style: TextStyle(fontFamily: kPoliceTexte, fontSize: 14, color: c.texteSecondaire)),
-        if (seance.aide.isNotEmpty) ...[
-          const SizedBox(height: 10),
-          Paragraphe(seance.aide),
-        ],
-        if (g.regles(seance.regles) case final r?) ...[
-          CarteReglesDeJeu(regles: r),
-          const SizedBox(height: 8),
-        ],
         FutureBuilder<String>(
           future: PrioritesSeances.lire(seance.id),
           builder: (context, p) => (p.data ?? '').isEmpty
@@ -149,11 +154,7 @@ class SeanceScreen extends StatelessWidget {
           ElementListe(
             key: ValueKey('etape_$i'),
             titre: '${i + 1}. ${titreEtape(g, seance.etapes[i])}',
-            sousTitre: seance.etapes[i].estChoix
-                ? seance.etapes[i].choix.map((x) => x.titre).join(k('ou'))
-                : seance.etapes[i].note.isEmpty
-                    ? null
-                    : seance.etapes[i].note,
+            sousTitre: seance.etapes[i].estChoix ? seance.etapes[i].choix.map((x) => x.titre).join(k('ou')) : null,
             apres: Text(k('minutes', {'n': '${seance.etapes[i].minutes}'}),
                 style: TextStyle(
                     fontFamily: kPoliceTexte, fontSize: 13.5, fontWeight: FontWeight.w600, color: c.texteSecondaire)),

@@ -358,14 +358,21 @@ void main() {
       expect(tester.widget<Text>(find.byKey(const ValueKey('danger_nom'))).data, c.danger!.nom);
     });
 
-    testWidgets('les étapes, une par une', (tester) async {
+    testWidgets('les étapes : dans la bulle d\'aide, plus sur la fiche ni sur le minuteur', (tester) async {
       final (_, c, _) = await ouvrirJeu(tester, 'le_ralenti');
-      final etapes = c.exercice.etapes;
-      for (var i = 0; i < etapes.length; i++) {
-        expect(tester.widget<Text>(find.byKey(const ValueKey('etape_texte'))).data, etapes[i]);
-        if (i < etapes.length - 1) await toucher(tester, 'etape_suivante');
+      expect(find.byKey(const ValueKey('etape_texte')), findsNothing);
+      await ouvrir(
+        tester,
+        FicheExerciceScreen(
+            exercice: c.exercice, minuteur: MinuteurController(periodique: false), banques: banques),
+      );
+      expect(find.byKey(const ValueKey('etape_texte')), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('aide_exercice')));
+      await tester.pumpAndSettle();
+      for (final x in c.exercice.etapes) {
+        await tester.scrollUntilVisible(find.text(x), 200, scrollable: find.descendant(of: find.byType(BottomSheet), matching: find.byType(Scrollable)).first);
+        expect(find.text(x), findsOneWidget);
       }
-      expect(tester.widget<FilledButton>(find.byKey(const ValueKey('etape_suivante'))).onPressed, isNull);
     });
 
     testWidgets('« Ralenti » passe l\'écran en bleu sombre, « Normal » le remet', (tester) async {
@@ -473,21 +480,20 @@ void main() {
       }
     });
 
-    testWidgets('de la fiche au minuteur : la même conduite, les archétypes verrouillés', (tester) async {
+    testWidgets('le chrono part sur la fiche : la même conduite, les archétypes verrouillés', (tester) async {
       final m = MinuteurController(periodique: false);
       await ouvrir(
           tester, FicheExerciceScreen(exercice: g.exercice('coup_a_la_porte')!, minuteur: m, banques: banques));
-      final lancer = find.byKey(const ValueKey('fiche_lancer_minuteur'));
+      final lancer = find.byKey(const ValueKey('chrono_demarrer'));
       await tester.scrollUntilVisible(lancer, 300, scrollable: find.byType(Scrollable).first);
       await tester.ensureVisible(lancer);
       await tester.pumpAndSettle();
       await tester.tap(lancer);
       await tester.pumpAndSettle();
-      expect(find.byType(MinuteurScreen), findsOneWidget);
+      expect(find.byType(MinuteurScreen), findsNothing);
       final c = m.conduite!;
+      expect(m.tourne, isTrue);
       expect(find.text(c.tirages['taches_reelles']!), findsOneWidget);
-      m.demarrer();
-      await tester.pumpAndSettle();
       expect(c.verrouille, isTrue);
       expect(find.byKey(const ValueKey('archetypes_relancer')), findsNothing);
       m.remettreAZero();

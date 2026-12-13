@@ -227,7 +227,6 @@ class PanneauArchetypes extends StatelessWidget {
     if (!utile(x)) return const SizedBox.shrink();
     final b = x.exercice.archetypesPourB;
     return _Panneau(titre: k('archetypes'), enfants: [
-      if (x.secret) Paragraphe(k(b ? 'archetypes_secret_b_aide' : 'archetypes_secret_aide')),
       if (x.verrouille && !b)
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
@@ -812,7 +811,6 @@ class PanneauInfoSecrete extends StatelessWidget {
     final info = x.infoVisible(b);
     final role = nomDeB(x);
     return _Panneau(titre: k('info_secrete'), enfants: [
-      Paragraphe(k('info_secrete_aide', {'role': role.toLowerCase()})),
       Material(
         color: c.selection,
         borderRadius: BorderRadius.circular(14),
@@ -905,7 +903,6 @@ class PanneauMetronome extends StatelessWidget {
         label: '${x.bpm}',
         onChanged: (v) => x.changerBpm(v.round()),
       ),
-      if (!bat) Paragraphe(k('metronome_aide'), italique: true),
     ]);
   }
 }

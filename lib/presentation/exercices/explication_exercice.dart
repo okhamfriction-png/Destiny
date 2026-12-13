@@ -5,7 +5,9 @@ import '../../domain/grammaire/modeles.dart';
 import '../destiny/composants.dart';
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
+import '../../application/minuteur/minuteur_controller.dart';
 import '../minuteur/minuteur_screen.dart';
+import 'chrono_exercice.dart';
 import '../theme/destiny_theme.dart';
 import 'repertoire_exercices.dart';
 
@@ -17,7 +19,7 @@ ExplicationExercice explicationCarnet(Exercice e) =>
 ExplicationExercice explicationGrammaire(ExerciceGrammaire e) => ExplicationExercice(
       but: e.but,
       joueurs: e.joueurs,
-      etapes: e.consignes,
+      etapes: e.consignes.isNotEmpty ? e.consignes : e.etapes,
       exemple: e.exempleJoue,
       exemples: e.exemples,
       aEviter: e.contreExemples,
@@ -39,6 +41,26 @@ class BoutonExplication extends StatelessWidget {
         onPressed: () => ouvrirEnFenetre(
           context,
           PageDestiny(titre: nom, enfants: [ExplicationVue(explication: explication)]),
+        ),
+      );
+}
+
+/// La bulle d'aide d'un exercice (le « ? » en haut de sa fiche) : tout ce
+/// qui l'explique, dans une fenêtre.
+class BoutonAide extends StatelessWidget {
+  const BoutonAide({super.key, required this.nom, required this.contenu});
+
+  final String nom;
+  final WidgetBuilder contenu;
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+        key: const ValueKey('aide_exercice'),
+        tooltip: context.textes.t('exercices.explication', {'nom': nom}),
+        icon: Icon(Icons.help_outline_rounded, color: context.destiny.titre),
+        onPressed: () => ouvrirEnFenetre(
+          context,
+          PageDestiny(titre: nom, enfants: [Builder(builder: contenu)]),
         ),
       );
 }
@@ -119,35 +141,75 @@ class ExempleJoue extends StatelessWidget {
   }
 }
 
-/// La fiche d'un exercice du carnet : la consigne en bref et le minuteur,
-/// puis l'explication complète en dessous.
-class FicheCarnetScreen extends StatelessWidget {
-  const FicheCarnetScreen({super.key, required this.exercice, this.rubrique});
+/// La fiche d'un exercice du carnet : son titre et son chrono. Son
+/// explication est dans la bulle d'aide (le « ? »).
+class FicheCarnetScreen extends StatefulWidget {
+  const FicheCarnetScreen({super.key, required this.exercice, this.rubrique, this.minuteur});
 
   final Exercice exercice;
 
   /// La sous-catégorie du menu d'où l'on vient (en titre).
   final String? rubrique;
+  final MinuteurController? minuteur;
+
+  @override
+  State<FicheCarnetScreen> createState() => _FicheCarnetScreenState();
+}
+
+class _FicheCarnetScreenState extends State<FicheCarnetScreen> with PastilleMasquee {
+  @override
+  MinuteurController get minuteurDeLaPage => _m;
+  @override
+  bool get chronoDeLaPage => _mien;
+
+  late final MinuteurController _m = widget.minuteur ?? MinuteurController.instance;
+  Exercice get _e => widget.exercice;
+
+  /// Un seul temps : la durée d'une scène.
+  late ReglageMinuteur _reglage = ReglageMinuteur(dureeS: _e.reglageMinuteur.dureeS);
+
+  bool get _mien => _m.titre == _e.nom && _m.roles == null && _m.conduite == null;
+
+  Future<void> _demarrer() async {
+    if (!_mien || !_m.actif) {
+      final ok = await preparerMinuteur(context, _reglage, titre: _e.nom, ouvrir: false, controleur: _m);
+      if (!ok) return;
+      if (_m.reglage.dureeS != _reglage.dureeS) _m.preparer(_reglage, titre: _e.nom);
+    }
+    _m.demarrer();
+  }
+
+  void _regler(ReglageMinuteur r) {
+    setState(() => _reglage = r);
+    if (_mien) _m.regler(r);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final t = context.textes;
-    final e = exercice;
-    return PageDestiny(titre: rubrique ?? e.categorie, actions: [BoutonFavori(id: e.id, nom: e.nom)], enfants: [
-      BandeauAffiche(titre: e.nom),
-      const SizedBox(height: 12),
-      Paragraphe(e.consigne, gras: true),
-      const SizedBox(height: 6),
-      FilledButton.icon(
-        key: const ValueKey('fiche_lancer_minuteur'),
-        style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(54)),
-        onPressed: () => preparerMinuteur(context, e.reglageMinuteur, titre: e.nom, appels: const []),
-        icon: const Icon(Icons.timer_outlined),
-        label: Text('${t.t('exercices.lancer_minuteur')} · '
-            '${t.t('exercices.minutes', {'n': minutesExercice(e.reglageMinuteur.dureeS)})}'),
-      ),
-      ExplicationVue(explication: explicationCarnet(e)),
-    ]);
+    final e = _e;
+    return PageDestiny(
+      titre: widget.rubrique ?? e.categorie,
+      actions: [
+        BoutonFavori(id: e.id, nom: e.nom),
+        BoutonAide(nom: e.nom, contenu: (_) => ExplicationVue(explication: explicationCarnet(e))),
+      ],
+      enfants: [
+        BandeauAffiche(titre: e.nom),
+        SectionDestiny(titre: context.textes.t('exercices.chrono'), enfants: [
+          ListenableBuilder(
+            listenable: _m,
+            builder: (context, _) => ChronoExercice(
+              key: const ValueKey('fiche_chrono'),
+              minuteur: _m,
+              mien: _mien,
+              reglage: _mien ? _m.reglage : _reglage,
+              onReglage: _regler,
+              onDemarrer: _demarrer,
+            ),
+          ),
+        ]),
+      ],
+    );
   }
 }
 

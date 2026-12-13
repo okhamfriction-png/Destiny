@@ -18,6 +18,15 @@ class SuiteSeance {
   final void Function() ouvrir;
 }
 
+/// La musique qui accompagne un exercice : elle part, s'arrête et reprend
+/// avec le chrono.
+abstract interface class MusiqueMinuteur {
+  void demarrer();
+  void pause();
+  void reprendre();
+  void arreter();
+}
+
 /// Le minuteur unique de l'appli : tous les exercices et le minuteur libre
 /// passent par lui. Il continue quand on change d'écran (la pastille
 /// flottante le montre partout).
@@ -69,6 +78,9 @@ class MinuteurController extends ChangeNotifier {
 
   /// L'exercice suivant de la séance en cours.
   SuiteSeance? suite;
+
+  /// La musique de l'exercice (la musique d'un acte, sur le lieu tiré).
+  MusiqueMinuteur? musique;
 
   PhaseMinuteur _phase = PhaseMinuteur.pret;
   PhaseMinuteur get phase => _phase;
@@ -135,8 +147,11 @@ class MinuteurController extends ChangeNotifier {
     void Function(int tour)? auNouveauTour,
     bool duosAlternes = false,
     SuiteSeance? suite,
+    MusiqueMinuteur? musique,
   }) {
     _arreterTimer();
+    this.musique?.arreter();
+    this.musique = musique;
     this.roles?.deverrouiller();
     this.conduite?.deverrouiller();
     this.titre = titre;
@@ -196,6 +211,7 @@ class MinuteurController extends ChangeNotifier {
     conduite?.verrouiller();
     _fin = _horloge().add(Duration(milliseconds: _resteMs));
     _lancerTimer();
+    musique?.demarrer();
     notifyListeners();
   }
 
@@ -204,6 +220,7 @@ class MinuteurController extends ChangeNotifier {
     _resteMs = _fin!.difference(_horloge()).inMilliseconds.clamp(0, 1 << 31);
     _enPause = true;
     _arreterTimer();
+    musique?.pause();
     notifyListeners();
   }
 
@@ -212,12 +229,14 @@ class MinuteurController extends ChangeNotifier {
     _enPause = false;
     _fin = _horloge().add(Duration(milliseconds: _resteMs));
     _lancerTimer();
+    musique?.reprendre();
     notifyListeners();
   }
 
   /// Remet à zéro (l'exercice est arrêté) : les rôles se déverrouillent.
   void remettreAZero() {
     _arreterTimer();
+    musique?.arreter();
     _remise();
     roles?.deverrouiller();
     conduite
@@ -276,6 +295,7 @@ class MinuteurController extends ChangeNotifier {
   }
 
   void _finir() {
+    musique?.arreter();
     _phase = PhaseMinuteur.fini;
     _enPause = false;
     _resteMs = 0;

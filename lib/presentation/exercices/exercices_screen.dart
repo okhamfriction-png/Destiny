@@ -83,6 +83,7 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
       musique: widget.musique,
       catalogue: widget.bibliotheque?.catalogue,
     );
+    ContexteExercicesDestiny.courant = _destiny;
   }
 
   @override

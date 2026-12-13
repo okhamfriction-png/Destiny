@@ -73,8 +73,8 @@ ValeursRegieSon valeursPourExercice(ValeursRegieSon regie, ReglagesExercicesDest
 typedef RituelExercice = ({AnnonceDestiny annonce, Future<void>? momentChiffre});
 
 /// Les réglages que lit la conduite d'un exercice : recalculés au lancement.
-class _ReglagesConduiteExercice extends ReglagesRegieSon {
-  _ReglagesConduiteExercice(this._valeurs);
+class ReglagesConduiteExercice extends ReglagesRegieSon {
+  ReglagesConduiteExercice(this._valeurs);
 
   ValeursRegieSon _valeurs;
 
@@ -121,7 +121,7 @@ class SeanceExerciceDestiny extends ChangeNotifier {
         _hasard = hasard ?? Random() {
     moments = momentsDestinyS ??
         momentsAuProrata(reglages.momentsDestinyMin, reglages.dureeDe(ExerciceDestiny.longForm), dureeS);
-    _reglagesConduite = _ReglagesConduiteExercice(_valeurs());
+    _reglagesConduite = ReglagesConduiteExercice(_valeurs());
     conduite = ConduiteSon(
       pack: pack,
       reglages: _reglagesConduite,
@@ -176,7 +176,7 @@ class SeanceExerciceDestiny extends ChangeNotifier {
   /// Les lieux déjà passés : « Nouveau lieu » n'y revient pas.
   final TourDesLieux _tour;
   final Random _hasard;
-  late final _ReglagesConduiteExercice _reglagesConduite;
+  late final ReglagesConduiteExercice _reglagesConduite;
   late final ConduiteSon conduite;
 
   ValeursRegieSon _valeurs() => valeursPourExercice(_regie, reglages, longForm: longForm);

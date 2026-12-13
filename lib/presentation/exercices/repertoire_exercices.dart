@@ -191,7 +191,7 @@ class RepertoireExercices {
           titre: musique == null ? x.nom : nomExerciceDestiny(context, musique),
           but: x.explication?.but ?? x.consigne,
           duree: musique == null
-              ? t.t('exercices.minutes', {'n': minutesExercice(x.duree)})
+              ? t.t('exercices.minutes', {'n': minutesExercice(x.reglageMinuteur.dureeS)})
               : dureeLisible(context, destiny.reglages.v.dureeDe(musique)),
           joueurs: x.explication?.joueurs ?? '',
           explication: explicationCarnet(x),
@@ -205,7 +205,8 @@ class RepertoireExercices {
       return entree(
         titre: e.titre,
         but: e.but,
-        duree: e.duree,
+        // Un seul chrono : la durée d'une scène, sans tours.
+        duree: t.t('exercices.minutes', {'n': minutesExercice(e.minuteur.dureeS)}),
         joueurs: e.joueurs,
         explication: explicationGrammaire(e),
         page: (_) => FicheExerciceScreen(
@@ -213,6 +214,7 @@ class RepertoireExercices {
           theme: g.themeExercice(e.themeId),
           rubrique: s.nom,
           bibliotheque: bibliotheque,
+          destiny: destiny,
         ),
       );
     }

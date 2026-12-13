@@ -233,13 +233,8 @@ class _MinuteurScreenState extends State<MinuteurScreen> {
                               if (OutilDuCoach.remplaceAppels(x.exercice.outil)) OutilDuCoach(conduite: x),
                               // Sous le pouce du coach pendant le jeu.
                               PanneauDanger(conduite: x),
-                              if (m.phase == PhaseMinuteur.pause &&
-                                  x.exercice.questionEntreTours.isNotEmpty &&
-                                  m.tour >= x.exercice.questionApresTour)
-                                QuestionEntreTours(texte: x.exercice.questionEntreTours),
                               // Le métronome d'abord : c'est lui qui donne le rythme.
                               PanneauMetronome(conduite: x, bat: m.phase == PhaseMinuteur.jeu && !m.enPause),
-                              PanneauEtapes(conduite: x),
                               if (!OutilDuCoach.remplaceAppels(x.exercice.outil)) OutilDuCoach(conduite: x),
                               QuiAQuiB(conduite: x),
                               PanneauInfoSecrete(conduite: x),
@@ -419,10 +414,13 @@ class AppelsCoach extends StatelessWidget {
 /// Le réglage du minuteur : les préréglages, les minutes et les secondes,
 /// le nombre de tours, la pause entre deux tours.
 class EditeurReglageMinuteur extends StatelessWidget {
-  const EditeurReglageMinuteur({super.key, required this.reglage, required this.onChanged});
+  const EditeurReglageMinuteur({super.key, required this.reglage, required this.onChanged, this.avecTours = true});
 
   final ReglageMinuteur reglage;
   final ValueChanged<ReglageMinuteur> onChanged;
+
+  /// Faux pour un exercice : un seul temps, sans tours ni pauses.
+  final bool avecTours;
 
   @override
   Widget build(BuildContext context) {
@@ -473,19 +471,22 @@ class EditeurReglageMinuteur extends StatelessWidget {
       ligne(k('reglage_secondes'), sec.toString().padLeft(2, '0'),
           r.dureeS > 5 ? () => onChanged(r.copie(dureeS: r.dureeS - 5)) : null,
           () => onChanged(r.copie(dureeS: r.dureeS + 5)), 'reglage_sec'),
+      if (avecTours)
       ligne(k('reglage_tours'), '${r.tours}', r.tours > 1 ? () => onChanged(r.copie(tours: r.tours - 1)) : null,
           r.tours < ReglageMinuteur.toursMax ? () => onChanged(r.copie(tours: r.tours + 1)) : null, 'reglage_tours'),
-      if (r.tours > 1)
+      if (avecTours && r.tours > 1)
         ligne(k('reglage_pause'), k('secondes', {'n': '${r.pauseS}'}),
             r.pauseS > 0 ? () => onChanged(r.copie(pauseS: r.pauseS - 5)) : null,
             r.pauseS < ReglageMinuteur.pauseMax ? () => onChanged(r.copie(pauseS: r.pauseS + 5)) : null,
             'reglage_pause'),
+      if (avecTours) ...[
       const SizedBox(height: 4),
       Text(
         k('resume', {'total': formatMinuteur(r.totalS)}),
         textAlign: TextAlign.center,
         style: TextStyle(fontFamily: kPoliceTexte, fontSize: 13.5, color: c.texteSecondaire),
       ),
+      ],
     ]);
   }
 }

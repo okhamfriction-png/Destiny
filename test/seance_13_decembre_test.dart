@@ -15,7 +15,6 @@ import 'package:destiny/presentation/exercices/etapes_seance.dart';
 import 'package:destiny/presentation/exercices/fiche_exercice_screen.dart';
 import 'package:destiny/presentation/exercices/conduite_vues.dart';
 import 'package:destiny/presentation/exercices/seances_screen.dart';
-import 'package:destiny/presentation/minuteur/minuteur_screen.dart';
 import 'package:destiny/application/exercices/seances_store.dart';
 import 'package:destiny/presentation/theme/destiny_theme.dart';
 import 'package:flutter/material.dart';
@@ -314,15 +313,23 @@ void main() {
       }
     });
 
-    testWidgets('la carte s\'affiche en haut du crescendo, pas de « L\'échec glorieux »', (tester) async {
+    testWidgets('la carte est dans la bulle d\'aide du crescendo, pas de « L\'échec glorieux »', (tester) async {
       await ouvrir(tester,
           FicheExerciceScreen(exercice: g.exercice('crescendo')!, minuteur: MinuteurController(periodique: false), banques: banques));
+      expect(find.byKey(const ValueKey('regles_regles_13_decembre')), findsNothing, reason: 'pas sur la fiche');
+      await toucher(tester, 'aide_exercice');
       expect(find.byKey(const ValueKey('regles_regles_13_decembre')), findsOneWidget);
       expect(find.text('1. Une envie, pas un problème.'), findsOneWidget);
+      final echec = g.exercice('echec_glorieux')!;
+      await tester.pumpWidget(const SizedBox());
       await ouvrir(tester,
-          FicheExerciceScreen(exercice: g.exercice('echec_glorieux')!, minuteur: MinuteurController(periodique: false), banques: banques));
+          FicheExerciceScreen(exercice: echec, minuteur: MinuteurController(periodique: false), banques: banques));
+      expect(find.text('« ${echec.ceQuiCompte} »'), findsNothing);
+      await toucher(tester, 'aide_exercice');
       expect(find.byKey(const ValueKey('regles_regles_13_decembre')), findsNothing);
-      expect(find.byKey(const ValueKey('fiche_ce_qui_compte')), findsOneWidget);
+      final compte = find.text('« ${echec.ceQuiCompte} »');
+      await tester.scrollUntilVisible(compte, 200, scrollable: find.descendant(of: find.byType(BottomSheet), matching: find.byType(Scrollable)).first);
+      expect(compte, findsOneWidget);
     });
   });
 
@@ -353,7 +360,7 @@ void main() {
       expect(bpm(), t.t('exercices.coach.metronome_bpm', {'n': '65'}));
     });
 
-    testWidgets('la séance : les règles en haut, dix étapes, et le choix du coach', (tester) async {
+    testWidgets('la séance : les règles dans la bulle d\'aide, dix étapes, et le choix du coach', (tester) async {
       final s = g.seancesExercices.firstWhere((x) => x.id == 'on_joue_beaucoup');
       expect(s.titre, 'On joue beaucoup, on teste beaucoup');
       expect([for (final e in s.etapes) '${titreEtape(g, e)} ${e.minutes}'], [
@@ -379,12 +386,16 @@ void main() {
           ['quatre_reactions', 'prise_de_conscience']);
 
       await ouvrir(tester, SeanceScreen(seance: s, store: SeancesStore()));
+      expect(find.byKey(const ValueKey('regles_regles_13_decembre')), findsNothing);
+      await toucher(tester, 'aide_exercice');
       expect(find.byKey(const ValueKey('regles_regles_13_decembre')), findsOneWidget);
+      expect(find.text(s.aide), findsOneWidget);
+      await toucher(tester, 'fermer_fenetre');
       await toucher(tester, 'etape_8');
       expect(find.byType(ChoixEtapeScreen), findsOneWidget);
       await toucher(tester, 'choix_1');
       expect(find.byType(FicheExerciceScreen), findsOneWidget);
-      expect(find.text(t.t('seances.etape', {'n': '9', 'total': '11'})), findsOneWidget);
+      expect(find.text(t.t('seances.etape', {'n': '9', 'total': '11'})), findsNothing, reason: 'pas de compteur');
       expect(find.text(g.exercice('quatre_reactions')!.titre), findsWidgets);
     });
 
@@ -403,47 +414,47 @@ void main() {
       expect(await PrioritesSeances.lire(s.id), 'Couper au moment le plus fort');
     });
 
-    testWidgets('le minuteur : le métronome bat pendant le jeu, la question tombe entre deux tours', (tester) async {
+    testWidgets('la fiche : le métronome bat quand le chrono tourne ; la question à observer est dans l\'aide',
+        (tester) async {
       final h = Horloge();
-      final oui = g.exercice('oui_et')!;
-      final m = MinuteurController(horloge: h.call, periodique: false)
-        ..preparer(oui.minuteur, titre: oui.titre, conduite: conduitePour('oui_et'));
-      await ouvrir(tester, MinuteurScreen(controleur: m));
+      final m = MinuteurController(horloge: h.call, periodique: false);
+      await ouvrir(tester, FicheExerciceScreen(exercice: g.exercice('oui_et')!, minuteur: m, banques: banques));
       bool bat() => tester.widget<PulsationMetronome>(find.byType(PulsationMetronome)).actif;
       expect(bat(), isFalse);
-      m.demarrer();
+      final demarrer = find.byKey(const ValueKey('chrono_demarrer'));
+      await tester.scrollUntilVisible(demarrer, 300, scrollable: find.byType(Scrollable).first);
+      await tester.ensureVisible(demarrer);
+      await tester.pumpAndSettle();
+      await tester.tap(demarrer);
       await tester.pump(const Duration(milliseconds: 300));
+      expect(m.tourne, isTrue);
+      expect(m.reglage.tours, 1, reason: 'un seul chrono');
       expect(bat(), isTrue);
-      m.mettreEnPause();
+      await tester.tap(find.byKey(const ValueKey('chrono_pause')));
       await tester.pump(const Duration(milliseconds: 300));
       expect(bat(), isFalse);
-      m.remettreAZero();
+      await toucher(tester, 'chrono_zero');
+      expect(m.actif, isFalse);
       await tester.pumpWidget(const SizedBox());
 
       final e = g.exercice('crescendo')!;
-      final lieu = g.lieux.first;
-      final roles = RolesController(banque: banques.banque, nombre: 4, hasard: Random(5))..definirLieu(lieu.nom, lieu.roles);
-      final m2 = MinuteurController(horloge: h.call, periodique: false)
-        ..preparer(e.minuteur, titre: e.titre, roles: roles, conduite: conduitePour(e.id, roles: roles), duosAlternes: true);
-      await ouvrir(tester, MinuteurScreen(controleur: m2));
-      m2.demarrer();
-      // Après le tour 1, pas encore d'événement : pas de question.
-      h.avancer(240);
-      m2.rafraichir();
+      await ouvrir(tester,
+          FicheExerciceScreen(exercice: e, minuteur: MinuteurController(periodique: false), banques: banques));
+      expect(find.text(e.questionEntreTours), findsNothing);
+      // L'événement : on l'ajoute quand on veut, d'un tap.
+      final evenement = find.byKey(const ValueKey('fiche_evenement'));
+      await tester.scrollUntilVisible(evenement, 300, scrollable: find.byType(Scrollable).first);
+      expect(find.byKey(const ValueKey('situation_0')), findsNothing);
+      await tester.ensureVisible(evenement);
       await tester.pumpAndSettle();
-      expect(m2.phase, PhaseMinuteur.pause);
-      expect(find.byKey(const ValueKey('question_entre_tours')), findsNothing);
-      // Après le tour 3, le premier duo a joué son événement.
-      m2
-        ..tourSuivant()
-        ..tourSuivant();
-      h.avancer(240);
-      m2.rafraichir();
+      await tester.tap(evenement);
       await tester.pumpAndSettle();
-      expect((m2.phase, m2.tour), (PhaseMinuteur.pause, 3));
-      expect(find.text(e.questionEntreTours), findsOneWidget);
-      m2.remettreAZero();
-      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('situation_0')), findsOneWidget);
+      await toucher(tester, 'aide_exercice');
+      final question = find.text('« ${e.questionEntreTours} »');
+      await tester.scrollUntilVisible(question, 200,
+          scrollable: find.descendant(of: find.byType(BottomSheet), matching: find.byType(Scrollable)).first);
+      expect(question, findsOneWidget);
     });
 
     test('chaque texte des nouveaux écrans existe', () {

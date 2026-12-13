@@ -169,11 +169,6 @@ class _ExerciceDestinyScreenState extends State<ExerciceDestinyScreen> {
                                 style: TextStyle(fontFamily: kPoliceTexte, fontSize: 14, color: c.texteSecondaire),
                               ),
                             ],
-                            const SizedBox(height: 18),
-                            Text(widget.consigne,
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                    fontFamily: kPoliceTexte, fontSize: 14.5, height: 1.4, color: c.texteSecondaire)),
                             if (s.packIncomplet)
                               Padding(
                                 padding: const EdgeInsets.only(top: 10),

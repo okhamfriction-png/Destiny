@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../../application/exercices/musique_exercice.dart';
 import '../../../application/exercices/seance_exercice_destiny.dart';
 import '../../../application/exercices/tour_des_lieux.dart';
 import '../../../application/roles/banques_store.dart';
@@ -45,6 +46,10 @@ class ContexteExercicesDestiny {
   final MusicController? musique;
   final CatalogStore? catalogue;
 
+  /// Celui de l'onglet Exercices : les fiches et les séances y prennent la
+  /// musique des actes.
+  static ContexteExercicesDestiny? courant;
+
   PackAudio? _packVide;
   PackAudio get pack => regieSon?.pack ?? (_packVide ??= PackAudio());
 
@@ -70,6 +75,32 @@ class ContexteExercicesDestiny {
       l = c == null ? [] : [for (final x in await c.getLocations()) if (x.actif) (id: x.id, nom: x.name)];
     }
     return l..sort((a, b) => Grammaire.normaliser(a.nom).compareTo(Grammaire.normaliser(b.nom)));
+  }
+
+  /// Le lieu du pack (ou du catalogue) qui porte ce nom.
+  Future<String?> idDuLieu(String nom) async {
+    final cle = Grammaire.normaliser(nom);
+    for (final l in await lieux()) {
+      if (Grammaire.normaliser(l.nom) == cle) return l.id;
+    }
+    return null;
+  }
+
+  /// La musique d'un exercice : celle d'un acte, sur son lieu.
+  MusiqueExercice musiqueExercice() => MusiqueExercice(
+        pack: pack,
+        valeurs: () => valeursPourExercice(regieSon?.reglages.v ?? ValeursRegieSon(), reglages.v),
+        muet: () => audio.muted,
+        avantMusique: _avantMusique,
+      );
+
+  /// Une seule musique à la fois : la bibliothèque et la régie du spectacle
+  /// se taisent.
+  void _avantMusique() {
+    if (musique?.playing ?? false) musique!.stop();
+    final r = regieSon?.conduite;
+    // La musique d'entrée finit de sortir en fondu sous celle du lieu.
+    if (r != null && !r.entreeEnCours && r.lecteurs.values.any((l) => l.actif)) r.stopTout();
   }
 
   Future<List<Danger>> dangers() async => await catalogue?.getDangers() ?? const <Danger>[];
@@ -103,14 +134,7 @@ class ContexteExercicesDestiny {
         rolesDuLieu: rolesDuLieu,
         tour: TourDesLieux.instance,
         muet: () => audio.muted,
-        // Une seule musique à la fois : la bibliothèque et la régie du
-        // spectacle se taisent.
-        avantMusique: () {
-          if (musique?.playing ?? false) musique!.stop();
-          final r = regieSon?.conduite;
-          // La musique d'entrée finit de sortir en fondu sous celle du lieu.
-          if (r != null && !r.entreeEnCours && r.lecteurs.values.any((l) => l.actif)) r.stopTout();
-        },
+        avantMusique: _avantMusique,
       );
 }
 
@@ -396,7 +420,6 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 640),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                    Paragraphe(widget.contexte.consigne(widget.exercice)),
                     if (!widget.contexte.avecPack) Text(k('sans_pack'), style: style),
                     // Le long form seulement : la musique d'entrée, avant le
                     // choix du lieu (pas dans les exercices courts).

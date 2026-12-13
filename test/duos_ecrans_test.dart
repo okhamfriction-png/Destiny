@@ -322,39 +322,41 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('la fiche « Lieu, rôles, situation » : les règles, les deux duos, le duo qui joue', (tester) async {
+  testWidgets('la fiche « Lieu, rôles, situation » : les deux duos et le chrono ; les règles dans la bulle d\'aide',
+      (tester) async {
     final m = MinuteurController(periodique: false);
     await _ouvrir(
         tester, FicheExerciceScreen(exercice: g.exercice('lieu_roles_situation')!, catalogue: catalogue, minuteur: m),
         hauteur: 9000);
-    expect(_cle('fiche_regles'), findsOneWidget);
-    for (final x in t.liste('roles.regles')) {
-      expect(find.textContaining(x, findRichText: true), findsWidgets);
-    }
     expect(_cle('duo_0'), findsOneWidget);
     expect(_cle('duo_1'), findsOneWidget);
     expect(_cle('situation_0'), findsOneWidget);
-    // De haut en bas : consignes, règles, duos, minuteur, appels.
+    // Rien que le jeu : pas de règles ni d'appels sur la fiche.
+    expect(_cle('aide_regles_relation'), findsNothing);
+    expect(_cle('aide_appels'), findsNothing);
+    // De haut en bas : les duos, puis le chrono.
     double y(String k) => tester.getTopLeft(_cle(k)).dy;
-    expect([y('fiche_regles'), y('duo_0'), y('duo_1'), y('fiche_lancer_minuteur'), y('fiche_appels')],
-        [...[y('fiche_regles'), y('duo_0'), y('duo_1'), y('fiche_lancer_minuteur'), y('fiche_appels')]]..sort());
-    await tester.tap(_cle('fiche_lancer_minuteur'));
-    await tester.pumpAndSettle();
+    expect([y('duo_0'), y('duo_1'), y('fiche_chrono')], [...[y('duo_0'), y('duo_1'), y('fiche_chrono')]]..sort());
+    await tester.tap(_cle('chrono_demarrer'));
+    await tester.pump();
     final r = m.roles!;
-    expect(r.duoActif, 0);
-    final (lieu, tirage) = (r.lieu, r.tirage);
-    await tester.tap(_cle('minuteur_demarrer'));
+    expect(m.tourne, isTrue);
+    expect(m.reglage.tours, 1);
+    expect(r.verrouille, isTrue);
+    expect(_cle('minuteur_tour_suivant'), findsNothing);
+    final tirage = r.tirage;
+    await tester.tap(_cle('chrono_zero'));
     await tester.pump();
-    await tester.tap(_cle('minuteur_tour_suivant'));
-    await tester.pump();
-    expect((m.tour, r.duoActif), (2, 1));
-    expect(r.lieu, isNot(lieu));
-    expect(r.tirage, isNot(same(tirage)));
-    await tester.tap(_cle('minuteur_roles'));
+    expect(r.verrouille, isFalse);
+    expect(r.tirage, same(tirage), reason: 'remettre à zéro garde les rôles');
+    // Les règles de la relation : dans la bulle d'aide.
+    await tester.tap(_cle('aide_exercice'));
     await tester.pumpAndSettle();
-    expect(find.descendant(of: _cle('annonce_1'), matching: _cle('duo_actif')), findsOneWidget);
-    expect(find.descendant(of: _cle('annonce_0'), matching: _cle('duo_actif')), findsNothing);
-    expect(_cle('annonce_cadenas'), findsOneWidget);
+    expect(_cle('aide_regles_relation'), findsOneWidget);
+    for (final x in t.liste('roles.regles')) {
+      expect(find.textContaining(x, findRichText: true), findsWidgets);
+    }
+    expect(_cle('aide_appels'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
