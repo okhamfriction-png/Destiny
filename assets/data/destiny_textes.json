@@ -2146,8 +2146,21 @@
       "statut_haut": "Le plus haut",
       "statut_bas": "Le plus bas",
       "a_la_tache": "La tâche de A",
-      "relancer_tirage": "En tirer une autre"
-    }
+      "relancer_tirage": "En tirer une autre",
+      "qui_a_b_noms": "{na} : {a}   ·   {nb} : {b}",
+      "info_secrete": "L'info secrète",
+      "info_secrete_aide": "Seulement pour le {role} : il touche sa carte pour lire l'info, puis la retouche pour la cacher. L'autre ne regarde pas.",
+      "autre_info": "Une autre info",
+      "metronome": "Métronome",
+      "metronome_moins": "Plus lent",
+      "metronome_plus": "Plus vite",
+      "metronome_bpm": "{n} battements par minute",
+      "metronome_aide": "Sans son. Il bat pendant le jeu, sur l'écran du minuteur.",
+      "a_observer": "À observer"
+    },
+    "ce_qui_compte": "Ce qui compte",
+    "entre_tours": "Entre deux tours",
+    "ouvrir_exercice_lie": "Ouvrir l'exercice"
   },
   "livret": {
     "titre": "Le livret de règles",
@@ -2789,7 +2802,8 @@
       "banques_evenements_scene": "Événements de scène",
       "banques_reactions_stress": "Réactions au stress",
       "banques_taches_reelles": "Tâches réelles",
-      "banques_raisons_personnelles": "Raisons personnelles"
+      "banques_raisons_personnelles": "Raisons personnelles",
+      "banques_infos_secretes": "Infos secrètes"
     },
     "titre": "Banques",
     "nombre": "{n} éléments",
@@ -2823,15 +2837,21 @@
     "situations_manquent": "Paires sans situation ({n})",
     "situations_manquent_aide": "Ces paires de rôles n’ont pas encore de situation de départ : touche-les pour l’écrire.",
     "situation_a_ecrire": "À écrire",
-    "paire": "{a} et {b}"
+    "paire": "{a} et {b}",
+    "niveaux": {
+      "tous": "Tous",
+      "leger": "Léger",
+      "moyen": "Moyen",
+      "fort": "Fort"
+    }
   },
   "seances": {
-    "etape": "Séance — exercice {n} / {total}",
+    "etape": "Séance — étape {n} / {total}",
     "suivant": "Exercice suivant",
     "bouton": "Séances",
     "titre": "Séances",
     "aide": "Enchaîne plusieurs exercices : à la fin de chacun, l’appli propose le suivant avec son minuteur prêt.",
-    "resume": "{n} exercices · {minutes} min",
+    "resume": "{n} étapes · {minutes} min",
     "nouvelle": "Nouvelle séance",
     "minutes": "{n} min",
     "commencer": "Commencer",
@@ -2848,6 +2868,15 @@
     "ajouter": "Ajouter un exercice",
     "enregistrer": "Enregistrer",
     "moins": "Une minute de moins",
-    "plus": "Une minute de plus"
+    "plus": "Une minute de plus",
+    "note_coach": "Pour le coach",
+    "choix_aide": "Choisis la suite de la séance :",
+    "ou": " ou ",
+    "regles_detail": "Voir le détail",
+    "regles_masquer": "Masquer le détail",
+    "priorite_titre": "La priorité",
+    "priorite": "Une seule priorité pour le prochain spectacle",
+    "priorite_aide": "Gardée sur cet appareil, et rappelée en haut de la séance.",
+    "priorite_notee": "Priorité notée : {texte}"
   }
 }

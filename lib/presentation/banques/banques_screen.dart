@@ -167,6 +167,10 @@ class _BanqueScreenState extends State<BanqueScreen> {
               for (final (i, x) in contenu.indexed)
                 Row(children: [
                   Expanded(child: Puce(x)),
+                  if (_store.banque.niveauDe(widget.cle.replaceFirst('banques.', ''), x) case final n
+                      when n.isNotEmpty)
+                    Text(t.t('banques.niveaux.$n'),
+                        style: TextStyle(fontFamily: kPoliceTexte, fontSize: 13, color: c.texteSecondaire)),
                   IconButton(
                     key: ValueKey('banque_modifier_$i'),
                     tooltip: t.t('banques.modifier'),
@@ -200,12 +204,26 @@ class _BanqueScreenState extends State<BanqueScreen> {
 /// Le bouton « Tirer » d'une banque, et ce qu'il a tiré (jamais deux fois
 /// de suite la même chose).
 class TirageBanque extends StatefulWidget {
-  const TirageBanque({super.key, required this.cle, this.banques, this.avecTitre = true, this.hasard});
+  const TirageBanque({
+    super.key,
+    required this.cle,
+    this.banques,
+    this.avecTitre = true,
+    this.hasard,
+    this.niveauParDefaut = '',
+  });
 
   final String cle;
   final BanquesStore? banques;
   final bool avecTitre;
   final Random? hasard;
+
+  /// Pour une banque graduée (les émotions) : le niveau choisi au départ
+  /// (`leger` à l'acte 1 ; vide : tous les niveaux).
+  final String niveauParDefaut;
+
+  /// Les niveaux d'une banque graduée, du plus léger au plus fort.
+  static const List<String> niveaux = ['leger', 'moyen', 'fort'];
 
   @override
   State<TirageBanque> createState() => _TirageBanqueState();
@@ -214,10 +232,21 @@ class TirageBanque extends StatefulWidget {
 class _TirageBanqueState extends State<TirageBanque> {
   late final BanquesStore _store = widget.banques ?? BanquesStore.instance;
   late final Random _rng = widget.hasard ?? Random();
+  late String _niveau = widget.niveauParDefaut;
   String? _tire;
 
-  void _tirer() {
+  String get _banque => widget.cle.startsWith('banques.') ? widget.cle.substring(8) : '';
+  bool get _graduee => _store.banque.niveaux[_banque]?.isNotEmpty ?? false;
+
+  /// Ce qu'on peut tirer : toute la banque, ou le niveau choisi.
+  List<String> get _source {
     final l = _store.contenu(widget.cle);
+    if (!_graduee || _niveau.isEmpty) return l;
+    return [for (final x in l) if (_store.banque.niveauDe(_banque, x) == _niveau) x];
+  }
+
+  void _tirer() {
+    final l = _source;
     if (l.isEmpty) return;
     final autres = [for (final x in l) if (x != _tire) x];
     final source = autres.isEmpty ? l : autres;
@@ -241,6 +270,19 @@ class _TirageBanqueState extends State<TirageBanque> {
                   letterSpacing: 1.1,
                   fontWeight: FontWeight.w700,
                   color: c.titre)),
+        if (_graduee)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Wrap(spacing: 8, runSpacing: 6, alignment: WrapAlignment.center, children: [
+              for (final n in ['', ...TirageBanque.niveaux])
+                ChoiceChip(
+                  key: ValueKey('niveau_${widget.cle}_${n.isEmpty ? 'tous' : n}'),
+                  label: Text(t.t('banques.niveaux.${n.isEmpty ? 'tous' : n}')),
+                  selected: _niveau == n,
+                  onSelected: (_) => setState(() => _niveau = n),
+                ),
+            ]),
+          ),
         if (_tire != null)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),

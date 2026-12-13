@@ -8007,22 +8007,284 @@
       "tirage_auto": true,
       "inverse_par_tour": true,
       "archetypes_pour_b": true
+    },
+    {
+      "id": "echec_glorieux",
+      "titre": "L'échec glorieux",
+      "source": "Répétition du 13 décembre 2026",
+      "duree": "5 min",
+      "joueurs": "tout le groupe, en cercle",
+      "notion": "aimer se tromper",
+      "but": "Faire tomber la peur de se tromper, celle qui garde le comédien « dans sa tête ».",
+      "etapes": [
+        "Le groupe compte de 1 à 20, chacun à son tour, sans ordre fixé ni signe.",
+        "Si deux personnes parlent en même temps, c'est raté.",
+        "Les deux lèvent les bras et crient « J'ai raté ! », et tout le groupe les applaudit comme des stars.",
+        "On repart de 1."
+      ],
+      "exemples": [],
+      "contre_exemples": [
+        "S'excuser.",
+        "Baisser la tête.",
+        "Rire jaune."
+      ],
+      "debrief": "",
+      "variante": "",
+      "theme": "echauffement",
+      "minuteur": {
+        "duree_s": 300,
+        "tours": 1,
+        "pause_s": 0
+      },
+      "roles": false,
+      "situation": false,
+      "lieu": "aucun",
+      "nb_joueurs": 0,
+      "banques": [],
+      "appels_coach": [
+        "J'ai raté !"
+      ],
+      "ce_qui_compte": "Ce n'est pas d'arriver à 20, c'est d'aimer se tromper.",
+      "exemple_joue": [
+        "(Le cercle. Le groupe compte.)",
+        "Inès | Un.",
+        "Malo | Deux.",
+        "Sami et Lou | Trois !",
+        "Sami et Lou | (les bras en l'air) J'ai raté !",
+        "(Tout le groupe applaudit comme pour des stars. On repart de 1.)"
+      ]
+    },
+    {
+      "id": "oui_et",
+      "titre": "« Oui, et » à toute vitesse",
+      "source": "Répétition du 13 décembre 2026",
+      "duree": "4 tours de 1 min",
+      "joueurs": "en duo",
+      "notion": "prendre la première idée",
+      "but": "Lâcher prise en prenant la première idée.",
+      "etapes": [
+        "Les deux racontent une seule histoire, une phrase chacun.",
+        "Chaque phrase commence par « Oui, et ».",
+        "Le coach impose un rythme rapide en tapant dans ses mains."
+      ],
+      "exemples": [],
+      "contre_exemples": [
+        "Chercher une bonne idée.",
+        "S'arrêter pour réfléchir.",
+        "« Oui, mais… » : c'est un non déguisé."
+      ],
+      "debrief": "",
+      "variante": "Au dernier tour, on garde l'esprit du « Oui, et » sans dire les mots.",
+      "theme": "echauffement",
+      "minuteur": {
+        "duree_s": 60,
+        "tours": 4,
+        "pause_s": 10
+      },
+      "roles": false,
+      "situation": false,
+      "lieu": "aucun",
+      "nb_joueurs": 2,
+      "banques": [],
+      "appels_coach": [],
+      "ce_qui_compte": "Il n'y a ni erreur ni échec : la seule règle, c'est de ne pas ralentir.",
+      "exemple_joue": [
+        "Anna | On part en vacances dans un sous-marin.",
+        "Bilal | Oui, et j'ai déjà repeint les hublots.",
+        "Anna | Oui, et tu les as peints de l'intérieur, donc on ne voit plus rien.",
+        "Bilal | Oui, et c'est pour ça que j'ai invité ta mère : elle connaît la route."
+      ],
+      "metronome": {
+        "bpm": 60,
+        "min": 40,
+        "max": 120
+      }
+    },
+    {
+      "id": "mais_donc",
+      "titre": "Mais… donc",
+      "source": "Répétition du 13 décembre 2026",
+      "duree": "4 tours de 1 min",
+      "joueurs": "en duo",
+      "notion": "retournements et conséquences",
+      "but": "Faire avancer une histoire par des retournements et des conséquences.",
+      "etapes": [
+        "Comme « Oui, et », une histoire à deux, une phrase chacun, sur le rythme du coach.",
+        "Les phrases commencent tour à tour par « Mais » et par « Donc »."
+      ],
+      "exemples": [],
+      "contre_exemples": [
+        "Un « Mais » qui ne change rien.",
+        "Un « Donc » qui n'est pas la conséquence de la phrase d'avant."
+      ],
+      "debrief": "",
+      "variante": "",
+      "theme": "echauffement",
+      "minuteur": {
+        "duree_s": 60,
+        "tours": 4,
+        "pause_s": 10
+      },
+      "roles": false,
+      "situation": false,
+      "lieu": "aucun",
+      "nb_joueurs": 2,
+      "banques": [],
+      "appels_coach": [],
+      "exemple_joue": [
+        "Léa | Paul ouvre sa boulangerie pour la première fois.",
+        "Malik | Mais le four refuse de s'allumer.",
+        "Léa | Donc il cuit ses croissants sur le radiateur.",
+        "Malik | Mais le radiateur appartient au voisin.",
+        "Léa | Donc le voisin entre, en peignoir, pour le récupérer."
+      ],
+      "metronome": {
+        "bpm": 60,
+        "min": 40,
+        "max": 120
+      }
+    },
+    {
+      "id": "maitre_valet",
+      "titre": "Le maître et le serviteur",
+      "source": "Keith Johnstone ; répétition du 13 décembre 2026",
+      "duree": "6 tours de 2 min",
+      "joueurs": "en duo, ou en trio (variante)",
+      "notion": "le statut",
+      "but": "Deux statuts très lisibles, et un serviteur qui gagne du pouvoir en douce.",
+      "etapes": [
+        "L'appli tire un lieu de Destiny et désigne qui est le maître et qui est le serviteur.",
+        "Le maître ne touche à rien lui-même : il demande tout.",
+        "Le serviteur sert parfaitement, sans jamais prendre la place du maître ouvertement.",
+        "Avant la scène, le coach souffle au serviteur une info que le maître ne connaît pas. L'appli en propose une, en secret : le serviteur touche sa carte pour la lire, puis la touche encore pour la cacher.",
+        "Le serviteur sort l'info quand il veut.",
+        "Le coach coupe dès que l'info a fait son effet sur le maître : il dépend du serviteur, ou il doit changer son plan."
+      ],
+      "exemples": [
+        "Le serviteur peut proposer deux choix qui l'arrangent tous les deux : « Le gris, Madame. Le bleu vous donne l'air d'avoir dormi ici. »"
+      ],
+      "contre_exemples": [
+        "Un serviteur qui ne fait que s'excuser et descendre (« je suis vraiment mauvais »). Il reste serviteur, mais il doit grappiller du pouvoir, pas en perdre.",
+        "Se révolter d'un coup : on prend le pouvoir en servant."
+      ],
+      "debrief": "À quel moment le maître a-t-il compris qu'il dépendait du serviteur ? Le public l'a-t-il senti avant lui ?",
+      "variante": "La balance (inspirée du spectacle « Méchant ») : un troisième comédien, au bord, souffle des choses à l'oreille de l'un des deux, qui doit s'en servir.",
+      "theme": "statut",
+      "minuteur": {
+        "duree_s": 120,
+        "tours": 6,
+        "pause_s": 20
+      },
+      "roles": false,
+      "situation": false,
+      "lieu": "tire",
+      "nb_joueurs": 2,
+      "banques": [],
+      "appels_coach": [],
+      "exemple_joue": [
+        "(Le tribunal. Le juge donne des ordres courts, sans se justifier.)",
+        "Juge | Mon café.",
+        "Huissier | (il sert le café) Le témoin principal a changé sa version, il attend dehors. Je le fais entrer, ou vous finissez votre café d'abord ?",
+        "(Le juge dépend de lui.)"
+      ],
+      "inverse_par_tour": true,
+      "noms_a_b": [
+        "Maître",
+        "Serviteur"
+      ],
+      "info_secrete": "infos_secretes"
+    },
+    {
+      "id": "crescendo",
+      "titre": "Le crescendo",
+      "source": "Répétition du 13 décembre 2026",
+      "duree": "3 tours de 4 min par duo",
+      "joueurs": "2 duos",
+      "notion": "une couche de plus à chaque tour",
+      "but": "Rejouer la même scène trois fois, en ajoutant une couche à chaque tour : l'envie, puis l'événement, puis le statut.",
+      "etapes": [
+        "Tour 1 : lieu, rôle, relation et envie. Chacun arrive avec une envie. Pas de problème.",
+        "Tour 2 : la même chose, plus un événement. L'appli tire la situation de la paire de rôles. L'événement nourrit les envies, et il se joue dans le lieu.",
+        "Tour 3 : la même chose, plus le statut. À chaque phase, le statut monte d'un cran, et le coach marque les phases avec « Cran ! ». Pas d'inversion de statut."
+      ],
+      "exemples": [],
+      "contre_exemples": [
+        "Arriver au tour 1 avec un problème (« le four est en panne ») au lieu d'une envie.",
+        "Aller chercher l'événement ailleurs : il se joue dans le lieu.",
+        "Dire son statut au lieu de le jouer.",
+        "Inverser le statut au tour 3."
+      ],
+      "debrief": "",
+      "variante": "",
+      "theme": "scene",
+      "minuteur": {
+        "duree_s": 240,
+        "tours": 6,
+        "pause_s": 20,
+        "tours_fixes": true
+      },
+      "roles": true,
+      "situation": false,
+      "lieu": "tire",
+      "nb_joueurs": 4,
+      "banques": [
+        "envies_acte1"
+      ],
+      "appels_coach": [
+        "Change !",
+        "Cran !",
+        "Envie !",
+        "Reste ici !"
+      ],
+      "etapes_des_tours": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "exemple_joue": [
+        "(Tour 3. Le salon de coiffure. Deux frères ont hérité du salon de leur père.)",
+        "Le frère patron | Sur le contrat, c'est moi qui ai le plus d'actions.",
+        "Le nouveau | La moitié du carnet de rendez-vous, c'est mon nom.",
+        "(Personne ne dit « c'est moi le patron ».)"
+      ],
+      "question_entre_tours": "Qu'est-ce que l'événement a changé, même visuellement ?",
+      "question_apres_tour": 3,
+      "duos_alternes": true,
+      "situation_au_tour": 3,
+      "aide_appels": [
+        "À tout moment : on remplace la dernière réplique par une autre.",
+        "Tour 3 : le statut monte d'un cran.",
+        "Tu arrives avec un problème : donne une envie.",
+        "Tu sors du lieu : reste ici."
+      ]
     }
   ],
   "themes_exercices": [
+    {
+      "id": "echauffement",
+      "nom": "Échauffement",
+      "sous_titre": "Lâcher prise avant de jouer",
+      "principe": "« Il n'est pas dans sa tête, il est dans l'histoire. »",
+      "explication": "Tiré de la répétition du 13 décembre et du comédien de « Méchant » : il voit le lieu, il reprend les erreurs des autres, il lâche prise. Ces échauffements font tomber la peur de se tromper."
+    },
     {
       "id": "crow",
       "nom": "CROW",
       "sous_titre": "Qui, avec qui, pour quoi, où",
       "principe": "« Les histoires, ce sont toujours des histoires de personnes qui souffrent. » (Mark Jane)",
-      "explication": "Character, Relationship, Objective, Where : le personnage, la relation, le vouloir et le lieu, posés dans les premières secondes. Chez Destiny, l'objectif, c'est le vouloir, et sous le vouloir il y a le besoin."
+      "explication": "Character, Relationship, Objective, Where : le personnage, la relation, le vouloir et le lieu, posés dans les premières secondes. Chez Destiny, l'objectif, c'est le vouloir, et sous le vouloir il y a le besoin.",
+      "acte": 1
     },
     {
       "id": "lieu",
       "nom": "Lieu",
       "sous_titre": "Un seul lieu, bien installé",
       "principe": "« Je suis sûr que ce spectacle devrait se jouer dans un seul espace. » (Mark Jane)",
-      "explication": "Le huis clos fait monter la pression, et tout ce qu'on installe au début reste à portée de main jusqu'à la fin."
+      "explication": "Le huis clos fait monter la pression, et tout ce qu'on installe au début reste à portée de main jusqu'à la fin.",
+      "acte": 1
     },
     {
       "id": "destiny",
@@ -8048,14 +8310,16 @@
         "Qu'est-ce que je perds, concrètement ?",
         "Pour quand ?",
         "Est-ce que l'autre peut me le donner ou me l'enlever ?"
-      ]
+      ],
+      "acte": 1
     },
     {
       "id": "scene",
       "nom": "Scène",
       "sous_titre": "Construire une scène qui avance",
       "principe": "« Va le chercher ! »",
-      "explication": "Tiré de la comparaison entre le spectacle du 3 décembre et « Beetroots and Murder », le long form de Shoot From The Hip : faire monter la relation cran par cran, jouer le conflit face à face, et faire arriver quelque chose."
+      "explication": "Tiré de la comparaison entre le spectacle du 3 décembre et « Beetroots and Murder », le long form de Shoot From The Hip : faire monter la relation cran par cran, jouer le conflit face à face, et faire arriver quelque chose.",
+      "acte": 1
     },
     {
       "id": "jeux",
@@ -8063,6 +8327,13 @@
       "sous_titre": "Les jeux courts de Shoot From The Hip",
       "principe": "« Change ! »",
       "explication": "Tirés des spectacles « HUGE » et « #4 – Max Fosh » de Shoot From The Hip : des jeux courts, rythmés, avec le public. Ils servent l'écoute, l'acceptation et l'énergie."
+    },
+    {
+      "id": "statut",
+      "nom": "Statut",
+      "sous_titre": "Qui domine, et comment ça se voit",
+      "principe": "« Le statut se joue, il ne se dit pas. »",
+      "explication": "Inspiré de Keith Johnstone et de la répétition du 13 décembre. On monte par le corps (lenteur, immobilité, regard tenu) ou par un fait, jamais en disant « c'est moi le patron »."
     }
   ],
   "obsolete": [
@@ -8161,6 +8432,114 @@
         {
           "exercice": "coup_a_la_porte",
           "minutes": 10
+        }
+      ]
+    },
+    {
+      "id": "on_joue_beaucoup",
+      "titre": "On joue beaucoup, on teste beaucoup",
+      "regles": "regles_13_decembre",
+      "aide": "Tirée de la répétition du 13 décembre. On joue beaucoup, on teste beaucoup : les règles du jour s'affichent aussi en haut des exercices de scène, de CROW et de statut.",
+      "etapes": [
+        {
+          "titre": "Échauffement libre",
+          "minutes": 5,
+          "note": "Parle du comédien de « Méchant » : il n'est pas dans sa tête, il est dans l'histoire. Il voit le lieu, il reprend les erreurs des autres, il lâche prise."
+        },
+        {
+          "exercice": "echec_glorieux",
+          "minutes": 5
+        },
+        {
+          "exercice": "oui_et",
+          "minutes": 5
+        },
+        {
+          "exercice": "mais_donc",
+          "minutes": 5
+        },
+        {
+          "exercice": "maitre_valet",
+          "minutes": 30
+        },
+        {
+          "exercice": "crescendo",
+          "minutes": 50
+        },
+        {
+          "titre": "Pause",
+          "minutes": 10
+        },
+        {
+          "exercice": "long_form_test",
+          "minutes": 30,
+          "note": "Acte 1 retravaillé, avec les règles du 13 décembre : une envie, pas un problème ; on ne sort jamais du lieu ; le statut se joue ; on coupe au moment le plus fort."
+        },
+        {
+          "titre": "Au choix du coach",
+          "minutes": 30,
+          "choix": [
+            {
+              "titre": "Un long form complet",
+              "etapes": [
+                {
+                  "titre": "Un long form complet",
+                  "minutes": 30,
+                  "exercice_lie": "destiny_long_form",
+                  "note": "Ouvre le Long form avec le bouton ci-dessous et joue-le. Reviens ensuite ici pour passer au débrief."
+                }
+              ]
+            },
+            {
+              "titre": "Réactions au danger, en version courte",
+              "resume": "Les quatre réactions, puis La prise de conscience",
+              "etapes": [
+                {
+                  "exercice": "quatre_reactions",
+                  "minutes": 15
+                },
+                {
+                  "exercice": "prise_de_conscience",
+                  "minutes": 15
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "titre": "Débrief",
+          "minutes": 10,
+          "note": "Qu'est-ce qui a marché ? Puis une seule priorité pour le prochain spectacle, pas deux.",
+          "priorite": true
+        }
+      ]
+    }
+  ],
+  "regles_de_jeu": [
+    {
+      "id": "regles_13_decembre",
+      "titre": "Règles du 13 décembre",
+      "themes": [
+        "crow",
+        "scene",
+        "statut"
+      ],
+      "regles": [
+        {
+          "titre": "Une envie, pas un problème.",
+          "texte": "À l'acte 1, chacun arrive avec une envie (« aujourd'hui, je veux faire ma première fournée tout seul »), jamais avec un problème (« le four est en panne »). Le problème donne l'impression de faire avancer la scène, mais il la ferme."
+        },
+        {
+          "titre": "On ne sort jamais du lieu.",
+          "texte": "C'est un huis clos : face à un problème, on l'affronte dans le lieu ou on le fait entrer, on ne va pas le chercher ailleurs."
+        },
+        {
+          "titre": "Le statut se joue, il ne se dit pas.",
+          "texte": "Pas de « c'est moi le patron ». On monte par le corps (lenteur, immobilité, regard tenu) ou par un fait (« sur le contrat, c'est moi qui ai le plus d'actions »)."
+        },
+        {
+          "titre": "On coupe au moment le plus fort.",
+          "texte": "Juste après le pic, avant que la scène s'essouffle."
         }
       ]
     }

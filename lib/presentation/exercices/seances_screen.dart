@@ -7,31 +7,37 @@ import '../bibliotheque/bibliotheque_screen.dart';
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
 import '../theme/destiny_theme.dart';
+import 'etapes_seance.dart';
 import 'fiche_exercice_screen.dart';
+
+/// La page d'un exercice du menu, par identifiant (pour le Long form d'une
+/// étape « au choix »).
+typedef PageExercice = WidgetBuilder? Function(String id);
 
 /// Ouvre la première fiche d'une séance (puis chaque fiche propose la
 /// suivante, avec son minuteur prérempli).
-void lancerSeance(BuildContext context, SeanceExercices s, {ContexteBibliotheque? bibliotheque, int depuis = 0}) {
-  final g = context.grammaire;
+void lancerSeance(BuildContext context, SeanceExercices s,
+    {ContexteBibliotheque? bibliotheque, int depuis = 0, PageExercice? pageExercice}) {
   if (depuis >= s.etapes.length) return;
-  final ex = g.exercice(s.etapes[depuis].exerciceId);
-  if (ex == null) return;
+  final etape = EtapeEnCours(seance: s, index: depuis, pageExercice: pageExercice);
   Navigator.of(context).push(MaterialPageRoute<void>(
-    builder: (_) => FicheExerciceScreen(
-      exercice: ex,
-      theme: g.themeExercice(ex.themeId),
-      bibliotheque: bibliotheque,
-      etape: EtapeEnCours(seance: s, index: depuis),
-    ),
+    builder: (ctx) => pageEtape(ctx, etape, bibliotheque: bibliotheque),
   ));
 }
 
 /// Les séances : celles livrées avec l'appli et celles qu'on compose soi-même.
 class SeancesScreen extends StatefulWidget {
-  const SeancesScreen({super.key, this.bibliotheque, this.store, this.rangement = RangementExercices.vide});
+  const SeancesScreen({
+    super.key,
+    this.bibliotheque,
+    this.store,
+    this.rangement = RangementExercices.vide,
+    this.pageExercice,
+  });
 
   final ContexteBibliotheque? bibliotheque;
   final SeancesStore? store;
+  final PageExercice? pageExercice;
 
   /// Le rangement du menu, repris pour choisir un exercice.
   final RangementExercices rangement;
@@ -71,7 +77,11 @@ class _SeancesScreenState extends State<SeancesScreen> {
                 sousTitre: k('resume', {'n': '${s.etapes.length}', 'minutes': '${s.minutes}'}),
                 devant: Icon(s.fournie ? Icons.star_rounded : Icons.playlist_play_rounded),
                 onTap: () => _ouvrir(SeanceScreen(
-                    seance: s, bibliotheque: widget.bibliotheque, store: _store, rangement: widget.rangement)),
+                    seance: s,
+                    bibliotheque: widget.bibliotheque,
+                    store: _store,
+                    rangement: widget.rangement,
+                    pageExercice: widget.pageExercice)),
               ),
             const SizedBox(height: 12),
             FilledButton.icon(
@@ -96,12 +106,14 @@ class SeanceScreen extends StatelessWidget {
     this.bibliotheque,
     required this.store,
     this.rangement = RangementExercices.vide,
+    this.pageExercice,
   });
 
   final SeanceExercices seance;
   final ContexteBibliotheque? bibliotheque;
   final SeancesStore store;
   final RangementExercices rangement;
+  final PageExercice? pageExercice;
 
   @override
   Widget build(BuildContext context) {
@@ -115,21 +127,46 @@ class SeanceScreen extends StatelessWidget {
       enfants: [
         Text(k('resume', {'n': '${seance.etapes.length}', 'minutes': '${seance.minutes}'}),
             style: TextStyle(fontFamily: kPoliceTexte, fontSize: 14, color: c.texteSecondaire)),
+        if (seance.aide.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Paragraphe(seance.aide),
+        ],
+        if (g.regles(seance.regles) case final r?) ...[
+          CarteReglesDeJeu(regles: r),
+          const SizedBox(height: 8),
+        ],
+        FutureBuilder<String>(
+          future: PrioritesSeances.lire(seance.id),
+          builder: (context, p) => (p.data ?? '').isEmpty
+              ? const SizedBox.shrink()
+              : Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Paragraphe(k('priorite_notee', {'texte': p.data!}), gras: true),
+                ),
+        ),
         const SizedBox(height: 12),
         for (var i = 0; i < seance.etapes.length; i++)
           ElementListe(
             key: ValueKey('etape_$i'),
-            titre: '${i + 1}. ${g.exercice(seance.etapes[i].exerciceId)?.titre ?? seance.etapes[i].exerciceId}',
+            titre: '${i + 1}. ${titreEtape(g, seance.etapes[i])}',
+            sousTitre: seance.etapes[i].estChoix
+                ? seance.etapes[i].choix.map((x) => x.titre).join(k('ou'))
+                : seance.etapes[i].note.isEmpty
+                    ? null
+                    : seance.etapes[i].note,
             apres: Text(k('minutes', {'n': '${seance.etapes[i].minutes}'}),
                 style: TextStyle(
                     fontFamily: kPoliceTexte, fontSize: 13.5, fontWeight: FontWeight.w600, color: c.texteSecondaire)),
-            onTap: () => lancerSeance(context, seance, bibliotheque: bibliotheque, depuis: i),
+            onTap: () =>
+                lancerSeance(context, seance, bibliotheque: bibliotheque, depuis: i, pageExercice: pageExercice),
           ),
         const SizedBox(height: 14),
         FilledButton.icon(
           key: const ValueKey('seance_commencer'),
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(54)),
-          onPressed: seance.etapes.isEmpty ? null : () => lancerSeance(context, seance, bibliotheque: bibliotheque),
+          onPressed: seance.etapes.isEmpty
+              ? null
+              : () => lancerSeance(context, seance, bibliotheque: bibliotheque, pageExercice: pageExercice),
           icon: const Icon(Icons.play_arrow_rounded),
           label: Text(k('commencer')),
         ),
@@ -140,10 +177,9 @@ class SeanceScreen extends StatelessWidget {
             store: store,
             rangement: rangement,
             seance: seance.fournie
-                ? SeanceExercices(
+                ? seance.copie(
                     id: 'seance_${DateTime.now().millisecondsSinceEpoch}',
                     titre: k('copie_de', {'titre': seance.titre}),
-                    etapes: seance.etapes,
                   )
                 : seance,
           )),
@@ -256,7 +292,10 @@ class _EditeurSeanceScreenState extends State<EditeurSeanceScreen> {
   Future<void> _enregistrer() async {
     final t = context.textes;
     final titre = _titre.text.trim().isEmpty ? t.t('seances.sans_titre') : _titre.text.trim();
-    await widget.store.enregistrer(SeanceExercices(id: _id, titre: titre, etapes: _etapes));
+    final s = widget.seance;
+    await widget.store.enregistrer(s == null
+        ? SeanceExercices(id: _id, titre: titre, etapes: _etapes)
+        : s.copie(id: _id, titre: titre, etapes: _etapes));
     if (mounted) Navigator.of(context).pop();
   }
 
@@ -295,14 +334,14 @@ class _EditeurSeanceScreenState extends State<EditeurSeanceScreen> {
             decoration: decorCarte(c, rayon: 12),
             child: Row(children: [
               Expanded(
-                child: Text('${i + 1}. ${g.exercice(_etapes[i].exerciceId)?.titre ?? _etapes[i].exerciceId}',
+                child: Text('${i + 1}. ${titreEtape(g, _etapes[i])}',
                     style: TextStyle(fontFamily: kPoliceTexte, fontSize: 15, fontWeight: FontWeight.w700, color: c.texte)),
               ),
               IconButton(
                 tooltip: k('moins'),
                 visualDensity: VisualDensity.compact,
                 onPressed: _etapes[i].minutes > 1
-                    ? () => _changer(i, EtapeSeance(exerciceId: _etapes[i].exerciceId, minutes: _etapes[i].minutes - 1))
+                    ? () => _changer(i, _etapes[i].copie(minutes: _etapes[i].minutes - 1))
                     : null,
                 icon: const Icon(Icons.remove_rounded),
               ),
@@ -310,8 +349,7 @@ class _EditeurSeanceScreenState extends State<EditeurSeanceScreen> {
               IconButton(
                 tooltip: k('plus'),
                 visualDensity: VisualDensity.compact,
-                onPressed: () =>
-                    _changer(i, EtapeSeance(exerciceId: _etapes[i].exerciceId, minutes: _etapes[i].minutes + 1)),
+                onPressed: () => _changer(i, _etapes[i].copie(minutes: _etapes[i].minutes + 1)),
                 icon: const Icon(Icons.add_rounded),
               ),
               IconButton(

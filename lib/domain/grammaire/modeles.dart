@@ -955,6 +955,7 @@ class ThemeExercice {
     required this.principe,
     required this.explication,
     this.questions = const [],
+    this.acte = 0,
   });
 
   final String id;
@@ -963,9 +964,51 @@ class ThemeExercice {
   final String principe;
   final String explication;
 
+  /// L'acte que travaille le thème (1 : l'acte 1, où l'on tire des émotions
+  /// légères), 0 sinon.
+  final int acte;
+
   /// Les questions affichées en haut de chaque exercice du thème (les trois
   /// questions de l'enjeu).
   final List<String> questions;
+}
+
+/// Une règle de jeu : son titre, en une phrase, et ce qu'elle veut dire.
+class RegleDeJeu {
+  const RegleDeJeu({required this.titre, required this.texte});
+
+  final String titre;
+  final String texte;
+}
+
+/// Des règles tirées d'une répétition (« Règles du 13 décembre »), affichées
+/// en haut des exercices de certains thèmes et dans l'aide d'une séance.
+class ReglesDeJeu {
+  const ReglesDeJeu({required this.id, required this.titre, required this.themes, required this.regles});
+
+  final String id;
+  final String titre;
+
+  /// Les thèmes d'exercices en haut desquels elles s'affichent.
+  final List<String> themes;
+  final List<RegleDeJeu> regles;
+}
+
+/// Le métronome visuel d'un exercice : le tempo de départ et ses bornes, en
+/// battements par minute.
+class ReglageMetronome {
+  const ReglageMetronome({this.bpm = 60, this.min = 40, this.max = 120});
+
+  final int bpm;
+  final int min;
+  final int max;
+
+  static ReglageMetronome? depuisJson(Object? j) {
+    if (j is! Map) return null;
+    final min = ((j['min'] as num?)?.toInt() ?? 40).clamp(10, 300);
+    final max = ((j['max'] as num?)?.toInt() ?? 120).clamp(min, 300);
+    return ReglageMetronome(bpm: ((j['bpm'] as num?)?.toInt() ?? 60).clamp(min, max), min: min, max: max);
+  }
 }
 
 /// D'où vient le lieu d'un exercice : tiré par l'appli, choisi (par le
@@ -1066,6 +1109,13 @@ class ExerciceGrammaire {
     this.reperes = const [],
     this.tourReactions = 0,
     this.tirageAuto = false,
+    this.ceQuiCompte = '',
+    this.metronome,
+    this.nomsAB = const [],
+    this.infoSecrete = '',
+    this.questionEntreTours = '',
+    this.questionApresTour = 1,
+    this.situationAuTour = 0,
   });
 
   final String id;
@@ -1150,30 +1200,144 @@ class ExerciceGrammaire {
   /// Les [banques] sont tirées d'office, à chaque tour.
   final bool tirageAuto;
 
+  /// Ce qui compte vraiment, en une phrase (« aimer se tromper »).
+  final String ceQuiCompte;
+
+  /// Un métronome visuel, sans son, pour imposer le rythme.
+  final ReglageMetronome? metronome;
+
+  /// Le nom de A et de B (« Maître », « Serviteur ») ; vide : A et B.
+  final List<String> nomsAB;
+
+  /// La banque d'où vient l'info secrète de B, qu'il est seul à lire.
+  final String infoSecrete;
+
+  /// La question à observer pendant la pause entre deux tours, à partir de
+  /// la fin du tour [questionApresTour].
+  final String questionEntreTours;
+  final int questionApresTour;
+
+  /// Le tour du minuteur où la situation de chaque duo apparaît (0 : dès le
+  /// tirage, si l'exercice en a une).
+  final int situationAuTour;
+
   /// Vrai si l'exercice se conduit pas à pas (étapes, archétypes, danger).
-  bool get conduit => etapes.isNotEmpty || danger || archetypes != ModeArchetypes.aucun;
+  bool get conduit =>
+      etapes.isNotEmpty || danger || archetypes != ModeArchetypes.aucun || infoSecrete.isNotEmpty || metronome != null;
 }
 
-/// Une étape de séance : un exercice et sa durée en minutes.
+/// Une étape de séance : un exercice et sa durée en minutes ; ou une étape
+/// libre (« Échauffement libre », « Pause », « Débrief »), avec un titre et
+/// une note pour le coach ; ou un choix du coach entre plusieurs suites.
 class EtapeSeance {
-  const EtapeSeance({required this.exerciceId, required this.minutes});
+  const EtapeSeance({
+    this.exerciceId = '',
+    required this.minutes,
+    this.titre = '',
+    this.note = '',
+    this.choix = const [],
+    this.exerciceLie = '',
+    this.priorite = false,
+  });
 
+  /// L'exercice de la grammaire (vide : une étape libre ou un choix).
   final String exerciceId;
   final int minutes;
 
-  Map<String, dynamic> versJson() => {'exercice': exerciceId, 'minutes': minutes};
+  /// Le titre d'une étape libre ou d'un choix.
+  final String titre;
+
+  /// Ce que le coach doit dire ou faire à cette étape.
+  final String note;
+
+  /// Les suites possibles : le coach en choisit une au moment d'y arriver.
+  final List<ChoixEtape> choix;
+
+  /// Un exercice du menu à ouvrir depuis l'étape libre (le Long form).
+  final String exerciceLie;
+
+  /// L'étape demande d'écrire la priorité pour le prochain spectacle.
+  final bool priorite;
+
+  bool get estExercice => exerciceId.isNotEmpty;
+  bool get estChoix => choix.isNotEmpty;
+
+  EtapeSeance copie({int? minutes}) => EtapeSeance(
+        exerciceId: exerciceId,
+        minutes: (minutes ?? this.minutes).clamp(1, 180),
+        titre: titre,
+        note: note,
+        choix: choix,
+        exerciceLie: exerciceLie,
+        priorite: priorite,
+      );
+
+  Map<String, dynamic> versJson() => {
+        if (exerciceId.isNotEmpty) 'exercice': exerciceId,
+        'minutes': minutes,
+        if (titre.isNotEmpty) 'titre': titre,
+        if (note.isNotEmpty) 'note': note,
+        if (choix.isNotEmpty) 'choix': [for (final c in choix) c.versJson()],
+        if (exerciceLie.isNotEmpty) 'exercice_lie': exerciceLie,
+        if (priorite) 'priorite': true,
+      };
 
   static EtapeSeance? depuisJson(Object? j) {
     if (j is! Map) return null;
     final id = '${j['exercice'] ?? ''}';
-    if (id.isEmpty) return null;
-    return EtapeSeance(exerciceId: id, minutes: ((j['minutes'] as num?)?.toInt() ?? 5).clamp(1, 180));
+    final titre = '${j['titre'] ?? ''}';
+    if (id.isEmpty && titre.isEmpty) return null;
+    return EtapeSeance(
+      exerciceId: id,
+      minutes: ((j['minutes'] as num?)?.toInt() ?? 5).clamp(1, 180),
+      titre: titre,
+      note: '${j['note'] ?? ''}',
+      choix: [
+        for (final c in (j['choix'] as List? ?? const []))
+          if (ChoixEtape.depuisJson(c) case final ChoixEtape x) x,
+      ],
+      exerciceLie: '${j['exercice_lie'] ?? ''}',
+      priorite: j['priorite'] == true,
+    );
+  }
+}
+
+/// Une suite possible d'une étape « au choix du coach » : son titre, et les
+/// étapes qui prennent sa place.
+class ChoixEtape {
+  const ChoixEtape({required this.titre, this.resume = '', required this.etapes});
+
+  final String titre;
+  final String resume;
+  final List<EtapeSeance> etapes;
+
+  Map<String, dynamic> versJson() => {
+        'titre': titre,
+        if (resume.isNotEmpty) 'resume': resume,
+        'etapes': [for (final e in etapes) e.versJson()],
+      };
+
+  static ChoixEtape? depuisJson(Object? j) {
+    if (j is! Map) return null;
+    final etapes = [
+      for (final e in (j['etapes'] as List? ?? const []))
+        if (EtapeSeance.depuisJson(e) case final EtapeSeance x) x,
+    ];
+    if (etapes.isEmpty) return null;
+    return ChoixEtape(titre: '${j['titre'] ?? ''}', resume: '${j['resume'] ?? ''}', etapes: etapes);
   }
 }
 
 /// Une séance : une liste d'exercices à enchaîner dans l'ordre.
 class SeanceExercices {
-  const SeanceExercices({required this.id, required this.titre, required this.etapes, this.fournie = false});
+  const SeanceExercices({
+    required this.id,
+    required this.titre,
+    required this.etapes,
+    this.fournie = false,
+    this.aide = '',
+    this.regles = '',
+  });
 
   final String id;
   final String titre;
@@ -1182,11 +1346,38 @@ class SeanceExercices {
   /// Une séance livrée avec l'appli (on peut la copier, pas la modifier).
   final bool fournie;
 
+  /// Ce qu'il faut savoir avant de commencer.
+  final String aide;
+
+  /// Les règles de jeu de la séance (identifiant de `regles_de_jeu`).
+  final String regles;
+
   int get minutes => etapes.fold(0, (s, e) => s + e.minutes);
+
+  /// La même séance, où le choix de l'étape [index] est fait : ses étapes
+  /// prennent sa place.
+  SeanceExercices avecChoix(int index, ChoixEtape choix) => SeanceExercices(
+        id: id,
+        titre: titre,
+        etapes: [...etapes.take(index), ...choix.etapes, ...etapes.skip(index + 1)],
+        fournie: fournie,
+        aide: aide,
+        regles: regles,
+      );
+
+  SeanceExercices copie({required String id, required String titre, List<EtapeSeance>? etapes}) => SeanceExercices(
+        id: id,
+        titre: titre,
+        etapes: etapes ?? this.etapes,
+        aide: aide,
+        regles: regles,
+      );
 
   Map<String, dynamic> versJson() => {
         'id': id,
         'titre': titre,
+        if (aide.isNotEmpty) 'aide': aide,
+        if (regles.isNotEmpty) 'regles': regles,
         'etapes': [for (final e in etapes) e.versJson()],
       };
 
@@ -1199,6 +1390,8 @@ class SeanceExercices {
           .whereType<EtapeSeance>()
           .toList(),
       fournie: fournie,
+      aide: '${j['aide'] ?? ''}',
+      regles: '${j['regles'] ?? ''}',
     );
   }
 }
@@ -1244,6 +1437,7 @@ class Grammaire {
     required this.exercices,
     required this.themesExercices,
     this.seancesExercices = const [],
+    this.reglesDeJeu = const [],
     required this.obsolete,
     required this.directionArtistique,
     required this.serie,
@@ -1284,6 +1478,20 @@ class Grammaire {
 
   /// Les séances d'exercices prêtes à l'emploi.
   final List<SeanceExercices> seancesExercices;
+
+  /// Les règles de jeu tirées des répétitions.
+  final List<ReglesDeJeu> reglesDeJeu;
+
+  /// Les règles [id], s'il y en a.
+  ReglesDeJeu? regles(String id) {
+    for (final r in reglesDeJeu) {
+      if (r.id == id) return r;
+    }
+    return null;
+  }
+
+  /// Les règles à afficher en haut des exercices du thème [themeId].
+  List<ReglesDeJeu> reglesDuTheme(String themeId) => [for (final r in reglesDeJeu) if (r.themes.contains(themeId)) r];
 
   /// L'exercice [id], s'il existe.
   ExerciceGrammaire? exercice(String id) {
@@ -1344,6 +1552,7 @@ class Grammaire {
       exercices: exercices,
       themesExercices: themesExercices,
       seancesExercices: seancesExercices,
+      reglesDeJeu: reglesDeJeu,
       obsolete: obsolete,
       directionArtistique: directionArtistique,
       serie: serie,

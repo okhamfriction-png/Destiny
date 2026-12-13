@@ -83,10 +83,11 @@ void main() {
 
   group('le carnet', () {
     test('les anciens thèmes restent, intacts', () {
-      // 32 exercices d'avant, et les 4 exercices Destiny (Duo, Impro filée,
-      // Trio, Long form).
-      expect(carnet.exercices, hasLength(36));
-      expect(carnet.exercices.where((e) => e.categorie != 'Destiny'), hasLength(32));
+      // 30 exercices d'avant, et les 4 exercices Destiny (Duo, Impro filée,
+      // Trio, Long form). « Oui, et » et « Le maître et le valet », complétés
+      // le 13 décembre, sont passés dans la grammaire.
+      expect(carnet.exercices, hasLength(34));
+      expect(carnet.exercices.where((e) => e.categorie != 'Destiny'), hasLength(30));
       expect({for (final e in carnet.exercices) e.categorie},
           {'Échauffement', 'Statut', 'Spontanéité', 'Écoute', 'Dialogue', 'Imagination', 'Destiny'});
       expect(carnet.virelangues, hasLength(50));
@@ -159,9 +160,9 @@ void main() {
   });
 
   group('les exercices de la grammaire', () {
-    test('les 52 exercices sont rangés dans les sept thèmes', () {
+    test('les 57 exercices sont rangés dans les neuf thèmes', () {
       final g = chargee.grammaire;
-      expect(g.exercices, hasLength(52));
+      expect(g.exercices, hasLength(57));
       for (final th in g.themesExercices) {
         expect(g.exercices.where((e) => e.themeId == th.id), isNotEmpty, reason: th.id);
         if (const ['crow', 'lieu', 'destiny'].contains(th.id)) expect(th.principe, contains('Mark Jane'));
@@ -303,7 +304,7 @@ void main() {
             return const SizedBox.shrink();
           }));
       expect(repertoire.categories, hasLength(6), reason: 'rien dans « Autres »');
-      expect(repertoire.toutes, hasLength(89));
+      expect(repertoire.toutes, hasLength(92));
       for (final c in repertoire.categories) {
         await _ouvrir(
             tester,

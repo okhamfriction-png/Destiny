@@ -21,6 +21,7 @@ ExplicationExercice explicationGrammaire(ExerciceGrammaire e) => ExplicationExer
       exemple: e.exempleJoue,
       exemples: e.exemples,
       aEviter: e.contreExemples,
+      astuce: e.ceQuiCompte,
       variante: e.variante,
     );
 

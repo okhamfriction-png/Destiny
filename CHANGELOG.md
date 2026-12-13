@@ -2,6 +2,16 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.16.0 — On joue beaucoup, on teste beaucoup (décembre 2026)
+
+- **Quatre exercices de la répétition du 13 décembre.** L'échec glorieux (on compte jusqu'à 20, et on applaudit ceux qui ratent), « Oui, et » à toute vitesse, Mais… donc, et Le maître et le serviteur. « Oui, et… » et « Le maître et le valet » existaient déjà : ils sont complétés, pas dupliqués.
+- **Un métronome visuel, sans son**, pour « Oui, et » et « Mais… donc » : de 40 à 120 battements par minute, il pulse sur le minuteur pendant le jeu.
+- **Le maître et le serviteur** : l'appli tire un lieu, désigne le maître et le serviteur (ils s'inversent à chaque tour) et propose au serviteur une info secrète. Un tap la montre, un autre la cache ; le maître ne la voit jamais.
+- **Le crescendo** : les mêmes duos rejouent trois fois la même scène. Une envie au tour 1, l'événement de la paire de rôles au tour 2, le statut qui monte cran par cran au tour 3. Entre deux tours, le minuteur affiche la question à observer.
+- **Les règles du 13 décembre** en haut des exercices de CROW, de scène et de statut : une envie, pas un problème ; on ne sort jamais du lieu ; le statut se joue, il ne se dit pas ; on coupe au moment le plus fort.
+- **Des émotions graduées.** Chaque émotion a son niveau (léger, moyen, fort), et 7 nouvelles arrivent. Le bouton « Tirer » propose un filtre par niveau, réglé sur « Léger » pour les exercices de l'acte 1.
+- **Une séance toute prête de 3 h** : « On joue beaucoup, on teste beaucoup ». Elle commence par un échauffement libre avec une note pour le coach, garde une pause, propose un choix au coach (un long form complet, ou les réactions au danger en version courte) et finit par un débrief où l'on note une seule priorité pour le prochain spectacle.
+
 ## 2.15.0 — Les exercices rangés (décembre 2026)
 
 - **Le menu des Exercices est rangé.** Fini les 14 onglets à faire défiler : six grandes catégories, dans l'ordre d'une répétition. S'échauffer, Jouer ensemble, Le personnage, Construire une scène, Face au danger, Formats et jeux.

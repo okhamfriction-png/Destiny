@@ -25,9 +25,11 @@ class ConduiteExercice extends ChangeNotifier {
         _rng = hasard ?? Random(),
         _nombre = roles?.nombre ?? exercice.nbJoueurs.clamp(1, RolesController.nombreMax) {
     roles?.addListener(_suivreRoles);
+    _bpm = exercice.metronome?.bpm ?? 0;
     tirerArchetypes();
     _tirerDanger();
     _tirerBanques();
+    _tirerInfoSecrete();
   }
 
   final ExerciceGrammaire exercice;
@@ -108,6 +110,49 @@ class ConduiteExercice extends ChangeNotifier {
   int get joueurA => exercice.inverseParTour && _tour.isEven ? 1 : 0;
   int get joueurB => 1 - joueurA;
 
+  // -------------------------------------------------------- info secrète
+
+  String _info = '';
+
+  /// Vrai si B reçoit une info secrète (« Le maître et le serviteur »).
+  bool get avecInfoSecrete => exercice.infoSecrete.isNotEmpty;
+
+  /// Vrai si une info est tirée, cachée ou non.
+  bool get infoTiree => _info.isNotEmpty;
+
+  /// L'info secrète, pour le joueur [i] seulement : B, et seulement quand il
+  /// a ouvert sa carte.
+  String? infoVisible(int i) => avecInfoSecrete && i == joueurB && _secretOuvert == i && _info.isNotEmpty ? _info : null;
+
+  void _tirerInfoSecrete() {
+    if (!avecInfoSecrete) return;
+    final l = _banques[exercice.infoSecrete] ?? const [];
+    final autres = [for (final x in l) if (x != _info) x];
+    if (autres.isNotEmpty) _info = _auHasard(autres);
+  }
+
+  /// Une autre info, que B est seul à voir s'il a sa carte ouverte.
+  void autreInfoSecrete() {
+    _tirerInfoSecrete();
+    notifyListeners();
+  }
+
+  // ----------------------------------------------------------- métronome
+
+  int _bpm = 0;
+
+  /// Le tempo du métronome, en battements par minute (0 : pas de métronome).
+  int get bpm => _bpm;
+
+  void changerBpm(int b) {
+    final m = exercice.metronome;
+    if (m == null) return;
+    final n = b.clamp(m.min, m.max);
+    if (n == _bpm) return;
+    _bpm = n;
+    notifyListeners();
+  }
+
   // ---------------------------------------------------------- archétypes
 
   List<Archetype> _tires = const [];
@@ -137,10 +182,14 @@ class ConduiteExercice extends ChangeNotifier {
     return secret && _secretOuvert != i ? null : _tires[i];
   }
 
-  /// Le joueur [i] touche sa carte : il voit son archétype, ou le cache.
-  /// Une seule carte est ouverte à la fois.
+  /// Vrai si le joueur [i] a une carte secrète : son archétype secret, ou
+  /// l'info de B.
+  bool aUnSecret(int i) => (secret && joueursAvecArchetype.contains(i)) || (avecInfoSecrete && i == joueurB);
+
+  /// Le joueur [i] touche sa carte : il voit son archétype (ou son info), ou
+  /// le cache. Une seule carte est ouverte à la fois.
   void toucherSecret(int i) {
-    if (!secret || !joueursAvecArchetype.contains(i)) return;
+    if (!aUnSecret(i)) return;
     _secretOuvert = _secretOuvert == i ? null : i;
     if (dangerPourB) _dangerRevele = false;
     notifyListeners();
@@ -387,6 +436,8 @@ class ConduiteExercice extends ChangeNotifier {
     if (exercice.archetypesPourB) _melanger();
     _tirerDanger();
     _tirerBanques();
+    _tirerInfoSecrete();
+    if (exercice.situationAuTour > 0 && n >= exercice.situationAuTour) roles?.revelerSituations();
     _reactions = const [];
     if (exercice.tourReactions == n) tirerReactions();
     notifyListeners();
@@ -421,6 +472,7 @@ class ConduiteExercice extends ChangeNotifier {
     _saut = false;
     _reactions = const [];
     _ordreAvant = _ordreApres = null;
+    if (exercice.situationAuTour > 1) roles?.masquerSituations();
     notifyListeners();
   }
 }

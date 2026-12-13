@@ -357,11 +357,15 @@ class QuiAQuiB extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final x = conduite;
-    if (!x.exercice.inverseParTour) return const SizedBox.shrink();
+    final noms = x.exercice.nomsAB;
+    if (!x.exercice.inverseParTour && noms.length != 2) return const SizedBox.shrink();
+    final a = nomJoueur(context, x, x.joueurA);
+    final b = nomJoueur(context, x, x.joueurB);
     return _Panneau(enfants: [
       Text(
-        context.textes.t('exercices.coach.qui_a_b',
-            {'a': nomJoueur(context, x, x.joueurA), 'b': nomJoueur(context, x, x.joueurB)}),
+        noms.length == 2
+            ? context.textes.t('exercices.coach.qui_a_b_noms', {'na': noms[0], 'a': a, 'nb': noms[1], 'b': b})
+            : context.textes.t('exercices.coach.qui_a_b', {'a': a, 'b': b}),
         key: const ValueKey('qui_a_b'),
         textAlign: TextAlign.center,
         style: TextStyle(
@@ -782,6 +786,221 @@ class _Statuts extends StatelessWidget {
             child: Text(k('statut_reprendre'), textAlign: TextAlign.center),
           ),
         ],
+      ],
+    );
+  }
+}
+
+/// Le nom de B dans l'exercice (« Serviteur »), sinon « B ».
+String nomDeB(ConduiteExercice x) => x.exercice.nomsAB.length == 2 ? x.exercice.nomsAB[1] : 'B';
+
+/// L'info secrète de B (« Le maître et le serviteur ») : lui seul touche sa
+/// carte pour la lire, puis la retouche pour la cacher.
+class PanneauInfoSecrete extends StatelessWidget {
+  const PanneauInfoSecrete({super.key, required this.conduite});
+
+  final ConduiteExercice conduite;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.textes;
+    final c = context.destiny;
+    final x = conduite;
+    if (!x.avecInfoSecrete) return const SizedBox.shrink();
+    String k(String cle, [Map<String, String> v = const {}]) => t.t('exercices.coach.$cle', v);
+    final b = x.joueurB;
+    final info = x.infoVisible(b);
+    final role = nomDeB(x);
+    return _Panneau(titre: k('info_secrete'), enfants: [
+      Paragraphe(k('info_secrete_aide', {'role': role.toLowerCase()})),
+      Material(
+        color: c.selection,
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
+          key: const ValueKey('secret_info'),
+          borderRadius: BorderRadius.circular(14),
+          onTap: () => x.toucherSecret(b),
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Row(children: [
+                Expanded(
+                  child: Text('$role · ${nomJoueur(context, x, b)}',
+                      style: _corps(c, taille: 16).copyWith(fontWeight: FontWeight.w800)),
+                ),
+                Icon(info == null ? Icons.lock_outline_rounded : Icons.lock_open_rounded, color: c.titre),
+              ]),
+              if (info != null)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: Text(info,
+                      key: const ValueKey('info_secrete_texte'),
+                      style: TextStyle(
+                          fontFamily: kPoliceTitres, fontSize: 24, height: 1.2, fontWeight: FontWeight.w800, color: c.texte)),
+                ),
+              Text(k(info == null ? 'toucher_voir' : 'toucher_cacher'),
+                  style: _corps(c, taille: 14).copyWith(color: c.texteSecondaire)),
+            ]),
+          ),
+        ),
+      ),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton.icon(
+          key: const ValueKey('autre_info_secrete'),
+          onPressed: x.autreInfoSecrete,
+          icon: const Icon(Icons.refresh_rounded),
+          label: Text(k('autre_info')),
+        ),
+      ),
+    ]);
+  }
+}
+
+/// Le métronome visuel, sans son : le tempo se règle de [ReglageMetronome.min]
+/// à [ReglageMetronome.max] ; il bat quand [bat] est vrai (pendant le jeu).
+class PanneauMetronome extends StatelessWidget {
+  const PanneauMetronome({super.key, required this.conduite, this.bat = false});
+
+  final ConduiteExercice conduite;
+  final bool bat;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.textes;
+    final c = context.destiny;
+    final x = conduite;
+    final r = x.exercice.metronome;
+    if (r == null) return const SizedBox.shrink();
+    String k(String cle, [Map<String, String> v = const {}]) => t.t('exercices.coach.$cle', v);
+    const pas = 5;
+    return _Panneau(key: const ValueKey('metronome'), titre: k('metronome'), enfants: [
+      Row(children: [
+        IconButton(
+          key: const ValueKey('metronome_moins'),
+          tooltip: k('metronome_moins'),
+          iconSize: 32,
+          onPressed: x.bpm > r.min ? () => x.changerBpm(x.bpm - pas) : null,
+          icon: const Icon(Icons.remove_circle_outline_rounded),
+        ),
+        Expanded(child: Center(child: PulsationMetronome(bpm: x.bpm, actif: bat))),
+        IconButton(
+          key: const ValueKey('metronome_plus'),
+          tooltip: k('metronome_plus'),
+          iconSize: 32,
+          onPressed: x.bpm < r.max ? () => x.changerBpm(x.bpm + pas) : null,
+          icon: const Icon(Icons.add_circle_outline_rounded),
+        ),
+      ]),
+      Text(k('metronome_bpm', {'n': '${x.bpm}'}),
+          key: const ValueKey('metronome_bpm'),
+          textAlign: TextAlign.center,
+          style: _corps(c, taille: 16).copyWith(fontWeight: FontWeight.w700)),
+      Slider(
+        key: const ValueKey('metronome_curseur'),
+        min: r.min.toDouble(),
+        max: r.max.toDouble(),
+        divisions: ((r.max - r.min) ~/ pas).clamp(1, 100),
+        value: x.bpm.toDouble().clamp(r.min.toDouble(), r.max.toDouble()),
+        label: '${x.bpm}',
+        onChanged: (v) => x.changerBpm(v.round()),
+      ),
+      if (!bat) Paragraphe(k('metronome_aide'), italique: true),
+    ]);
+  }
+}
+
+/// Un rond qui pulse à chaque battement, sans son.
+class PulsationMetronome extends StatefulWidget {
+  const PulsationMetronome({super.key, required this.bpm, required this.actif, this.taille = 96});
+
+  final int bpm;
+  final bool actif;
+  final double taille;
+
+  @override
+  State<PulsationMetronome> createState() => _PulsationMetronomeState();
+}
+
+class _PulsationMetronomeState extends State<PulsationMetronome> with SingleTickerProviderStateMixin {
+  late final AnimationController _battement = AnimationController(vsync: this, duration: _periode, value: 1);
+
+  Duration get _periode => Duration(milliseconds: (60000 / widget.bpm.clamp(1, 600)).round());
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.actif) _battement.repeat();
+  }
+
+  @override
+  void didUpdateWidget(PulsationMetronome avant) {
+    super.didUpdateWidget(avant);
+    if (avant.bpm != widget.bpm) _battement.duration = _periode;
+    if (widget.actif && (!avant.actif || avant.bpm != widget.bpm)) {
+      _battement.repeat();
+    } else if (!widget.actif && avant.actif) {
+      _battement
+        ..stop()
+        ..value = 1;
+    }
+  }
+
+  @override
+  void dispose() {
+    _battement.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.destiny;
+    return Semantics(
+      label: context.textes.t('exercices.coach.metronome_bpm', {'n': '${widget.bpm}'}),
+      child: SizedBox(
+        width: widget.taille * 1.3,
+        height: widget.taille * 1.3,
+        child: AnimatedBuilder(
+          animation: _battement,
+          builder: (context, _) {
+            // Un flash au début de chaque battement, qui s'éteint avant le suivant.
+            final f = widget.actif ? (1 - _battement.value) * (1 - _battement.value) : 0.0;
+            return Center(
+              child: Container(
+                key: const ValueKey('metronome_pulsation'),
+                width: widget.taille * (1 + 0.28 * f),
+                height: widget.taille * (1 + 0.28 * f),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: c.or.withValues(alpha: 0.18 + 0.82 * f),
+                  border: Border.all(color: c.or, width: 3),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// La question à observer pendant la pause entre deux tours, en gros.
+class QuestionEntreTours extends StatelessWidget {
+  const QuestionEntreTours({super.key, required this.texte});
+
+  final String texte;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.destiny;
+    return _Panneau(
+      key: const ValueKey('question_entre_tours'),
+      titre: context.textes.t('exercices.coach.a_observer'),
+      bordure: c.or,
+      enfants: [
+        Text(texte,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontFamily: kPoliceTitres, fontSize: 24, height: 1.2, fontWeight: FontWeight.w800, color: c.texte)),
       ],
     );
   }

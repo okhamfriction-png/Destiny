@@ -133,7 +133,10 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
                   child: OutlinedButton.icon(
                     key: const ValueKey('exercices_seances'),
                     onPressed: () =>
-                        _ouvrir(SeancesScreen(bibliotheque: widget.bibliotheque, rangement: carnet.rangement)),
+                        _ouvrir(SeancesScreen(
+                            bibliotheque: widget.bibliotheque,
+                            rangement: carnet.rangement,
+                            pageExercice: (id) => repertoire.entree(id)?.page)),
                     icon: const Icon(Icons.playlist_play_rounded),
                     label: Text(t.t('seances.bouton')),
                   ),

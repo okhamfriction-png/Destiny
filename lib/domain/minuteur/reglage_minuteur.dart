@@ -1,7 +1,7 @@
 /// Le réglage d'un minuteur : la durée d'un tour, le nombre de tours, la
 /// pause entre deux tours, et une alerte visuelle régulière (0 : aucune).
 class ReglageMinuteur {
-  const ReglageMinuteur({required this.dureeS, this.tours = 1, this.pauseS = 0, this.alerteS = 0});
+  const ReglageMinuteur({required this.dureeS, this.tours = 1, this.pauseS = 0, this.alerteS = 0, this.toursFixes = false});
 
   final int dureeS;
   final int tours;
@@ -10,6 +10,10 @@ class ReglageMinuteur {
   /// Toutes les [alerteS] secondes, le minuteur affiche le temps restant en
   /// grand (« La bombe à retardement »).
   final int alerteS;
+
+  /// Les tours font la structure de l'exercice (tour 1, 2, 3) : une étape de
+  /// séance plus longue ne les multiplie pas.
+  final bool toursFixes;
 
   /// Les préréglages rapides.
   static const List<int> prereglages = [30, 60, 90, 120, 180, 300, 600, 1200];
@@ -25,6 +29,7 @@ class ReglageMinuteur {
         tours: (tours ?? this.tours).clamp(1, toursMax),
         pauseS: (pauseS ?? this.pauseS).clamp(0, pauseMax),
         alerteS: alerteS ?? this.alerteS,
+        toursFixes: toursFixes,
       );
 
   /// La durée totale, pauses comprises.
@@ -35,6 +40,7 @@ class ReglageMinuteur {
   /// tours de l'exercice restent s'ils remplissent déjà l'étape.
   ReglageMinuteur pourMinutes(int minutes) {
     final total = minutes * 60;
+    if (toursFixes) return this;
     if (dureeS * tours <= total && dureeS * (tours + 1) + pauseS * tours > total) return this;
     if (dureeS > total) return copie(dureeS: total, tours: 1);
     return copie(tours: (total + pauseS) ~/ (dureeS + pauseS));
@@ -49,6 +55,7 @@ class ReglageMinuteur {
       tours: ((j['tours'] as num?)?.toInt() ?? 1).clamp(1, toursMax),
       pauseS: ((j['pause_s'] as num?)?.toInt() ?? 0).clamp(0, pauseMax),
       alerteS: (j['alerte_s'] as num?)?.toInt() ?? 0,
+      toursFixes: j['tours_fixes'] == true,
     );
   }
 
@@ -57,6 +64,7 @@ class ReglageMinuteur {
         'tours': tours,
         'pause_s': pauseS,
         if (alerteS > 0) 'alerte_s': alerteS,
+        if (toursFixes) 'tours_fixes': true,
       };
 
   @override
@@ -65,10 +73,11 @@ class ReglageMinuteur {
       other.dureeS == dureeS &&
       other.tours == tours &&
       other.pauseS == pauseS &&
-      other.alerteS == alerteS;
+      other.alerteS == alerteS &&
+      other.toursFixes == toursFixes;
 
   @override
-  int get hashCode => Object.hash(dureeS, tours, pauseS, alerteS);
+  int get hashCode => Object.hash(dureeS, tours, pauseS, alerteS, toursFixes);
 }
 
 /// « 2:05 », « 12:00 ».

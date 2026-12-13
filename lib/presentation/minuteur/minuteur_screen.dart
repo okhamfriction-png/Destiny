@@ -233,9 +233,16 @@ class _MinuteurScreenState extends State<MinuteurScreen> {
                               if (OutilDuCoach.remplaceAppels(x.exercice.outil)) OutilDuCoach(conduite: x),
                               // Sous le pouce du coach pendant le jeu.
                               PanneauDanger(conduite: x),
+                              if (m.phase == PhaseMinuteur.pause &&
+                                  x.exercice.questionEntreTours.isNotEmpty &&
+                                  m.tour >= x.exercice.questionApresTour)
+                                QuestionEntreTours(texte: x.exercice.questionEntreTours),
+                              // Le métronome d'abord : c'est lui qui donne le rythme.
+                              PanneauMetronome(conduite: x, bat: m.phase == PhaseMinuteur.jeu && !m.enPause),
                               PanneauEtapes(conduite: x),
                               if (!OutilDuCoach.remplaceAppels(x.exercice.outil)) OutilDuCoach(conduite: x),
                               QuiAQuiB(conduite: x),
+                              PanneauInfoSecrete(conduite: x),
                               PanneauTirages(conduite: x),
                               if (PanneauArchetypes.utile(x))
                                 PanneauArchetypes(conduite: x)

@@ -17,6 +17,7 @@ import '../minuteur/minuteur_screen.dart';
 import '../roles/panneau_roles.dart';
 import '../theme/destiny_theme.dart';
 import 'conduite_vues.dart';
+import 'etapes_seance.dart';
 import 'explication_exercice.dart';
 import 'repertoire_exercices.dart';
 
@@ -76,6 +77,11 @@ const Map<String, String> kNotionsExercices = {
   'le_ralenti': 'archetypes',
   'statut_sous_la_menace': 'archetypes',
   'coup_a_la_porte': 'dangers',
+  'echec_glorieux': 'regles',
+  'oui_et': 'regles',
+  'mais_donc': 'regles',
+  'maitre_valet': 'archetypes',
+  'crescendo': 'vouloir_besoin',
 };
 
 const Map<String, String> _notionsParTheme = {
@@ -86,6 +92,8 @@ const Map<String, String> _notionsParTheme = {
   'scene': 'regles',
   'jeux': 'regles',
   'danger': 'archetypes',
+  'echauffement': 'regles',
+  'statut': 'archetypes',
 };
 
 /// La clé de la Bibliothèque où revoir la notion de [e].
@@ -152,13 +160,24 @@ class EtiquetteExercice extends StatelessWidget {
 /// L'étape de séance dont fait partie une fiche : la séance, et la place de
 /// l'exercice.
 class EtapeEnCours {
-  const EtapeEnCours({required this.seance, required this.index});
+  const EtapeEnCours({required this.seance, required this.index, this.pageExercice});
 
   final SeanceExercices seance;
   final int index;
 
+  /// La page d'un exercice du menu (le Long form), pour une étape qui y
+  /// renvoie.
+  final WidgetBuilder? Function(String id)? pageExercice;
+
   EtapeSeance get etape => seance.etapes[index];
   bool get derniere => index >= seance.etapes.length - 1;
+
+  /// L'étape d'après, dans la même séance.
+  EtapeEnCours get suivante => EtapeEnCours(seance: seance, index: index + 1, pageExercice: pageExercice);
+
+  /// Le choix du coach est fait : ses étapes prennent la place de celle-ci.
+  EtapeEnCours avecChoix(ChoixEtape choix) =>
+      EtapeEnCours(seance: seance.avecChoix(index, choix), index: index, pageExercice: pageExercice);
 }
 
 /// La fiche d'un exercice de la grammaire, de haut en bas : le titre (et
@@ -262,7 +281,9 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
       exercice: _e,
       archetypes: g.archetypes,
       dangers: g.dangers,
-      banques: {for (final b in _e.banques) b: _banques.contenu('banques.$b')},
+      banques: {
+        for (final b in [..._e.banques, if (_e.infoSecrete.isNotEmpty) _e.infoSecrete]) b: _banques.contenu('banques.$b'),
+      },
       roles: _roles,
     );
   }
@@ -318,22 +339,15 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
   SuiteSeance? _suite(NavigatorState nav) {
     final etape = widget.etape;
     if (etape == null || etape.derniere) return null;
-    final g = context.grammaire;
-    final suivante = EtapeEnCours(seance: etape.seance, index: etape.index + 1);
-    final ex = g.exercice(suivante.etape.exerciceId);
-    if (ex == null) return null;
+    final suivante = etape.suivante;
     return SuiteSeance(
-      libelle: ex.titre,
+      libelle: titreEtape(context.grammaire, suivante.etape),
       ouvrir: () => nav.pushReplacement(MaterialPageRoute<void>(
-        builder: (_) => FicheExerciceScreen(
-          exercice: ex,
-          theme: g.themeExercice(ex.themeId),
-          bibliotheque: widget.bibliotheque,
-          catalogue: widget.catalogue,
-          etape: suivante,
-          minuteur: widget.minuteur,
-          banques: widget.banques,
-        ),
+        builder: (ctx) => pageEtape(ctx, suivante,
+            bibliotheque: widget.bibliotheque,
+            catalogue: widget.catalogue,
+            minuteur: widget.minuteur,
+            banques: widget.banques),
       )),
     );
   }
@@ -349,6 +363,11 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
     final questions = widget.theme?.questions ?? context.grammaire.themeExercice(e.themeId)?.questions ?? const [];
     final etape = widget.etape;
     final banquesConduites = e.tirageAuto || e.outil == OutilCoach.reactions;
+    final g = context.grammaire;
+    // Une étape de séance sans exercice (« Pause », « Débrief »).
+    final libre = etape != null && !etape.etape.estExercice;
+    final niveauEmotions = (widget.theme ?? g.themeExercice(e.themeId))?.acte == 1 ? 'leger' : '';
+    final lie = etape == null || etape.etape.exerciceLie.isEmpty ? null : etape.pageExercice?.call(etape.etape.exerciceLie);
 
     return ListenableBuilder(
       listenable: Listenable.merge([_m, _banques]),
@@ -369,7 +388,7 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
             : ListenableBuilder(listenable: Listenable.merge([conduite, _roles]), builder: (_, __) => f(conduite));
         return PageDestiny(
           titre: etape?.seance.titre ?? widget.rubrique ?? widget.theme?.nom ?? e.titre,
-          actions: [BoutonFavori(id: e.id, nom: e.titre)],
+          actions: [if (!libre) BoutonFavori(id: e.id, nom: e.titre)],
           enfants: [
             if (etape != null)
               Padding(
@@ -383,10 +402,25 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
             BandeauAffiche(surtitre: widget.rubrique ?? widget.theme?.nom, titre: e.titre, sousTitre: e.notion),
             const SizedBox(height: 10),
             Wrap(spacing: 12, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
-              EtiquetteExercice(icone: Icons.timer_outlined, texte: e.duree),
-              EtiquetteExercice(icone: Icons.groups_outlined, texte: e.joueurs),
+              if (e.duree.isNotEmpty) EtiquetteExercice(icone: Icons.timer_outlined, texte: e.duree),
+              if (e.joueurs.isNotEmpty) EtiquetteExercice(icone: Icons.groups_outlined, texte: e.joueurs),
               if (avecMarkJane(context, e)) const BadgeMarkJane(),
             ]),
+            for (final r in g.reglesDuTheme(e.themeId)) CarteReglesDeJeu(regles: r),
+            if (etape != null && etape.etape.note.isNotEmpty) ...[
+              const SizedBox(height: 14),
+              NoteCoach(etape.etape.note),
+            ],
+            if (lie != null)
+              OutlinedButton.icon(
+                key: const ValueKey('etape_exercice_lie'),
+                style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(54)),
+                onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: lie)),
+                icon: const Icon(Icons.open_in_new_rounded),
+                label: Text(k('ouvrir_exercice_lie')),
+              ),
+            if (etape != null && etape.etape.priorite)
+              SectionDestiny(titre: t.t('seances.priorite_titre'), enfants: [ChampPriorite(seanceId: etape.seance.id)]),
             if (questions.isNotEmpty) ...[
               const SizedBox(height: 14),
               CadreLisere(
@@ -403,7 +437,14 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
                 ]),
               ),
             ],
-            SectionDestiny(titre: k('but'), enfants: [Paragraphe(e.but)]),
+            if (e.but.isNotEmpty) SectionDestiny(titre: k('but'), enfants: [Paragraphe(e.but)]),
+            if (e.ceQuiCompte.isNotEmpty)
+              SectionDestiny(
+                key: const ValueKey('fiche_ce_qui_compte'),
+                titre: k('ce_qui_compte'),
+                enfants: [EncartReplique(e.ceQuiCompte, couleur: couleur, taille: 16)],
+              ),
+            if (e.consignes.isNotEmpty || e.etapes.isNotEmpty)
             SectionDestiny(titre: k('consignes'), enfants: [
               if (e.etapes.isEmpty)
                 for (var i = 0; i < e.consignes.length; i++) Puce(e.consignes[i], numero: i + 1)
@@ -441,7 +482,12 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
             if ((e.banques.isNotEmpty && !banquesConduites) || e.cartesATirer.isNotEmpty)
               SectionDestiny(titre: k('a_tirer'), enfants: [
                 if (!banquesConduites)
-                  for (final b in e.banques) TirageBanque(key: ValueKey('fiche_banque_$b'), cle: 'banques.$b', banques: _banques),
+                  for (final b in e.banques)
+                    TirageBanque(
+                        key: ValueKey('fiche_banque_$b'),
+                        cle: 'banques.$b',
+                        banques: _banques,
+                        niveauParDefaut: niveauEmotions),
                 if (e.cartesATirer.isNotEmpty) TirageCartes(cartes: e.cartesATirer, couleur: couleur),
               ]),
             if (_avecLieu)
@@ -476,6 +522,8 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
             if (e.conduit)
               SectionDestiny(titre: k('coach.preparer'), enfants: [
                 panneau((x) => QuiAQuiB(conduite: x)),
+                panneau((x) => PanneauInfoSecrete(conduite: x)),
+                panneau((x) => PanneauMetronome(conduite: x)),
                 panneau((x) => PanneauTirages(conduite: x)),
                 panneau((x) => PanneauArchetypes(conduite: x)),
                 panneau((x) => PanneauDanger(conduite: x)),
@@ -499,6 +547,12 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
               const SizedBox(height: 22),
               AppelsCoach(key: const ValueKey('fiche_appels'), appels: e.appelsCoach, aides: e.aideAppels),
             ],
+            if (e.questionEntreTours.isNotEmpty)
+              SectionDestiny(
+                key: const ValueKey('fiche_entre_tours'),
+                titre: k('entre_tours'),
+                enfants: [EncartReplique(e.questionEntreTours, couleur: couleur, taille: 15.5)],
+              ),
             if (e.debrief.isNotEmpty)
               SectionDestiny(titre: k('debrief'), enfants: [EncartReplique(e.debrief, couleur: couleur, taille: 14.5)]),
             if (etape != null && !etape.derniere) ...[
@@ -507,12 +561,10 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> {
                 key: const ValueKey('fiche_suivant'),
                 onPressed: () => _suite(Navigator.of(context))?.ouvrir(),
                 icon: const Icon(Icons.skip_next_rounded),
-                label: Text(t.t('seances.suivant', {
-                  'titre': context.grammaire.exercice(etape.seance.etapes[etape.index + 1].exerciceId)?.titre ?? '',
-                })),
+                label: Text(t.t('seances.suivant', {'titre': titreEtape(g, etape.seance.etapes[etape.index + 1])})),
               ),
             ],
-            if (widget.bibliotheque != null) ...[
+            if (widget.bibliotheque != null && !libre) ...[
               const SizedBox(height: 18),
               OutlinedButton.icon(
                 onPressed: () {

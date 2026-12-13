@@ -149,6 +149,21 @@ class RolesController extends ChangeNotifier {
     _maj(_tireur.avecSituations(_tirage, avec));
   }
 
+  /// Les situations apparaissent en cours de jeu (au tour 2 du crescendo) :
+  /// les duos, les rôles et le lieu ne bougent pas.
+  void revelerSituations() {
+    if (_avecSituation) return;
+    _avecSituation = true;
+    _maj(_tireur.avecSituations(_tirage, true));
+  }
+
+  /// Les situations se cachent de nouveau (l'exercice recommence).
+  void masquerSituations() {
+    if (!_avecSituation) return;
+    _avecSituation = false;
+    _maj(_tireur.avecSituations(_tirage, false));
+  }
+
   /// Le genre du prénom de [i] : on retire son prénom (et son rôle, s'il ne
   /// va pas avec).
   void changerGenre(int i, GenreDemande g) {

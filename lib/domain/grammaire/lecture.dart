@@ -585,6 +585,13 @@ Grammaire lireGrammaire(
           reperes: ls(e['reperes']),
           tourReactions: (e['tour_reactions'] as num?)?.toInt() ?? 0,
           tirageAuto: e['tirage_auto'] == true,
+          ceQuiCompte: s(e['ce_qui_compte']),
+          metronome: ReglageMetronome.depuisJson(e['metronome']),
+          nomsAB: ls(e['noms_a_b']),
+          infoSecrete: s(e['info_secrete']),
+          questionEntreTours: s(e['question_entre_tours']),
+          questionApresTour: (e['question_apres_tour'] as num?)?.toInt() ?? 1,
+          situationAuTour: (e['situation_au_tour'] as num?)?.toInt() ?? 0,
         ),
     ],
     themesExercices: [
@@ -596,6 +603,16 @@ Grammaire lireGrammaire(
           principe: s(t['principe']),
           explication: s(t['explication']),
           questions: ls(t['questions']),
+          acte: (t['acte'] as num?)?.toInt() ?? 0,
+        ),
+    ],
+    reglesDeJeu: [
+      for (final r in maps(j['regles_de_jeu']))
+        ReglesDeJeu(
+          id: s(r['id']),
+          titre: s(r['titre']),
+          themes: ls(r['themes']),
+          regles: [for (final x in maps(r['regles'])) RegleDeJeu(titre: s(x['titre']), texte: s(x['texte']))],
         ),
     ],
     seancesExercices: [

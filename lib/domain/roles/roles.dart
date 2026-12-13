@@ -185,6 +185,7 @@ class BanqueRoles {
     this.femininsMots = const {},
     this.femininsRoles = const {},
     this.banques = const {},
+    this.niveaux = const {},
   });
 
   final List<String> prenomsFeminins;
@@ -207,6 +208,13 @@ class BanqueRoles {
   /// Les banques des exercices, par identifiant (`emotions`, `objets`…).
   final Map<String, List<String>> banques;
 
+  /// Le niveau de chaque élément d'une banque graduée (`emotions` : `leger`,
+  /// `moyen` ou `fort`), par banque. Un élément ajouté à la main n'en a pas.
+  final Map<String, Map<String, String>> niveaux;
+
+  /// Le niveau de [element] dans la banque [banque] (vide : sans niveau).
+  String niveauDe(String banque, String element) => niveaux[banque]?[element] ?? '';
+
   static const BanqueRoles vide = BanqueRoles(
     prenomsFeminins: [],
     prenomsMasculins: [],
@@ -221,7 +229,8 @@ class BanqueRoles {
     Map<String, dynamic> e, {
     ChangementsBanques changements = const ChangementsBanques(),
   }) {
-    List<String> ls(Object? v) => [for (final x in (v as List? ?? const [])) '$x'];
+    // Un élément de banque est un texte, ou `{nom, niveau}` (banque graduée).
+    List<String> ls(Object? v) => [for (final x in (v as List? ?? const [])) x is Map ? '${x['nom'] ?? ''}' : '$x'];
     List<String> avec(List<String> base, String cle) {
       final retires = changements.retraits[cle] ?? const <String>[];
       final gardes = [for (final x in base) if (!retires.contains(x)) x];
@@ -285,6 +294,14 @@ class BanqueRoles {
       femininsRoles: ms(fem['roles']),
       banques: {
         for (final x in banques.entries) x.key: avec(ls(x.value), 'banques.${x.key}'),
+      },
+      niveaux: {
+        for (final x in banques.entries)
+          if (x.value is List && (x.value as List).any((e) => e is Map && e['niveau'] != null))
+            x.key: {
+              for (final e in x.value as List)
+                if (e is Map && e['niveau'] != null) '${e['nom']}': '${e['niveau']}',
+            },
       },
     );
   }

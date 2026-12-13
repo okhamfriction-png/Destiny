@@ -469,8 +469,9 @@ void main() {
     });
 
     test('tout exercice avec un lieu a des rôles', () {
-      // Sauf les marionnettes, et les quatre réactions (des archétypes seuls).
-      const sansRoles = {'marionnettes', 'quatre_reactions'};
+      // Sauf les marionnettes, les quatre réactions (des archétypes seuls) et
+      // le maître et le serviteur (deux statuts, sans rôles).
+      const sansRoles = {'marionnettes', 'quatre_reactions', 'maitre_valet'};
       for (final e in g.exercices.where((e) => e.lieu != ModeLieu.aucun && !sansRoles.contains(e.id))) {
         expect(e.roles, isTrue, reason: e.id);
       }
