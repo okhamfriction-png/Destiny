@@ -2016,7 +2016,7 @@
     "debrief": "La question du débrief",
     "variante": "Variante",
     "voir_bibliotheque": "Revoir la notion dans la Bibliothèque",
-    "chrono": "Le chrono",
+    "chrono": "Chrono",
     "lancer_chrono": "Lancer le chrono",
     "prets": "Prêts ?",
     "parti": "C'est parti !",
@@ -2160,7 +2160,12 @@
     },
     "ce_qui_compte": "Ce qui compte",
     "entre_tours": "Entre deux tours",
-    "ouvrir_exercice_lie": "Ouvrir l'exercice"
+    "ouvrir_exercice_lie": "Ouvrir l'exercice",
+    "musique": "Musique",
+    "musique_sans": "Sans musique",
+    "evenement_ajouter": "Ajouter l'événement",
+    "evenement_retirer": "Retirer l'événement",
+    "questions_theme": "Les questions du thème"
   },
   "livret": {
     "titre": "Le livret de règles",
