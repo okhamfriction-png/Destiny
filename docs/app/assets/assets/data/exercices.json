@@ -419,40 +419,6 @@
       }
     },
     {
-      "id": "maitre_valet",
-      "nom": "Le maître et le valet",
-      "consigne": "Une scène entre un statut haut et un statut bas. Le bas cherche, l'air de rien, à prendre le pouvoir.",
-      "duree": 240,
-      "categorie": "Statut",
-      "minuteur": {
-        "duree_s": 240,
-        "tours": 1,
-        "pause_s": 0
-      },
-      "explication": {
-        "but": "Jouer une prise de pouvoir invisible.",
-        "joueurs": "2 joueurs",
-        "etapes": [
-          "On choisit qui commande : une patronne et son chauffeur, un chef et son commis.",
-          "Le bas obéit à tout, avec un grand sourire.",
-          "À chaque ordre exécuté, il gagne un petit avantage : un conseil, un secret, une clé.",
-          "À la fin, c'est lui qui décide, et l'autre ne s'en est pas rendu compte."
-        ],
-        "exemple": [
-          "Madame | Mon manteau, Firmin.",
-          "Firmin | Le gris, Madame. Le bleu vous donne l'air d'avoir dormi ici.",
-          "Madame | Le gris, évidemment.",
-          "Firmin | Et nous n'irons pas chez votre sœur. Vous avez dit que c'était une perte de temps.",
-          "Madame | J'ai dit ça ? J'ai eu raison."
-        ],
-        "a_eviter": [
-          "Se révolter d'un coup : on prend le pouvoir en aidant.",
-          "Oublier l'activité : le bas a toujours quelque chose à faire."
-        ],
-        "astuce": "Le bas peut proposer deux choix, et faire en sorte que les deux l'arrangent."
-      }
-    },
-    {
       "id": "les_chaises",
       "nom": "Les chaises",
       "consigne": "On occupe l'espace et les chaises selon son statut. Le plus haut prend la meilleure place, sans un mot.",
@@ -618,40 +584,6 @@
           "Passer son tour parce que l'idée semble nulle."
         ],
         "astuce": "Change la taille de l'objet dans ta tête : minuscule, il devient un bijou ; immense, un pont."
-      }
-    },
-    {
-      "id": "oui_et",
-      "nom": "Oui, et…",
-      "consigne": "On construit une histoire à deux. Chaque réplique commence par accepter la précédente, puis ajoute.",
-      "duree": 240,
-      "categorie": "Écoute",
-      "minuteur": {
-        "duree_s": 240,
-        "tours": 1,
-        "pause_s": 0
-      },
-      "explication": {
-        "but": "Accepter ce que l'autre propose et l'enrichir. C'est la base de toute l'impro.",
-        "joueurs": "2 joueurs",
-        "etapes": [
-          "Le premier pose une proposition simple.",
-          "L'autre commence par « Oui, et… ». Il accepte, puis il ajoute un élément nouveau.",
-          "On continue en montant d'un cran à chaque fois.",
-          "Au deuxième tour, on garde l'esprit, sans dire les mots « oui, et »."
-        ],
-        "exemple": [
-          "Anna | On part en vacances dans un sous-marin.",
-          "Bilal | Oui, et j'ai déjà repeint les hublots.",
-          "Anna | Oui, et tu les as peints de l'intérieur, donc on ne voit plus rien.",
-          "Bilal | Oui, et c'est pour ça que j'ai invité ta mère : elle connaît la route."
-        ],
-        "a_eviter": [
-          "« Oui, mais… » : c'est un non déguisé.",
-          "Dire « Oui, et » sans rien ajouter.",
-          "Partir sur une autre histoire que celle de l'autre."
-        ],
-        "astuce": "Ajoute sur ce que l'autre vient de dire, pas sur ce que tu avais prévu."
       }
     },
     {
@@ -1399,6 +1331,27 @@
             "resume": "Répondre avant de réfléchir.",
             "exercices": [
               {
+                "id": "echec_glorieux",
+                "travaille": [
+                  "spontaneite",
+                  "ecoute"
+                ]
+              },
+              {
+                "id": "oui_et",
+                "travaille": [
+                  "spontaneite",
+                  "ecoute"
+                ]
+              },
+              {
+                "id": "mais_donc",
+                "travaille": [
+                  "histoire",
+                  "spontaneite"
+                ]
+              },
+              {
                 "id": "tac_au_tac",
                 "travaille": [
                   "spontaneite",
@@ -1433,7 +1386,8 @@
                   "spontaneite"
                 ]
               }
-            ]
+            ],
+            "theme": "echauffement"
           },
           {
             "id": "diction",
@@ -1508,13 +1462,6 @@
             "nom": "Accepter et construire",
             "resume": "Prendre ce que l'autre propose, et en ajouter.",
             "exercices": [
-              {
-                "id": "oui_et",
-                "travaille": [
-                  "ecoute",
-                  "imagination"
-                ]
-              },
               {
                 "id": "trois_cadeaux",
                 "travaille": [
@@ -1632,7 +1579,8 @@
                   "ecoute"
                 ]
               }
-            ]
+            ],
+            "theme": "statut"
           },
           {
             "id": "vouloir",
@@ -1872,6 +1820,13 @@
                 "travaille": [
                   "histoire",
                   "spontaneite"
+                ]
+              },
+              {
+                "id": "crescendo",
+                "travaille": [
+                  "statut",
+                  "enjeu"
                 ]
               },
               {

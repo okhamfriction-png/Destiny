@@ -297,41 +297,174 @@
  },
  "banques": {
   "emotions": [
-   "rage",
-   "jalousie",
-   "fierté",
-   "honte",
-   "soulagement",
-   "joie",
-   "tristesse",
-   "peur",
-   "dégoût",
-   "surprise",
-   "culpabilité",
-   "tendresse",
-   "ennui",
-   "impatience",
-   "gêne",
-   "nostalgie",
-   "euphorie",
-   "mépris",
-   "admiration",
-   "inquiétude",
-   "timidité",
-   "colère froide",
-   "espoir",
-   "déception",
-   "gratitude",
-   "panique",
-   "envie",
-   "amertume",
-   "émerveillement",
-   "rancune",
-   "confiance",
-   "désespoir",
-   "excitation",
-   "solitude",
-   "méfiance"
+   {
+    "nom": "rage",
+    "niveau": "fort"
+   },
+   {
+    "nom": "jalousie",
+    "niveau": "moyen"
+   },
+   {
+    "nom": "fierté",
+    "niveau": "leger"
+   },
+   {
+    "nom": "honte",
+    "niveau": "fort"
+   },
+   {
+    "nom": "soulagement",
+    "niveau": "moyen"
+   },
+   {
+    "nom": "joie",
+    "niveau": "leger"
+   },
+   {
+    "nom": "tristesse",
+    "niveau": "moyen"
+   },
+   {
+    "nom": "peur",
+    "niveau": "moyen"
+   },
+   {
+    "nom": "dégoût",
+    "niveau": "fort"
+   },
+   {
+    "nom": "surprise",
+    "niveau": "leger"
+   },
+   {
+    "nom": "culpabilité",
+    "niveau": "moyen"
+   },
+   {
+    "nom": "tendresse",
+    "niveau": "leger"
+   },
+   {
+    "nom": "ennui",
+    "niveau": "leger"
+   },
+   {
+    "nom": "impatience",
+    "niveau": "leger"
+   },
+   {
+    "nom": "gêne",
+    "niveau": "leger"
+   },
+   {
+    "nom": "nostalgie",
+    "niveau": "leger"
+   },
+   {
+    "nom": "euphorie",
+    "niveau": "fort"
+   },
+   {
+    "nom": "mépris",
+    "niveau": "moyen"
+   },
+   {
+    "nom": "admiration",
+    "niveau": "leger"
+   },
+   {
+    "nom": "inquiétude",
+    "niveau": "moyen"
+   },
+   {
+    "nom": "timidité",
+    "niveau": "leger"
+   },
+   {
+    "nom": "colère froide",
+    "niveau": "moyen"
+   },
+   {
+    "nom": "espoir",
+    "niveau": "leger"
+   },
+   {
+    "nom": "déception",
+    "niveau": "moyen"
+   },
+   {
+    "nom": "gratitude",
+    "niveau": "leger"
+   },
+   {
+    "nom": "panique",
+    "niveau": "fort"
+   },
+   {
+    "nom": "envie",
+    "niveau": "moyen"
+   },
+   {
+    "nom": "amertume",
+    "niveau": "moyen"
+   },
+   {
+    "nom": "émerveillement",
+    "niveau": "leger"
+   },
+   {
+    "nom": "rancune",
+    "niveau": "moyen"
+   },
+   {
+    "nom": "confiance",
+    "niveau": "leger"
+   },
+   {
+    "nom": "désespoir",
+    "niveau": "fort"
+   },
+   {
+    "nom": "excitation",
+    "niveau": "moyen"
+   },
+   {
+    "nom": "solitude",
+    "niveau": "moyen"
+   },
+   {
+    "nom": "méfiance",
+    "niveau": "moyen"
+   },
+   {
+    "nom": "enthousiasme",
+    "niveau": "leger"
+   },
+   {
+    "nom": "curiosité",
+    "niveau": "leger"
+   },
+   {
+    "nom": "malice",
+    "niveau": "leger"
+   },
+   {
+    "nom": "agacement",
+    "niveau": "moyen"
+   },
+   {
+    "nom": "vexation",
+    "niveau": "moyen"
+   },
+   {
+    "nom": "colère",
+    "niveau": "fort"
+   },
+   {
+    "nom": "terreur",
+    "niveau": "fort"
+   }
   ],
   "objets": [
    "un parapluie",
@@ -726,6 +859,41 @@
    "J'ai déjà dépensé l'argent de la récompense.",
    "C'est la seule chose qui m'empêche de penser à l'opération de demain.",
    "Je l'ai commencée avec lui, je la finis sans lui."
+  ],
+  "infos_secretes": [
+   "Quelqu'un a menti ce matin.",
+   "La clé n'est plus à sa place.",
+   "Un client important arrive en avance.",
+   "Le patron d'à côté a appelé.",
+   "Il manque de l'argent dans la caisse.",
+   "Une lettre est arrivée à son nom, déjà ouverte.",
+   "Sa mère attend dans la voiture.",
+   "Le rendez-vous de 15 h est annulé.",
+   "Quelqu'un l'a pris en photo hier soir.",
+   "Le contrat n'a jamais été signé.",
+   "Un inspecteur attend à l'entrée.",
+   "Sa femme a appelé trois fois.",
+   "Le cadeau commandé est arrivé cassé.",
+   "Son associé a démissionné ce matin.",
+   "La porte de derrière est restée ouverte toute la nuit.",
+   "Un journaliste pose des questions sur lui.",
+   "L'hôpital a appelé pendant qu'il dormait.",
+   "Le livreur a laissé un paquet sans nom.",
+   "Quelqu'un dort dans la réserve.",
+   "La banque a refusé le virement.",
+   "Son ancien professeur vient d'entrer.",
+   "Le document a disparu.",
+   "Le voisin porte plainte.",
+   "La réservation est au nom de quelqu'un d'autre.",
+   "Il ne reste qu'une seule place pour ce soir.",
+   "Sa fille n'est pas allée à l'école aujourd'hui.",
+   "L'alarme a été coupée cette nuit.",
+   "Ce n'est pas le gâteau qu'il a commandé.",
+   "Quelqu'un a lu son agenda.",
+   "Son concurrent est assis juste à côté.",
+   "La fuite vient de son propre bureau.",
+   "Le directeur cherche déjà un remplaçant.",
+   "Le témoin principal a changé sa version."
   ]
  },
  "roles_secours": [
