@@ -452,7 +452,7 @@ void main() {
     });
 
     test('Nouveau lieu : un autre lieu, et ça repart', () async {
-      final x = exercice(ExerciceDestiny.improFilee);
+      final x = exercice(ExerciceDestiny.duo);
       await x.seance.lancer();
       await x.seance.nouveauLieu();
       await laisserTourner();

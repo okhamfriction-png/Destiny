@@ -84,11 +84,16 @@ void main() {
 
   group('le carnet', () {
     test('les anciens thèmes restent, intacts', () {
-      // 30 exercices d'avant, et les 4 exercices Destiny (Duo, Impro filée,
-      // Trio, Long form). « Oui, et » et « Le maître et le valet », complétés
-      // le 13 décembre, sont passés dans la grammaire.
-      expect(carnet.exercices, hasLength(34));
-      expect(carnet.exercices.where((e) => e.categorie != 'Destiny'), hasLength(30));
+      // 28 exercices d'avant, et les 3 exercices Destiny (Duo, Trio, Long
+      // form). « Oui, et » et « Le maître et le valet », complétés le 13
+      // décembre, sont passés dans la grammaire. Les doublons sont partis en
+      // 2.18.0 : l'Impro filée (le Duo), « Scène en trois répliques » (CROW en
+      // deux répliques) et « Une phrase chacun » (« Oui, et »).
+      expect(carnet.exercices, hasLength(31));
+      expect(carnet.exercices.where((e) => e.categorie != 'Destiny'), hasLength(28));
+      for (final id in ['destiny_impro_filee', 'trois_repliques', 'phrase_chacun']) {
+        expect(carnet.exercices.map((e) => e.id), isNot(contains(id)));
+      }
       expect({for (final e in carnet.exercices) e.categorie},
           {'Échauffement', 'Statut', 'Spontanéité', 'Écoute', 'Dialogue', 'Imagination', 'Destiny'});
       expect(carnet.virelangues, hasLength(50));
@@ -161,9 +166,9 @@ void main() {
   });
 
   group('les exercices de la grammaire', () {
-    test('les 57 exercices sont rangés dans les neuf thèmes', () {
+    test('les 53 exercices sont rangés dans les neuf thèmes', () {
       final g = chargee.grammaire;
-      expect(g.exercices, hasLength(57));
+      expect(g.exercices, hasLength(53));
       for (final th in g.themesExercices) {
         expect(g.exercices.where((e) => e.themeId == th.id), isNotEmpty, reason: th.id);
         if (const ['crow', 'lieu', 'destiny'].contains(th.id)) expect(th.principe, contains('Mark Jane'));
@@ -228,7 +233,7 @@ void main() {
     testWidgets('les favoris : ceux de départ, un cœur les ajoute ou les enlève, et ils sont gardés', (tester) async {
       await _ouvrir(tester, ExercicesScreen(audioService: AudioService()..setMuted(true), carnet: carnet));
       await _favoris(tester);
-      for (final id in ['destiny_duo', 'destiny_impro_filee', 'destiny_trio', 'destiny_long_form']) {
+      for (final id in ['destiny_duo', 'destiny_trio', 'destiny_long_form']) {
         expect(find.byKey(ValueKey('exercice_$id')), findsOneWidget, reason: id);
       }
       await tester.tap(find.byKey(const ValueKey('favori_destiny_trio')));
@@ -255,7 +260,7 @@ void main() {
       // Relus sur l'appareil : le même ordre, et pas le retour du Trio.
       final relus = FavorisExercicesStore();
       await relus.charger(depart: carnet.rangement.favorisDeDepart);
-      expect(relus.ids, ['destiny_duo', 'destiny_impro_filee', 'destiny_long_form', 'miroir', 'meme_mot']);
+      expect(relus.ids, ['destiny_duo', 'destiny_long_form', 'miroir', 'meme_mot']);
       expect(tester.takeException(), isNull);
     });
 
@@ -305,7 +310,7 @@ void main() {
             return const SizedBox.shrink();
           }));
       expect(repertoire.categories, hasLength(6), reason: 'rien dans « Autres »');
-      expect(repertoire.toutes, hasLength(92));
+      expect(repertoire.toutes, hasLength(85));
       for (final c in repertoire.categories) {
         await _ouvrir(
             tester,
@@ -323,9 +328,8 @@ void main() {
           tester,
           ExercicesScreen(
               audioService: AudioService()..setMuted(true), carnet: carnet, bibliotheque: bibliotheque));
-      // Les quatre scènes en musique sont dans les favoris de départ.
+      // Les trois exercices Destiny sont dans les favoris de départ.
       await _favoris(tester);
-      expect(find.byKey(const ValueKey('exercice_destiny_impro_filee')), findsOneWidget);
       expect(find.byKey(const ValueKey('exercice_destiny_trio')), findsOneWidget);
       expect(find.byKey(const ValueKey('exercice_destiny_long_form')), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('exercice_destiny_duo')));
@@ -377,7 +381,7 @@ void main() {
               audioService: AudioService(), carnet: carnet, bibliotheque: bibliotheque, regieSon: regieSon));
       await _favoris(tester);
       // Un exercice court : pas de musique d'entrée.
-      for (final court in ['duo', 'impro_filee', 'trio']) {
+      for (final court in ['duo', 'trio']) {
         final carte = find.byKey(ValueKey('exercice_destiny_$court'));
         await tester.ensureVisible(carte);
         await tester.tap(carte);

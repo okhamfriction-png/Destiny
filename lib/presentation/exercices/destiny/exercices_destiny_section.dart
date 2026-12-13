@@ -156,7 +156,6 @@ String minutesSecondes(int secondes) {
 
 String nomExerciceDestiny(BuildContext context, ExerciceDestiny e) => context.textes.t('exercices.destiny.${switch (e) {
       ExerciceDestiny.duo => 'duo',
-      ExerciceDestiny.improFilee => 'impro_filee',
       ExerciceDestiny.trio => 'trio',
       ExerciceDestiny.longForm => 'long_form',
     }}');

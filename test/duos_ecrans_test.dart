@@ -258,7 +258,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Duo, Impro filée et Trio : prénoms, rôles, relation et situation, F ou M d\'une touche', (tester) async {
+  testWidgets('Duo et Trio : prénoms, rôles, relation et situation, F ou M d\'une touche', (tester) async {
     final carnet = CarnetExercices.depuisJson(
         jsonDecode(File('assets/data/exercices.json').readAsStringSync()) as Map<String, dynamic>);
     await _ouvrir(
@@ -288,7 +288,7 @@ void main() {
 
     await tester.tap(_cle('onglet_favoris'));
     await tester.pumpAndSettle();
-    for (final (id, joueurs) in [('duo', 2), ('impro_filee', 2), ('trio', 3)]) {
+    for (final (id, joueurs) in [('duo', 2), ('trio', 3)]) {
       await tester.tap(_cle('exercice_destiny_$id'));
       await tester.pumpAndSettle();
       final r = tester.widget<PanneauRoles>(_cle('exercice_roles')).controleur;
@@ -322,11 +322,11 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('la fiche « Lieu, rôles, situation » : les deux duos et le chrono ; les règles dans la bulle d\'aide',
+  testWidgets('la fiche « Le long form test » : les deux duos et le chrono ; les règles dans la bulle d\'aide',
       (tester) async {
     final m = MinuteurController(periodique: false);
     await _ouvrir(
-        tester, FicheExerciceScreen(exercice: g.exercice('lieu_roles_situation')!, catalogue: catalogue, minuteur: m),
+        tester, FicheExerciceScreen(exercice: g.exercice('long_form_test')!, catalogue: catalogue, minuteur: m),
         hauteur: 9000);
     expect(_cle('duo_0'), findsOneWidget);
     expect(_cle('duo_1'), findsOneWidget);
@@ -427,7 +427,7 @@ void main() {
       RolesSituationsScreen(catalogue: catalogue),
       LieuSituationsScreen(lieu: (await catalogue.getLocations()).first, catalogue: catalogue),
       const HistoriqueRolesScreen(),
-      FicheExerciceScreen(exercice: g.exercice('lieu_roles_situation')!, catalogue: catalogue),
+      FicheExerciceScreen(exercice: g.exercice('long_form_test')!, catalogue: catalogue),
     ]) {
       await _ouvrir(tester, KeyedSubtree(key: UniqueKey(), child: page), echelle: 1.6, hauteur: 12000);
       expect(tester.takeException(), isNull, reason: '${page.runtimeType}');

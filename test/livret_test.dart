@@ -188,7 +188,7 @@ void main() {
       expect(t.liste('lexique.ne_plus_utiliser'), containsAll(["l'archétype dort", "l'alarmiste porte le danger"]));
       expect(g.obsolete, contains('commencer in medias res'));
       expect([for (final o in t.tables('outils_de_jeu.outils_novembre')) o['titre']], ['Accepter les perches', 'Planter pour payer']);
-      expect(g.exercices.map((e) => e.id), containsAll(['scene_1_en_duo', 'test_du_mobil_home']));
+      expect(g.exercices.map((e) => e.id), contains('test_du_mobil_home'));
       expect(g.actes.first.consignes.join(' '), contains('50-50'));
     });
   });

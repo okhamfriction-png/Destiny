@@ -2,6 +2,11 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.18.0 — Sans doublons (décembre 2026)
+
+- **Sept exercices en double sont partis.** Ils se jouaient exactement comme un autre : l'Impro filée en duo, « Lieu, rôles, situation » et « La scène 1 en duo » (c'est le Duo), « CROW en 30 secondes » et « Scène en trois répliques » (c'est CROW en deux répliques), « Une phrase chacun » (c'est « Oui, et ») et « Le long form du laboratoire » (c'est le Long form).
+- **Rien ne se perd.** Les « Change » et « Switch » de l'Impro filée sont dans l'aide du Duo, et la répétition du dimanche ouvre le Duo à la place de « Lieu, rôles, situation ».
+
 ## 2.17.0 — Le jeu et le chrono (décembre 2026)
 
 - **Chaque exercice tient sur un écran clair : ce qu'on joue, et le chrono.** Le lieu, les comédiens (2, 3 ou 4) avec leurs prénoms, leurs rôles et la relation de chaque duo, ce que l'exercice fait tirer, et un seul grand chrono, sur la fiche même : démarrer, pause, remettre à zéro.

@@ -477,9 +477,9 @@ void main() {
       }
     });
 
-    test('les 25 nouveaux exercices sont là, dans leurs thèmes', () {
+    test('les 24 nouveaux exercices sont là, dans leurs thèmes (« Lieu, rôles, situation », doublon du Duo, est parti)', () {
       const attendus = {
-        'crow': ['crow_deux_repliques', 'lieu_roles_situation'],
+        'crow': ['crow_deux_repliques'],
         'enjeu': [
           'carte_secrete',
           'monte_l_enjeu',
@@ -512,7 +512,7 @@ void main() {
           n++;
         }
       }
-      expect(n, 25);
+      expect(n, 24);
       for (final b in g.exercices.expand((e) => e.banques)) {
         expect(banque.banques.containsKey(b), isTrue, reason: b);
       }
@@ -522,7 +522,7 @@ void main() {
       final s = g.seancesExercices.firstWhere((s) => s.id == 'repetition_dimanche_scenes');
       expect([for (final e in s.etapes) (e.exerciceId, e.minutes)], const [
         ('crow_deux_repliques', 6),
-        ('lieu_roles_situation', 15),
+        ('', 15),
         ('change', 10),
         ('trois_crans', 10),
         ('va_le_chercher', 12),
@@ -530,10 +530,11 @@ void main() {
         ('long_form_test', 10),
       ]);
       expect(s.minutes, 78);
+      // Le Duo (l'ancien « Lieu, rôles, situation ») s'ouvre depuis l'étape.
+      expect(s.etapes[1].exerciceLie, 'destiny_duo');
       // Les tours tiennent dans l'étape, pauses comprises.
-      expect({for (final e in s.etapes) e.exerciceId: g.exercice(e.exerciceId)!.minuteur.pourMinutes(e.minutes).tours}, {
+      expect({for (final e in s.etapes.where((e) => e.exerciceId.isNotEmpty)) e.exerciceId: g.exercice(e.exerciceId)!.minuteur.pourMinutes(e.minutes).tours}, {
         'crow_deux_repliques': 6,
-        'lieu_roles_situation': 4,
         'change': 5,
         'trois_crans': 4,
         'va_le_chercher': 3,
@@ -542,9 +543,9 @@ void main() {
       });
     });
 
-    test('la situation de départ : cinq exercices seulement', () {
+    test('la situation de départ : quatre exercices seulement', () {
       expect([for (final e in g.exercices) if (e.situation) e.id],
-          ['crow_deux_repliques', 'lieu_roles_situation', 'long_form_test', 'niveaux_de_danger', 'le_ralenti']);
+          ['crow_deux_repliques', 'long_form_test', 'niveaux_de_danger', 'le_ralenti']);
       expect(t.liste('roles.regles'), hasLength(5));
     });
 

@@ -1,5 +1,5 @@
-/// Les exercices Destiny du menu Exercices : trois exercices minutés sur la
-/// musique d'un lieu (Duo, Impro filée en duo, Trio) et le long form, avec
+/// Les exercices Destiny du menu Exercices : deux exercices minutés sur la
+/// musique d'un lieu (Duo, Trio) et le long form, avec
 /// ses trois DESTINY. Et le tirage du danger, au DESTINY n°1.
 ///
 /// Ce fichier ne contient que des règles, sans son ni écran : elles se
@@ -11,11 +11,12 @@ import 'dart:math';
 import '../grammaire/modeles.dart' show PalierId;
 import '../entities/danger.dart';
 
-/// Les quatre exercices de la section Destiny (le Trio et le Long form,
-/// retirés en 2.7.1, sont revenus en 2.10.0).
+/// Les trois exercices de la section Destiny (le Trio et le Long form,
+/// retirés en 2.7.1, sont revenus en 2.10.0 ; l'Impro filée en duo, doublon
+/// du Duo, est partie en 2.18.0 : ses « Change » et « Switch » sont dans
+/// l'aide du Duo).
 enum ExerciceDestiny {
   duo(joueurs: 2, idCarnet: 'destiny_duo'),
-  improFilee(joueurs: 2, idCarnet: 'destiny_impro_filee'),
   trio(joueurs: 3, idCarnet: 'destiny_trio'),
   longForm(joueurs: 4, idCarnet: 'destiny_long_form');
 
@@ -56,7 +57,6 @@ class ReglagesExercicesDestiny {
   /// La durée par défaut de chaque exercice, en secondes.
   Map<ExerciceDestiny, int> dureesS = {
     ExerciceDestiny.duo: 120,
-    ExerciceDestiny.improFilee: 180,
     ExerciceDestiny.trio: 480,
     ExerciceDestiny.longForm: 45 * 60,
   };

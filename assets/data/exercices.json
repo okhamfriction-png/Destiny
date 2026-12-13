@@ -28,7 +28,8 @@
           "L'appli tire un lieu, vos prénoms, vos rôles, votre lien et la situation. Lisez la carte à voix haute.",
           "Touchez « Lancer ». Pendant 20 secondes, la musique joue : personne ne parle. On entre, on touche les objets, on montre le lieu.",
           "Quand la musique baisse, on parle. La première réplique dit le prénom de l'autre et le lien.",
-          "La cloche sonne : la scène est finie, même au milieu d'une phrase."
+          "La cloche sonne : la scène est finie, même au milieu d'une phrase.",
+          "Pour tenir plus longtemps (3 minutes et plus), le coach peut crier « Change » : sur une question ou un refus, on redit sa phrase en affirmant quelque chose. Ou « Switch » : on change de sujet, ou on fait entrer un objet."
         ],
         "exemple": [
           "(La boulangerie. Nadia aligne des baguettes. Karim entre et secoue son parapluie.)",
@@ -42,42 +43,6 @@
           "Commencer par une dispute : on s'aime bien, au début."
         ],
         "astuce": "Choisis un seul objet pendant la musique et garde-le en main : il te donnera ta première phrase."
-      }
-    },
-    {
-      "id": "destiny_impro_filee",
-      "nom": "Impro filée en duo",
-      "consigne": "Deux joueurs, 3 minutes. Pendant les 20 secondes de musique, on se tait : on pose le lieu, les objets et le décor. Quand la musique baisse, on joue. On sait tout de suite si vous êtes de la même famille ou amis. Change : sur une question ou un refus, on transforme pour ne pas casser le rythme. Switch : on change de sujet ou on apporte un objet.",
-      "duree": 180,
-      "categorie": "Destiny",
-      "minuteur": {
-        "duree_s": 180,
-        "tours": 1,
-        "pause_s": 0
-      },
-      "explication": {
-        "but": "Tenir trois minutes sans trou, en transformant ce qui bloque.",
-        "joueurs": "2 joueurs, et un coach si possible",
-        "etapes": [
-          "Même départ que le Duo : l'appli tire tout, 20 secondes de musique en silence, puis on joue.",
-          "« Change » : si quelqu'un pose une question ou refuse, il redit sa phrase autrement, en affirmant quelque chose.",
-          "« Switch » : si la scène tourne en rond, on change de sujet ou on fait entrer un objet.",
-          "On ne s'arrête jamais pour réfléchir : le geste continue, la phrase viendra."
-        ],
-        "exemple": [
-          "Léo | Tu fais quoi ?",
-          "Coach | Change !",
-          "Léo | Tu repeins encore la barque de papa en jaune.",
-          "Inès | Il a toujours voulu du jaune.",
-          "Coach | Switch !",
-          "Inès | (elle sort une lettre de sa poche) Elle est arrivée ce matin. Je ne l'ai pas ouverte."
-        ],
-        "a_eviter": [
-          "Enchaîner les questions : « C'est quoi ? Pourquoi ? Tu es sûr ? »",
-          "Dire non et s'arrêter là.",
-          "Sortir de la scène pour demander au coach si c'est bien."
-        ],
-        "astuce": "Remplace chaque question par ce que tu crois être la réponse. « Tu es fâché ? » devient « Tu es fâché depuis dimanche. »"
       }
     },
     {
@@ -98,7 +63,7 @@
           "L'appli tire le lieu et les rôles. Les deux premiers ont un lien et une situation. Le troisième a un rôle : son lien s'invente en jouant.",
           "20 secondes de musique en silence, chacun dans son coin du lieu.",
           "On parle à deux. Le troisième continue une activité, il écoute, puis il entre quand il a quelque chose à changer.",
-          "« Change » et « Switch » comme dans l'Impro filée."
+          "« Change » et « Switch » comme dans le Duo."
         ],
         "exemple": [
           "(La pharmacie. Sonia range, Paul compte la caisse. Denise entre.)",
@@ -922,39 +887,6 @@
       }
     },
     {
-      "id": "phrase_chacun",
-      "nom": "Une phrase chacun",
-      "consigne": "À deux, racontez une histoire en n'ajoutant qu'UNE phrase à tour de rôle. Personne ne double : le temps de parole reste strictement 50/50.",
-      "duree": 180,
-      "categorie": "Dialogue",
-      "minuteur": {
-        "duree_s": 180,
-        "tours": 1,
-        "pause_s": 0
-      },
-      "explication": {
-        "but": "Partager la parole à égalité et construire à deux.",
-        "joueurs": "2 joueurs",
-        "etapes": [
-          "On choisit un titre, ou un premier lieu.",
-          "Chacun dit une phrase, une seule, puis laisse la place.",
-          "Chaque phrase part de la précédente.",
-          "On amène l'histoire à une vraie fin."
-        ],
-        "exemple": [
-          "Elsa | Monsieur Pic avait peur des escaliers.",
-          "Théo | Il habitait donc au rez-de-chaussée d'un phare.",
-          "Elsa | Un soir, la lampe s'éteignit, tout en haut.",
-          "Théo | Il enleva ses chaussures, pour que les marches ne l'entendent pas."
-        ],
-        "a_eviter": [
-          "Glisser deux phrases avec des « et puis… et puis… ».",
-          "Finir l'histoire tout seul."
-        ],
-        "astuce": "Termine ta phrase sur quelque chose d'ouvert : l'autre aura envie de continuer."
-      }
-    },
-    {
       "id": "dernier_mot",
       "nom": "Le dernier mot",
       "consigne": "Chaque réplique commence par le dernier mot de la précédente. On s'écoute vraiment, et l'échange reste équilibré.",
@@ -1018,39 +950,6 @@
           "Le gardien qui claque à chaque phrase."
         ],
         "astuce": "Celui qui parle peu peut prendre sa part autrement : un geste, une action, un silence qui pèse."
-      }
-    },
-    {
-      "id": "trois_repliques",
-      "nom": "Scène en trois répliques",
-      "consigne": "Une scène complète en trois répliques seulement : qui, où, quoi. Chaque ligne doit porter — on va droit au but.",
-      "duree": 180,
-      "categorie": "Dialogue",
-      "minuteur": {
-        "duree_s": 180,
-        "tours": 1,
-        "pause_s": 0
-      },
-      "explication": {
-        "but": "Dire l'essentiel tout de suite : qui, où, quoi.",
-        "joueurs": "2 joueurs",
-        "etapes": [
-          "La première réplique dit qui est l'autre et où on est.",
-          "La deuxième répond et ajoute ce qui se passe.",
-          "La troisième fait tout basculer.",
-          "Noir. On change de duo et on recommence."
-        ],
-        "exemple": [
-          "Fatou | Chéri, le bateau de ton frère prend l'eau.",
-          "Rémi | C'est normal, j'ai retiré le bouchon pour l'inscription.",
-          "Fatou | Alors écris court."
-        ],
-        "a_eviter": [
-          "Commencer par « Salut, ça va ? ».",
-          "Poser une question : elle n'apporte rien.",
-          "Continuer après la troisième réplique."
-        ],
-        "astuce": "Mets un prénom ou un lien de famille dans la première phrase : le « qui » est réglé."
       }
     },
     {
@@ -1266,7 +1165,6 @@
     ],
     "favoris_de_depart": [
       "destiny_duo",
-      "destiny_impro_filee",
       "destiny_trio",
       "destiny_long_form"
     ],
@@ -1482,13 +1380,6 @@
                   "ecoute",
                   "histoire"
                 ]
-              },
-              {
-                "id": "phrase_chacun",
-                "travaille": [
-                  "ecoute",
-                  "histoire"
-                ]
               }
             ]
           },
@@ -1497,13 +1388,6 @@
             "nom": "Dialogue",
             "resume": "Parler peu, parler juste, laisser de la place.",
             "exercices": [
-              {
-                "id": "trois_repliques",
-                "travaille": [
-                  "relation",
-                  "spontaneite"
-                ]
-              },
               {
                 "id": "repliques_une_phrase",
                 "travaille": [
@@ -1671,27 +1555,6 @@
                 "travaille": [
                   "relation",
                   "lieu"
-                ]
-              },
-              {
-                "id": "crow_30_secondes",
-                "travaille": [
-                  "relation",
-                  "lieu"
-                ]
-              },
-              {
-                "id": "scene_1_en_duo",
-                "travaille": [
-                  "relation",
-                  "personnage"
-                ]
-              },
-              {
-                "id": "lieu_roles_situation",
-                "travaille": [
-                  "relation",
-                  "statut"
                 ]
               },
               {
@@ -1950,13 +1813,6 @@
                 ]
               },
               {
-                "id": "destiny_impro_filee",
-                "travaille": [
-                  "ecoute",
-                  "relation"
-                ]
-              },
-              {
                 "id": "destiny_trio",
                 "travaille": [
                   "relation",
@@ -1989,13 +1845,6 @@
                 "travaille": [
                   "histoire",
                   "imagination"
-                ]
-              },
-              {
-                "id": "long_form_labo",
-                "travaille": [
-                  "histoire",
-                  "danger"
                 ]
               },
               {
