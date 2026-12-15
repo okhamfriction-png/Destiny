@@ -1,0 +1,179 @@
+import 'package:flutter/material.dart';
+
+import '../../application/exercices/favoris_exercices_store.dart';
+import '../../application/exercices/seance_exercice_destiny.dart';
+import '../../application/notes/notes_controller.dart';
+import '../../application/services/audio_service.dart';
+import '../../domain/notes/notes.dart';
+import '../../infrastructure/datasources/exercices_source.dart';
+import '../destiny/donnees.dart';
+import '../destiny/page.dart';
+import '../exercices/destiny/exercices_destiny_section.dart';
+import '../exercices/repertoire_exercices.dart';
+import '../theme/destiny_theme.dart';
+import 'notes_edition.dart';
+
+/// Un favori à cocher pour la répétition : son titre, sa durée, son icône.
+typedef FavoriSeance = ({String id, String titre, String duree, IconData icone, Color couleur});
+
+/// Les favoris de l'onglet Exercices, dans l'ordre qu'on leur a donné.
+Future<List<FavoriSeance>> favorisPourSeance(BuildContext context) async {
+  var destiny = ContexteExercicesDestiny.courant;
+  final carnet = destiny?.carnet ?? await chargerCarnetExercices();
+  final favoris = FavorisExercicesStore.instance;
+  await favoris.charger(depart: carnet.rangement.favorisDeDepart);
+  if (!context.mounted) return const [];
+  destiny ??= ContexteExercicesDestiny(
+    audio: AudioService()..setMuted(true),
+    reglages: ReglagesExercicesDestinyStore()..charger(),
+    carnet: carnet,
+  );
+  final repertoire = RepertoireExercices.construire(context, carnet: carnet, destiny: destiny);
+  return [
+    for (final id in favoris.ids)
+      if (repertoire.entree(id) case final e?)
+        (
+          id: e.id,
+          titre: e.titre,
+          duree: e.duree,
+          icone: iconeCompetence(e.travaille.isEmpty ? '' : e.travaille.first.id),
+          couleur: couleurCompetence(e.travaille.isEmpty ? '' : e.travaille.first.id),
+        ),
+  ];
+}
+
+/// Ouvre la feuille « mes favoris dans la répétition ».
+Future<void> ouvrirFavorisSeance(BuildContext context, NotesController notes) async {
+  final favoris = await favorisPourSeance(context);
+  if (!context.mounted) return;
+  await showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (_) => FeuilleFavorisSeance(notes: notes, favoris: favoris),
+  );
+}
+
+/// Les favoris, à cocher : ceux qui sont cochés sont dans les exercices de la
+/// prochaine séance. On coche, on décoche, on enregistre.
+class FeuilleFavorisSeance extends StatefulWidget {
+  const FeuilleFavorisSeance({required this.notes, required this.favoris, super.key});
+
+  final NotesController notes;
+  final List<FavoriSeance> favoris;
+
+  @override
+  State<FeuilleFavorisSeance> createState() => _FeuilleFavorisSeanceState();
+}
+
+class _FeuilleFavorisSeanceState extends State<FeuilleFavorisSeance> {
+  late final ProchaineSeance? _seance = widget.notes.seance;
+
+  /// Ceux qui y étaient déjà à l'ouverture.
+  late final Set<String> _dejaLa = {
+    for (final f in widget.favoris)
+      if (_seance?.deroule.any((l) => estLigneDe(l, f.titre)) ?? false) f.id,
+  };
+  late final Set<String> _coches = {..._dejaLa};
+  bool _envoi = false;
+
+  Future<void> _enregistrer() async {
+    final s = _seance;
+    if (s == null || _envoi) return;
+    setState(() => _envoi = true);
+    final lignes = derouleAvecExercices(
+      s.deroule,
+      ajoutes: [
+        for (final f in widget.favoris)
+          if (_coches.contains(f.id) && !_dejaLa.contains(f.id)) (titre: f.titre, duree: f.duree),
+      ],
+      retires: [
+        for (final f in widget.favoris)
+          if (_dejaLa.contains(f.id) && !_coches.contains(f.id)) f.titre,
+      ],
+    );
+    final notes = widget.notes;
+    final ok = await enregistrerNote(
+        context, notes, () => notes.enregistrerSeance(s.avecDeroule(lignes, jour: notes.aujourdhui)));
+    if (!mounted) return;
+    if (ok) {
+      Navigator.of(context).pop();
+    } else {
+      setState(() => _envoi = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.textes;
+    final d = context.destiny;
+    String k(String x, [Map<String, String> v = const {}]) => t.t('notes.$x', v);
+    final s = _seance;
+    final change = _coches.length != _dejaLa.length || !_coches.containsAll(_dejaLa);
+    final texte = TextStyle(fontFamily: kPoliceTexte, fontSize: 14.5, height: 1.4, color: d.texteSecondaire);
+    return SafeArea(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.85),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Text(k('favoris_titre'),
+                style: TextStyle(fontFamily: kPoliceTitres, fontSize: 20, fontWeight: FontWeight.w700, color: d.titre)),
+            const SizedBox(height: 4),
+            if (s == null) ...[
+              Text(k('aucune_seance'), style: texte),
+              const SizedBox(height: 12),
+              FilledButton.icon(
+                key: const ValueKey('favoris_creer_seance'),
+                onPressed: () {
+                  final navigateur = Navigator.of(context)..pop();
+                  navigateur.push(MaterialPageRoute<void>(
+                      builder: (_) => EditionSeanceScreen(notes: widget.notes, seance: null)));
+                },
+                icon: const Icon(Icons.add_rounded),
+                label: Text(k('creer_seance')),
+              ),
+            ] else if (widget.favoris.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Text(k('favoris_vide'), key: const ValueKey('favoris_seance_vide'), style: texte),
+              )
+            else ...[
+              Text(k('favoris_aide', {'date': jourEtDate(s.date)}), style: texte),
+              const SizedBox(height: 8),
+              Flexible(
+                child: ListView(shrinkWrap: true, children: [
+                  for (final f in widget.favoris)
+                    CheckboxListTile(
+                      key: ValueKey('favori_seance_${f.id}'),
+                      contentPadding: EdgeInsets.zero,
+                      controlAffinity: ListTileControlAffinity.trailing,
+                      value: _coches.contains(f.id),
+                      onChanged: _envoi
+                          ? null
+                          : (v) => setState(() => v == true ? _coches.add(f.id) : _coches.remove(f.id)),
+                      secondary: PastilleIcone(f.icone, couleur: f.couleur, taille: 38),
+                      title: Text(f.titre,
+                          style: TextStyle(
+                              fontFamily: kPoliceTexte, fontSize: 16, fontWeight: FontWeight.w700, color: d.texte)),
+                      subtitle: f.duree.isEmpty
+                          ? null
+                          : Text(f.duree,
+                              style: TextStyle(fontFamily: kPoliceTexte, fontSize: 13, color: d.texteSecondaire)),
+                    ),
+                ]),
+              ),
+              const SizedBox(height: 8),
+              FilledButton.icon(
+                key: const ValueKey('favoris_seance_enregistrer'),
+                onPressed: change && !_envoi ? _enregistrer : null,
+                icon: const Icon(Icons.lock_rounded, size: 18),
+                label: Text(k('favoris_valider')),
+              ),
+            ],
+          ]),
+        ),
+      ),
+    );
+  }
+}

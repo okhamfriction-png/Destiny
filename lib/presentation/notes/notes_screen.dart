@@ -6,11 +6,36 @@ import '../../domain/notes/notes.dart';
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
 import '../theme/destiny_theme.dart';
+import 'favoris_seance.dart';
 import 'notes_edition.dart';
 
-/// Destiny Note : la prochaine séance, les règles en vigueur, le journal des
-/// décisions, puis le fil de toutes les notes (filtres et recherche). Réservé
-/// à Marouene : l'onglet n'existe que si l'accès administrateur est ouvert.
+/// L'icône et la couleur d'un type de note.
+IconData iconeTypeNote(TypeNote t) => switch (t) {
+      TypeNote.repetition => Icons.groups_rounded,
+      TypeNote.spectacle => Icons.theater_comedy_rounded,
+      TypeNote.seanceMarkJane => Icons.school_outlined,
+      TypeNote.decision => Icons.gavel_rounded,
+      TypeNote.regie => Icons.tune_rounded,
+      TypeNote.troupe => Icons.diversity_3_rounded,
+      TypeNote.promo => Icons.campaign_outlined,
+      TypeNote.idee => Icons.lightbulb_outline_rounded,
+    };
+
+Color couleurTypeNote(TypeNote t) => switch (t) {
+      TypeNote.repetition => DestinyCouleurs.turquoise,
+      TypeNote.spectacle => DestinyCouleurs.ambre,
+      TypeNote.seanceMarkJane => DestinyCouleurs.lavande,
+      TypeNote.decision => DestinyCouleurs.corail,
+      TypeNote.regie => DestinyCouleurs.cyan,
+      TypeNote.troupe => DestinyCouleurs.rose,
+      TypeNote.promo => DestinyCouleurs.ciel,
+      TypeNote.idee => DestinyCouleurs.ambre,
+    };
+
+/// Destiny Note, en trois onglets qui tiennent sur un téléphone : la
+/// prochaine séance, le fil des notes (recherche et une catégorie à la fois),
+/// et les repères (règles, journal des décisions, modèles WhatsApp). Réservé à
+/// Marouene : l'onglet n'existe que si l'accès administrateur est ouvert.
 class NotesScreen extends StatefulWidget {
   const NotesScreen({required this.notes, super.key});
 
@@ -20,9 +45,13 @@ class NotesScreen extends StatefulWidget {
   State<NotesScreen> createState() => _NotesScreenState();
 }
 
-class _NotesScreenState extends State<NotesScreen> {
-  final Set<TypeNote> _types = {};
-  String _recherche = '';
+class _NotesScreenState extends State<NotesScreen> with SingleTickerProviderStateMixin {
+  late final TabController _onglets = TabController(length: 3, vsync: this)..addListener(_change);
+  final TextEditingController _recherche = TextEditingController();
+
+  /// La catégorie montrée (aucune : tout).
+  TypeNote? _type;
+  int _onglet = 0;
 
   NotesController get n => widget.notes;
 
@@ -32,6 +61,17 @@ class _NotesScreenState extends State<NotesScreen> {
     n.ouvrir();
   }
 
+  @override
+  void dispose() {
+    _onglets.dispose();
+    _recherche.dispose();
+    super.dispose();
+  }
+
+  void _change() {
+    if (_onglets.index != _onglet) setState(() => _onglet = _onglets.index);
+  }
+
   void _ouvrir(Widget page) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
 
   @override
@@ -39,102 +79,210 @@ class _NotesScreenState extends State<NotesScreen> {
     final t = context.textes;
     final d = context.destiny;
     String k(String x, [Map<String, String> v = const {}]) => t.t('notes.$x', v);
+    Tab onglet(IconData icone, String texte, String cle) => Tab(
+          key: ValueKey('notes_onglet_$cle'),
+          height: 48,
+          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Icon(icone, size: 20),
+            const SizedBox(width: 6),
+            Flexible(child: Text(texte, overflow: TextOverflow.ellipsis)),
+          ]),
+        );
     return ListenableBuilder(
       listenable: n,
-      builder: (context, _) {
-        final fil = n.fil(types: _types, recherche: _recherche);
-        return Scaffold(
-          floatingActionButton: FloatingActionButton.extended(
-            key: const ValueKey('nouvelle_note'),
-            onPressed: () => _ouvrir(EditionEntreeScreen(notes: n)),
-            icon: const Icon(Icons.edit_note_rounded),
-            label: Text(k('nouvelle')),
-          ),
-          body: RefreshIndicator(
-            onRefresh: n.rafraichir,
-            child: ListView(
-              key: const ValueKey('fil_notes'),
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
-              children: [
-                if (n.chargement && n.index.isEmpty) const LinearProgressIndicator(),
+      builder: (context, _) => Scaffold(
+        floatingActionButton: _onglet != 1
+            ? null
+            : FloatingActionButton(
+                key: const ValueKey('nouvelle_note'),
+                tooltip: k('nouvelle'),
+                onPressed: () => _ouvrir(EditionEntreeScreen(notes: n)),
+                child: const Icon(Icons.add_rounded),
+              ),
+        body: Column(children: [
+          if (n.chargement && n.index.isEmpty) const LinearProgressIndicator(),
+          if (n.erreur != null || n.horsLigne || n.enAttente > 0)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 if (n.erreur != null)
                   _Bandeau(k(n.erreur == 'acces_refuse' ? 'erreur_acces' : 'erreur_cle'), couleur: Colors.red),
                 if (n.horsLigne) _Bandeau(k('hors_ligne'), couleur: d.texteSecondaire),
                 if (n.enAttente > 0) _Bandeau(k('en_attente', {'n': '${n.enAttente}'}), couleur: d.titre),
-                CarteSeance(notes: n),
-                const SizedBox(height: 12),
-                Row(children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      key: const ValueKey('regles'),
-                      onPressed: () => _ouvrir(PageMarkdown(
-                        titre: k('regles'),
-                        texte: n.regles?.contenuMd ?? '',
-                        pied: n.regles == null ? '' : k('mis_a_jour', {'date': n.regles!.misAJourLe}),
-                      )),
-                      icon: const Icon(Icons.gavel_rounded, size: 18),
-                      label: Text(k('regles'), textAlign: TextAlign.center),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      key: const ValueKey('journal'),
-                      onPressed: () => _ouvrir(JournalScreen(journal: n.journal ?? const JournalDecisions())),
-                      icon: const Icon(Icons.history_edu_rounded, size: 18),
-                      label: Text(k('journal'), textAlign: TextAlign.center),
-                    ),
-                  ),
-                ]),
-                const SizedBox(height: 18),
-                Row(children: [
-                  Text(k('fil'),
-                      style: TextStyle(fontFamily: kPoliceTitres, fontSize: 18, fontWeight: FontWeight.w700, color: d.titre)),
-                  const Spacer(),
-                  TextButton.icon(
-                    onPressed: () => _ouvrir(ModelesScreen(notes: n)),
-                    icon: const Icon(Icons.chat_outlined, size: 18),
-                    label: Text(k('modeles')),
-                  ),
-                ]),
-                TextField(
-                  key: const ValueKey('recherche_notes'),
-                  decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.search),
-                    hintText: k('recherche'),
-                    isDense: true,
-                  ),
-                  onChanged: (v) => setState(() => _recherche = v),
-                ),
-                const SizedBox(height: 10),
-                Wrap(spacing: 6, runSpacing: 6, children: [
-                  FilterChip(
-                    label: Text(k('tout')),
-                    selected: _types.isEmpty,
-                    onSelected: (_) => setState(_types.clear),
-                  ),
-                  for (final type in TypeNote.values)
-                    FilterChip(
-                      key: ValueKey('filtre_${type.id}'),
-                      label: Text(type.pluriel),
-                      selected: _types.contains(type),
-                      onSelected: (v) => setState(() => v ? _types.add(type) : _types.remove(type)),
-                    ),
-                ]),
-                const SizedBox(height: 12),
-                if (fil.isEmpty && !n.chargement)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 24),
-                    child: Text(k('vide'), textAlign: TextAlign.center, style: TextStyle(color: d.texteSecondaire)),
-                  ),
-                for (final r in fil)
-                  _LigneFil(resume: r, onTap: () => _ouvrir(EntreeScreen(notes: n, resume: r))),
-              ],
+              ]),
             ),
+          TabBar(
+            controller: _onglets,
+            indicatorWeight: 3,
+            tabs: [
+              onglet(Icons.event_rounded, k('onglet_seance'), 'seance'),
+              onglet(Icons.sticky_note_2_outlined, k('onglet_notes'), 'fil'),
+              onglet(Icons.push_pin_outlined, k('onglet_reperes'), 'reperes'),
+            ],
           ),
-        );
-      },
+          Expanded(
+            child: TabBarView(controller: _onglets, children: [
+              _page('notes_seance', [VueSeance(notes: n)]),
+              _fil(),
+              _reperes(),
+            ]),
+          ),
+        ]),
+      ),
     );
+  }
+
+  /// Une page d'onglet : on tire pour rafraîchir ; lisible aussi sur grand écran.
+  Widget _page(String cle, List<Widget> enfants, {double bas = 32}) => RefreshIndicator(
+        onRefresh: n.rafraichir,
+        child: ListView(
+          key: PageStorageKey(cle),
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: EdgeInsets.fromLTRB(16, 14, 16, bas),
+          children: [
+            for (final e in enfants)
+              Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 760), child: e)),
+          ],
+        ),
+      );
+
+  /// Le fil : la recherche, une catégorie à la fois, puis les notes par mois.
+  Widget _fil() {
+    final t = context.textes;
+    final d = context.destiny;
+    String k(String x, [Map<String, String> v = const {}]) => t.t('notes.$x', v);
+    final cherche = _recherche.text;
+    final trouvees = n.fil(recherche: cherche);
+    final parType = <TypeNote, int>{};
+    for (final r in trouvees) {
+      parType[r.type] = (parType[r.type] ?? 0) + 1;
+    }
+    final fil = [for (final r in trouvees) if (_type == null || r.type == _type) r];
+    Widget categorie(TypeNote? type, String nom, int nombre) {
+      final choisie = _type == type;
+      final couleur = type == null ? d.or : d.accent(couleurTypeNote(type));
+      return Padding(
+        padding: const EdgeInsets.only(right: 8),
+        child: ChoiceChip(
+          key: ValueKey('filtre_${type?.id ?? 'tout'}'),
+          showCheckmark: false,
+          avatar: Icon(type == null ? Icons.apps_rounded : iconeTypeNote(type), size: 18, color: couleur),
+          label: Text('$nom · $nombre'),
+          selected: choisie,
+          onSelected: (_) => setState(() => _type = choisie ? null : type),
+        ),
+      );
+    }
+
+    // Un en-tête à chaque changement de mois.
+    final lignes = <Widget>[];
+    String? mois;
+    for (final r in fil) {
+      final m = moisEtAnnee(r.date);
+      if (m != mois) {
+        mois = m;
+        lignes.add(Container(
+          width: double.infinity,
+          padding: const EdgeInsets.fromLTRB(2, 12, 2, 8),
+          child: Text(m.toUpperCase(),
+              style: TextStyle(
+                  fontFamily: kPoliceTexte,
+                  fontSize: 12.5,
+                  letterSpacing: 1.1,
+                  fontWeight: FontWeight.w700,
+                  color: d.texteSecondaire)),
+        ));
+      }
+      lignes.add(_LigneFil(resume: r, onTap: () => _ouvrir(EntreeScreen(notes: n, resume: r))));
+    }
+    return _page(
+      'fil_notes',
+      bas: 96,
+      [
+        TextField(
+          key: const ValueKey('recherche_notes'),
+          controller: _recherche,
+          textInputAction: TextInputAction.search,
+          decoration: InputDecoration(
+            prefixIcon: const Icon(Icons.search_rounded),
+            hintText: k('recherche'),
+            isDense: true,
+            suffixIcon: cherche.isEmpty
+                ? null
+                : IconButton(
+                    key: const ValueKey('effacer_recherche_notes'),
+                    tooltip: k('effacer'),
+                    icon: const Icon(Icons.close_rounded),
+                    onPressed: () => setState(_recherche.clear),
+                  ),
+          ),
+          onChanged: (_) => setState(() {}),
+        ),
+        const SizedBox(height: 10),
+        // Les catégories sur une seule ligne, qu'on fait défiler du doigt.
+        SizedBox(
+          width: double.infinity,
+          child: SingleChildScrollView(
+            key: const ValueKey('categories_notes'),
+            scrollDirection: Axis.horizontal,
+            child: Row(children: [
+              categorie(null, k('tout'), trouvees.length),
+              for (final type in TypeNote.values)
+                if ((parType[type] ?? 0) > 0 || _type == type) categorie(type, type.pluriel, parType[type] ?? 0),
+            ]),
+          ),
+        ),
+        const SizedBox(height: 6),
+        if (fil.isEmpty && !n.chargement)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 24),
+            child: Text(k('vide'), textAlign: TextAlign.center, style: TextStyle(color: d.texteSecondaire)),
+          ),
+        ...lignes,
+      ],
+    );
+  }
+
+  /// Les repères : ce qu'on relit, pas ce qu'on écrit tous les jours.
+  Widget _reperes() {
+    final t = context.textes;
+    String k(String x, [Map<String, String> v = const {}]) => t.t('notes.$x', v);
+    final journal = n.journal ?? const JournalDecisions();
+    final regles = n.regles;
+    return _page('notes_reperes', [
+      _LigneRepere(
+        cle: 'regles',
+        icone: Icons.gavel_rounded,
+        couleur: DestinyCouleurs.corail,
+        titre: k('regles'),
+        detail: regles == null || regles.misAJourLe.isEmpty ? '' : k('mis_a_jour', {'date': regles.misAJourLe}),
+        onTap: () => _ouvrir(PageMarkdown(
+          titre: k('regles'),
+          texte: regles?.contenuMd ?? '',
+          pied: regles == null ? '' : k('mis_a_jour', {'date': regles.misAJourLe}),
+        )),
+      ),
+      _LigneRepere(
+        cle: 'journal',
+        icone: Icons.history_edu_rounded,
+        couleur: DestinyCouleurs.lavande,
+        titre: k('journal'),
+        detail: switch (journal.decisions.where((x) => x.enVigueur).length) {
+          0 => '',
+          1 => k('journal_1'),
+          final nombre => k('journal_n', {'n': '$nombre'}),
+        },
+        onTap: () => _ouvrir(JournalScreen(journal: journal)),
+      ),
+      _LigneRepere(
+        cle: 'modeles',
+        icone: Icons.chat_outlined,
+        couleur: DestinyCouleurs.turquoise,
+        titre: k('modeles'),
+        detail: k('modeles_resume'),
+        onTap: () => _ouvrir(ModelesScreen(notes: n)),
+      ),
+    ]);
   }
 }
 
@@ -146,7 +294,7 @@ class _Bandeau extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        margin: const EdgeInsets.only(bottom: 10),
+        margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
           color: couleur.withValues(alpha: 0.12),
@@ -157,19 +305,77 @@ class _Bandeau extends StatelessWidget {
       );
 }
 
-/// La carte de la prochaine séance, en tête.
-class CarteSeance extends StatefulWidget {
-  const CarteSeance({required this.notes, super.key});
+/// Une grande ligne des repères : une icône, un titre, un détail.
+class _LigneRepere extends StatelessWidget {
+  const _LigneRepere({
+    required this.cle,
+    required this.icone,
+    required this.couleur,
+    required this.titre,
+    required this.detail,
+    required this.onTap,
+  });
+
+  final String cle;
+  final IconData icone;
+  final Color couleur;
+  final String titre;
+  final String detail;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final d = context.destiny;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: DecoratedBox(
+        decoration: decorCarte(d),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            key: ValueKey(cle),
+            borderRadius: BorderRadius.circular(16),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 14, 8, 14),
+              child: Row(children: [
+                PastilleIcone(icone, couleur: couleur, taille: 42),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(titre,
+                        style: TextStyle(
+                            fontFamily: kPoliceTexte, fontSize: 16.5, fontWeight: FontWeight.w700, color: d.texte)),
+                    if (detail.isNotEmpty)
+                      Text(detail,
+                          style: TextStyle(fontFamily: kPoliceTexte, fontSize: 13.5, color: d.texteSecondaire)),
+                  ]),
+                ),
+                Icon(Icons.chevron_right_rounded, color: d.texteSecondaire),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// La prochaine séance : l'en-tête (quand, où, et les deux gestes : modifier,
+/// WhatsApp), puis une carte par partie, qu'on déplie d'une touche. Les
+/// exercices sont toujours là, avec le bouton pour y mettre ses favoris.
+class VueSeance extends StatefulWidget {
+  const VueSeance({required this.notes, super.key});
 
   final NotesController notes;
 
   @override
-  State<CarteSeance> createState() => _CarteSeanceState();
+  State<VueSeance> createState() => _VueSeanceState();
 }
 
-class _CarteSeanceState extends State<CarteSeance> {
-  /// Les sous-parties dépliées (la répète, au départ).
-  final _ouvertes = <String>{'repete'};
+class _VueSeanceState extends State<VueSeance> {
+  /// Les parties dépliées (au départ : ce qu'on travaille et les exercices).
+  final _ouvertes = <String>{'repete', 'exercices'};
 
   @override
   Widget build(BuildContext context) {
@@ -178,168 +384,220 @@ class _CarteSeanceState extends State<CarteSeance> {
     final d = context.destiny;
     String k(String x, [Map<String, String> v = const {}]) => t.t('notes.$x', v);
     final s = notes.seance;
-    final petit = TextStyle(fontFamily: kPoliceTexte, fontSize: 13.5, color: d.texte, height: 1.35);
+    final petit = TextStyle(fontFamily: kPoliceTexte, fontSize: 15, color: d.texte, height: 1.4);
     final etiquette = TextStyle(
-        fontFamily: kPoliceTexte, fontSize: 11.5, fontWeight: FontWeight.w700, letterSpacing: 1, color: d.titre);
+        fontFamily: kPoliceTexte, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 1, color: d.titre);
     final sousEtiquette = TextStyle(
-        fontFamily: kPoliceTexte, fontSize: 12, fontWeight: FontWeight.w700, color: d.texteSecondaire);
+        fontFamily: kPoliceTexte, fontSize: 13, fontWeight: FontWeight.w700, color: d.texteSecondaire);
     Widget puce(String texte, {String marque = '•'}) => Padding(
-          padding: const EdgeInsets.only(bottom: 3),
+          padding: const EdgeInsets.only(bottom: 5),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SizedBox(width: marque.length > 1 ? 26 : 16, child: Text(marque, style: petit)),
+            SizedBox(width: marque.length > 1 ? 28 : 16, child: Text(marque, style: petit.copyWith(color: d.titre))),
             Expanded(child: Text(texte, style: petit)),
           ]),
         );
-    // Une sous-partie repliable : « 🎭 LA RÉPÈTE ».
-    Widget partie(String id, String emoji, String titre, List<Widget> enfants) {
+    void modifier() => Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => EditionSeanceScreen(notes: notes, seance: s)));
+    // Une partie repliable : une icône, son nom, combien de lignes.
+    Widget partie(String id, IconData icone, Color couleur, String titre, List<Widget> enfants, {int? nombre}) {
       final ouverte = _ouvertes.contains(id);
-      return Container(
-        margin: const EdgeInsets.only(top: 10),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: d.filet),
-        ),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          InkWell(
-            key: ValueKey('partie_$id'),
-            borderRadius: BorderRadius.circular(12),
-            onTap: () => setState(() => ouverte ? _ouvertes.remove(id) : _ouvertes.add(id)),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
-              child: Row(children: [
-                Text(emoji, style: const TextStyle(fontSize: 16)),
-                const SizedBox(width: 8),
-                Expanded(child: Text(titre.toUpperCase(), style: etiquette)),
-                Icon(ouverte ? Icons.expand_less_rounded : Icons.expand_more_rounded, color: d.texteSecondaire),
-              ]),
-            ),
+      return Padding(
+        padding: const EdgeInsets.only(top: 10),
+        child: DecoratedBox(
+          decoration: decorCarte(d),
+          child: Material(
+            type: MaterialType.transparency,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              InkWell(
+                key: ValueKey('partie_$id'),
+                borderRadius: BorderRadius.circular(16),
+                onTap: () => setState(() => ouverte ? _ouvertes.remove(id) : _ouvertes.add(id)),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
+                  child: Row(children: [
+                    PastilleIcone(icone, couleur: couleur, taille: 36),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(titre,
+                          style: TextStyle(
+                              fontFamily: kPoliceTexte, fontSize: 16, fontWeight: FontWeight.w700, color: d.texte)),
+                    ),
+                    if (nombre != null && nombre > 0)
+                      Text('$nombre',
+                          style: TextStyle(
+                              fontFamily: kPoliceTexte,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: d.texteSecondaire)),
+                    Icon(ouverte ? Icons.expand_less_rounded : Icons.expand_more_rounded, color: d.texteSecondaire),
+                  ]),
+                ),
+              ),
+              if (ouverte)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 2, 14, 14),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: enfants),
+                ),
+            ]),
           ),
-          if (ouverte)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: enfants),
-            ),
-        ]),
+        ),
       );
     }
 
     if (s == null) {
-      return _cadre(d, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(k('prochaine_seance').toUpperCase(), style: etiquette),
-        const SizedBox(height: 6),
-        Text(k('aucune_seance'), style: petit),
-        Align(
-          alignment: Alignment.centerRight,
-          child: TextButton(
-            onPressed: () => Navigator.of(context)
-                .push(MaterialPageRoute<void>(builder: (_) => EditionSeanceScreen(notes: notes, seance: null))),
-            child: Text(k('modifier_seance')),
-          ),
-        ),
-      ]));
-    }
-    final ensuite = s.suivantesApres(notes.aujourdhui).where((x) => x.date != s.date).toList();
-    return _cadre(
-      d,
-      Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('${k('prochaine_seance')} · ${s.type.libelle}'.toUpperCase(), style: etiquette),
-        const SizedBox(height: 4),
-        Text(
-          _majuscule(jourEtDate(s.date)),
-          style: TextStyle(fontFamily: kPoliceTitres, fontSize: 21, fontWeight: FontWeight.w700, color: d.texte),
-        ),
-        Text(['🕑 ${s.heure}', '📍 ${s.lieu}'].where((x) => x.length > 3).join('   '),
-            style: TextStyle(fontFamily: kPoliceTexte, fontSize: 14, color: d.texteSecondaire)),
-        if (s.ouverture.isNotEmpty || s.objectif.isNotEmpty || s.organisation.isNotEmpty)
-          partie('repete', '🎭', k('repete'), [
-            if (s.ouverture.isNotEmpty) ...[
-              Text('🗣️ ${k('ouverture')}', style: sousEtiquette),
-              const SizedBox(height: 2),
-              Text(s.ouverture, style: petit),
-              const SizedBox(height: 10),
-            ],
-            if (s.objectif.isNotEmpty) ...[
-              Text('🎯 ${k('ce_qu_on_travaille')}', style: sousEtiquette),
-              const SizedBox(height: 2),
-              Text(s.objectif, style: petit),
-            ],
-            if (s.organisation.isNotEmpty) ...[
-              if (s.objectif.isNotEmpty) const SizedBox(height: 10),
-              Text('🧩 ${k('organisation')}', style: sousEtiquette),
-              const SizedBox(height: 2),
-              for (final e in s.organisation) puce(e),
-            ],
-          ]),
-        if (s.retourMd.isNotEmpty)
-          partie('retour', '💬', s.retourTitre.isEmpty ? k('retour') : s.retourTitre, [
-            TexteMarkdown(s.retourMd),
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton.icon(
-                key: const ValueKey('copier_retour'),
-                onPressed: () => ouvrirWhatsApp(context, texte: whatsappRetour(s), recreer: () => whatsappRetour(s)),
-                icon: const Icon(Icons.chat_rounded, size: 18),
-                label: Text(k('copier_retour')),
-              ),
-            ),
-          ]),
-        if (s.deroule.isNotEmpty)
-          partie('exercices', '🏋️', k('exercices'), [
-            for (final (i, e) in s.deroule.indexed) puce(e, marque: '${i + 1}.'),
-          ]),
-        if (s.aPreparer.isNotEmpty) partie('preparer', '🎒', k('a_preparer'), [for (final e in s.aPreparer) puce(e)]),
-        if (s.prochainSpectacle.isNotEmpty || s.distribution.isNotEmpty || s.devise.isNotEmpty)
-          partie('spectacle', '🎬', k('prochain_spectacle'), [
-            if (s.prochainSpectacle.isNotEmpty) Text(s.prochainSpectacle, style: petit.copyWith(fontWeight: FontWeight.w700)),
-            if (s.distribution.isNotEmpty) ...[
-              const SizedBox(height: 6),
-              Text('👥 ${k('distribution')}', style: sousEtiquette),
-              const SizedBox(height: 2),
-              Text(s.distribution, style: petit),
-            ],
-            if (s.devise.isNotEmpty) ...[const SizedBox(height: 6), TexteMarkdown(s.devise)],
-          ]),
-        if (s.contenuMd.isNotEmpty) partie('notes', '📝', k('autres_notes'), [TexteMarkdown(s.contenuMd)]),
-        if (ensuite.isNotEmpty)
-          partie('ensuite', '📅', k('ensuite'), [
-            for (final x in ensuite)
-              puce(
-                '${_majuscule(jourEtDate(x.date))} · ${[x.heure, x.lieu].where((y) => y.isNotEmpty).join(' · ')}'
-                '${x.type == TypeNote.spectacle ? ' · ${x.type.libelle}' : ''}',
-                marque: x.type == TypeNote.spectacle ? '🎬' : '•',
-              ),
-          ]),
-        const SizedBox(height: 8),
-        Wrap(spacing: 8, runSpacing: 4, alignment: WrapAlignment.end, children: [
-          TextButton.icon(
-            onPressed: () => Navigator.of(context)
-                .push(MaterialPageRoute<void>(builder: (_) => EditionSeanceScreen(notes: notes, seance: s))),
-            icon: const Icon(Icons.edit_outlined, size: 18),
-            label: Text(k('modifier')),
-          ),
+      return _cadre(
+        d,
+        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(k('prochaine_seance').toUpperCase(), style: etiquette),
+          const SizedBox(height: 6),
+          Text(k('aucune_seance'), style: petit),
+          const SizedBox(height: 10),
           FilledButton.icon(
-            key: const ValueKey('copier_seance'),
-            onPressed: () => ouvrirWhatsApp(
-              context,
-              texte: s.whatsapp,
-              recreer: () => whatsappSeance(s, notes.modeles.prochaineSeance),
-              enregistrer: (texte) => notes.enregistrerSeance(ProchaineSeance.depuisJson({
-                ...s.versJson(),
-                'whatsapp': texte,
-              })),
-            ),
-            icon: const Icon(Icons.chat_rounded, size: 18),
-            label: Text(k('copier_whatsapp')),
+            key: const ValueKey('creer_seance'),
+            onPressed: modifier,
+            icon: const Icon(Icons.add_rounded),
+            label: Text(k('creer_seance')),
           ),
         ]),
+      );
+    }
+    final ensuite = s.suivantesApres(notes.aujourdhui).where((x) => x.date != s.date).toList();
+    Widget repere(IconData icone, String texte) => Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(icone, size: 17, color: d.texteSecondaire),
+          const SizedBox(width: 5),
+          Flexible(
+              child: Text(texte, style: TextStyle(fontFamily: kPoliceTexte, fontSize: 14.5, color: d.texteSecondaire))),
+        ]);
+    // Deux boutons côte à côte, même sur un petit téléphone : marges serrées.
+    final serre = ButtonStyle(padding: WidgetStateProperty.all(const EdgeInsets.symmetric(horizontal: 12)));
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      _cadre(
+        d,
+        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('${k('prochaine_seance')} · ${s.type.libelle}'.toUpperCase(), style: etiquette),
+          const SizedBox(height: 4),
+          Text(
+            _majuscule(jourEtDate(s.date)),
+            style: TextStyle(fontFamily: kPoliceTitres, fontSize: 22, fontWeight: FontWeight.w700, color: d.texte),
+          ),
+          const SizedBox(height: 4),
+          Wrap(spacing: 16, runSpacing: 4, children: [
+            if (s.heure.isNotEmpty) repere(Icons.schedule_rounded, s.heure),
+            if (s.lieu.isNotEmpty) repere(Icons.place_outlined, s.lieu),
+          ]),
+          const SizedBox(height: 12),
+          Row(children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                key: const ValueKey('modifier_seance'),
+                onPressed: modifier,
+                style: serre,
+                icon: const Icon(Icons.edit_outlined, size: 18),
+                label: FittedBox(fit: BoxFit.scaleDown, child: Text(k('modifier'), maxLines: 1)),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: FilledButton.icon(
+                key: const ValueKey('copier_seance'),
+                onPressed: () => ouvrirWhatsApp(
+                  context,
+                  texte: s.whatsapp,
+                  recreer: () => whatsappSeance(s, notes.modeles.prochaineSeance),
+                  enregistrer: (texte) => notes.enregistrerSeance(ProchaineSeance.depuisJson({
+                    ...s.versJson(),
+                    'whatsapp': texte,
+                  })),
+                ),
+                style: serre,
+                icon: const Icon(Icons.chat_rounded, size: 18),
+                label: FittedBox(fit: BoxFit.scaleDown, child: Text(k('whatsapp'), maxLines: 1)),
+              ),
+            ),
+          ]),
+        ]),
+      ),
+      if (s.ouverture.isNotEmpty || s.objectif.isNotEmpty || s.organisation.isNotEmpty)
+        partie('repete', Icons.theater_comedy_outlined, DestinyCouleurs.ambre, k('repete'), [
+          if (s.ouverture.isNotEmpty) ...[
+            Text(k('ouverture'), style: sousEtiquette),
+            const SizedBox(height: 2),
+            Text(s.ouverture, style: petit),
+            const SizedBox(height: 10),
+          ],
+          if (s.objectif.isNotEmpty) ...[
+            Text(k('ce_qu_on_travaille'), style: sousEtiquette),
+            const SizedBox(height: 2),
+            Text(s.objectif, style: petit),
+          ],
+          if (s.organisation.isNotEmpty) ...[
+            if (s.objectif.isNotEmpty) const SizedBox(height: 10),
+            Text(k('organisation'), style: sousEtiquette),
+            const SizedBox(height: 2),
+            for (final e in s.organisation) puce(e),
+          ],
+        ]),
+      // Les exercices : toujours là, pour y mettre ses favoris.
+      partie('exercices', Icons.fitness_center_rounded, DestinyCouleurs.turquoise, k('exercices'), nombre: s.deroule.length, [
+        if (s.deroule.isEmpty) Text(k('exercices_vide'), style: petit.copyWith(color: d.texteSecondaire)),
+        for (final (i, e) in s.deroule.indexed) puce(e, marque: '${i + 1}.'),
+        const SizedBox(height: 6),
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton.icon(
+            key: const ValueKey('seance_favoris'),
+            onPressed: () => ouvrirFavorisSeance(context, notes),
+            icon: const Icon(Icons.favorite_rounded, size: 18),
+            label: Text(k('ajouter_favoris')),
+          ),
+        ),
       ]),
-    );
+      if (s.retourMd.isNotEmpty)
+        partie('retour', Icons.forum_outlined, DestinyCouleurs.ciel, s.retourTitre.isEmpty ? k('retour') : s.retourTitre, [
+          TexteMarkdown(s.retourMd),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton.icon(
+              key: const ValueKey('copier_retour'),
+              onPressed: () => ouvrirWhatsApp(context, texte: whatsappRetour(s), recreer: () => whatsappRetour(s)),
+              icon: const Icon(Icons.chat_rounded, size: 18),
+              label: Text(k('copier_retour')),
+            ),
+          ),
+        ]),
+      if (s.aPreparer.isNotEmpty)
+        partie('preparer', Icons.backpack_outlined, DestinyCouleurs.corail, k('a_preparer'), nombre: s.aPreparer.length, [
+          for (final e in s.aPreparer) puce(e),
+        ]),
+      if (s.prochainSpectacle.isNotEmpty || s.distribution.isNotEmpty || s.devise.isNotEmpty)
+        partie('spectacle', Icons.movie_outlined, DestinyCouleurs.rose, k('prochain_spectacle'), [
+          if (s.prochainSpectacle.isNotEmpty) Text(s.prochainSpectacle, style: petit.copyWith(fontWeight: FontWeight.w700)),
+          if (s.distribution.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(k('distribution'), style: sousEtiquette),
+            const SizedBox(height: 2),
+            Text(s.distribution, style: petit),
+          ],
+          if (s.devise.isNotEmpty) ...[const SizedBox(height: 6), TexteMarkdown(s.devise)],
+        ]),
+      if (s.contenuMd.isNotEmpty)
+        partie('notes', Icons.notes_rounded, DestinyCouleurs.lavande, k('autres_notes'), [TexteMarkdown(s.contenuMd)]),
+      if (ensuite.isNotEmpty)
+        partie('ensuite', Icons.calendar_month_outlined, DestinyCouleurs.cyan, k('ensuite'), nombre: ensuite.length, [
+          for (final x in ensuite)
+            puce(
+              '${_majuscule(jourEtDate(x.date))} · ${[x.heure, x.lieu].where((y) => y.isNotEmpty).join(' · ')}'
+              '${x.type == TypeNote.spectacle ? ' · ${x.type.libelle}' : ''}',
+              marque: x.type == TypeNote.spectacle ? '🎬' : '•',
+            ),
+        ]),
+    ]);
   }
 
   Widget _cadre(DestinyCouleurs d, Widget enfant) => Container(
         key: const ValueKey('carte_seance'),
         width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
         decoration: BoxDecoration(
           color: d.carte,
           borderRadius: BorderRadius.circular(16),
@@ -351,6 +609,7 @@ class _CarteSeanceState extends State<CarteSeance> {
 
 String _majuscule(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
 
+/// Une note du fil : l'icône de sa catégorie, son titre, sa date, deux lignes.
 class _LigneFil extends StatelessWidget {
   const _LigneFil({required this.resume, required this.onTap});
 
@@ -360,29 +619,50 @@ class _LigneFil extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final d = context.destiny;
+    final couleur = couleurTypeNote(resume.type);
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: Material(
-        color: d.carte,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: BorderSide(color: d.filet)),
-        child: InkWell(
-          key: ValueKey('note_${resume.id}'),
-          borderRadius: BorderRadius.circular(12),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('${dateCourte(resume.date)}/${resume.date.length >= 4 ? resume.date.substring(0, 4) : ''} · ${resume.type.libelle}',
-                  style: TextStyle(fontFamily: kPoliceTexte, fontSize: 12, fontWeight: FontWeight.w700, color: d.titre)),
-              const SizedBox(height: 2),
-              Text(resume.titre,
-                  style: TextStyle(fontFamily: kPoliceTexte, fontSize: 15, fontWeight: FontWeight.w700, color: d.texte)),
-              if (resume.resume.isNotEmpty)
-                Text(resume.resume,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontFamily: kPoliceTexte, fontSize: 13, color: d.texteSecondaire, height: 1.3)),
-            ]),
+      child: DecoratedBox(
+        decoration: decorCarte(d),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            key: ValueKey('note_${resume.id}'),
+            borderRadius: BorderRadius.circular(16),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                PastilleIcone(iconeTypeNote(resume.type), couleur: couleur, taille: 38),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(resume.titre,
+                        style: TextStyle(
+                            fontFamily: kPoliceTexte,
+                            fontSize: 16,
+                            height: 1.25,
+                            fontWeight: FontWeight.w700,
+                            color: d.texte)),
+                    const SizedBox(height: 2),
+                    Text('${_majuscule(jourEtDate(resume.date))} · ${resume.type.libelle}',
+                        style: TextStyle(
+                            fontFamily: kPoliceTexte,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                            color: d.accent(couleur))),
+                    if (resume.resume.isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Text(resume.resume,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              fontFamily: kPoliceTexte, fontSize: 14, color: d.texteSecondaire, height: 1.35)),
+                    ],
+                  ]),
+                ),
+              ]),
+            ),
           ),
         ),
       ),

@@ -2,6 +2,11 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.27.0 — Destiny Note sur le téléphone, les favoris dans la répétition (décembre 2026)
+
+- **Destiny Note, lisible sur le téléphone.** Trois onglets : **Séance** (la date, l'heure et la salle, « Modifier » et « WhatsApp » côte à côte, puis une carte par partie qu'on déplie), **Notes** (la recherche, les catégories sur une seule ligne avec leur nombre, une à la fois, et les notes rangées par mois avec l'icône de leur catégorie) et **Repères** (règles en vigueur, journal des décisions, modèles WhatsApp).
+- **Mes favoris dans la répétition.** Dans les exercices de la prochaine séance, le bouton « Mes favoris » ouvre la liste de tes favoris : tu coches ceux que tu veux faire, tu enregistres, ils arrivent à la fin avec leur durée (« Duo · 2 min »). Décoché, un favori sort de la liste. Le même bouton, « Mettre dans la répétition », est sous tes favoris dans l'onglet Exercices.
+
 ## 2.26.0 — L'ordre des favoris (décembre 2026)
 
 - **L'ordre des favoris.** Dans l'onglet Favoris des exercices, chaque carte a une poignée à gauche : on la fait glisser (ou on appuie longuement sur la carte) pour ranger l'exercice où on veut. L'ordre est gardé sur l'appareil.

@@ -317,6 +317,10 @@ class ProchaineSeance {
         ]..sort((a, b) => a.date.compareTo(b.date)),
       );
 
+  /// La même séance avec un autre déroulé, corrigée le [jour].
+  ProchaineSeance avecDeroule(List<String> lignes, {required String jour}) =>
+      ProchaineSeance.depuisJson({...versJson(), 'deroule': lignes, 'mis_a_jour_le': jour});
+
   /// Les séances d'après qui ne sont pas encore passées au [jour] (AAAA-MM-JJ).
   List<SeanceAVenir> suivantesApres(String jour) => [for (final x in suivantes) if (x.date.compareTo(jour) >= 0) x];
 
@@ -531,6 +535,39 @@ String jourDeLaSemaine(String iso) {
 String dateCourte(String iso) {
   final d = _jourIso(iso);
   return d == null ? iso : '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}';
+}
+
+/// « Décembre 2026 » : l'en-tête d'un mois du fil.
+String moisEtAnnee(String iso) {
+  final d = _jourIso(iso);
+  if (d == null) return iso;
+  final m = _mois[d.month - 1];
+  return '${m[0].toUpperCase()}${m.substring(1)} ${d.year}';
+}
+
+/// La ligne d'un exercice dans le déroulé : « Duo · 2 min ».
+String ligneDeroule(String titre, [String duree = '']) => duree.trim().isEmpty ? titre.trim() : '${titre.trim()} · ${duree.trim()}';
+
+/// Vrai si la [ligne] du déroulé est l'exercice [titre] (avec ou sans durée).
+bool estLigneDe(String ligne, String titre) {
+  final l = normaliserRecherche(ligne), t = normaliserRecherche(titre);
+  return t.isNotEmpty && (l == t || l.startsWith('$t ·'));
+}
+
+/// Le déroulé après le choix des favoris : ceux de [retires] s'en vont, ceux
+/// d'[ajoutes] (titre et durée) arrivent à la fin, sans doublon. Les autres
+/// lignes ne bougent pas.
+List<String> derouleAvecExercices(
+  List<String> deroule, {
+  List<({String titre, String duree})> ajoutes = const [],
+  List<String> retires = const [],
+}) {
+  final garde = [for (final l in deroule) if (!retires.any((t) => estLigneDe(l, t))) l];
+  return [
+    ...garde,
+    for (final e in ajoutes)
+      if (!garde.any((l) => estLigneDe(l, e.titre))) ligneDeroule(e.titre, e.duree),
+  ];
 }
 
 /// Les chiffres-touches des listes numérotées.

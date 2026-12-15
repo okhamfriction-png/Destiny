@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../application/exercices/favoris_exercices_store.dart';
+import '../../application/notes/notes_controller.dart';
 import '../../application/exercices/seance_exercice_destiny.dart';
 import '../../application/services/audio_service.dart';
 import '../../application/son/regie_son.dart';
@@ -14,6 +15,7 @@ import '../minuteur/minuteur_screen.dart';
 import '../theme/destiny_theme.dart';
 import 'categorie_screen.dart';
 import 'destiny/exercices_destiny_section.dart';
+import '../notes/favoris_seance.dart';
 import 'repertoire_exercices.dart';
 import 'seances_screen.dart';
 
@@ -28,8 +30,13 @@ class ExercicesScreen extends StatefulWidget {
     this.regieSon,
     this.musique,
     this.reglagesDestiny,
+    this.notes,
     super.key,
   });
+
+  /// Destiny Note, quand l'accès est ouvert : les favoris peuvent aller dans
+  /// les exercices de la prochaine répétition.
+  final NotesController? notes;
 
   final AudioService audioService;
 
@@ -211,13 +218,25 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
           )),
         );
       },
-      footer: centre(Paragraphe(
-          t.t(switch (favoris.length) {
-            0 => 'exercices.menu.favoris_vide',
-            1 => 'exercices.menu.favoris_aide',
-            _ => 'exercices.menu.favoris_aide_ordre',
-          }),
-          italique: true)),
+      footer: centre(Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        if (widget.notes case final notes? when favoris.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 2, bottom: 12),
+            child: OutlinedButton.icon(
+              key: const ValueKey('favoris_vers_repetition'),
+              onPressed: () => ouvrirFavorisSeance(context, notes),
+              icon: const Icon(Icons.event_available_rounded),
+              label: Text(t.t('exercices.menu.vers_repetition')),
+            ),
+          ),
+        Paragraphe(
+            t.t(switch (favoris.length) {
+              0 => 'exercices.menu.favoris_vide',
+              1 => 'exercices.menu.favoris_aide',
+              _ => 'exercices.menu.favoris_aide_ordre',
+            }),
+            italique: true),
+      ])),
     );
   }
 

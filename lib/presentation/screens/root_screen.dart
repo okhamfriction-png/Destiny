@@ -189,6 +189,7 @@ class _RootScreenState extends State<RootScreen> {
         bibliotheque: _contexteBibliotheque,
         regieSon: widget.regieSon,
         musique: widget.musicController,
+        notes: _notesVisibles ? widget.notes : null,
       ),
       if (_notesVisibles) NotesScreen(notes: widget.notes!),
     ];
