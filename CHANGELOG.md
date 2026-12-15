@@ -2,6 +2,10 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.26.0 — L'ordre des favoris (décembre 2026)
+
+- **L'ordre des favoris.** Dans l'onglet Favoris des exercices, chaque carte a une poignée à gauche : on la fait glisser (ou on appuie longuement sur la carte) pour ranger l'exercice où on veut. L'ordre est gardé sur l'appareil.
+
 ## 2.25.0 — Toutes les maximes de La Rochefoucauld (décembre 2026)
 
 - **Une autre maxime, d'une touche.** Sur la carte « La maxime du jour », une flèche en tire une autre, autant de fois qu'on veut. On touche la maxime pour la lire en entier quand elle est longue.

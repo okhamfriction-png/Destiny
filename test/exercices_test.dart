@@ -265,6 +265,62 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('les favoris : on fait glisser une carte par sa poignée pour changer l\'ordre, et il est gardé',
+        (tester) async {
+      await _ouvrir(tester, ExercicesScreen(audioService: AudioService()..setMuted(true), carnet: carnet));
+      await _favoris(tester);
+      double haut(String id) => tester.getTopLeft(find.byKey(ValueKey('exercice_$id'))).dy;
+      expect(haut('destiny_duo'), lessThan(haut('destiny_trio')));
+      expect(haut('destiny_trio'), lessThan(haut('destiny_long_form')));
+      expect(find.text(t.t('exercices.menu.favoris_aide_ordre')), findsOneWidget);
+      // Le Duo descend sous le Trio.
+      final ecart = haut('destiny_trio') - haut('destiny_duo');
+      final geste = await tester.startGesture(tester.getCenter(find.byKey(const ValueKey('poignee_destiny_duo'))));
+      await tester.pump(const Duration(milliseconds: 50));
+      for (var i = 0; i < 6; i++) {
+        await geste.moveBy(Offset(0, ecart * 1.2 / 6));
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      await geste.up();
+      await tester.pumpAndSettle();
+      expect(haut('destiny_trio'), lessThan(haut('destiny_duo')));
+      expect(haut('destiny_duo'), lessThan(haut('destiny_long_form')));
+      // Toucher la carte l'ouvre toujours ; le cœur l'enlève toujours.
+      await tester.tap(find.byKey(const ValueKey('favori_destiny_long_form')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('exercice_destiny_long_form')), findsNothing);
+      // Relus sur l'appareil : le nouvel ordre.
+      final relus = FavorisExercicesStore();
+      await relus.charger(depart: carnet.rangement.favorisDeDepart);
+      expect(relus.ids, ['destiny_trio', 'destiny_duo']);
+      // Un seul favori : plus de poignée, rien à ranger.
+      await tester.tap(find.byKey(const ValueKey('favori_destiny_duo')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('poignee_destiny_trio')), findsNothing);
+      expect(find.text(t.t('exercices.menu.favoris_aide')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    test('les favoris : déplacer avant un autre, ou à la fin', () async {
+      SharedPreferences.setMockInitialValues({});
+      final f = FavorisExercicesStore();
+      await f.charger(depart: ['a', 'b', 'c', 'd']);
+      await f.deplacer('d', avant: 'a');
+      expect(f.ids, ['d', 'a', 'b', 'c']);
+      await f.deplacer('d');
+      expect(f.ids, ['a', 'b', 'c', 'd']);
+      await f.deplacer('a', avant: 'c');
+      expect(f.ids, ['b', 'a', 'c', 'd']);
+      // Rien ne bouge pour un inconnu, ni pour soi-même.
+      await f.deplacer('z', avant: 'a');
+      await f.deplacer('b', avant: 'b');
+      await f.deplacer('c', avant: 'inconnu');
+      expect(f.ids, ['b', 'a', 'd', 'c']);
+      final relus = FavorisExercicesStore();
+      await relus.charger();
+      expect(relus.ids, ['b', 'a', 'd', 'c']);
+    });
+
     testWidgets('la recherche : par nom, par compétence, sans accents', (tester) async {
       await _ouvrir(tester, ExercicesScreen(audioService: AudioService()..setMuted(true), carnet: carnet));
       await _categories(tester);

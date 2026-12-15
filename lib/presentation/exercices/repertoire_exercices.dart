@@ -232,10 +232,14 @@ class RepertoireExercices {
 
 /// Une carte de la liste : l'icône de ce que l'exercice travaille d'abord, son
 /// titre, son but, sa durée et ses joueurs ; à droite, le favori et le « ? ».
+/// Dans les favoris, une poignée à gauche pour changer l'ordre.
 class CarteExercice extends StatelessWidget {
-  const CarteExercice({super.key, required this.entree});
+  const CarteExercice({super.key, required this.entree, this.poignee});
 
   final EntreeExercice entree;
+
+  /// La poignée pour ranger la carte ailleurs (dans les favoris).
+  final Widget? poignee;
 
   @override
   Widget build(BuildContext context) {
@@ -254,8 +258,9 @@ class CarteExercice extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
             onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: e.page)),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(14, 12, 4, 12),
+              padding: EdgeInsets.fromLTRB(poignee == null ? 14 : 4, 12, 4, 12),
               child: Row(children: [
+                if (poignee case final p?) p,
                 PastilleIcone(iconeCompetence(principal), couleur: couleurCompetence(principal), taille: 42),
                 const SizedBox(width: 12),
                 Expanded(

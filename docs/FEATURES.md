@@ -110,7 +110,7 @@ Facultatif : il faut une clé d'API (Anthropic, OpenAI ou Google), à régler da
 ## 6. Exercices
 
 - **Le menu**, en deux onglets :
-  - **Favoris**, à gauche, ouvert d'office : les exercices dont on a touché le cœur (dans la liste ou sur la fiche), gardés sur l'appareil. Au départ : Duo, Trio et Long form.
+  - **Favoris**, à gauche, ouvert d'office : les exercices dont on a touché le cœur (dans la liste ou sur la fiche), gardés sur l'appareil. Au départ : Duo, Trio et Long form. **On change leur ordre** (2.26.0) en faisant glisser une carte par sa poignée, à gauche, ou d'un appui long ; l'ordre est gardé lui aussi.
   - **Catégories**, à droite : une recherche (par nom, par compétence, par nombre de joueurs, sans accents) et sept grandes catégories, dans l'ordre d'une répétition (le principe du jour a disparu en 2.19.0) :
     - **S'échauffer** : Corps et voix, Spontanéité, Diction (dont 50 virelangues, avec un tirage au hasard) ;
     - **Jouer ensemble** : Écoute (le miroir, le même mot, le chef d'orchestre secret, le dernier mot, la seconde qui atteint, compter jusqu'à vingt, zip zap boing, la balle sonore, le clap qui circule, l'histoire relais), Accepter et construire (les trois cadeaux, l'objet transformé, l'histoire à un mot, la fête « Oui, mais » puis « Oui, et », heureusement / malheureusement), Dialogue (dont « Que des questions »), **Les appels du coach** (2.20.0) : Change !, Switch ! (on échange les personnages) et Tilt ! (la routine tranquille, puis l'événement qui change ce qui lie les personnages, d'après Keith Johnstone), trois exercices à part entière ;

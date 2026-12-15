@@ -174,12 +174,51 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
         ],
       );
 
+  /// Les favoris, dans l'ordre qu'on leur donne : on fait glisser une carte
+  /// par sa poignée (ou d'un appui long) pour la ranger ailleurs.
   Widget _listeFavoris(List<EntreeExercice> favoris) {
     final t = context.textes;
-    return _liste('exercices_favoris', [
-      for (final e in favoris) CarteExercice(entree: e),
-      Paragraphe(t.t(favoris.isEmpty ? 'exercices.menu.favoris_vide' : 'exercices.menu.favoris_aide'), italique: true),
-    ]);
+    Widget centre(Widget e) => Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 760), child: e));
+    return ReorderableListView.builder(
+      key: const PageStorageKey('exercices_favoris'),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),
+      buildDefaultDragHandles: false,
+      itemCount: favoris.length,
+      onReorder: (ancien, nouveau) => _favoris.deplacer(favoris[ancien].id,
+          // « nouveau » compte encore la carte qu'on déplace.
+          avant: nouveau >= favoris.length ? null : favoris[nouveau].id),
+      proxyDecorator: (enfant, _, __) => Material(type: MaterialType.transparency, child: enfant),
+      itemBuilder: (context, i) {
+        final e = favoris[i];
+        return ReorderableDelayedDragStartListener(
+          key: ValueKey('favori_rang_${e.id}'),
+          index: i,
+          child: centre(CarteExercice(
+            entree: e,
+            poignee: favoris.length < 2
+                ? null
+                : ReorderableDragStartListener(
+                    index: i,
+                    child: Tooltip(
+                      message: t.t('exercices.menu.deplacer_favori', {'nom': e.titre}),
+                      child: Padding(
+                        key: ValueKey('poignee_${e.id}'),
+                        padding: const EdgeInsets.fromLTRB(2, 12, 4, 12),
+                        child: Icon(Icons.drag_indicator_rounded, size: 22, color: context.destiny.texteSecondaire),
+                      ),
+                    ),
+                  ),
+          )),
+        );
+      },
+      footer: centre(Paragraphe(
+          t.t(switch (favoris.length) {
+            0 => 'exercices.menu.favoris_vide',
+            1 => 'exercices.menu.favoris_aide',
+            _ => 'exercices.menu.favoris_aide_ordre',
+          }),
+          italique: true)),
+    );
   }
 
   Widget _categories(RepertoireExercices repertoire) {
