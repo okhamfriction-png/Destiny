@@ -2,7 +2,7 @@ name: destiny
 description: DestinyStory - generateur de situations d'improvisation theatrale.
 publish_to: "none"
 
-version: 2.24.0+72
+version: 2.25.0+73
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -56,6 +56,7 @@ flutter:
     - assets/data/destiny_grammaire.json
     - assets/data/destiny_audio.json
     - assets/data/destiny_textes.json
+    - assets/data/maximes.json
     - assets/data/migration/catalogue_1_5_7.json
     - assets/data/locations.json
     - assets/data/location_details.json

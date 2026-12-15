@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../../application/exercices/seance_exercice_destiny.dart';
+import '../../application/maximes.dart';
 import '../../application/son/regie_son.dart';
 import '../../application/services/assistant_jeu.dart';
 import '../../application/services/audio_service.dart';
@@ -32,21 +33,6 @@ import 'preparer_screen.dart';
 /// Le tirage de l'accueil (la maxime ou la réplique du jour), fait une
 /// fois par lancement de l'appli.
 final int _tirageAccueil = Random().nextInt(1 << 30);
-
-/// Une maxime d'un grand auteur : la phrase, qui l'a écrite, et où.
-typedef Maxime = ({String texte, String auteur, String oeuvre});
-
-extension SignatureMaxime on Maxime {
-  /// « — Molière, La Critique de l'École des femmes ».
-  String get signature => oeuvre.isEmpty ? '— $auteur' : '— $auteur, $oeuvre';
-}
-
-/// Les maximes de l'accueil (`troupe.maximes` : « phrase|auteur|œuvre »).
-List<Maxime> maximesDuJour(TextesDestiny t) => [
-      for (final ligne in t.liste('troupe.maximes'))
-        if (ligne.split('|') case [final texte, final auteur, ...final reste])
-          (texte: texte.trim(), auteur: auteur.trim(), oeuvre: reste.isEmpty ? '' : reste.first.trim()),
-    ];
 
 class ContexteTroupe implements SourcesSon {
   const ContexteTroupe({
@@ -141,6 +127,8 @@ class TroupeScreen extends StatelessWidget {
     required this.contexte,
     required this.versExercices,
     this.tirage,
+    this.maximes,
+    this.hasardMaximes,
   });
 
   final ContexteTroupe contexte;
@@ -150,6 +138,10 @@ class TroupeScreen extends StatelessWidget {
   /// Au hasard à chaque ouverture de l'appli s'il n'est pas donné.
   final int? tirage;
 
+  /// Les maximes (pour les tests ; sinon celles de l'appli).
+  final BanqueMaximes? maximes;
+  final Random? hasardMaximes;
+
   @override
   Widget build(BuildContext context) {
     final g = context.grammaire;
@@ -158,8 +150,6 @@ class TroupeScreen extends StatelessWidget {
     // Tirées au hasard à chaque ouverture de l'appli (et pas à chaque
     // reconstruction de l'écran) : une autre réplique à chaque chargement.
     final jour = tirage ?? _tirageAccueil;
-    final maximes = maximesDuJour(t);
-    final maxime = maximes.isEmpty ? null : maximes[(jour ~/ 2) % maximes.length];
     final animal = g.animaux[(jour ~/ 2) % g.animaux.length];
     final couleurAnimal = c.famille(g.archetype(animal.archetypeId)!.famille);
 
@@ -177,33 +167,9 @@ class TroupeScreen extends StatelessWidget {
                   BandeauAffiche(titre: g.nom.toUpperCase(), surtitre: t.t('troupe.titre'), sousTitre: g.promesse),
                   const SizedBox(height: 14),
                   // La maxime ou la réplique du jour, au hasard.
-                  if (jour.isEven && maxime != null)
-                    // Une phrase d'un grand auteur, dans l'esprit de l'impro.
-                    CadreLisere(
-                      key: const ValueKey('maxime_du_jour'),
-                      couleur: c.or,
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        _Surtitre(t.t('troupe.maxime_du_jour')),
-                        const SizedBox(height: 8),
-                        Text('« ${maxime.texte} »',
-                            key: const ValueKey('maxime_texte'),
-                            style: TextStyle(
-                                fontFamily: kPoliceTexte,
-                                fontWeight: FontWeight.w700,
-                                fontStyle: FontStyle.italic,
-                                fontSize: 17,
-                                height: 1.35,
-                                color: c.titre)),
-                        const SizedBox(height: 8),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: Text(maxime.signature,
-                              key: const ValueKey('maxime_auteur'),
-                              textAlign: TextAlign.right,
-                              style: TextStyle(fontFamily: kPoliceTexte, fontSize: 13.5, color: c.texteSecondaire)),
-                        ),
-                      ]),
-                    )
+                  if (jour.isEven)
+                    // Une phrase d'un grand auteur ; un bouton pour en tirer une autre.
+                    MaximeDuJour(tirage: jour ~/ 2, banque: maximes, hasard: hasardMaximes)
                   else
                     CadreLisere(
                       couleur: couleurAnimal,
@@ -338,6 +304,143 @@ class _Tuile extends StatelessWidget {
 }
 
 /// Le surtitre d'un encart (« La règle du jour », « La réplique du jour »).
+/// La maxime du jour : une phrase d'un grand auteur, signée. On touche la
+/// flèche pour en tirer une autre, la carte pour la lire en entier.
+class MaximeDuJour extends StatefulWidget {
+  const MaximeDuJour({super.key, required this.tirage, this.banque, this.hasard});
+
+  final int tirage;
+  final BanqueMaximes? banque;
+  final Random? hasard;
+
+  @override
+  State<MaximeDuJour> createState() => _MaximeDuJourState();
+}
+
+class _MaximeDuJourState extends State<MaximeDuJour> with SingleTickerProviderStateMixin {
+  late final Random _hasard = widget.hasard ?? Random();
+  late final AnimationController _tour =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 450));
+  BanqueMaximes? _banque;
+  Maxime? _maxime;
+
+  @override
+  void initState() {
+    super.initState();
+    final b = widget.banque;
+    if (b != null) {
+      _poser(b);
+    } else {
+      BanqueMaximes.charger().then((b) {
+        if (mounted) setState(() => _poser(b));
+      });
+    }
+  }
+
+  void _poser(BanqueMaximes b) {
+    _banque = b;
+    _maxime = b.duTirage(widget.tirage);
+  }
+
+  @override
+  void dispose() {
+    _tour.dispose();
+    super.dispose();
+  }
+
+  void _autre() {
+    final b = _banque;
+    if (b == null) return;
+    _tour.forward(from: 0);
+    setState(() => _maxime = b.autre(_hasard, sauf: _maxime));
+  }
+
+  void _lire(Maxime m) {
+    final c = context.destiny;
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (context) => SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.8),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Text('« ${m.texte} »',
+                  key: const ValueKey('maxime_entiere'),
+                  style: TextStyle(
+                      fontFamily: kPoliceTexte, fontStyle: FontStyle.italic, fontSize: 17, height: 1.45, color: c.texte)),
+              const SizedBox(height: 12),
+              Text(m.signature,
+                  textAlign: TextAlign.right,
+                  style: TextStyle(fontFamily: kPoliceTexte, fontSize: 14, color: c.texteSecondaire)),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.destiny;
+    final t = context.textes;
+    final m = _maxime;
+    return CadreLisere(
+      key: const ValueKey('maxime_du_jour'),
+      couleur: c.or,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Expanded(child: _Surtitre(t.t('troupe.maxime_du_jour'))),
+          // Une autre maxime, d'une touche.
+          IconButton(
+            key: const ValueKey('maxime_autre'),
+            tooltip: t.t('troupe.maxime_autre'),
+            visualDensity: VisualDensity.compact,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 40, minHeight: 32),
+            onPressed: m == null ? null : _autre,
+            icon: RotationTransition(
+              turns: CurvedAnimation(parent: _tour, curve: Curves.easeOutCubic),
+              child: Icon(Icons.refresh_rounded, color: c.accent(c.or), size: 22),
+            ),
+          ),
+        ]),
+        const SizedBox(height: 4),
+        if (m == null)
+          const SizedBox(height: 64)
+        else
+          InkWell(
+            key: const ValueKey('maxime_lire'),
+            borderRadius: BorderRadius.circular(8),
+            onTap: () => _lire(m),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              // Cinq lignes au plus : les longues se lisent en entier d'une touche.
+              Text('« ${m.texte} »',
+                  key: const ValueKey('maxime_texte'),
+                  maxLines: 5,
+                  overflow: TextOverflow.ellipsis,
+                  semanticsLabel: m.texte,
+                  style: TextStyle(
+                      fontFamily: kPoliceTexte,
+                      fontWeight: FontWeight.w700,
+                      fontStyle: FontStyle.italic,
+                      fontSize: 17,
+                      height: 1.35,
+                      color: c.titre)),
+              const SizedBox(height: 8),
+              Text(m.signature,
+                  key: const ValueKey('maxime_auteur'),
+                  textAlign: TextAlign.right,
+                  style: TextStyle(fontFamily: kPoliceTexte, fontSize: 13.5, color: c.texteSecondaire)),
+            ]),
+          ),
+      ]),
+    );
+  }
+}
+
 class _Surtitre extends StatelessWidget {
   const _Surtitre(this.texte);
 

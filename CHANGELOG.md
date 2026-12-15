@@ -2,6 +2,12 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.25.0 — Toutes les maximes de La Rochefoucauld (décembre 2026)
+
+- **Une autre maxime, d'une touche.** Sur la carte « La maxime du jour », une flèche en tire une autre, autant de fois qu'on veut. On touche la maxime pour la lire en entier quand elle est longue.
+- **Toutes les maximes de La Rochefoucauld.** Les 528 « Réflexions morales » (édition de 1817, orthographe modernisée). Une maxime sur deux vient de lui.
+- **Plus de grands auteurs.** 107 phrases signées avec leur œuvre : Dostoïevski, Balzac, Camus, Victor Hugo, Stendhal, Tolstoï, Flaubert, Proust, Kafka, Baudelaire, et toujours Shakespeare, Molière, Montaigne, Pascal, Sénèque…
+
 ## 2.24.0 — La maxime du jour (décembre 2026)
 
 - **La maxime du jour.** Sur l'accueil, la règle d'or laisse la place à une phrase d'un grand auteur, dans l'esprit de l'impro : Shakespeare, La Rochefoucauld, Molière, Montaigne, Sénèque, La Bruyère, Hugo… Soixante maximes, chacune signée avec son œuvre. « Le monde entier est un théâtre, et tous, hommes et femmes, n'en sont que les acteurs. » Les règles d'or restent dans le livret.

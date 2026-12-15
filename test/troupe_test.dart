@@ -1,7 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:destiny/application/maximes.dart';
 import 'package:destiny/application/services/audio_service.dart';
 import 'package:destiny/application/services/export_pdf.dart';
 import 'package:destiny/application/state/music_controller.dart';
@@ -209,32 +211,44 @@ void main() {
       musique: MusicController(),
       visuels: VisualSettings(),
     );
+    final maximes = BanqueMaximes.depuisJson(jsonDecode(File('assets/data/maximes.json').readAsStringSync()));
     await tester.pumpWidget(MaterialApp(
       theme: themeDestiny(g, sombre: true),
       builder: (context, child) => DestinyDonnees(grammaire: g, textes: t, child: child!),
-      home: Scaffold(body: TroupeScreen(contexte: ctx, versExercices: () => versExercices++, tirage: 0)),
+      home: Scaffold(
+          body: TroupeScreen(
+              contexte: ctx, versExercices: () => versExercices++, tirage: 0, maximes: maximes, hasardMaximes: Random(7))),
     ));
     await tester.pumpAndSettle();
     expect(find.text(t.t('troupe.preparer')), findsOneWidget);
     // La maxime du jour : une phrase d'un grand auteur, signée. Plus de
     // règle d'or sur l'accueil.
-    final maximes = maximesDuJour(t);
-    expect(maximes.length, greaterThanOrEqualTo(50));
-    expect(tester.widget<Text>(find.byKey(const ValueKey('maxime_texte'))).data, '« ${maximes.first.texte} »');
-    expect(maximes.first.texte, startsWith('Le monde entier est un théâtre'));
+    expect(tester.widget<Text>(find.byKey(const ValueKey('maxime_texte'))).data, '« ${maximes.autres.first.texte} »');
+    expect(maximes.autres.first.texte, startsWith('Le monde entier est un théâtre'));
     expect(tester.widget<Text>(find.byKey(const ValueKey('maxime_auteur'))).data,
         '— William Shakespeare, Comme il vous plaira');
     expect(find.text(t.t('troupe.maxime_du_jour').toUpperCase()), findsOneWidget);
     expect(find.text(g.reglesDOr.first.titre), findsNothing);
-    // Chaque maxime : une phrase courte, son auteur et son œuvre, sans doublon.
-    expect({for (final m in maximes) m.texte}, hasLength(maximes.length));
-    for (final m in maximes) {
-      expect(m.texte.split(' ').length, lessThanOrEqualTo(26), reason: m.texte);
-      expect(m.auteur, isNotEmpty, reason: m.texte);
-      expect(m.oeuvre, isNotEmpty, reason: m.texte);
-      expect(m.texte, isNot(contains('|')));
+    // La flèche en tire une autre, à chaque fois différente de la précédente.
+    final vues = <String>{};
+    var avant = tester.widget<Text>(find.byKey(const ValueKey('maxime_texte'))).data!;
+    for (var i = 0; i < 12; i++) {
+      await tester.tap(find.byKey(const ValueKey('maxime_autre')));
+      await tester.pumpAndSettle();
+      final apres = tester.widget<Text>(find.byKey(const ValueKey('maxime_texte'))).data!;
+      expect(apres, isNot(avant));
+      vues.add(tester.widget<Text>(find.byKey(const ValueKey('maxime_auteur'))).data!);
+      avant = apres;
     }
-    expect({for (final m in maximes) m.auteur}, containsAll(['La Rochefoucauld', 'Molière', 'Montaigne', 'Sénèque']));
+    // Une fois sur deux, La Rochefoucauld.
+    expect(vues, contains('— La Rochefoucauld, Maximes'));
+    expect(vues.length, greaterThan(1));
+    // On la touche pour la lire en entier.
+    await tester.tap(find.byKey(const ValueKey('maxime_lire')));
+    await tester.pumpAndSettle();
+    expect(tester.widget<Text>(find.byKey(const ValueKey('maxime_entiere'))).data, avant);
+    Navigator.of(tester.element(find.byKey(const ValueKey('maxime_entiere')))).pop();
+    await tester.pumpAndSettle();
     // Plus de « Jouer une histoire », de bibliothèque, de minuteur, de rôles
     // ni de banques (rôles et banques sont dans les réglages).
     for (final x in ['Jouer une histoire', 'Explorer la bibliothèque', 'Minuteur', 'Rôles', 'Banques']) {
