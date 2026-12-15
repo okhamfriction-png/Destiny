@@ -58,6 +58,11 @@ Future<void> _ouvrir(WidgetTester tester, Widget page, {bool sombre = true}) asy
   await tester.pumpAndSettle();
 }
 
+Future<void> _categories(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey('onglet_categories')));
+  await tester.pumpAndSettle();
+}
+
 Future<void> _favoris(WidgetTester tester) async {
   await tester.tap(find.byKey(const ValueKey('onglet_favoris')));
   await tester.pumpAndSettle();
@@ -89,22 +94,16 @@ void main() {
       // décembre, sont passés dans la grammaire. Les doublons sont partis en
       // 2.18.0 : l'Impro filée (le Duo), « Scène en trois répliques » (CROW en
       // deux répliques) et « Une phrase chacun » (« Oui, et »).
-      expect(carnet.exercices, hasLength(31));
-      expect(carnet.exercices.where((e) => e.categorie != 'Destiny'), hasLength(28));
+      // En 2.19.0, neuf exercices de « Jouer ensemble » (écoute, accepter et
+      // construire, dialogue) s'ajoutent.
+      expect(carnet.exercices, hasLength(40));
+      expect(carnet.exercices.where((e) => e.categorie != 'Destiny'), hasLength(37));
       for (final id in ['destiny_impro_filee', 'trois_repliques', 'phrase_chacun']) {
         expect(carnet.exercices.map((e) => e.id), isNot(contains(id)));
       }
       expect({for (final e in carnet.exercices) e.categorie},
           {'Échauffement', 'Statut', 'Spontanéité', 'Écoute', 'Dialogue', 'Imagination', 'Destiny'});
       expect(carnet.virelangues, hasLength(50));
-      expect(carnet.principes, isNotEmpty);
-    });
-
-    test('le principe du jour tient toute la journée et change le lendemain', () {
-      final matin = DateTime(2026, 11, 2, 8);
-      final soir = DateTime(2026, 11, 2, 23, 30);
-      expect(carnet.principeDuJour(matin), carnet.principeDuJour(soir));
-      expect(carnet.principeDuJour(matin), isNot(carnet.principeDuJour(DateTime(2026, 11, 3, 8))));
     });
 
     test('un carnet abîmé ne bloque rien', () {
@@ -114,12 +113,9 @@ void main() {
           {'nom': 'sans id'},
           'pas un exercice',
         ],
-        'principes': ['p', 3],
       });
       expect(c.exercices.map((e) => e.id), ['a']);
-      expect(c.principes, ['p']);
       expect(c.virelangues, isEmpty);
-      expect(CarnetExercices.vide.principeDuJour(DateTime(2026)), '');
     });
 
     test('les durées de la grammaire donnent des chronos', () {
@@ -166,9 +162,9 @@ void main() {
   });
 
   group('les exercices de la grammaire', () {
-    test('les 53 exercices sont rangés dans les neuf thèmes', () {
+    test('les 59 exercices sont rangés dans les dix thèmes', () {
       final g = chargee.grammaire;
-      expect(g.exercices, hasLength(53));
+      expect(g.exercices, hasLength(59));
       for (final th in g.themesExercices) {
         expect(g.exercices.where((e) => e.themeId == th.id), isNotEmpty, reason: th.id);
         if (const ['crow', 'lieu', 'destiny'].contains(th.id)) expect(th.principe, contains('Mark Jane'));
@@ -191,20 +187,23 @@ void main() {
 
   group('l\'écran', () {
     for (final sombre in [true, false]) {
-      testWidgets('deux onglets : les catégories et les favoris (${sombre ? 'sombre' : 'clair'})', (tester) async {
+      testWidgets('deux onglets : les favoris d\'abord, les catégories à droite (${sombre ? 'sombre' : 'clair'})',
+          (tester) async {
         await _ouvrir(tester, ExercicesScreen(audioService: AudioService()..setMuted(true), carnet: carnet),
             sombre: sombre);
         expect(find.descendant(of: find.byType(TabBar), matching: find.byType(Tab)), findsNWidgets(2));
+        // On arrive sur les favoris ; les catégories sont le second onglet.
+        expect(tester.getCenter(find.byKey(const ValueKey('onglet_favoris'))).dx,
+            lessThan(tester.getCenter(find.byKey(const ValueKey('onglet_categories'))).dx));
+        expect(find.byKey(const ValueKey('exercice_destiny_duo')), findsOneWidget);
+        expect(find.byKey(const ValueKey('exercices_recherche')), findsNothing);
+        await tester.tap(find.byKey(const ValueKey('onglet_categories')));
+        await tester.pumpAndSettle();
+        expect(find.text('Le principe du jour'.toUpperCase()), findsNothing);
         for (final c in carnet.rangement.categories) {
           await tester.scrollUntilVisible(find.byKey(ValueKey('categorie_${c.id}')), 100,
               scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first);
         }
-        await tester.drag(find.byType(ListView), const Offset(0, -600));
-        await tester.pumpAndSettle();
-        expect(find.text(carnet.principeDuJour(DateTime.now())), findsOneWidget);
-
-        await tester.drag(find.byType(ListView), const Offset(0, 900));
-        await tester.pumpAndSettle();
 
         // Une catégorie : ses sous-catégories, qu'on peut filtrer.
         await tester.tap(find.byKey(const ValueKey('categorie_scene')));
@@ -266,6 +265,7 @@ void main() {
 
     testWidgets('la recherche : par nom, par compétence, sans accents', (tester) async {
       await _ouvrir(tester, ExercicesScreen(audioService: AudioService()..setMuted(true), carnet: carnet));
+      await _categories(tester);
       final champ = find.byKey(const ValueKey('exercices_recherche'));
       await tester.enterText(champ, 'tac au');
       await tester.pumpAndSettle();
@@ -285,6 +285,7 @@ void main() {
 
     testWidgets('les virelangues : dans Diction, en une page', (tester) async {
       await _ouvrir(tester, ExercicesScreen(audioService: AudioService()..setMuted(true), carnet: carnet));
+      await _categories(tester);
       await tester.tap(find.byKey(const ValueKey('categorie_echauffer')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('filtre_diction')));
@@ -309,8 +310,8 @@ void main() {
                     audio: AudioService(), reglages: ReglagesExercicesDestinyStore(), carnet: carnet));
             return const SizedBox.shrink();
           }));
-      expect(repertoire.categories, hasLength(6), reason: 'rien dans « Autres »');
-      expect(repertoire.toutes, hasLength(85));
+      expect(repertoire.categories, hasLength(7), reason: 'rien dans « Autres »');
+      expect(repertoire.toutes, hasLength(100));
       for (final c in repertoire.categories) {
         await _ouvrir(
             tester,
@@ -321,6 +322,36 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull, reason: c.nom);
       }
+    });
+
+    test('Jouer ensemble s\'étoffe, et « À la manière de » a sa catégorie, avec ses styles à tirer', () {
+      final r = carnet.rangement;
+      List<String> ids(String cat, String sous) => [
+            for (final e in r.categories.firstWhere((c) => c.id == cat).sousCategories.firstWhere((s) => s.id == sous).exercices)
+              e.id
+          ];
+      expect(ids('ensemble', 'ecoute'), containsAll(['compter_ensemble', 'zip_zap_boing', 'balle_sonore', 'clap_qui_circule',
+          'histoire_relais', 'switch_personnages']));
+      expect(ids('ensemble', 'construire'), containsAll(['oui_mais_oui_et', 'heureusement_malheureusement']));
+      expect(ids('ensemble', 'dialogue'), contains('questions_seulement'));
+      final maniere = r.categories.firstWhere((c) => c.id == 'maniere');
+      expect(maniere.nom, 'À la manière de');
+      expect([for (final s in maniere.sousCategories) ...s.exercices.map((e) => e.id)], [
+        'a_la_maniere_de', 'meme_scene_trois_styles', 'doublage', 'changement_de_genre', 'zones_de_genre', 'un_style_chacun',
+      ]);
+      final g = chargee.grammaire;
+      for (final e in g.exercices.where((e) => e.themeId == 'maniere')) {
+        expect(e.banques, ['styles'], reason: e.id);
+        expect(e.source, isNotEmpty, reason: e.id);
+      }
+      final roles = jsonDecode(File('assets/data/roles.json').readAsStringSync()) as Map<String, dynamic>;
+      expect((roles['banques'] as Map)['styles'], hasLength(greaterThanOrEqualTo(30)));
+      // Le Switch a sa fiche, avec son appel.
+      final sw = carnet.exercices.firstWhere((e) => e.id == 'switch_personnages');
+      expect(sw.appelsCoach, ['Switch !']);
+      final duo = carnet.exercices.firstWhere((e) => e.id == 'destiny_duo');
+      expect(duo.appelsCoach, ['Change !', 'Switch !']);
+      expect(duo.aideAppels, hasLength(2));
     });
 
     testWidgets('un Duo Destiny en deux touches : lieu au hasard, 2 min, pause', (tester) async {
@@ -335,12 +366,19 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('exercice_destiny_duo')));
       await tester.pumpAndSettle();
       expect(find.byType(PreparationExerciceDestinyScreen), findsOneWidget);
+      // Les appels du coach se voient avant de jouer, expliqués.
+      await tester.ensureVisible(find.byKey(const ValueKey('appels_preparation')));
+      expect(find.text('Change !'), findsOneWidget);
+      expect(find.text('Switch !'), findsOneWidget);
+      expect(find.textContaining('On échange les personnages'), findsOneWidget);
       await tester.ensureVisible(find.byKey(const ValueKey('lancer_exercice_destiny')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('lancer_exercice_destiny')));
       await tester.pumpAndSettle();
       expect(find.byType(ExerciceDestinyScreen), findsOneWidget);
       expect(find.text('02:00'), findsOneWidget);
+      // Et pendant la scène, sous le chrono.
+      expect(find.byKey(const ValueKey('appels_exercice')), findsOneWidget);
       await tester.pump(const Duration(seconds: 3));
       expect(find.text('01:57'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('pause_exercice')));
@@ -448,6 +486,7 @@ void main() {
       final m = MinuteurController.instance;
       m.remettreAZero();
       await _ouvrir(tester, ExercicesScreen(audioService: AudioService()..setMuted(true), carnet: carnet));
+      await _categories(tester);
       await tester.tap(find.byKey(const ValueKey('categorie_echauffer')));
       await tester.pumpAndSettle();
       final id = carnet.rangement.categories.first.sousCategories.first.exercices.first.id;

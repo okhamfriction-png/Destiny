@@ -1986,7 +1986,6 @@
       "principe": "Le principe",
       "virelangues": "Virelangues"
     },
-    "principe_du_jour": "Le principe du jour",
     "minutes": "{n} min",
     "solo": "Solo",
     "diction": "Diction · virelangues",
@@ -2734,6 +2733,14 @@
     "genre_f": "F",
     "genre_m": "M",
     "genre_x": "Peu importe",
+    "origine_titre": "Origine du prénom",
+    "origine": {
+      "occidental": "Occidental",
+      "maghrebin": "Maghrébin",
+      "africain": "Africain",
+      "asiatique": "Asiatique",
+      "peuImporte": "Tous mélangés"
+    },
     "titre": "Rôles",
     "lieu_libre": "Taper un lieu",
     "lieu_libre_aide": "Un lieu qui n’est pas dans la liste",
@@ -2807,7 +2814,8 @@
       "banques_reactions_stress": "Réactions au stress",
       "banques_taches_reelles": "Tâches réelles",
       "banques_raisons_personnelles": "Raisons personnelles",
-      "banques_infos_secretes": "Infos secrètes"
+      "banques_infos_secretes": "Infos secrètes",
+      "banques_styles": "Styles « À la manière de »"
     },
     "titre": "Banques",
     "nombre": "{n} éléments",

@@ -7,6 +7,7 @@ import '../../../application/exercices/seance_exercice_destiny.dart';
 import '../../../domain/troupe/annonce_destiny.dart';
 import '../../destiny/donnees.dart';
 import '../../destiny/rituel_destiny.dart';
+import '../../minuteur/minuteur_screen.dart' show AppelsCoach;
 import '../../roles/panneau_roles.dart';
 import '../../theme/destiny_theme.dart';
 import 'exercices_destiny_section.dart';
@@ -15,12 +16,23 @@ import 'exercices_destiny_section.dart';
 /// pour le long form les trois DESTINY (le rituel en plein écran, qui se
 /// ferme seul : aucune parole, aucun bouton).
 class ExerciceDestinyScreen extends StatefulWidget {
-  const ExerciceDestinyScreen({required this.seance, required this.titre, required this.consigne, super.key});
+  const ExerciceDestinyScreen({
+    required this.seance,
+    required this.titre,
+    required this.consigne,
+    this.appels = const [],
+    this.aidesAppels = const [],
+    super.key,
+  });
 
   /// L'exercice, prêt à lancer ; l'écran le lance, puis le libère en partant.
   final SeanceExerciceDestiny seance;
   final String titre;
   final String consigne;
+
+  /// Ce que le coach peut crier pendant la scène (« Change ! », « Switch ! »).
+  final List<String> appels;
+  final List<String> aidesAppels;
 
   @override
   State<ExerciceDestinyScreen> createState() => _ExerciceDestinyScreenState();
@@ -141,6 +153,13 @@ class _ExerciceDestinyScreenState extends State<ExerciceDestinyScreen> {
                             Text(etat,
                                 textAlign: TextAlign.center,
                                 style: TextStyle(fontFamily: kPoliceTexte, fontSize: 16, color: c.texteSecondaire)),
+                            if (widget.appels.isNotEmpty && s.lance && !s.fini) ...[
+                              const SizedBox(height: 14),
+                              AppelsCoach(
+                                  key: const ValueKey('appels_exercice'),
+                                  appels: widget.appels,
+                                  aides: widget.aidesAppels),
+                            ],
                             if (s.longForm) ...[
                               const SizedBox(height: 14),
                               if (s.danger != null)

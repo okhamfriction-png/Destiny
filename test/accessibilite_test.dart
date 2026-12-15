@@ -165,7 +165,6 @@ void main() {
             audioService: AudioService()..setMuted(true),
             carnet: const CarnetExercices(
               exercices: [Exercice(id: 'a', nom: 'La machine collective', consigne: 'Un geste, un son.', duree: 180, categorie: 'Échauffement')],
-              principes: ['Accepter l\'offre.'],
             ),
           ),
         ),

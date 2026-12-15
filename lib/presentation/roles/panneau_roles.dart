@@ -229,6 +229,7 @@ class _CarteDuo extends StatelessWidget {
                 selected: {r.genres[i]},
                 onSelectionChanged: (s) => r.changerGenre(i, s.first),
               ),
+            if (!fige) ChoixOriginePrenom(controleur: r, i: i),
           ],
         ),
         Row(children: [
@@ -319,6 +320,42 @@ class _CarteDuo extends StatelessWidget {
           ],
         ],
       ]),
+    );
+  }
+}
+
+/// L'origine du prénom d'un comédien (occidental par défaut) : un menu, à
+/// côté de son genre ; un autre choix retire son prénom.
+class ChoixOriginePrenom extends StatelessWidget {
+  const ChoixOriginePrenom({super.key, required this.controleur, required this.i});
+
+  final RolesController controleur;
+  final int i;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.textes;
+    final c = context.destiny;
+    final r = controleur;
+    final actuelle = i < r.origines.length ? r.origines[i] : OriginePrenom.occidental;
+    String nom(OriginePrenom o) => t.t('roles.origine.${o.name}');
+    return PopupMenuButton<OriginePrenom>(
+      key: ValueKey('origine_$i'),
+      tooltip: t.t('roles.origine_titre'),
+      initialValue: actuelle,
+      onSelected: (o) => r.changerOrigine(i, o),
+      itemBuilder: (_) => [
+        for (final o in OriginePrenom.values)
+          PopupMenuItem(key: ValueKey('origine_${i}_${o.name}'), value: o, child: Text(nom(o))),
+      ],
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(10, 6, 4, 6),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), border: Border.all(color: c.filet)),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Text(nom(actuelle), style: TextStyle(fontFamily: kPoliceTexte, fontSize: 12.5, color: c.texte)),
+          Icon(Icons.arrow_drop_down_rounded, size: 20, color: c.texteSecondaire),
+        ]),
+      ),
     );
   }
 }

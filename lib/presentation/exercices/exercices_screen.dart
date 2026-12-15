@@ -17,8 +17,9 @@ import 'destiny/exercices_destiny_section.dart';
 import 'repertoire_exercices.dart';
 import 'seances_screen.dart';
 
-/// Les Exercices, en deux onglets : les grandes catégories (avec la
-/// recherche) et les favoris. Le rangement vient de `exercices.json`.
+/// Les Exercices, en deux onglets : les favoris (ouverts d'abord) et les
+/// grandes catégories (avec la recherche). Le rangement vient de
+/// `exercices.json`.
 class ExercicesScreen extends StatefulWidget {
   const ExercicesScreen({
     required this.audioService,
@@ -147,17 +148,17 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
             TabBar(
               indicatorWeight: 3,
               tabs: [
-                onglet(Icons.grid_view_rounded, t.t('exercices.menu.categories'),
-                    key: const ValueKey('onglet_categories')),
                 onglet(
                     Icons.favorite_rounded,
                     favoris.isEmpty
                         ? t.t('exercices.menu.favoris')
                         : t.t('exercices.menu.favoris_n', {'n': '${favoris.length}'}),
                     key: const ValueKey('onglet_favoris')),
+                onglet(Icons.grid_view_rounded, t.t('exercices.menu.categories'),
+                    key: const ValueKey('onglet_categories')),
               ],
             ),
-            Expanded(child: TabBarView(children: [_categories(carnet, repertoire), _listeFavoris(favoris)])),
+            Expanded(child: TabBarView(children: [_listeFavoris(favoris), _categories(repertoire)])),
           ]),
         );
       },
@@ -181,7 +182,7 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
     ]);
   }
 
-  Widget _categories(CarnetExercices carnet, RepertoireExercices repertoire) {
+  Widget _categories(RepertoireExercices repertoire) {
     final t = context.textes;
     final cherche = _recherche.text.trim();
     final trouves = cherche.isEmpty ? const <EntreeExercice>[] : repertoire.chercher(cherche);
@@ -229,34 +230,7 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
                     color: context.destiny.texteSecondaire)),
             onTap: () => _ouvrir(CategorieScreen(categorie: c, repertoire: repertoire)),
           ),
-        if (carnet.principes.isNotEmpty) _PrincipeDuJour(carnet.principeDuJour(DateTime.now())),
       ],
     ]);
-  }
-}
-
-class _PrincipeDuJour extends StatelessWidget {
-  const _PrincipeDuJour(this.texte);
-
-  final String texte;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.destiny;
-    return CadreLisere(
-      couleur: c.or,
-      marge: 16,
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(
-          context.textes.t('exercices.principe_du_jour').toUpperCase(),
-          style: TextStyle(
-              fontFamily: kPoliceTexte, fontSize: 12.5, letterSpacing: 1.1, fontWeight: FontWeight.w700, color: c.titre),
-        ),
-        const SizedBox(height: 6),
-        Text(texte,
-            style: TextStyle(
-                fontFamily: kPoliceTexte, fontSize: 15.5, height: 1.4, fontWeight: FontWeight.w600, color: c.texte)),
-      ]),
-    );
   }
 }

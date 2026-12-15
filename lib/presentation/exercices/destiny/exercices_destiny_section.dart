@@ -21,6 +21,7 @@ import '../../destiny/bouton_entree.dart';
 import '../../destiny/donnees.dart';
 import '../../destiny/page.dart';
 import '../../roles/panneau_roles.dart';
+import '../../minuteur/minuteur_screen.dart' show AppelsCoach;
 import '../../theme/destiny_theme.dart';
 import '../explication_exercice.dart';
 import '../repertoire_exercices.dart';
@@ -63,6 +64,10 @@ class ContexteExercicesDestiny {
 
   /// L'explication complète d'un exercice.
   ExplicationExercice? explication(ExerciceDestiny e) => _duCarnet(e)?.explication;
+
+  /// Ce que le coach peut crier pendant la scène, et ce que ça veut dire.
+  ({List<String> appels, List<String> aides}) appels(ExerciceDestiny e) =>
+      (appels: _duCarnet(e)?.appelsCoach ?? const [], aides: _duCarnet(e)?.aideAppels ?? const []);
 
   /// Les lieux : les 40 du pack, sinon ceux du catalogue.
   Future<List<LieuExercice>> lieux() async {
@@ -324,11 +329,14 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
     );
     // On joue : les rôles sont figés.
     _roles?.verrouiller();
+    final appels = widget.contexte.appels(widget.exercice);
     await Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (_) => ExerciceDestinyScreen(
         seance: seance,
         titre: nomExerciceDestiny(context, widget.exercice),
         consigne: widget.contexte.consigne(widget.exercice),
+        appels: appels.appels,
+        aidesAppels: appels.aides,
       ),
     ));
     if (!mounted) return;
@@ -473,6 +481,11 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
                         PanneauRoles(
                             key: const ValueKey('exercice_roles'), controleur: _roles!, reglerNombre: false),
                       ]),
+                    if (widget.contexte.appels(widget.exercice) case (:final appels, :final aides)
+                        when appels.isNotEmpty) ...[
+                      const SizedBox(height: 18),
+                      AppelsCoach(key: const ValueKey('appels_preparation'), appels: appels, aides: aides),
+                    ],
                     if (!_longForm)
                       SectionDestiny(titre: k('acte'), espace: 14, enfants: [
                         Wrap(spacing: 8, runSpacing: 8, children: [

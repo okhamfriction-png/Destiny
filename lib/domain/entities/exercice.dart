@@ -55,6 +55,8 @@ class Exercice {
     required this.categorie,
     this.minuteur,
     this.explication,
+    this.appelsCoach = const [],
+    this.aideAppels = const [],
   });
 
   final String id;
@@ -75,6 +77,11 @@ class Exercice {
   /// L'explication détaillée ; null : la consigne suffit.
   final ExplicationExercice? explication;
 
+  /// Ce que le coach peut crier pendant la scène (« Change ! »), à l'écran
+  /// avec ce que veut dire chaque appel ([aideAppels], dans le même ordre).
+  final List<String> appelsCoach;
+  final List<String> aideAppels;
+
   ReglageMinuteur get reglageMinuteur => minuteur ?? ReglageMinuteur(dureeS: duree);
 
   factory Exercice.fromJson(Map<String, dynamic> json) => Exercice(
@@ -85,22 +92,22 @@ class Exercice {
         categorie: json['categorie'] as String? ?? 'Imagination',
         minuteur: ReglageMinuteur.depuisJson(json['minuteur']),
         explication: ExplicationExercice.depuisJson(json['explication']),
+        appelsCoach: [for (final x in json['appels_coach'] as List? ?? const []) if (x is String) x],
+        aideAppels: [for (final x in json['aide_appels'] as List? ?? const []) if (x is String) x],
       );
 }
 
-/// Le carnet d'exercices : les exercices d'avant la grammaire, les principes
-/// d'impro (un par jour), les virelangues, et le rangement du menu (celui des
-/// exercices de la grammaire compris).
+/// Le carnet d'exercices : les exercices d'avant la grammaire, les
+/// virelangues, et le rangement du menu (celui des exercices de la grammaire
+/// compris).
 class CarnetExercices {
   const CarnetExercices({
     this.exercices = const [],
-    this.principes = const [],
     this.virelangues = const [],
     this.rangement = RangementExercices.vide,
   });
 
   final List<Exercice> exercices;
-  final List<String> principes;
   final List<String> virelangues;
   final RangementExercices rangement;
 
@@ -117,17 +124,9 @@ class CarnetExercices {
     List<String> textes(Object? l) => [for (final x in l as List? ?? const []) if (x is String) x];
     return CarnetExercices(
       exercices: exercices,
-      principes: textes(json['principes']),
       virelangues: textes(json['virelangues']),
       rangement: RangementExercices.depuisJson(json['rangement']),
     );
-  }
-
-  /// Le principe du jour : le même toute la journée, un autre le lendemain.
-  String principeDuJour(DateTime jour) {
-    if (principes.isEmpty) return '';
-    final n = DateTime(jour.year, jour.month, jour.day).difference(DateTime(2020)).inDays;
-    return principes[n % principes.length];
   }
 }
 

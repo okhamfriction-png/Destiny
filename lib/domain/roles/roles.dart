@@ -6,6 +6,10 @@ import '../grammaire/modeles.dart' show Grammaire;
 /// importe.
 enum GenreDemande { feminin, masculin, peuImporte }
 
+/// L'origine du prénom tiré pour un comédien : occidental par défaut ;
+/// « peuImporte » mélange toutes les banques.
+enum OriginePrenom { occidental, maghrebin, africain, asiatique, peuImporte }
+
 /// Les deux types de relation. Le travail n'en est pas un : c'est le rôle
 /// qui dit le statut. Le couple non plus : il peut naître du jeu, il n'est
 /// jamais tiré.
@@ -186,6 +190,7 @@ class BanqueRoles {
     this.femininsRoles = const {},
     this.banques = const {},
     this.niveaux = const {},
+    this.originesPrenoms = const {},
   });
 
   final List<String> prenomsFeminins;
@@ -211,6 +216,22 @@ class BanqueRoles {
   /// Le niveau de chaque élément d'une banque graduée (`emotions` : `leger`,
   /// `moyen` ou `fort`), par banque. Un élément ajouté à la main n'en a pas.
   final Map<String, Map<String, String>> niveaux;
+
+  /// L'origine de chaque prénom qui n'est pas occidental (`prenoms.origines`
+  /// de `roles.json`) ; un prénom absent, ou ajouté à la main, est
+  /// occidental.
+  final Map<String, OriginePrenom> originesPrenoms;
+
+  OriginePrenom origineDe(String prenom) => originesPrenoms[prenom] ?? OriginePrenom.occidental;
+
+  /// Les prénoms d'un genre (mixtes compris) et d'une origine ; toute la
+  /// banque si cette origine n'en a aucun.
+  List<String> prenomsDe({required bool feminin, OriginePrenom origine = OriginePrenom.occidental}) {
+    final base = [...(feminin ? prenomsFeminins : prenomsMasculins), ...prenomsMixtes];
+    if (origine == OriginePrenom.peuImporte) return base;
+    final filtres = [for (final p in base) if (origineDe(p) == origine) p];
+    return filtres.isEmpty ? base : filtres;
+  }
 
   /// Le niveau de [element] dans la banque [banque] (vide : sans niveau).
   String niveauDe(String banque, String element) => niveaux[banque]?[element] ?? '';
@@ -286,6 +307,10 @@ class BanqueRoles {
       prenomsFeminins: avec(ls(prenoms['feminins']), 'prenoms.feminins'),
       prenomsMasculins: avec(ls(prenoms['masculins']), 'prenoms.masculins'),
       prenomsMixtes: avec(ls(prenoms['mixtes']), 'prenoms.mixtes'),
+      originesPrenoms: {
+        for (final o in OriginePrenom.values)
+          for (final p in ls((prenoms['origines'] as Map?)?[o.name])) p: o,
+      },
       relations: relations,
       rolesSecours: avec(ls(j['roles_secours']), 'roles_secours'),
       rolesFeminins: avec([...ls(e['roles_feminins']), ...ls(j['roles_feminins'])], 'roles_feminins'),
@@ -510,6 +535,7 @@ class TireurRoles {
     required String lieu,
     required List<String> roles,
     required List<GenreDemande> genres,
+    List<OriginePrenom> origines = const [],
     bool situation = false,
     Set<String> prenomsExclus = const {},
     Set<String> relationsExclues = const {},
@@ -519,7 +545,7 @@ class TireurRoles {
     final tires = <RoleTire>[];
     for (var i = 0; i < genres.length; i++) {
       final feminin = _genre(genres[i], choisis[i]);
-      final prenom = _prenom(feminin, pris, prenomsExclus);
+      final prenom = _prenom(feminin, pris, prenomsExclus, i < origines.length ? origines[i] : OriginePrenom.occidental);
       pris.add(prenom);
       tires.add(RoleTire.accorde(banque, prenom: prenom, feminin: feminin, role: choisis[i]));
     }
@@ -538,6 +564,7 @@ class TireurRoles {
     TirageRoles t,
     int i,
     GenreDemande genre, {
+    OriginePrenom origine = OriginePrenom.occidental,
     List<String> roles = const [],
     bool situation = false,
     Set<String> prenomsExclus = const {},
@@ -548,7 +575,7 @@ class TireurRoles {
     }
     final feminin = _genre(genre, role);
     final pris = {for (final r in t.roles) r.prenom};
-    final prenom = _prenom(feminin, pris, prenomsExclus);
+    final prenom = _prenom(feminin, pris, prenomsExclus, origine);
     return _avecRole(t, i, RoleTire.accorde(banque, prenom: prenom, feminin: feminin, role: role), situation);
   }
 
@@ -622,8 +649,8 @@ class TireurRoles {
         GenreDemande.peuImporte => banque.estFeminin(role) || _rng.nextBool(),
       };
 
-  String _prenom(bool feminin, Set<String> pris, Set<String> exclus) {
-    final base = [...(feminin ? banque.prenomsFeminins : banque.prenomsMasculins), ...banque.prenomsMixtes];
+  String _prenom(bool feminin, Set<String> pris, Set<String> exclus, OriginePrenom origine) {
+    final base = banque.prenomsDe(feminin: feminin, origine: origine);
     var choix = [for (final p in base) if (!pris.contains(p) && !exclus.contains(p)) p];
     if (choix.isEmpty) choix = [for (final p in base) if (!pris.contains(p)) p];
     if (choix.isEmpty) return '';

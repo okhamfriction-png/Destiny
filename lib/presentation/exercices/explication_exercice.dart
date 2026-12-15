@@ -208,6 +208,10 @@ class _FicheCarnetScreenState extends State<FicheCarnetScreen> with PastilleMasq
             ),
           ),
         ]),
+        if (e.appelsCoach.isNotEmpty) ...[
+          const SizedBox(height: 22),
+          AppelsCoach(key: const ValueKey('fiche_appels'), appels: e.appelsCoach, aides: e.aideAppels),
+        ],
       ],
     );
   }

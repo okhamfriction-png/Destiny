@@ -29,6 +29,12 @@ import 'repertoire_exercices.dart';
 /// notion de son thème.
 const Map<String, String> kNotionsExercices = {
   'plans_de_genre': 'oeuvres',
+  'a_la_maniere_de': 'oeuvres',
+  'meme_scene_trois_styles': 'oeuvres',
+  'doublage': 'oeuvres',
+  'changement_de_genre': 'oeuvres',
+  'zones_de_genre': 'oeuvres',
+  'un_style_chacun': 'oeuvres',
   'trois_phrases': 'vouloir_besoin',
   'tout_va_bien': 'vouloir_besoin',
   'tout_le_monde_se_connait': 'lieux',
@@ -93,6 +99,7 @@ const Map<String, String> _notionsParTheme = {
   'danger': 'archetypes',
   'echauffement': 'regles',
   'statut': 'archetypes',
+  'maniere': 'oeuvres',
 };
 
 /// La clé de la Bibliothèque où revoir la notion de [e].

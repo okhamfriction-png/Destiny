@@ -2,6 +2,14 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.19.0 — Les favoris d'abord, et jouer ensemble (décembre 2026)
+
+- **On arrive sur les favoris.** L'onglet Favoris est à gauche et s'ouvre d'office ; les catégories sont à droite. Le « principe du jour » a disparu.
+- **Les prénoms selon l'origine.** À côté de F / M, chaque comédien a un menu : occidental (par défaut), maghrébin, africain, asiatique, ou tous mélangés. Le choix tient aux tirages suivants, et de nouveaux prénoms arrivent pour chaque origine.
+- **Change et Switch se voient dans le Duo.** Avant et pendant la scène, en grand sous le chrono : « Change ! », celui qui vient de parler remplace sa réplique ; « Switch ! », on échange les personnages, avec leur voix, leur corps et ce qu'ils veulent.
+- **Jouer ensemble s'étoffe : neuf exercices d'atelier.** Compter jusqu'à vingt, Zip zap boing, La balle sonore, Le clap qui circule, L'histoire relais et Switch ! pour l'écoute ; La fête « Oui, mais » puis « Oui, et » et Heureusement, malheureusement pour accepter et construire ; Que des questions pour le dialogue.
+- **Une nouvelle catégorie : « À la manière de ».** Comme dans les matchs d'impro : on joue un western, une tragédie grecque ou du Molière en reprenant ses codes, sans parodie. Six exercices (À la manière de, La même scène en trois styles, Le doublage, Changement de genre, Les zones de genre, Un style chacun), et 34 styles à tirer.
+
 ## 2.18.0 — Sans doublons (décembre 2026)
 
 - **Sept exercices en double sont partis.** Ils se jouaient exactement comme un autre : l'Impro filée en duo, « Lieu, rôles, situation » et « La scène 1 en duo » (c'est le Duo), « CROW en 30 secondes » et « Scène en trois répliques » (c'est CROW en deux répliques), « Une phrase chacun » (c'est « Oui, et ») et « Le long form du laboratoire » (c'est le Long form).

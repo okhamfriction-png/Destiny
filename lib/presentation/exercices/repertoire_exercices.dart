@@ -24,6 +24,7 @@ IconData iconeCategorie(String id) => switch (id) {
       'personnage' => Icons.face_outlined,
       'scene' => Icons.stairs_outlined,
       'danger' => Icons.warning_amber_rounded,
+      'maniere' => Icons.movie_filter_outlined,
       'formats' => Icons.theater_comedy_outlined,
       _ => Icons.more_horiz_rounded,
     };
@@ -34,6 +35,7 @@ Color couleurCategorie(String id) => switch (id) {
       'personnage' => DestinyCouleurs.lavande,
       'scene' => DestinyCouleurs.turquoise,
       'danger' => DestinyCouleurs.ambre,
+      'maniere' => DestinyCouleurs.cyan,
       _ => DestinyCouleurs.rose,
     };
 

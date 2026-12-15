@@ -1,14 +1,4 @@
 {
-  "principes": [
-    "Accepter l'offre : quoi que l'autre propose, on dit oui, et on ajoute.",
-    "Faire briller son partenaire plutôt que soi-même.",
-    "Le premier choix est souvent le bon : on ne cherche pas l'idée maligne.",
-    "Montrer, ne pas raconter : on joue l'action plutôt que de la décrire.",
-    "Une erreur est une offre : on l'intègre au lieu de la corriger.",
-    "Rester dans l'ici et maintenant : on réagit à ce qui vient d'arriver.",
-    "Donner à voir où l'on est : l'espace se construit par les gestes.",
-    "Ralentir : on prend le temps de vivre chaque instant."
-  ],
   "exercices": [
     {
       "id": "destiny_duo",
@@ -29,7 +19,7 @@
           "Touchez « Lancer ». Pendant 20 secondes, la musique joue : personne ne parle. On entre, on touche les objets, on montre le lieu.",
           "Quand la musique baisse, on parle. La première réplique dit le prénom de l'autre et le lien.",
           "La cloche sonne : la scène est finie, même au milieu d'une phrase.",
-          "Pour tenir plus longtemps (3 minutes et plus), le coach peut crier « Change » : sur une question ou un refus, on redit sa phrase en affirmant quelque chose. Ou « Switch » : on change de sujet, ou on fait entrer un objet."
+          "Pour tenir plus longtemps (3 minutes et plus), le coach peut crier « Change ! » : celui qui vient de parler remplace sa réplique par une autre, et on continue comme si de rien n'était. Ou « Switch ! » : vous échangez vos personnages, avec leur voix, leur corps et ce qu'ils veulent ; même lieu, même histoire."
         ],
         "exemple": [
           "(La boulangerie. Nadia aligne des baguettes. Karim entre et secoue son parapluie.)",
@@ -43,7 +33,15 @@
           "Commencer par une dispute : on s'aime bien, au début."
         ],
         "astuce": "Choisis un seul objet pendant la musique et garde-le en main : il te donnera ta première phrase."
-      }
+      },
+      "appels_coach": [
+        "Change !",
+        "Switch !"
+      ],
+      "aide_appels": [
+        "Le dernier qui a parlé remplace sa réplique par une autre.",
+        "On échange les personnages : voix, corps, ce qu'il veut."
+      ]
     },
     {
       "id": "destiny_trio",
@@ -1054,6 +1052,309 @@
         ],
         "astuce": "Avant de rejouer, dites ensemble les trois moments à garder."
       }
+    },
+    {
+      "id": "compter_ensemble",
+      "nom": "Compter jusqu'à vingt",
+      "consigne": "En cercle, les yeux baissés, le groupe compte jusqu'à vingt. N'importe qui dit le nombre suivant ; si deux voix se croisent, on repart à un.",
+      "duree": 180,
+      "categorie": "Écoute",
+      "minuteur": {
+        "duree_s": 180,
+        "tours": 1,
+        "pause_s": 0
+      },
+      "explication": {
+        "but": "Sentir le groupe sans se regarder, et savoir quand prendre la parole ou la laisser.",
+        "joueurs": "4 à 20 joueurs, en cercle serré",
+        "etapes": [
+          "On se met en cercle, épaule contre épaule, les yeux baissés ou fermés.",
+          "Quelqu'un dit « un ». N'importe qui dit le nombre suivant, quand il le sent.",
+          "Deux voix en même temps : on repart à « un », sans commentaire.",
+          "Vingt atteint : on recommence les yeux ouverts, puis en marchant dans la salle."
+        ],
+        "exemple": [
+          "Léa | Un.",
+          "Thomas | Deux.",
+          "(Un silence. Puis deux voix ensemble.)",
+          "Hugo et Clara | Trois.",
+          "Coach | On repart à un."
+        ],
+        "a_eviter": [
+          "Faire le tour du cercle dans l'ordre : c'est un tour de rôle déguisé.",
+          "Parler vite pour « prendre » un nombre : on laisse le silence s'installer."
+        ],
+        "astuce": "Respirez ensemble avant de commencer : le groupe trouve son rythme avant le premier nombre."
+      }
+    },
+    {
+      "id": "zip_zap_boing",
+      "nom": "Zip, zap, boing",
+      "consigne": "En cercle, on se passe une énergie en regardant la personne visée : « zip » au voisin, « zap » à travers le cercle, « boing » la renvoie.",
+      "duree": 180,
+      "categorie": "Écoute",
+      "minuteur": {
+        "duree_s": 180,
+        "tours": 1,
+        "pause_s": 0
+      },
+      "explication": {
+        "but": "Être prêt à recevoir à tout moment, et n'envoyer que quand l'autre vous voit.",
+        "joueurs": "5 à 20 joueurs, en cercle",
+        "etapes": [
+          "On envoie l'énergie mains jointes, en regardant la personne visée.",
+          "« Zip » : au voisin, dans le même sens.",
+          "« Zap » : à n'importe qui à travers le cercle, en le regardant dans les yeux.",
+          "« Boing » : on renvoie l'énergie à celui qui vient de l'envoyer. Une erreur : on rit et on relance tout de suite."
+        ],
+        "exemple": [
+          "(Julie regarde Marc, mains jointes.)",
+          "Julie | Zap !",
+          "Marc | Boing !",
+          "Julie | Zip !",
+          "(Sa voisine reprend aussitôt.)"
+        ],
+        "a_eviter": [
+          "Envoyer sans regarder : celui qui reçoit doit le savoir.",
+          "Accélérer avant que tout le cercle ait trouvé le rythme."
+        ],
+        "astuce": "L'écoute compte plus que la vitesse : on accélère seulement quand plus personne ne se trompe."
+      }
+    },
+    {
+      "id": "balle_sonore",
+      "nom": "La balle sonore",
+      "consigne": "On se lance une balle imaginaire avec un son. Celui qui l'attrape répète exactement ce son, puis la relance avec un son à lui.",
+      "duree": 180,
+      "categorie": "Écoute",
+      "minuteur": {
+        "duree_s": 180,
+        "tours": 1,
+        "pause_s": 0
+      },
+      "explication": {
+        "but": "Recevoir ce que l'autre envoie tel quel, avant de proposer autre chose.",
+        "joueurs": "5 à 15 joueurs, en cercle",
+        "etapes": [
+          "Un joueur lance une balle imaginaire en faisant un son et un geste.",
+          "Celui qui la reçoit répète exactement le même son en l'attrapant.",
+          "Puis il la relance à quelqu'un d'autre avec un son nouveau.",
+          "Le coach ajoute une deuxième balle, puis une troisième."
+        ],
+        "exemple": [
+          "(Sarah lance la balle avec un « pfiou ».)",
+          "Nicolas | (il l'attrape) Pfiou ! (il la relance) Gloup !",
+          "Camille | (elle l'attrape) Gloup !"
+        ],
+        "a_eviter": [
+          "Préparer son propre son pendant qu'on reçoit : on écoute d'abord.",
+          "Arrondir le son de l'autre : on le rend tel quel, même bizarre."
+        ],
+        "astuce": "Regardez la balle voler : si elle change de poids ou de taille en route, celui qui l'attrape le montre."
+      }
+    },
+    {
+      "id": "clap_qui_circule",
+      "nom": "Le clap qui circule",
+      "consigne": "On se passe un clap le plus vite possible, comme un seul son qui fait le tour du cercle, puis à n'importe qui en le regardant.",
+      "duree": 180,
+      "categorie": "Écoute",
+      "minuteur": {
+        "duree_s": 180,
+        "tours": 1,
+        "pause_s": 0
+      },
+      "explication": {
+        "but": "Se synchroniser avec l'autre en un regard.",
+        "joueurs": "5 à 20 joueurs, en cercle",
+        "etapes": [
+          "On se tourne vers son voisin, on se regarde, et on clape en même temps : le clap passe.",
+          "Le voisin le passe au suivant, de plus en plus vite.",
+          "Puis on l'envoie à n'importe qui, en le regardant.",
+          "Pour finir, on le passe en marchant dans la salle."
+        ],
+        "exemple": [
+          "(Emma se tourne vers Paul. Leurs regards se croisent. Un seul clap.)",
+          "(Paul se tourne déjà vers Alice.)"
+        ],
+        "a_eviter": [
+          "Claper sans avoir croisé le regard de l'autre.",
+          "Chercher la vitesse trop tôt : d'abord ensemble, ensuite vite."
+        ],
+        "astuce": "Le clap est réussi quand on n'entend qu'un seul son pour quatre mains."
+      }
+    },
+    {
+      "id": "histoire_relais",
+      "nom": "L'histoire relais",
+      "consigne": "Le coach montre un joueur, qui raconte. Il en montre un autre : celui-ci reprend exactement là où l'histoire s'est arrêtée, même au milieu d'un mot.",
+      "duree": 300,
+      "categorie": "Écoute",
+      "minuteur": {
+        "duree_s": 300,
+        "tours": 1,
+        "pause_s": 0
+      },
+      "explication": {
+        "but": "Suivre l'histoire même quand on ne parle pas, pour la reprendre au mot près.",
+        "joueurs": "3 à 6 joueurs en ligne, et un coach",
+        "etapes": [
+          "Les joueurs sont en ligne, face au coach, qui donne un titre.",
+          "Le coach montre un joueur, qui raconte.",
+          "Quand le coach montre quelqu'un d'autre, celui-ci reprend tout de suite, au mot près, même au milieu d'une phrase.",
+          "Celui qui hésite, se répète ou perd le fil sort. Le dernier joueur donne la fin."
+        ],
+        "exemple": [
+          "Coach | « Le chat du boulanger ».",
+          "Marion | Tous les matins, le chat du boulanger montait sur…",
+          "Victor | …le toit de la gare, pour regarder passer le train de six heures."
+        ],
+        "a_eviter": [
+          "Décrocher quand ce n'est pas son tour : on raconte dans sa tête avec celui qui parle.",
+          "Repartir sur sa propre idée au lieu de finir la phrase de l'autre."
+        ],
+        "astuce": "Jouez-le aussi sans élimination : les ratés font rire, et tout le monde reste en jeu."
+      }
+    },
+    {
+      "id": "switch_personnages",
+      "nom": "Switch ! On échange les personnages",
+      "consigne": "Deux joueurs jouent une scène. Au « Switch ! » du coach, chacun prend le personnage de l'autre : sa voix, son corps et ce qu'il veut. La scène continue.",
+      "duree": 180,
+      "categorie": "Écoute",
+      "minuteur": {
+        "duree_s": 180,
+        "tours": 1,
+        "pause_s": 0
+      },
+      "explication": {
+        "but": "Regarder vraiment l'autre jouer, pour pouvoir reprendre son personnage à tout moment.",
+        "joueurs": "2 joueurs, et un coach",
+        "etapes": [
+          "Deux joueurs démarrent une scène : qui on est, où, ce qu'on veut.",
+          "Le coach crie « Switch ! » : chacun prend le personnage de l'autre, et la scène reprend là où elle en était.",
+          "Même lieu, même histoire : on garde tout ce que l'autre avait posé.",
+          "Le coach rappelle « Switch ! » plusieurs fois, de plus en plus vite."
+        ],
+        "exemple": [
+          "(Hugo joue un client pressé, Pauline une vendeuse très lente.)",
+          "Hugo | Je dois être à la mairie dans dix minutes !",
+          "Coach | Switch !",
+          "Pauline | (pressée, comme Hugo) Dix minutes, vous m'entendez ?",
+          "Hugo | (lent, comme Pauline) Alors… on va… prendre… le temps…"
+        ],
+        "a_eviter": [
+          "Ne reprendre que la voix : on prend aussi le corps et le but du personnage.",
+          "Changer d'histoire au moment du switch : on continue celle qui était en cours."
+        ],
+        "astuce": "Pendant toute la scène, regardez l'autre jouer : c'est peut-être vous qui reprendrez son personnage."
+      },
+      "appels_coach": [
+        "Switch !"
+      ],
+      "aide_appels": [
+        "On échange les personnages."
+      ]
+    },
+    {
+      "id": "oui_mais_oui_et",
+      "nom": "La fête : « Oui, mais » puis « Oui, et »",
+      "consigne": "On organise une fête en groupe. Premier tour : chaque idée reçoit un « Oui, mais ». Second tour : chaque idée reçoit un « Oui, et ». On compare.",
+      "duree": 300,
+      "categorie": "Imagination",
+      "minuteur": {
+        "duree_s": 300,
+        "tours": 1,
+        "pause_s": 0
+      },
+      "explication": {
+        "but": "Sentir dans son corps la différence entre bloquer une idée et construire dessus.",
+        "joueurs": "4 à 6 joueurs",
+        "etapes": [
+          "Le groupe organise une fête imaginaire, une idée chacun à son tour.",
+          "Premier tour, deux minutes : on répond à chaque idée par « Oui, mais… » et une objection.",
+          "Second tour, deux minutes, même fête : on répond par « Oui, et… » en ajoutant quelque chose.",
+          "On s'arrête et on compare : dans quel tour avait-on envie de jouer ?"
+        ],
+        "exemple": [
+          "Lucie | On la fait sur une péniche.",
+          "Antoine | Oui, mais personne n'a le permis bateau.",
+          "(Second tour.)",
+          "Lucie | On la fait sur une péniche.",
+          "Antoine | Oui, et on demande au capitaine de faire le DJ."
+        ],
+        "a_eviter": [
+          "Un « oui » de façade : « Oui, et non… », c'est encore un mais.",
+          "Ajouter une idée sans lien : on construit sur celle de l'autre."
+        ],
+        "astuce": "Gardez la même fête aux deux tours : la différence d'énergie saute aux yeux."
+      }
+    },
+    {
+      "id": "heureusement_malheureusement",
+      "nom": "Heureusement, malheureusement",
+      "consigne": "En cercle, on raconte une histoire une phrase chacun, en commençant tour à tour par « Malheureusement » et « Heureusement ».",
+      "duree": 240,
+      "categorie": "Imagination",
+      "minuteur": {
+        "duree_s": 240,
+        "tours": 1,
+        "pause_s": 0
+      },
+      "explication": {
+        "but": "Accepter ce que l'autre vient de poser, et s'en servir pour faire avancer l'histoire.",
+        "joueurs": "3 à 10 joueurs, en cercle",
+        "etapes": [
+          "Un joueur donne la première phrase.",
+          "Le suivant commence par « Malheureusement » et ajoute un ennui qui découle de la phrase d'avant.",
+          "Le suivant commence par « Heureusement » et trouve une issue, toujours à partir de ce qui vient d'être dit.",
+          "On alterne jusqu'à une vraie fin."
+        ],
+        "exemple": [
+          "Jade | Gabriel a gagné un voyage en montgolfière.",
+          "Louis | Malheureusement, il a le vertige.",
+          "Zoé | Heureusement, le pilote lui prête un bandeau pour les yeux.",
+          "Arthur | Malheureusement, c'est Gabriel qui doit piloter."
+        ],
+        "a_eviter": [
+          "Repartir de zéro : chaque phrase répond à la précédente.",
+          "Tout régler d'un coup : un « heureusement » ouvre une porte, il ne finit pas l'histoire."
+        ],
+        "astuce": "Les meilleurs « malheureusement » viennent d'un détail que l'autre vient de donner."
+      }
+    },
+    {
+      "id": "questions_seulement",
+      "nom": "Que des questions",
+      "consigne": "Une scène à deux où chaque réplique est une question qui apporte une information. Celui qui affirme ou qui hésite laisse sa place.",
+      "duree": 180,
+      "categorie": "Dialogue",
+      "minuteur": {
+        "duree_s": 180,
+        "tours": 1,
+        "pause_s": 0
+      },
+      "explication": {
+        "but": "Écouter chaque réplique pour la prolonger, sans jamais pouvoir la contredire.",
+        "joueurs": "2 joueurs en scène, les autres en file pour les remplacer",
+        "etapes": [
+          "Deux joueurs commencent une scène dans un lieu.",
+          "Chaque réplique est une question, et chaque question apporte quelque chose de nouveau.",
+          "Une affirmation, une hésitation ou une question déjà posée : le joueur sort, le suivant de la file prend sa place.",
+          "On garde tout ce qui a été dit : le lieu, les noms, l'histoire."
+        ],
+        "exemple": [
+          "Manon | Tu as encore mis le chat dans le lave-vaisselle ?",
+          "Julien | Tu préfères qu'il sente le poisson pour le dîner de ta mère ?",
+          "Manon | Depuis quand ma mère vient dîner un mardi ?",
+          "Julien | Tu n'as pas lu le mot qu'elle a laissé sur le frigo ?"
+        ],
+        "a_eviter": [
+          "Des questions vides (« Quoi ? », « Pourquoi ? ») qui n'apportent rien.",
+          "Contredire ce qui est déjà posé : on construit, même avec des questions."
+        ],
+        "astuce": "Glissez un nom, un lieu ou un lien dans chaque question : la scène avance toute seule."
+      }
     }
   ],
   "virelangues": [
@@ -1312,7 +1613,7 @@
       {
         "id": "ensemble",
         "nom": "Jouer ensemble",
-        "resume": "Écouter l'autre, accepter ses idées, partager la parole.",
+        "resume": "Écouter l'autre, accepter ses idées, construire dessus, partager la parole.",
         "sous_categories": [
           {
             "id": "ecoute",
@@ -1352,6 +1653,47 @@
                   "ecoute",
                   "emotion"
                 ]
+              },
+              {
+                "id": "compter_ensemble",
+                "travaille": [
+                  "ecoute"
+                ]
+              },
+              {
+                "id": "zip_zap_boing",
+                "travaille": [
+                  "ecoute",
+                  "spontaneite"
+                ]
+              },
+              {
+                "id": "balle_sonore",
+                "travaille": [
+                  "ecoute",
+                  "voix"
+                ]
+              },
+              {
+                "id": "clap_qui_circule",
+                "travaille": [
+                  "ecoute",
+                  "corps"
+                ]
+              },
+              {
+                "id": "histoire_relais",
+                "travaille": [
+                  "ecoute",
+                  "histoire"
+                ]
+              },
+              {
+                "id": "switch_personnages",
+                "travaille": [
+                  "ecoute",
+                  "personnage"
+                ]
               }
             ]
           },
@@ -1379,6 +1721,20 @@
                 "travaille": [
                   "ecoute",
                   "histoire"
+                ]
+              },
+              {
+                "id": "oui_mais_oui_et",
+                "travaille": [
+                  "imagination",
+                  "relation"
+                ]
+              },
+              {
+                "id": "heureusement_malheureusement",
+                "travaille": [
+                  "histoire",
+                  "imagination"
                 ]
               }
             ]
@@ -1413,6 +1769,13 @@
                 "travaille": [
                   "histoire",
                   "ecoute"
+                ]
+              },
+              {
+                "id": "questions_seulement",
+                "travaille": [
+                  "ecoute",
+                  "spontaneite"
                 ]
               }
             ]
@@ -1789,6 +2152,69 @@
                 "travaille": [
                   "danger",
                   "corps"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "maniere",
+        "nom": "À la manière de",
+        "resume": "Jouer dans le style d'un genre, d'un auteur ou d'un film, sans en faire la parodie.",
+        "sous_categories": [
+          {
+            "id": "style",
+            "nom": "Jouer un style",
+            "resume": "Reprendre les codes d'un genre : la langue, le rythme, les corps.",
+            "exercices": [
+              {
+                "id": "a_la_maniere_de",
+                "travaille": [
+                  "imagination",
+                  "personnage"
+                ]
+              },
+              {
+                "id": "meme_scene_trois_styles",
+                "travaille": [
+                  "imagination",
+                  "voix"
+                ]
+              },
+              {
+                "id": "doublage",
+                "travaille": [
+                  "ecoute",
+                  "voix"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "changer_style",
+            "nom": "Changer de style",
+            "resume": "Passer d'un style à l'autre sans perdre l'histoire.",
+            "exercices": [
+              {
+                "id": "changement_de_genre",
+                "travaille": [
+                  "spontaneite",
+                  "imagination"
+                ]
+              },
+              {
+                "id": "zones_de_genre",
+                "travaille": [
+                  "corps",
+                  "imagination"
+                ]
+              },
+              {
+                "id": "un_style_chacun",
+                "travaille": [
+                  "histoire",
+                  "ecoute"
                 ]
               }
             ]

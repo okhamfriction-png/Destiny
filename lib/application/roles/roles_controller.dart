@@ -67,7 +67,8 @@ class RolesController extends ChangeNotifier {
   })  : _tireur = TireurRoles(banque, hasard: hasard),
         _historique = historique ?? HistoriqueRoles.instance,
         _avecSituation = avecSituation,
-        _genres = List.filled(nombre.clamp(1, nombreMax), GenreDemande.peuImporte);
+        _genres = List.filled(nombre.clamp(1, nombreMax), GenreDemande.peuImporte),
+        _origines = List.filled(nombre.clamp(1, nombreMax), OriginePrenom.occidental);
 
   static const int nombreMax = 8;
 
@@ -83,6 +84,14 @@ class RolesController extends ChangeNotifier {
   List<GenreDemande> _genres;
   List<GenreDemande> get genres => List.unmodifiable(_genres);
   int get nombre => _genres.length;
+
+  /// L'origine du prénom de chaque comédien : occidental par défaut.
+  List<OriginePrenom> _origines;
+  List<OriginePrenom> get origines => List.unmodifiable(_origines);
+
+  void _ajusterOrigines() => _origines = [
+        for (var i = 0; i < _genres.length; i++) i < _origines.length ? _origines[i] : OriginePrenom.occidental,
+      ];
 
   String _lieu = '';
   String get lieu => _lieu;
@@ -132,6 +141,7 @@ class RolesController extends ChangeNotifier {
     final m = n.clamp(1, nombreMax);
     if (m == _genres.length) return;
     _genres = [for (var i = 0; i < m; i++) i < _genres.length ? _genres[i] : GenreDemande.peuImporte];
+    _ajusterOrigines();
     tirer();
   }
 
@@ -176,6 +186,17 @@ class RolesController extends ChangeNotifier {
     }
   }
 
+  /// L'origine du prénom de [i] : on retire son prénom.
+  void changerOrigine(int i, OriginePrenom o) {
+    if (_verrouille || i >= _origines.length || _origines[i] == o) return;
+    _origines = [..._origines]..[i] = o;
+    if (i < _tirage.roles.length) {
+      relancerPrenom(i);
+    } else {
+      notifyListeners();
+    }
+  }
+
   Set<String> _exclus() => _historique.prenomsRecents(sauf: _entree);
 
   /// Tout le tirage. [force] : même verrouillé (un nouveau tour qui retire
@@ -187,6 +208,7 @@ class RolesController extends ChangeNotifier {
       lieu: _lieu,
       roles: _roles,
       genres: _genres,
+      origines: _origines,
       situation: _avecSituation,
       prenomsExclus: _historique.prenomsRecents(),
       relationsExclues: _historique.relationsRecentes(),
@@ -198,6 +220,7 @@ class RolesController extends ChangeNotifier {
   void relancerPrenom(int i) {
     if (_verrouille || i >= _tirage.roles.length) return;
     _maj(_tireur.relancerPrenom(_tirage, i, _genres[i],
+        origine: i < _origines.length ? _origines[i] : OriginePrenom.occidental,
         roles: _roles, situation: _avecSituation, prenomsExclus: _exclus()));
   }
 
@@ -223,6 +246,7 @@ class RolesController extends ChangeNotifier {
     if (_lieu.isEmpty) _lieu = t.lieu;
     if (t.roles.isNotEmpty && t.roles.length != _genres.length) {
       _genres = [for (var i = 0; i < t.roles.length; i++) i < _genres.length ? _genres[i] : GenreDemande.peuImporte];
+      _ajusterOrigines();
     }
     notifyListeners();
   }
