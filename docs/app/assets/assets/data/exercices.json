@@ -18,8 +18,7 @@
           "L'appli tire un lieu, vos prénoms, vos rôles, votre lien et la situation. Lisez la carte à voix haute.",
           "Touchez « Lancer ». Pendant 20 secondes, la musique joue : personne ne parle. On entre, on touche les objets, on montre le lieu.",
           "Quand la musique baisse, on parle. La première réplique dit le prénom de l'autre et le lien.",
-          "La cloche sonne : la scène est finie, même au milieu d'une phrase.",
-          "Pour tenir plus longtemps (3 minutes et plus), le coach peut crier « Change ! » : celui qui vient de parler remplace sa réplique par une autre, et on continue comme si de rien n'était. Ou « Switch ! » : vous échangez vos personnages, avec leur voix, leur corps et ce qu'ils veulent ; même lieu, même histoire."
+          "La cloche sonne : la scène est finie, même au milieu d'une phrase."
         ],
         "exemple": [
           "(La boulangerie. Nadia aligne des baguettes. Karim entre et secoue son parapluie.)",
@@ -33,15 +32,7 @@
           "Commencer par une dispute : on s'aime bien, au début."
         ],
         "astuce": "Choisis un seul objet pendant la musique et garde-le en main : il te donnera ta première phrase."
-      },
-      "appels_coach": [
-        "Change !",
-        "Switch !"
-      ],
-      "aide_appels": [
-        "Le dernier qui a parlé remplace sa réplique par une autre.",
-        "On échange les personnages : voix, corps, ce qu'il veut."
-      ]
+      }
     },
     {
       "id": "destiny_trio",
@@ -1355,6 +1346,47 @@
         ],
         "astuce": "Glissez un nom, un lieu ou un lien dans chaque question : la scène avance toute seule."
       }
+    },
+    {
+      "id": "tilt",
+      "nom": "Tilt !",
+      "consigne": "Deux joueurs installent une routine tranquille. Au « Tilt ! » du coach, l'un d'eux fait arriver quelque chose qui casse la routine et change ce qui les lie. On ne revient pas en arrière.",
+      "duree": 240,
+      "categorie": "Imagination",
+      "minuteur": {
+        "duree_s": 240,
+        "tours": 1,
+        "pause_s": 0
+      },
+      "explication": {
+        "but": "Lancer l'histoire : passer de la routine à l'événement qui change tout entre les personnages (le « tilt » de Keith Johnstone).",
+        "joueurs": "2 joueurs, et un coach",
+        "etapes": [
+          "Deux joueurs installent une routine : une activité de tous les jours, à deux, dans un lieu (faire la vaisselle, ouvrir la boutique).",
+          "Ils la jouent sans problème ni conflit, assez longtemps pour qu'on la connaisse.",
+          "Le coach crie « Tilt ! » : l'un des deux fait arriver quelque chose (un aveu, une nouvelle, un geste) qui casse la routine et change ce qui les lie.",
+          "L'autre se laisse changer par ce qui arrive, et la scène continue à partir de là, sans revenir à la routine."
+        ],
+        "exemple": [
+          "(Une cuisine. Marion lave, Victor essuie. Tout roule.)",
+          "Marion | Tu me passes le torchon bleu ?",
+          "Coach | Tilt !",
+          "Victor | (il pose l'assiette) J'ai accepté le poste à Montréal.",
+          "Marion | (elle coupe l'eau) Tu pars quand ?"
+        ],
+        "a_eviter": [
+          "Un tilt qui ne touche pas le lien : une casserole qui brûle ne suffit pas.",
+          "Annuler le tilt (« Je plaisantais ! ») et revenir à la routine.",
+          "Tilter trop tôt : sans routine installée, il n'y a rien à casser."
+        ],
+        "astuce": "Le meilleur tilt sort de la routine elle-même : un objet ou un geste déjà là, qui prend tout à coup un autre sens."
+      },
+      "appels_coach": [
+        "Tilt !"
+      ],
+      "aide_appels": [
+        "Quelque chose arrive et change ce qui vous lie."
+      ]
     }
   ],
   "virelangues": [
@@ -1558,13 +1590,6 @@
                 ]
               },
               {
-                "id": "change",
-                "travaille": [
-                  "spontaneite",
-                  "imagination"
-                ]
-              },
-              {
                 "id": "objets_detournes",
                 "travaille": [
                   "imagination",
@@ -1687,13 +1712,6 @@
                   "ecoute",
                   "histoire"
                 ]
-              },
-              {
-                "id": "switch_personnages",
-                "travaille": [
-                  "ecoute",
-                  "personnage"
-                ]
               }
             ]
           },
@@ -1776,6 +1794,34 @@
                 "travaille": [
                   "ecoute",
                   "spontaneite"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "appels",
+            "nom": "Les appels du coach",
+            "resume": "Change !, Switch !, Tilt ! : le coach crie, la scène bascule.",
+            "exercices": [
+              {
+                "id": "change",
+                "travaille": [
+                  "spontaneite",
+                  "imagination"
+                ]
+              },
+              {
+                "id": "switch_personnages",
+                "travaille": [
+                  "ecoute",
+                  "personnage"
+                ]
+              },
+              {
+                "id": "tilt",
+                "travaille": [
+                  "histoire",
+                  "relation"
                 ]
               }
             ]
