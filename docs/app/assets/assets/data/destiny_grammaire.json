@@ -8109,6 +8109,263 @@
         "Tu arrives avec un problème : donne une envie.",
         "Tu sors du lieu : reste ici."
       ]
+    },
+    {
+      "id": "a_la_maniere_de",
+      "titre": "À la manière de",
+      "source": "La catégorie « À la manière de » des matchs d'improvisation",
+      "duree": "3 min",
+      "joueurs": "2 à 4 joueurs",
+      "notion": "les codes d'un genre",
+      "but": "Jouer une scène en reprenant les codes d'un genre, d'un auteur ou d'un film, sans en faire la parodie.",
+      "consignes": [
+        "L'appli tire un style ; le coach peut en tirer un autre.",
+        "Vingt secondes pour se mettre d'accord : comment on parle, comment on bouge, ce qui compte dans ce style.",
+        "On joue la scène jusqu'au bout dans ce style : la langue, le rythme, les sujets, la fin.",
+        "Pas de clin d'œil au public : on y croit, comme les personnages de ce genre."
+      ],
+      "exemples": [
+        "À la manière d'un western : la boulangerie devient un saloon, et le silence avant de parler compte autant que les mots.",
+        "À la manière de Molière : un père avare, une fille qui veut se marier, un valet qui ment pour elle."
+      ],
+      "debrief": "Qu'est-ce qui a fait reconnaître le style : les mots, le rythme ou les corps ?",
+      "variante": "En match, l'arbitre annonce la nature (comparée ou mixte), le titre, le nombre de joueurs, « catégorie : à la manière de… » et la durée.",
+      "theme": "maniere",
+      "minuteur": {
+        "duree_s": 180,
+        "tours": 1,
+        "pause_s": 0
+      },
+      "roles": true,
+      "lieu": "tire",
+      "nb_joueurs": 2,
+      "banques": [
+        "styles"
+      ],
+      "appels_coach": [],
+      "situation": false,
+      "contre_exemples": [
+        "Faire la parodie : on joue le genre au premier degré.",
+        "Garder sa façon de parler de tous les jours."
+      ],
+      "exemple_joue": [
+        "(À la manière d'un film noir. Un bureau, la nuit.)",
+        "Pierre | (à la salle) Elle est entrée à minuit. Avec elle, la pluie et les ennuis.",
+        "Louise | On m'a dit que vous retrouviez les gens, monsieur Delmas.",
+        "Pierre | Je retrouve surtout ceux qui ne veulent pas qu'on les retrouve."
+      ]
+    },
+    {
+      "id": "meme_scene_trois_styles",
+      "titre": "La même scène, trois styles",
+      "source": "Exercice d'atelier « Scene Replay » (Hoopla Impro, Londres)",
+      "duree": "4 tours de 1 min",
+      "joueurs": "2 joueurs",
+      "notion": "le ton change, l'histoire reste",
+      "but": "Voir ce que le style change à une même scène : le ton, le rythme, les corps.",
+      "consignes": [
+        "Deux joueurs jouent une scène très banale d'une minute : acheter du pain, attendre le bus.",
+        "On la rejoue avec presque les mêmes répliques, dans le style tiré par l'appli.",
+        "On relance le tirage et on la rejoue dans un deuxième, puis un troisième style. La fin peut changer.",
+        "On garde le squelette de la scène : ce sont le ton, le rythme et les corps qui changent."
+      ],
+      "exemples": [],
+      "debrief": "Quel style a le plus changé la scène, et pourquoi ?",
+      "variante": "Le public choisit les trois styles.",
+      "theme": "maniere",
+      "minuteur": {
+        "duree_s": 60,
+        "tours": 4,
+        "pause_s": 15
+      },
+      "roles": true,
+      "lieu": "tire",
+      "nb_joueurs": 2,
+      "banques": [
+        "styles"
+      ],
+      "appels_coach": [],
+      "situation": false,
+      "contre_exemples": [
+        "Une première scène trop riche : plus elle est banale, plus les styles se voient.",
+        "Changer toutes les répliques : on garde le squelette."
+      ],
+      "exemple_joue": [
+        "(Première version. Un arrêt de bus.)",
+        "Clara | Il passe à quelle heure ?",
+        "Nathan | Normalement, à huit heures.",
+        "(Deuxième version, à la manière d'une tragédie grecque.)",
+        "Clara | (les bras au ciel) À quelle heure passera-t-il, ô dieux ?",
+        "Nathan | À huit heures… Mais qui peut fuir son destin ?"
+      ]
+    },
+    {
+      "id": "doublage",
+      "titre": "Le doublage",
+      "source": "Exercice d'atelier « Dubbing » (learnimprov.com)",
+      "duree": "3 min",
+      "joueurs": "4 joueurs : 2 acteurs, 2 doubleurs",
+      "notion": "la voix suit le corps",
+      "but": "Écouter avec les yeux : la voix suit le corps de l'acteur, et l'acteur suit la voix.",
+      "consignes": [
+        "Deux joueurs jouent sans un son, en bougeant les lèvres.",
+        "Deux autres, sur le côté, leur donnent la voix en suivant leur bouche et leurs gestes.",
+        "Le style tiré par l'appli s'impose à tous : les doubleurs le prennent, les acteurs le suivent.",
+        "On échange : les acteurs deviennent doubleurs."
+      ],
+      "exemples": [
+        "Un film de cape et d'épée doublé à la manière d'un documentaire animalier."
+      ],
+      "debrief": "Qui menait : la voix ou le corps ?",
+      "variante": "Chaque acteur double l'autre, en jouant et en parlant à la fois.",
+      "theme": "maniere",
+      "minuteur": {
+        "duree_s": 180,
+        "tours": 1,
+        "pause_s": 0
+      },
+      "roles": false,
+      "lieu": "aucun",
+      "nb_joueurs": 4,
+      "banques": [
+        "styles"
+      ],
+      "appels_coach": [],
+      "situation": false,
+      "contre_exemples": [
+        "Une voix qui continue alors que la bouche s'est arrêtée.",
+        "Des acteurs qui attendent la voix : ils proposent avec le corps."
+      ],
+      "exemple_joue": []
+    },
+    {
+      "id": "changement_de_genre",
+      "titre": "Changement de genre",
+      "source": "Exercice d'atelier « Genre Rollercoaster » (Hoopla Impro, Londres)",
+      "duree": "4 min",
+      "joueurs": "2 joueurs, et un coach",
+      "notion": "changer de style sans perdre l'histoire",
+      "but": "Garder les mêmes personnages et la même histoire quand le style change d'un coup.",
+      "consignes": [
+        "Deux joueurs démarrent une scène simple : le lieu, le lien, ce que chacun veut.",
+        "Le coach relance le tirage et crie « À la manière de… ! » avec le style.",
+        "La scène continue, mêmes personnages, même histoire, mais dans ce style.",
+        "Le coach change de style trois ou quatre fois, puis revient au premier pour finir."
+      ],
+      "exemples": [],
+      "debrief": "Qu'est-ce qui a tenu à chaque changement : le lieu, le lien, le but ?",
+      "variante": "Avec des émotions à la place des styles.",
+      "theme": "maniere",
+      "minuteur": {
+        "duree_s": 240,
+        "tours": 1,
+        "pause_s": 0
+      },
+      "roles": true,
+      "lieu": "tire",
+      "nb_joueurs": 2,
+      "banques": [
+        "styles"
+      ],
+      "appels_coach": [
+        "À la manière de… !"
+      ],
+      "situation": false,
+      "contre_exemples": [
+        "Poser le lieu et le lien trop tard : ce sont eux qui tiennent quand le style change.",
+        "Changer d'histoire en changeant de style."
+      ],
+      "exemple_joue": [
+        "(La boulangerie. Emma et Thomas veulent le dernier croissant.)",
+        "Emma | C'est le dernier ? Je le prends.",
+        "Coach | À la manière d'un film d'horreur !",
+        "Thomas | (il recule) Le dernier… Il ne faut jamais prendre le dernier.",
+        "Coach | À la manière d'une comédie musicale !",
+        "Emma | (elle chante) Un croissant pour deux, c'est un croissant heureux !"
+      ],
+      "aide_appels": [
+        "La scène continue, dans le style tiré."
+      ]
+    },
+    {
+      "id": "zones_de_genre",
+      "titre": "Les zones de genre",
+      "source": "Exercice d'atelier « Genre Zones » (learnimprov.com)",
+      "duree": "4 min",
+      "joueurs": "2 ou 3 joueurs",
+      "notion": "le style change avec la place",
+      "but": "Changer de style d'un pas, sans casser l'histoire.",
+      "consignes": [
+        "On partage la scène en trois zones. Le coach tire un style par zone (on relance le tirage pour les deux autres).",
+        "Deux ou trois joueurs jouent une scène et se déplacent librement.",
+        "Dès qu'on entre dans une zone, on joue dans son style ; l'histoire continue.",
+        "On cherche des raisons de changer de place : c'est là que la scène bascule."
+      ],
+      "exemples": [
+        "À gauche, un film d'horreur ; au centre, une comédie musicale ; à droite, un documentaire animalier.",
+        "Le serveur qui passe de la cuisine (horreur) à la salle (comédie musicale) change de voix au premier pas."
+      ],
+      "debrief": "Quelle zone a fait avancer l'histoire ?",
+      "variante": "Une zone par joueur : chacun garde son style, même à côté des autres.",
+      "theme": "maniere",
+      "minuteur": {
+        "duree_s": 240,
+        "tours": 1,
+        "pause_s": 0
+      },
+      "roles": true,
+      "lieu": "tire",
+      "nb_joueurs": 3,
+      "banques": [
+        "styles"
+      ],
+      "appels_coach": [],
+      "situation": false,
+      "contre_exemples": [
+        "Sacrifier l'histoire pour un gag de style.",
+        "Rester planté dans une seule zone."
+      ],
+      "exemple_joue": []
+    },
+    {
+      "id": "un_style_chacun",
+      "titre": "Un style chacun",
+      "source": "Exercice d'atelier « Story, Different Genres » (improvgames.com)",
+      "duree": "4 min",
+      "joueurs": "3 ou 4 conteurs, et un coach",
+      "notion": "raconter ensemble, chacun dans son style",
+      "but": "Raconter une seule histoire à plusieurs, chacun dans son style, sans perdre le fil.",
+      "consignes": [
+        "Le coach tire un style pour chaque conteur (on relance le tirage pour chacun).",
+        "Les conteurs racontent une seule histoire ; le coach montre qui parle.",
+        "Chacun garde son style, mais reprend l'histoire là où l'autre l'a laissée.",
+        "Le coach donne la dernière phrase à tout le monde, chacun dans son style."
+      ],
+      "exemples": [
+        "« Le dernier métro » raconté par un western, un manga et une tragédie grecque.",
+        "Le conteur du western reprend la phrase du manga au milieu, avec son accent traînant."
+      ],
+      "debrief": "Qui a le mieux repris l'histoire de l'autre ?",
+      "variante": "Le public donne le titre de l'histoire.",
+      "theme": "maniere",
+      "minuteur": {
+        "duree_s": 240,
+        "tours": 1,
+        "pause_s": 0
+      },
+      "roles": false,
+      "lieu": "aucun",
+      "nb_joueurs": 4,
+      "banques": [
+        "styles"
+      ],
+      "appels_coach": [],
+      "situation": false,
+      "contre_exemples": [
+        "Rejouer toujours les quatre mêmes genres : variez avec le tirage.",
+        "Lâcher l'histoire pour placer un cliché."
+      ],
+      "exemple_joue": []
     }
   ],
   "themes_exercices": [
@@ -8183,6 +8440,13 @@
       "sous_titre": "Qui domine, et comment ça se voit",
       "principe": "« Le statut se joue, il ne se dit pas. »",
       "explication": "Inspiré de Keith Johnstone et de la répétition du 13 décembre. On monte par le corps (lenteur, immobilité, regard tenu) ou par un fait, jamais en disant « c'est moi le patron »."
+    },
+    {
+      "id": "maniere",
+      "nom": "À la manière de",
+      "sous_titre": "Jouer dans le style d'un genre ou d'un auteur",
+      "principe": "« On reprend les codes du genre, on n'en fait pas la parodie. »",
+      "explication": "La catégorie « À la manière de » des matchs d'improvisation : on joue comme dans un western, une tragédie grecque ou une pièce de Molière. Les mots, le rythme, les corps et les sujets changent ; on y croit au premier degré, comme les personnages de ce genre."
     }
   ],
   "obsolete": [
