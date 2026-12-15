@@ -1928,6 +1928,11 @@
     "cartes": "Les cartes",
     "repliques": "Montrer les répliques des animaux",
     "theme": "Le thème",
+    "themes_courts": {
+      "sombre": "Sombre",
+      "clair": "Clair",
+      "auto": "Auto"
+    },
     "themes": {
       "sombre": "Sombre",
       "clair": "Clair",
@@ -2030,6 +2035,7 @@
       "au_hasard": "Au hasard",
       "nouveau_lieu": "Nouveau lieu",
       "acte": "Acte de la musique",
+      "acte_court": "Acte",
       "acte_n": "Acte {n}",
       "duree": "Durée",
       "duree_libre": "Libre",
@@ -2157,6 +2163,7 @@
     "ouvrir_exercice_lie": "Ouvrir l'exercice",
     "musique": "Musique",
     "musique_sans": "Sans musique",
+    "musique_sans_court": "Sans",
     "evenement_ajouter": "Ajouter l'événement",
     "evenement_retirer": "Retirer l'événement",
     "questions_theme": "Les questions du thème"
@@ -2730,6 +2737,8 @@
     "genre_m": "M",
     "genre_x": "Peu importe",
     "origine_titre": "Origine du prénom",
+    "genre_titre": "Genre",
+    "filtres": "Genre et origine du prénom",
     "origine": {
       "occidental": "Occidental",
       "maghrebin": "Maghrébin",
