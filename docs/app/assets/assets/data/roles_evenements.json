@@ -192,7 +192,7 @@
       "biologiste",
       "soigneur"
      ],
-     "evenement": "Le biologiste veut emmener au labo le poulpe préféré du soigneur."
+     "evenement": "Le biologiste a emmené au labo le poulpe que le soigneur nourrit à la main depuis dix ans."
     },
     {
      "roles": [
@@ -248,7 +248,7 @@
       "soigneur",
       "visiteur"
      ],
-     "evenement": "Le visiteur veut caresser la tortue que le soigneur est en train de soigner."
+     "evenement": "Le visiteur a passé la main dans le bassin, et la tortue malade du soigneur ne le lâche plus."
     },
     {
      "roles": [
@@ -262,7 +262,7 @@
       "soigneur",
       "directeur"
      ],
-     "evenement": "Le directeur demande au soigneur de faire danser les otaries ce soir."
+     "evenement": "Le directeur a vendu un spectacle d'otaries pour ce soir, et le soigneur ne leur a jamais rien appris."
     },
     {
      "roles": [
@@ -276,21 +276,21 @@
       "soigneur",
       "plongeur"
      ],
-     "evenement": "Le soigneur demande au plongeur d'aller chercher la tortue coincée au fond."
+     "evenement": "La tortue du soigneur est coincée au fond du bassin, et le plongeur n'a plus que dix minutes d'air."
     },
     {
      "roles": [
       "guide",
       "visiteur"
      ],
-     "evenement": "Le visiteur corrige le guide devant tout le groupe."
+     "evenement": "Le visiteur a corrigé le guide devant le groupe, et le guide ne sait plus si le dauphin est un poisson."
     },
     {
      "roles": [
       "guide",
       "technicien"
      ],
-     "evenement": "Le technicien éteint la lumière en pleine visite du guide."
+     "evenement": "Le technicien a coupé la lumière en pleine visite, et le guide a trente enfants dans le noir."
     },
     {
      "roles": [
@@ -325,35 +325,35 @@
       "visiteur",
       "directeur"
      ],
-     "evenement": "Le visiteur réclame au directeur son remboursement : il n'a vu aucun requin."
+     "evenement": "Le visiteur a payé pour voir le requin, et le directeur vient de le vendre."
     },
     {
      "roles": [
       "visiteur",
       "stagiaire"
      ],
-     "evenement": "Le visiteur demande au stagiaire de lui ouvrir le bassin des requins."
+     "evenement": "Le visiteur a glissé un billet au stagiaire pour voir les requins de près, et le stagiaire a ouvert la trappe."
     },
     {
      "roles": [
       "visiteur",
       "plongeur"
      ],
-     "evenement": "Le visiteur enfile une combinaison et veut descendre avec le plongeur."
+     "evenement": "Le visiteur a sauté dans le grand bassin, et le plongeur doit le sortir avant le repas des requins."
     },
     {
      "roles": [
       "technicien",
       "directeur"
      ],
-     "evenement": "Le directeur exige que le technicien répare la pompe avant l'ouverture, dans dix minutes."
+     "evenement": "La pompe du technicien a lâché, et le directeur ouvre les portes au public dans dix minutes."
     },
     {
      "roles": [
       "technicien",
       "stagiaire"
      ],
-     "evenement": "Le stagiaire appuie sur le bouton rouge du technicien."
+     "evenement": "Le stagiaire a appuyé sur le bouton rouge du technicien, et le grand bassin se vide."
     },
     {
      "roles": [
@@ -367,14 +367,14 @@
       "directeur",
       "stagiaire"
      ],
-     "evenement": "Le directeur demande au stagiaire de porter le costume de requin à l'entrée."
+     "evenement": "Le directeur a mis le stagiaire dans le costume de requin, et la fermeture éclair est coincée."
     },
     {
      "roles": [
       "directeur",
       "plongeur"
      ],
-     "evenement": "Le directeur demande au plongeur de plonger déguisé en sirène."
+     "evenement": "Le directeur a promis une sirène aux enfants, et le plongeur trouve la queue de poisson dans son casier."
     },
     {
      "roles": [
@@ -410,7 +410,7 @@
       "commandant de bord",
       "copilote"
      ],
-     "evenement": "Le copilote demande au commandant de bord de le laisser atterrir pour la première fois."
+     "evenement": "C'est le dernier vol du commandant de bord, et le copilote vient d'apprendre que c'est à lui d'atterrir."
     },
     {
      "roles": [
@@ -445,14 +445,14 @@
       "commandant de bord",
       "passager VIP"
      ],
-     "evenement": "Le passager VIP exige que le commandant de bord fasse demi-tour : il a oublié son chien."
+     "evenement": "Le passager VIP a oublié son chien à l'aéroport et bloque la porte du cockpit du commandant de bord."
     },
     {
      "roles": [
       "commandant de bord",
       "médecin passager"
      ],
-     "evenement": "Le commandant de bord demande au médecin passager de regarder sa main qui tremble."
+     "evenement": "La main du commandant de bord tremble depuis le décollage, et le médecin passager vient de le voir."
     },
     {
      "roles": [
@@ -466,14 +466,14 @@
       "copilote",
       "passager"
      ],
-     "evenement": "Le copilote s'assoit à côté du passager et lui demande de lui lire le manuel de l'avion."
+     "evenement": "Le copilote est sorti du cockpit, la porte s'est verrouillée, et seul le passager l'a vu."
     },
     {
      "roles": [
       "copilote",
       "steward"
      ],
-     "evenement": "Le copilote demande au steward de tenir le manche deux minutes."
+     "evenement": "Le copilote a confié le manche au steward « deux minutes », et il ne revient pas."
     },
     {
      "roles": [
@@ -494,7 +494,7 @@
       "copilote",
       "médecin passager"
      ],
-     "evenement": "Le copilote demande au médecin passager un cachet contre le vertige."
+     "evenement": "Le copilote a le vertige depuis dix minutes, et le médecin passager est le seul à le savoir."
     },
     {
      "roles": [
@@ -515,14 +515,14 @@
       "chef de cabine",
       "agent de sécurité"
      ],
-     "evenement": "L'agent de sécurité veut fouiller le chariot du chef de cabine en plein service."
+     "evenement": "Un plateau a disparu du chariot du chef de cabine, et l'agent de sécurité bloque tout le service."
     },
     {
      "roles": [
       "chef de cabine",
       "passager VIP"
      ],
-     "evenement": "Le passager VIP veut la couchette du chef de cabine pour faire la sieste."
+     "evenement": "Le passager VIP s'est endormi dans la couchette du chef de cabine, qui prend son repos maintenant."
     },
     {
      "roles": [
@@ -550,7 +550,7 @@
       "passager",
       "passager VIP"
      ],
-     "evenement": "Le passager VIP veut la place du passager, celle près du hublot."
+     "evenement": "Le passager VIP s'est assis à la place du passager, près du hublot, et il a déjà enlevé ses chaussures."
     },
     {
      "roles": [
@@ -564,7 +564,7 @@
       "steward",
       "agent de sécurité"
      ],
-     "evenement": "L'agent de sécurité confisque le couteau à beurre du steward."
+     "evenement": "L'agent de sécurité a confisqué tous les couteaux du steward, et le repas est servi dans cinq minutes."
     },
     {
      "roles": [
@@ -585,7 +585,7 @@
       "agent de sécurité",
       "passager VIP"
      ],
-     "evenement": "L'agent de sécurité demande au passager VIP d'ouvrir sa mallette."
+     "evenement": "La mallette du passager VIP fait tic-tac, et l'agent de sécurité a la main dessus."
     },
     {
      "roles": [
@@ -599,7 +599,7 @@
       "passager VIP",
       "médecin passager"
      ],
-     "evenement": "Le passager VIP exige que le médecin passager reste assis près de lui tout le vol."
+     "evenement": "Le passager VIP a payé le siège voisin pour que le médecin passager lui tienne la main jusqu'à l'atterrissage."
     }
    ]
   },
@@ -628,7 +628,7 @@
       "pilote",
       "hôtesse"
      ],
-     "evenement": "Le pilote demande à l'hôtesse de lui trouver un café avant le décollage, dans deux minutes."
+     "evenement": "Le pilote a oublié son badge, et l'hôtesse est la seule à pouvoir le faire passer avant le décollage."
     },
     {
      "roles": [
@@ -642,14 +642,14 @@
       "pilote",
       "voyageur"
      ],
-     "evenement": "Le voyageur supplie le pilote de retarder le décollage : sa femme est aux toilettes."
+     "evenement": "Le voyageur s'est couché devant la passerelle : le pilote ne partira pas sans sa femme."
     },
     {
      "roles": [
       "pilote",
       "douanier"
      ],
-     "evenement": "Le douanier ouvre la valise du pilote devant tout l'équipage."
+     "evenement": "Le douanier a ouvert la valise du pilote devant l'équipage, et l'avion décolle dans dix minutes."
     },
     {
      "roles": [
@@ -677,21 +677,21 @@
       "hôtesse",
       "agent de sûreté"
      ],
-     "evenement": "L'agent de sûreté confisque le parfum de l'hôtesse."
+     "evenement": "L'agent de sûreté a confisqué le parfum de l'hôtesse, un cadeau qu'elle porte depuis vingt ans."
     },
     {
      "roles": [
       "hôtesse",
       "voyageur"
      ],
-     "evenement": "Le voyageur veut embarquer avec le billet d'hier, et l'hôtesse tient la porte."
+     "evenement": "Le voyageur a le billet d'hier, et l'hôtesse ferme la porte dans une minute."
     },
     {
      "roles": [
       "hôtesse",
       "douanier"
      ],
-     "evenement": "Le douanier trouve douze saucissons dans le sac de l'hôtesse."
+     "evenement": "Le douanier a trouvé douze saucissons dans le sac de l'hôtesse, et son vol part dans dix minutes."
     },
     {
      "roles": [
@@ -705,7 +705,7 @@
       "hôtesse",
       "agent d'escale"
      ],
-     "evenement": "L'agent d'escale demande à l'hôtesse d'annoncer quatre heures de retard aux passagers."
+     "evenement": "L'agent d'escale a quatre heures de retard à annoncer, et il vient de tendre le micro à l'hôtesse."
     },
     {
      "roles": [
@@ -726,7 +726,7 @@
       "agent de sûreté",
       "douanier"
      ],
-     "evenement": "L'agent de sûreté et le douanier veulent fouiller la même valise en premier."
+     "evenement": "L'agent de sûreté et le douanier ont saisi la même valise, et chacun tire de son côté."
     },
     {
      "roles": [
@@ -747,14 +747,14 @@
       "agent de sûreté",
       "chauffeur de taxi"
      ],
-     "evenement": "Le chauffeur de taxi veut passer le portique de l'agent de sûreté pour rendre un téléphone."
+     "evenement": "Le chauffeur de taxi a franchi en courant le portique de l'agent de sûreté, un téléphone à la main."
     },
     {
      "roles": [
       "voyageur",
       "douanier"
      ],
-     "evenement": "Le douanier demande au voyageur ce qu'il y a dans la grosse boîte."
+     "evenement": "Le douanier a ouvert la grosse boîte du voyageur, et quelque chose en est sorti."
     },
     {
      "roles": [
@@ -796,7 +796,7 @@
       "douanier",
       "chauffeur de taxi"
      ],
-     "evenement": "Le douanier fait ouvrir le coffre du chauffeur de taxi."
+     "evenement": "Le douanier retient le chauffeur de taxi pour un contrôle, et son compteur tourne avec un client dedans."
     },
     {
      "roles": [
@@ -846,7 +846,7 @@
       "directeur d'agence",
       "conseiller"
      ],
-     "evenement": "Le directeur d'agence demande au conseiller de vendre dix crédits avant midi."
+     "evenement": "Le directeur d'agence a promis dix crédits avant midi, et le conseiller n'en a vendu aucun."
     },
     {
      "roles": [
@@ -867,14 +867,14 @@
       "directeur d'agence",
       "caissier"
      ],
-     "evenement": "Le directeur d'agence recompte lui-même la caisse du caissier."
+     "evenement": "Le directeur d'agence a recompté la caisse du caissier, et il manque un billet de cinq cents."
     },
     {
      "roles": [
       "directeur d'agence",
       "auditeur"
      ],
-     "evenement": "L'auditeur ouvre un à un les tiroirs du directeur d'agence."
+     "evenement": "L'auditeur a ouvert le tiroir secret du directeur d'agence, et il est plein de billets de loterie."
     },
     {
      "roles": [
@@ -895,7 +895,7 @@
       "conseiller",
       "client"
      ],
-     "evenement": "Le client demande au conseiller un prêt pour acheter un château."
+     "evenement": "Le client a déjà signé pour un château, et le conseiller doit lui refuser le prêt."
     },
     {
      "roles": [
@@ -916,28 +916,28 @@
       "conseiller",
       "auditeur"
      ],
-     "evenement": "L'auditeur demande au conseiller pourquoi sa grand-mère a douze comptes."
+     "evenement": "L'auditeur a trouvé douze comptes au nom de la grand-mère du conseiller."
     },
     {
      "roles": [
       "conseiller",
       "stagiaire"
      ],
-     "evenement": "Le conseiller laisse le stagiaire mener seul son premier rendez-vous."
+     "evenement": "Le conseiller a laissé le stagiaire seul pour son premier rendez-vous, et le stagiaire a accordé un million."
     },
     {
      "roles": [
       "conseiller",
       "agent d'entretien"
      ],
-     "evenement": "L'agent d'entretien passe l'aspirateur pendant le rendez-vous du conseiller."
+     "evenement": "L'agent d'entretien a débranché l'ordinateur du conseiller au moment où le client signait."
     },
     {
      "roles": [
       "client",
       "vigile"
      ],
-     "evenement": "Le vigile demande au client d'enlever son casque de moto."
+     "evenement": "Le client est entré avec son casque de moto, et le vigile a la main sur l'alarme."
     },
     {
      "roles": [
@@ -958,7 +958,7 @@
       "client",
       "stagiaire"
      ],
-     "evenement": "Le client demande au stagiaire d'ouvrir le coffre, juste pour voir."
+     "evenement": "Le client a confié au stagiaire un chèque de deux millions, et le stagiaire ne le retrouve plus."
     },
     {
      "roles": [
@@ -972,14 +972,14 @@
       "vigile",
       "caissier"
      ],
-     "evenement": "Le vigile veut compter les billets à la place du caissier."
+     "evenement": "Le vigile a compté les billets du caissier pour l'aider, et maintenant il en manque."
     },
     {
      "roles": [
       "vigile",
       "auditeur"
      ],
-     "evenement": "L'auditeur demande au vigile pourquoi la porte du coffre est ouverte."
+     "evenement": "L'auditeur a trouvé la porte du coffre ouverte, et le vigile était à la machine à café."
     },
     {
      "roles": [
@@ -1014,21 +1014,21 @@
       "caissier",
       "agent d'entretien"
      ],
-     "evenement": "L'agent d'entretien trouve une liasse sous le guichet du caissier."
+     "evenement": "L'agent d'entretien a trouvé une liasse sous le guichet du caissier, et la caisse est juste."
     },
     {
      "roles": [
       "auditeur",
       "stagiaire"
      ],
-     "evenement": "L'auditeur demande au stagiaire de lui montrer ce qu'on lui a dit de cacher."
+     "evenement": "Le stagiaire a montré à l'auditeur le dossier qu'on lui avait dit de cacher."
     },
     {
      "roles": [
       "auditeur",
       "agent d'entretien"
      ],
-     "evenement": "L'auditeur fouille les poubelles de l'agent d'entretien."
+     "evenement": "L'auditeur a fouillé les poubelles de l'agent d'entretien et y a trouvé les relevés déchirés."
     },
     {
      "roles": [
@@ -1085,28 +1085,28 @@
       "bibliothécaire",
       "archiviste"
      ],
-     "evenement": "L'archiviste range les livres du bibliothécaire selon son propre classement."
+     "evenement": "L'archiviste a reclassé toute la bibliothèque à sa façon, et le bibliothécaire ne retrouve plus rien."
     },
     {
      "roles": [
       "bibliothécaire",
       "auteur"
      ],
-     "evenement": "L'auteur demande au bibliothécaire de mettre son livre en vitrine."
+     "evenement": "L'auteur découvre que le bibliothécaire a rangé son roman au rayon jeunesse."
     },
     {
      "roles": [
       "bibliothécaire",
       "enfant"
      ],
-     "evenement": "L'enfant grimpe sur l'échelle du bibliothécaire."
+     "evenement": "L'enfant a grimpé tout en haut de l'échelle du bibliothécaire, et il n'ose plus redescendre."
     },
     {
      "roles": [
       "bibliothécaire",
       "directrice"
      ],
-     "evenement": "La directrice demande au bibliothécaire de jeter la moitié des livres."
+     "evenement": "La directrice a fait venir la benne : le bibliothécaire doit jeter la moitié des livres avant ce soir."
     },
     {
      "roles": [
@@ -1120,14 +1120,14 @@
       "lecteur",
       "gardien"
      ],
-     "evenement": "Le gardien réveille le lecteur endormi : on ferme."
+     "evenement": "Le gardien a fermé la bibliothèque, et le lecteur s'était endormi à l'intérieur."
     },
     {
      "roles": [
       "lecteur",
       "archiviste"
      ],
-     "evenement": "Le lecteur demande à l'archiviste un livre que personne n'a ouvert depuis cent ans."
+     "evenement": "Le lecteur cherche une lettre de son grand-père, et l'archiviste vient de la classer « à détruire »."
     },
     {
      "roles": [
@@ -1148,7 +1148,7 @@
       "lecteur",
       "directrice"
      ],
-     "evenement": "Le lecteur demande à la directrice d'interdire les ordinateurs."
+     "evenement": "Le lecteur a débranché tous les ordinateurs de la salle, et la directrice l'a pris sur le fait."
     },
     {
      "roles": [
@@ -1162,35 +1162,35 @@
       "étudiant",
       "archiviste"
      ],
-     "evenement": "L'étudiant demande à l'archiviste de lui prêter un manuscrit pour le week-end."
+     "evenement": "L'étudiant a sorti un manuscrit pour le week-end, et l'archiviste fait l'inventaire ce soir."
     },
     {
      "roles": [
       "étudiant",
       "auteur"
      ],
-     "evenement": "L'étudiant demande à l'auteur d'écrire son mémoire à sa place."
+     "evenement": "L'étudiant soutient demain sa thèse sur l'auteur, et l'auteur vient de lui dire que tout est faux."
     },
     {
      "roles": [
       "étudiant",
       "enfant"
      ],
-     "evenement": "L'enfant gribouille sur les notes de l'étudiant."
+     "evenement": "L'enfant a gribouillé sur les notes de l'étudiant, la veille de l'examen."
     },
     {
      "roles": [
       "étudiant",
       "directrice"
      ],
-     "evenement": "La directrice confisque le téléphone de l'étudiant."
+     "evenement": "La directrice a confisqué le téléphone de l'étudiant, et sa thèse est dedans."
     },
     {
      "roles": [
       "gardien",
       "archiviste"
      ],
-     "evenement": "Le gardien éteint la lumière alors que l'archiviste travaille encore."
+     "evenement": "Le gardien a éteint et fermé à clé, et l'archiviste travaillait encore au sous-sol."
     },
     {
      "roles": [
@@ -1204,28 +1204,28 @@
       "gardien",
       "enfant"
      ],
-     "evenement": "L'enfant a pris les clés du gardien."
+     "evenement": "L'enfant a pris les clés du gardien, et la bibliothèque ferme dans cinq minutes."
     },
     {
      "roles": [
       "gardien",
       "directrice"
      ],
-     "evenement": "La directrice demande au gardien de surveiller les lecteurs de plus près."
+     "evenement": "La directrice a remplacé les rondes du gardien par des caméras, et un livre rare a disparu cette nuit."
     },
     {
      "roles": [
       "archiviste",
       "auteur"
      ],
-     "evenement": "L'auteur demande à l'archiviste de conserver ses brouillons pour l'éternité."
+     "evenement": "L'auteur est venu brûler ses vieux brouillons, et l'archiviste les a déjà mis sous vitrine."
     },
     {
      "roles": [
       "archiviste",
       "enfant"
      ],
-     "evenement": "L'enfant renverse son jus sur un document de l'archiviste."
+     "evenement": "L'enfant a renversé son jus sur un manuscrit de l'archiviste vieux de cinq siècles."
     },
     {
      "roles": [
@@ -1239,14 +1239,14 @@
       "auteur",
       "enfant"
      ],
-     "evenement": "L'enfant demande à l'auteur pourquoi son livre est ennuyeux."
+     "evenement": "L'enfant est le seul venu à la dédicace de l'auteur, et il a trouvé le livre ennuyeux."
     },
     {
      "roles": [
       "auteur",
       "directrice"
      ],
-     "evenement": "L'auteur demande à la directrice une salle à son nom."
+     "evenement": "La directrice a invité l'auteur pour une conférence, et elle s'est trompée d'auteur."
     },
     {
      "roles": [
@@ -1303,14 +1303,14 @@
       "DJ",
       "gérant"
      ],
-     "evenement": "Le gérant demande au DJ de passer des slows toute la nuit."
+     "evenement": "Le gérant a loué la boîte à un club de danse de salon, et le DJ n'a que de la techno."
     },
     {
      "roles": [
       "DJ",
       "performeur"
      ],
-     "evenement": "Le performeur veut que le DJ coupe le son pendant tout son numéro."
+     "evenement": "Le performeur a répété sur une musique que le DJ n'a pas, et il entre en scène dans une minute."
     },
     {
      "roles": [
@@ -1324,7 +1324,7 @@
       "DJ",
       "organisateur d'anniversaire"
      ],
-     "evenement": "L'organisateur d'anniversaire veut prendre le micro du DJ pour un discours."
+     "evenement": "L'organisateur d'anniversaire a pris le micro du DJ pour un discours, et la piste se vide."
     },
     {
      "roles": [
@@ -1345,7 +1345,7 @@
       "videur",
       "gérant"
      ],
-     "evenement": "Le gérant demande au videur de ne laisser entrer que les gens bien habillés."
+     "evenement": "Le gérant a ordonné de trier à l'entrée, et le videur vient de refuser le propriétaire."
     },
     {
      "roles": [
@@ -1359,14 +1359,14 @@
       "videur",
       "dame du vestiaire"
      ],
-     "evenement": "La dame du vestiaire demande au videur de sortir un client qui veut son manteau sans ticket."
+     "evenement": "Un manteau bouge tout seul, et la dame du vestiaire a appelé le videur."
     },
     {
      "roles": [
       "videur",
       "organisateur d'anniversaire"
      ],
-     "evenement": "L'organisateur d'anniversaire veut faire entrer quarante invités, le videur en compte vingt."
+     "evenement": "L'organisateur d'anniversaire a invité quarante personnes, et le videur s'arrête à vingt."
     },
     {
      "roles": [
@@ -1387,14 +1387,14 @@
       "client",
       "performeur"
      ],
-     "evenement": "Le client monte sur scène pendant le numéro du performeur."
+     "evenement": "Le client est monté sur scène pendant le numéro du performeur, et le public l'applaudit plus fort."
     },
     {
      "roles": [
       "client",
       "dame du vestiaire"
      ],
-     "evenement": "Le client a perdu son ticket et réclame son manteau à la dame du vestiaire."
+     "evenement": "Le client a perdu son ticket, et la dame du vestiaire a trois cents manteaux noirs."
     },
     {
      "roles": [
@@ -1422,14 +1422,14 @@
       "barman",
       "dame du vestiaire"
      ],
-     "evenement": "Le barman demande à la dame du vestiaire de cacher une caisse derrière les manteaux."
+     "evenement": "Le barman a caché la recette derrière les manteaux, et la dame du vestiaire l'a rendue avec un manteau."
     },
     {
      "roles": [
       "barman",
       "organisateur d'anniversaire"
      ],
-     "evenement": "L'organisateur d'anniversaire demande au barman un gâteau, tout de suite."
+     "evenement": "L'organisateur d'anniversaire a oublié le gâteau, et le barman n'a que des citrons."
     },
     {
      "roles": [
@@ -1443,14 +1443,14 @@
       "gérant",
       "dame du vestiaire"
      ],
-     "evenement": "Le gérant veut installer une table VIP dans le vestiaire de la dame du vestiaire."
+     "evenement": "Le gérant a installé une table VIP dans le vestiaire, et la dame du vestiaire n'a plus où mettre les manteaux."
     },
     {
      "roles": [
       "gérant",
       "organisateur d'anniversaire"
      ],
-     "evenement": "L'organisateur d'anniversaire conteste l'addition devant le gérant."
+     "evenement": "L'organisateur d'anniversaire refuse de payer l'addition, et le gérant a fermé les portes."
     },
     {
      "roles": [
@@ -1464,7 +1464,7 @@
       "performeur",
       "organisateur d'anniversaire"
      ],
-     "evenement": "L'organisateur d'anniversaire veut que le performeur sorte du gâteau."
+     "evenement": "L'organisateur d'anniversaire a payé pour que le performeur sorte du gâteau, et le performeur est coincé dedans."
     },
     {
      "roles": [
@@ -1549,7 +1549,7 @@
       "soldat",
       "technicien radio"
      ],
-     "evenement": "Le soldat demande au technicien radio d'appeler sa mère."
+     "evenement": "Le soldat a appelé sa mère sur la fréquence secrète, et le technicien radio vient de s'en apercevoir."
     },
     {
      "roles": [
@@ -1563,7 +1563,7 @@
       "soldat",
       "recrue"
      ],
-     "evenement": "Le soldat fait porter son sac à la recrue."
+     "evenement": "Le soldat a fait porter son sac à la recrue, et la recrue l'a perdu avec les ordres secrets dedans."
     },
     {
      "roles": [
@@ -1605,7 +1605,7 @@
       "technicien radio",
       "logisticien"
      ],
-     "evenement": "Le technicien radio réclame des piles au logisticien, qui n'en a plus."
+     "evenement": "La radio du technicien radio n'a plus de piles, et le logisticien a donné les dernières pour une lampe."
     },
     {
      "roles": [
@@ -1619,7 +1619,7 @@
       "technicien radio",
       "officier de liaison"
      ],
-     "evenement": "L'officier de liaison veut envoyer son message avant celui du technicien radio."
+     "evenement": "L'officier de liaison a un message urgent, et le technicien radio n'a qu'une minute d'antenne pour deux messages."
     },
     {
      "roles": [
@@ -1633,14 +1633,14 @@
       "médecin",
       "logisticien"
      ],
-     "evenement": "Le médecin demande au logisticien où sont passés ses pansements."
+     "evenement": "Le médecin a un blessé à panser, et le logisticien a échangé tous les pansements contre du café."
     },
     {
      "roles": [
       "médecin",
       "cuisinier"
      ],
-     "evenement": "Le médecin ferme la cuisine du cuisinier après trois malades."
+     "evenement": "Le médecin a fermé la cuisine du cuisinier après trois malades, et tout le bunker a faim."
     },
     {
      "roles": [
@@ -1668,21 +1668,21 @@
       "recrue",
       "officier de liaison"
      ],
-     "evenement": "La recrue demande à l'officier de liaison de la muter ailleurs."
+     "evenement": "La recrue a glissé sa lettre de démission dans le courrier de l'officier de liaison, qui l'a ouverte."
     },
     {
      "roles": [
       "logisticien",
       "cuisinier"
      ],
-     "evenement": "Le cuisinier réclame du sel au logisticien, qui lui donne du sucre."
+     "evenement": "Le logisticien a livré du sucre à la place du sel, et le cuisinier a déjà servi tout le bunker."
     },
     {
      "roles": [
       "logisticien",
       "officier de liaison"
      ],
-     "evenement": "L'officier de liaison vient compter les caisses du logisticien."
+     "evenement": "L'officier de liaison a compté les caisses du logisticien, et il en manque douze."
     },
     {
      "roles": [
@@ -1739,7 +1739,7 @@
       "directeur",
       "comptable"
      ],
-     "evenement": "Le comptable refuse la note de frais du directeur."
+     "evenement": "Le comptable a refusé la note de frais du directeur, devant tout le service."
     },
     {
      "roles": [
@@ -1767,21 +1767,21 @@
       "manager",
       "employé"
      ],
-     "evenement": "Le manager demande à l'employé de rester ce soir, encore."
+     "evenement": "Le manager retient l'employé ce soir encore, et c'est l'anniversaire de sa fille."
     },
     {
      "roles": [
       "manager",
       "stagiaire"
      ],
-     "evenement": "Le manager envoie le stagiaire à sa place en réunion."
+     "evenement": "Le manager a envoyé le stagiaire à sa place en réunion, et le stagiaire a tout accepté."
     },
     {
      "roles": [
       "manager",
       "comptable"
      ],
-     "evenement": "Le comptable demande au manager où sont passés les mille euros du séminaire."
+     "evenement": "Le comptable a trouvé mille euros de séminaire dépensés en karaoké, et le manager a signé."
     },
     {
      "roles": [
@@ -1795,7 +1795,7 @@
       "manager",
       "informaticien"
      ],
-     "evenement": "L'informaticien éteint l'ordinateur du manager en pleine visioconférence."
+     "evenement": "L'informaticien a éteint l'ordinateur du manager en pleine visioconférence avec le plus gros client."
     },
     {
      "roles": [
@@ -1816,7 +1816,7 @@
       "employé",
       "comptable"
      ],
-     "evenement": "L'employé demande une avance au comptable."
+     "evenement": "L'employé a déjà dépensé l'avance que le comptable ne lui a pas encore accordée."
     },
     {
      "roles": [
@@ -1830,7 +1830,7 @@
       "employé",
       "informaticien"
      ],
-     "evenement": "L'informaticien lit par-dessus l'épaule de l'employé."
+     "evenement": "L'informaticien a lu les messages de l'employé, et il sait qu'il cherche du travail ailleurs."
     },
     {
      "roles": [
@@ -1872,21 +1872,21 @@
       "comptable",
       "agent d'accueil"
      ],
-     "evenement": "Le comptable demande à l'agent d'accueil les tickets de toutes les livraisons du mois."
+     "evenement": "Le comptable a reçu la facture de trente plantes vertes, signée par l'agent d'accueil."
     },
     {
      "roles": [
       "comptable",
       "informaticien"
      ],
-     "evenement": "Le comptable refuse d'acheter l'écran que réclame l'informaticien."
+     "evenement": "Le logiciel de paie a planté le jour des salaires, et le comptable n'a que l'informaticien."
     },
     {
      "roles": [
       "comptable",
       "nouvelle recrue"
      ],
-     "evenement": "La nouvelle recrue demande au comptable combien gagnent les autres."
+     "evenement": "La nouvelle recrue a négocié un salaire plus élevé que celui du comptable, qui vient de le découvrir."
     },
     {
      "roles": [
@@ -1936,7 +1936,7 @@
       "gérant",
       "animateur"
      ],
-     "evenement": "Le gérant demande à l'animateur d'annuler la soirée karaoké : les voisins se plaignent."
+     "evenement": "Le gérant annule la soirée karaoké, le jour où l'animateur a tout préparé."
     },
     {
      "roles": [
@@ -2013,7 +2013,7 @@
       "animateur",
       "réceptionniste"
      ],
-     "evenement": "L'animateur demande au réceptionniste d'annoncer au micro le grand jeu de ce soir."
+     "evenement": "Le réceptionniste a dit que le spectacle de l'animateur était nul, et le micro du camping était ouvert."
     },
     {
      "roles": [
@@ -2048,7 +2048,7 @@
       "vacancier",
       "réceptionniste"
      ],
-     "evenement": "Le vacancier réclame au réceptionniste l'emplacement avec vue sur la mer qu'il a payé."
+     "evenement": "Le vacancier a payé la vue sur la mer, et le réceptionniste l'a placé face aux poubelles."
     },
     {
      "roles": [
@@ -2097,7 +2097,7 @@
       "voisin de tente",
       "réceptionniste"
      ],
-     "evenement": "Le voisin de tente demande au réceptionniste de changer d'emplacement, pour la troisième fois."
+     "evenement": "Le voisin de tente a déjà déménagé trois fois, et le réceptionniste n'a plus un seul emplacement."
     },
     {
      "roles": [
@@ -2168,7 +2168,7 @@
       "croupier",
       "vigile"
      ],
-     "evenement": "Le vigile demande au croupier de vider ses poches devant les clients."
+     "evenement": "Le vigile a vu un jeton tomber de la poche du croupier, devant toute la table."
     },
     {
      "roles": [
@@ -2189,7 +2189,7 @@
       "croupier",
       "physionomiste"
      ],
-     "evenement": "Le physionomiste fait signe au croupier d'arrêter la partie."
+     "evenement": "Le physionomiste a fait arrêter la partie du croupier au moment du plus gros gain de la soirée."
     },
     {
      "roles": [
@@ -2203,7 +2203,7 @@
       "joueur",
       "directeur"
      ],
-     "evenement": "Le joueur demande au directeur de lui faire crédit, une dernière fois."
+     "evenement": "Le joueur a tout perdu, jusqu'à sa montre, et il s'est assis dans le bureau du directeur."
     },
     {
      "roles": [
@@ -2217,14 +2217,14 @@
       "joueur",
       "serveur"
      ],
-     "evenement": "Le joueur donne au serveur un jeton de mille euros de pourboire, puis veut le reprendre."
+     "evenement": "Le joueur a laissé mille euros de pourboire au serveur par erreur, et le serveur a déjà démissionné."
     },
     {
      "roles": [
       "joueur",
       "tricheur"
      ],
-     "evenement": "Le tricheur propose au joueur de s'associer."
+     "evenement": "Le tricheur a glissé ses cartes truquées dans la poche du joueur, et on fouille la table."
     },
     {
      "roles": [
@@ -2245,7 +2245,7 @@
       "directeur",
       "vigile"
      ],
-     "evenement": "Le directeur demande au vigile pourquoi il manque un sac de jetons."
+     "evenement": "Un sac de jetons a disparu pendant la ronde du vigile, et le directeur a les vidéos."
     },
     {
      "roles": [
@@ -2266,7 +2266,7 @@
       "directeur",
       "physionomiste"
      ],
-     "evenement": "Le directeur demande au physionomiste de lui désigner le tricheur, tout de suite."
+     "evenement": "Le physionomiste a reconnu un inspecteur des jeux incognito, et le directeur vient de lui offrir le champagne."
     },
     {
      "roles": [
@@ -2280,7 +2280,7 @@
       "vigile",
       "serveur"
      ],
-     "evenement": "Le vigile fouille le chariot du serveur."
+     "evenement": "Le vigile a fouillé le chariot du serveur et y a trouvé une bouteille à mille euros."
     },
     {
      "roles": [
@@ -2308,14 +2308,14 @@
       "serveur",
       "tricheur"
      ],
-     "evenement": "Le tricheur demande au serveur de lui dire les cartes des autres joueurs."
+     "evenement": "Le tricheur a payé le serveur pour lui souffler les cartes, et le serveur s'est trompé de table."
     },
     {
      "roles": [
       "serveur",
       "physionomiste"
      ],
-     "evenement": "Le physionomiste demande au serveur de porter un verre à la table six et d'écouter."
+     "evenement": "Le physionomiste a envoyé le serveur écouter la table six, et le serveur y a reconnu son père."
     },
     {
      "roles": [
@@ -2379,7 +2379,7 @@
       "gérant",
       "client"
      ],
-     "evenement": "Le client réclame au gérant le remboursement d'un manteau acheté il y a cinq ans."
+     "evenement": "Le client rapporte un manteau acheté il y a cinq ans, et il a encore le ticket signé par le gérant."
     },
     {
      "roles": [
@@ -2400,21 +2400,21 @@
       "gérant",
       "animateur"
      ],
-     "evenement": "Le gérant demande à l'animateur de baisser le son, puis de le couper."
+     "evenement": "L'animateur a monté sa sono au maximum, et le gérant reçoit un acheteur dans cinq minutes."
     },
     {
      "roles": [
       "gérant",
       "Père Noël"
      ],
-     "evenement": "Le Père Noël demande une augmentation au gérant, devant la file des enfants."
+     "evenement": "Le Père Noël s'est mis en grève devant la file des enfants, et le gérant a cent familles qui attendent."
     },
     {
      "roles": [
       "gérant",
       "influenceuse"
      ],
-     "evenement": "L'influenceuse veut filmer le gérant en direct, et il n'est pas d'accord."
+     "evenement": "L'influenceuse filme le gérant en direct, et il vient de dire du mal de ses clients."
     },
     {
      "roles": [
@@ -2428,7 +2428,7 @@
       "vendeur",
       "agent de sécurité"
      ],
-     "evenement": "L'agent de sécurité demande au vendeur d'ouvrir son sac à la sortie."
+     "evenement": "L'alarme sonne au passage du vendeur, et l'agent de sécurité trouve des chaussures neuves dans son sac."
     },
     {
      "roles": [
@@ -2456,7 +2456,7 @@
       "vendeur",
       "influenceuse"
      ],
-     "evenement": "L'influenceuse demande au vendeur de lui offrir une robe contre une vidéo."
+     "evenement": "Le vendeur a offert une robe à l'influenceuse contre une vidéo, et la vidéo dit que la boutique est nulle."
     },
     {
      "roles": [
@@ -2505,14 +2505,14 @@
       "agent de sécurité",
       "animateur"
      ],
-     "evenement": "L'agent de sécurité demande à l'animateur d'arrêter de lancer des cadeaux dans la foule."
+     "evenement": "L'animateur lance des cadeaux dans la foule, et l'agent de sécurité compte déjà trois blessés."
     },
     {
      "roles": [
       "agent de sécurité",
       "Père Noël"
      ],
-     "evenement": "L'agent de sécurité demande au Père Noël de retirer sa barbe pour vérifier son identité."
+     "evenement": "L'agent de sécurité a fouillé la hotte du Père Noël et y a trouvé les jouets du magasin."
     },
     {
      "roles": [
@@ -2540,7 +2540,7 @@
       "agent d'entretien",
       "influenceuse"
      ],
-     "evenement": "L'influenceuse demande à l'agent d'entretien de sortir du cadre."
+     "evenement": "L'influenceuse a filmé l'agent d'entretien sans le prévenir, et un million de personnes l'ont vu danser."
     },
     {
      "roles": [
@@ -2590,7 +2590,7 @@
       "commissaire",
       "inspecteur"
      ],
-     "evenement": "Le commissaire retire son enquête à l'inspecteur."
+     "evenement": "Le commissaire a retiré son enquête à l'inspecteur, à une heure de l'arrestation."
     },
     {
      "roles": [
@@ -2604,7 +2604,7 @@
       "commissaire",
       "suspect"
      ],
-     "evenement": "Le suspect demande à parler au commissaire, et à personne d'autre."
+     "evenement": "Le suspect ne parlera qu'au commissaire, et il le tutoie."
     },
     {
      "roles": [
@@ -2639,7 +2639,7 @@
       "inspecteur",
       "agent"
      ],
-     "evenement": "L'inspecteur envoie l'agent lui chercher des croissants pendant l'interrogatoire."
+     "evenement": "L'inspecteur a envoyé l'agent chercher des croissants, et il n'y a plus personne devant la cellule."
     },
     {
      "roles": [
@@ -2653,7 +2653,7 @@
       "inspecteur",
       "plaignant"
      ],
-     "evenement": "Le plaignant demande à l'inspecteur de retrouver son chat avant ce soir."
+     "evenement": "Le plaignant décrit son voleur, et le portrait ressemble trait pour trait à l'inspecteur."
     },
     {
      "roles": [
@@ -2667,7 +2667,7 @@
       "inspecteur",
       "avocat"
      ],
-     "evenement": "L'avocat interrompt chaque question de l'inspecteur."
+     "evenement": "L'avocat coupe chaque question de l'inspecteur, et la garde à vue finit dans dix minutes."
     },
     {
      "roles": [
@@ -2695,21 +2695,21 @@
       "agent",
       "standardiste"
      ],
-     "evenement": "L'agent demande au standardiste de dire qu'il est en patrouille."
+     "evenement": "L'agent a quitté sa patrouille pour dormir, et le standardiste reçoit un appel du commissaire pour lui."
     },
     {
      "roles": [
       "agent",
       "avocat"
      ],
-     "evenement": "L'avocat demande à l'agent de lui ouvrir la cellule."
+     "evenement": "L'avocat attend son client, et l'agent a perdu la clé de la cellule."
     },
     {
      "roles": [
       "agent",
       "témoin"
      ],
-     "evenement": "L'agent raccompagne le témoin, qui ne veut plus partir."
+     "evenement": "Le témoin a peur de sortir, et l'agent qui le raccompagne finit son service dans une minute."
     },
     {
      "roles": [
@@ -2723,7 +2723,7 @@
       "suspect",
       "standardiste"
      ],
-     "evenement": "Le suspect demande au standardiste de passer un coup de fil pour lui."
+     "evenement": "Le suspect n'a droit qu'à un appel, et le standardiste a composé un faux numéro."
     },
     {
      "roles": [
@@ -2751,7 +2751,7 @@
       "plaignant",
       "avocat"
      ],
-     "evenement": "Le plaignant demande à l'avocat de le défendre aussi, gratuitement."
+     "evenement": "L'avocat a offert un dîner au plaignant pour qu'il retire sa plainte, et le plaignant a tout enregistré."
     },
     {
      "roles": [
@@ -2765,21 +2765,21 @@
       "standardiste",
       "avocat"
      ],
-     "evenement": "Le standardiste fait patienter l'avocat depuis deux heures."
+     "evenement": "Le standardiste a fait patienter l'avocat deux heures, et son client a tout avoué entre-temps."
     },
     {
      "roles": [
       "standardiste",
       "témoin"
      ],
-     "evenement": "Le témoin vient déposer et le standardiste lui demande de prendre un ticket."
+     "evenement": "Le témoin a appelé anonymement, et le standardiste a reconnu sa voix."
     },
     {
      "roles": [
       "avocat",
       "témoin"
      ],
-     "evenement": "L'avocat demande au témoin s'il portait bien ses lunettes ce soir-là."
+     "evenement": "L'avocat a fait répéter le témoin toute la nuit, et le témoin a tout oublié."
     }
    ]
   },
@@ -2836,28 +2836,28 @@
       "agriculteur",
       "inspecteur sanitaire"
      ],
-     "evenement": "L'inspecteur sanitaire ouvre le frigo de l'agriculteur."
+     "evenement": "L'inspecteur sanitaire a ouvert le frigo de l'agriculteur, à la veille du grand marché."
     },
     {
      "roles": [
       "agriculteur",
       "jeune repreneur"
      ],
-     "evenement": "Le jeune repreneur annonce à l'agriculteur qu'il veut remplacer les vaches par des lamas."
+     "evenement": "Le jeune repreneur a vendu les vaches de l'agriculteur pour acheter des lamas."
     },
     {
      "roles": [
       "agriculteur",
       "touriste"
      ],
-     "evenement": "Le touriste demande à l'agriculteur de traire une vache lui-même."
+     "evenement": "Le touriste a payé pour traire une vache, et il a ouvert l'enclos du taureau de l'agriculteur."
     },
     {
      "roles": [
       "vétérinaire",
       "ouvrier agricole"
      ],
-     "evenement": "Le vétérinaire demande à l'ouvrier agricole de tenir le taureau pendant la piqûre."
+     "evenement": "L'ouvrier agricole a lâché le taureau en pleine piqûre, et le vétérinaire est dans l'enclos."
     },
     {
      "roles": [
@@ -2885,14 +2885,14 @@
       "vétérinaire",
       "jeune repreneur"
      ],
-     "evenement": "Le jeune repreneur demande au vétérinaire de lui apprendre à faire naître un veau, maintenant."
+     "evenement": "Le veau arrive, le vétérinaire s'est cassé la main, et le jeune repreneur n'a jamais fait ça."
     },
     {
      "roles": [
       "vétérinaire",
       "touriste"
      ],
-     "evenement": "Le touriste demande au vétérinaire de regarder sa piqûre de guêpe."
+     "evenement": "Le touriste a trouvé un hérisson blessé et l'a posé sur la table d'opération du vétérinaire."
     },
     {
      "roles": [
@@ -2906,14 +2906,14 @@
       "ouvrier agricole",
       "livreur"
      ],
-     "evenement": "Le livreur demande à l'ouvrier agricole de décharger trois tonnes de foin tout seul."
+     "evenement": "Le camion du livreur est coincé dans la boue, et l'ouvrier agricole a le seul tracteur."
     },
     {
      "roles": [
       "ouvrier agricole",
       "inspecteur sanitaire"
      ],
-     "evenement": "L'inspecteur sanitaire demande à l'ouvrier agricole depuis quand l'étable n'a pas été lavée."
+     "evenement": "L'inspecteur sanitaire pose ses questions, et l'ouvrier agricole ne sait pas mentir."
     },
     {
      "roles": [
@@ -2962,7 +2962,7 @@
       "livreur",
       "inspecteur sanitaire"
      ],
-     "evenement": "L'inspecteur sanitaire ouvre le camion du livreur."
+     "evenement": "L'inspecteur sanitaire a ouvert le camion du livreur, et les poules se sont envolées."
     },
     {
      "roles": [
@@ -2976,7 +2976,7 @@
       "livreur",
       "touriste"
      ],
-     "evenement": "Le touriste demande au livreur de le ramener en ville."
+     "evenement": "Le touriste s'est caché dans le camion du livreur pour rentrer en ville, au milieu des cochons."
     },
     {
      "roles": [
@@ -3033,7 +3033,7 @@
       "garde forestier",
       "chasseur"
      ],
-     "evenement": "Le garde forestier demande son permis au chasseur."
+     "evenement": "Le garde forestier surprend le chasseur un jour de fermeture, un faisan à la main."
     },
     {
      "roles": [
@@ -3110,7 +3110,7 @@
       "randonneur",
       "guide de survie"
      ],
-     "evenement": "Le guide de survie confisque le téléphone du randonneur."
+     "evenement": "Le guide de survie a jeté le téléphone du randonneur dans la rivière, et il s'est perdu."
     },
     {
      "roles": [
@@ -3145,7 +3145,7 @@
       "chasseur",
       "guide de survie"
      ],
-     "evenement": "Le guide de survie demande au chasseur de lui prêter son gibier pour une démonstration."
+     "evenement": "Le guide de survie a parié devant son groupe qu'il attraperait un lapin avant le chasseur, sans fusil."
     },
     {
      "roles": [
@@ -3166,7 +3166,7 @@
       "botaniste",
       "photographe animalier"
      ],
-     "evenement": "Le botaniste et le photographe animalier veulent la même clairière pour la journée."
+     "evenement": "Le botaniste a clôturé la clairière où le photographe animalier attend le cerf depuis trois jours."
     },
     {
      "roles": [
@@ -3194,7 +3194,7 @@
       "bûcheron",
       "guide de survie"
      ],
-     "evenement": "Le guide de survie veut apprendre au bûcheron à couper du bois sans outil."
+     "evenement": "Le guide de survie a cassé la hache du bûcheron en montrant comment s'en passer."
     },
     {
      "roles": [
@@ -3244,14 +3244,14 @@
       "chirurgien",
       "infirmier"
      ],
-     "evenement": "Le chirurgien demande à l'infirmier de rester pour une troisième opération d'affilée."
+     "evenement": "Le chirurgien a oublié une compresse dans un patient, et l'infirmier est le seul à l'avoir vu."
     },
     {
      "roles": [
       "chirurgien",
       "patient"
      ],
-     "evenement": "Le patient demande au chirurgien s'il a bien dormi, juste avant l'opération."
+     "evenement": "Le patient reconnaît dans le chirurgien celui qui le harcelait au collège, dix minutes avant l'opération."
     },
     {
      "roles": [
@@ -3279,7 +3279,7 @@
       "chirurgien",
       "interne"
      ],
-     "evenement": "L'interne demande au chirurgien de le laisser opérer pour la première fois."
+     "evenement": "C'est la première opération de l'interne, et le chirurgien vient de le voir s'évanouir devant le sang."
     },
     {
      "roles": [
@@ -3293,21 +3293,21 @@
       "infirmier",
       "patient"
      ],
-     "evenement": "Le patient refuse la piqûre de l'infirmier."
+     "evenement": "Le patient a arraché sa perfusion, et l'infirmier doit le repiquer avant la visite du chef."
     },
     {
      "roles": [
       "infirmier",
       "urgentiste"
      ],
-     "evenement": "L'urgentiste envoie six patients d'un coup à l'infirmier."
+     "evenement": "L'urgentiste a envoyé six patients d'un coup à l'infirmier, qui n'a que deux lits."
     },
     {
      "roles": [
       "infirmier",
       "directeur"
      ],
-     "evenement": "Le directeur demande à l'infirmier de s'occuper de deux étages à la fois."
+     "evenement": "Le directeur a supprimé le poste de nuit, et l'infirmier se retrouve seul pour deux étages."
     },
     {
      "roles": [
@@ -3321,14 +3321,14 @@
       "infirmier",
       "interne"
      ],
-     "evenement": "L'interne demande à l'infirmier comment on fait une prise de sang."
+     "evenement": "L'interne a raté trois fois la prise de sang, et l'infirmier voit le chef de service arriver."
     },
     {
      "roles": [
       "infirmier",
       "visiteur"
      ],
-     "evenement": "L'infirmier annonce au visiteur que les visites sont terminées."
+     "evenement": "L'infirmier doit faire sortir le visiteur, qui tient la main de sa mère depuis trois jours."
     },
     {
      "roles": [
@@ -3356,7 +3356,7 @@
       "patient",
       "interne"
      ],
-     "evenement": "L'interne examine le patient en lisant son manuel."
+     "evenement": "L'interne examine le patient en lisant son manuel, et il vient de tourner la page en pâlissant."
     },
     {
      "roles": [
@@ -3370,14 +3370,14 @@
       "urgentiste",
       "directeur"
      ],
-     "evenement": "Le directeur demande à l'urgentiste de voir chaque malade en cinq minutes."
+     "evenement": "Le directeur a supprimé dix lits, et l'urgentiste a vingt malades qui attendent debout."
     },
     {
      "roles": [
       "urgentiste",
       "brancardier"
      ],
-     "evenement": "L'urgentiste appelle le brancardier, qui est en pause."
+     "evenement": "L'urgentiste a un blessé grave sur les bras, et le brancardier ne veut pas écourter sa pause."
     },
     {
      "roles": [
@@ -3398,21 +3398,21 @@
       "directeur",
       "brancardier"
      ],
-     "evenement": "Le directeur demande au brancardier de pousser moins vite dans les couloirs."
+     "evenement": "Le brancardier a renversé le directeur dans le couloir avec son brancard."
     },
     {
      "roles": [
       "directeur",
       "interne"
      ],
-     "evenement": "Le directeur surprend l'interne endormi dans son fauteuil."
+     "evenement": "Le directeur a trouvé l'interne endormi dans son fauteuil, après quarante heures de garde."
     },
     {
      "roles": [
       "directeur",
       "visiteur"
      ],
-     "evenement": "Le visiteur demande au directeur où est passée sa grand-mère."
+     "evenement": "Le visiteur ne trouve plus sa grand-mère dans sa chambre, et le directeur a signé son transfert par erreur."
     },
     {
      "roles": [
@@ -3433,7 +3433,7 @@
       "interne",
       "visiteur"
      ],
-     "evenement": "Le visiteur prend l'interne pour un grand professeur et lui demande son avis."
+     "evenement": "Le visiteur a pris l'interne pour un grand professeur, et l'interne a déjà donné son avis."
     }
    ]
   },
@@ -3462,14 +3462,14 @@
       "directeur",
       "concierge"
      ],
-     "evenement": "Le directeur demande au concierge de trouver un éléphant pour demain matin."
+     "evenement": "Le directeur a promis un éléphant à un prince pour demain matin, et il a donné le nom du concierge."
     },
     {
      "roles": [
       "directeur",
       "client fortuné"
      ],
-     "evenement": "Le client fortuné exige du directeur la suite qu'il occupe lui-même."
+     "evenement": "Le client fortuné a posé ses valises dans la suite que le directeur occupe en secret."
     },
     {
      "roles": [
@@ -3511,7 +3511,7 @@
       "concierge",
       "client fortuné"
      ],
-     "evenement": "Le client fortuné demande au concierge une table dans un restaurant complet depuis six mois."
+     "evenement": "Le concierge a promis au client fortuné une table dans un restaurant complet depuis six mois."
     },
     {
      "roles": [
@@ -3525,14 +3525,14 @@
       "concierge",
       "voiturier"
      ],
-     "evenement": "Le concierge demande au voiturier de retrouver une voiture garée il y a trois jours."
+     "evenement": "Le voiturier a garé une voiture il y a trois jours, et le concierge a le client devant lui."
     },
     {
      "roles": [
       "concierge",
       "agent de sécurité"
      ],
-     "evenement": "L'agent de sécurité veut fouiller le comptoir du concierge."
+     "evenement": "Un collier a disparu, et l'agent de sécurité vient de le retrouver dans le tiroir du concierge."
     },
     {
      "roles": [
@@ -3546,7 +3546,7 @@
       "concierge",
       "star incognito"
      ],
-     "evenement": "La star incognito demande au concierge de la faire sortir par les cuisines."
+     "evenement": "Les photographes bloquent l'entrée, et le concierge a déjà dit que la star incognito était là."
     },
     {
      "roles": [
@@ -3567,7 +3567,7 @@
       "client fortuné",
       "agent de sécurité"
      ],
-     "evenement": "Le client fortuné demande à l'agent de sécurité de garder sa porte toute la nuit."
+     "evenement": "Le client fortuné a payé l'agent de sécurité pour garder sa porte, et quelqu'un est entré quand même."
     },
     {
      "roles": [
@@ -3581,14 +3581,14 @@
       "client fortuné",
       "star incognito"
      ],
-     "evenement": "Le client fortuné veut la table de la star incognito."
+     "evenement": "Le client fortuné s'est assis à la table de la star incognito et l'appelle par son vrai nom."
     },
     {
      "roles": [
       "femme de chambre",
       "voiturier"
      ],
-     "evenement": "La femme de chambre demande au voiturier de descendre un matelas par l'ascenseur de service."
+     "evenement": "La femme de chambre et le voiturier sont coincés dans l'ascenseur de service avec un matelas."
     },
     {
      "roles": [
@@ -3630,7 +3630,7 @@
       "voiturier",
       "star incognito"
      ],
-     "evenement": "La star incognito demande au voiturier de semer les photographes."
+     "evenement": "La star incognito a sauté dans la voiture d'un client, et le voiturier est au volant."
     },
     {
      "roles": [
@@ -3651,7 +3651,7 @@
       "chef pâtissier",
       "star incognito"
      ],
-     "evenement": "La star incognito demande au chef pâtissier un gâteau sans sucre, sans beurre et sans farine."
+     "evenement": "La star incognito est allergique à tout, et le chef pâtissier vient de lui servir sa spécialité."
     }
    ]
   },
@@ -3687,7 +3687,7 @@
       "chef de labo",
       "technicien"
      ],
-     "evenement": "Le chef de labo demande au technicien de réparer la machine avant la visite, dans une heure."
+     "evenement": "Le technicien a démonté la machine du chef de labo, et la visite officielle commence dans une heure."
     },
     {
      "roles": [
@@ -3701,28 +3701,28 @@
       "chef de labo",
       "inspecteur"
      ],
-     "evenement": "L'inspecteur demande au chef de labo d'ouvrir l'armoire fermée à clé."
+     "evenement": "L'inspecteur a trouvé une armoire fermée à clé, et le chef de labo vient d'avaler la clé."
     },
     {
      "roles": [
       "chef de labo",
       "médecin"
      ],
-     "evenement": "Le médecin interdit au chef de labo de poursuivre l'essai."
+     "evenement": "Le médecin a interdit l'essai du chef de labo, à un jour du résultat."
     },
     {
      "roles": [
       "chef de labo",
       "investisseur"
      ],
-     "evenement": "L'investisseur demande au chef de labo une démonstration, là, maintenant."
+     "evenement": "L'investisseur est venu voir une machine qui marche, et le chef de labo sait qu'elle ne marche pas."
     },
     {
      "roles": [
       "chef de labo",
       "cobaye volontaire"
      ],
-     "evenement": "Le cobaye volontaire annonce au chef de labo qu'il ne veut plus continuer."
+     "evenement": "Le cobaye volontaire arrache ses capteurs, au dernier jour d'un essai de trois ans du chef de labo."
     },
     {
      "roles": [
@@ -3736,14 +3736,14 @@
       "scientifique",
       "stagiaire"
      ],
-     "evenement": "Le scientifique demande au stagiaire de surveiller une éprouvette toute la nuit."
+     "evenement": "Le stagiaire s'est endormi en surveillant l'éprouvette du scientifique, et elle a débordé."
     },
     {
      "roles": [
       "scientifique",
       "inspecteur"
      ],
-     "evenement": "L'inspecteur demande au scientifique pourquoi il y a des souris en liberté."
+     "evenement": "Les souris du scientifique se sont échappées, et l'inspecteur vient d'en trouver une dans sa sacoche."
     },
     {
      "roles": [
@@ -3757,7 +3757,7 @@
       "scientifique",
       "investisseur"
      ],
-     "evenement": "L'investisseur demande au scientifique de lui expliquer sa découverte en dix secondes."
+     "evenement": "Le scientifique a dix secondes d'ascenseur pour convaincre l'investisseur, et il bégaie."
     },
     {
      "roles": [
@@ -3778,21 +3778,21 @@
       "technicien",
       "inspecteur"
      ],
-     "evenement": "L'inspecteur demande au technicien de démonter la machine pour la contrôler."
+     "evenement": "L'inspecteur a fait démonter la machine au technicien, et il reste trois vis sur la table."
     },
     {
      "roles": [
       "technicien",
       "médecin"
      ],
-     "evenement": "Le médecin demande au technicien de couper l'alarme qui sonne depuis ce matin."
+     "evenement": "Le technicien a coupé l'alarme qui le gênait, et le médecin arrive avec trois malades."
     },
     {
      "roles": [
       "technicien",
       "investisseur"
      ],
-     "evenement": "L'investisseur veut repartir avec la machine que le technicien vient de monter."
+     "evenement": "L'investisseur a chargé dans sa voiture la machine que le technicien n'a pas fini de monter."
     },
     {
      "roles": [
@@ -3834,21 +3834,21 @@
       "inspecteur",
       "médecin"
      ],
-     "evenement": "L'inspecteur et le médecin veulent chacun fermer le labo en premier."
+     "evenement": "L'inspecteur et le médecin ont chacun posé des scellés sur la porte du labo, et ils sont dedans."
     },
     {
      "roles": [
       "inspecteur",
       "investisseur"
      ],
-     "evenement": "L'inspecteur arrive en pleine visite de l'investisseur."
+     "evenement": "L'inspecteur est arrivé en pleine visite de l'investisseur, et il pose les scellés."
     },
     {
      "roles": [
       "inspecteur",
       "cobaye volontaire"
      ],
-     "evenement": "L'inspecteur demande au cobaye volontaire s'il a bien lu ce qu'il a signé."
+     "evenement": "Le cobaye volontaire a signé sans lire, et l'inspecteur lui lit la page douze."
     },
     {
      "roles": [
@@ -3869,7 +3869,7 @@
       "investisseur",
       "cobaye volontaire"
      ],
-     "evenement": "L'investisseur veut serrer la main du cobaye volontaire, qui est contagieux."
+     "evenement": "L'investisseur a serré la main du cobaye volontaire, qui est contagieux."
     }
    ]
   },
@@ -3905,7 +3905,7 @@
       "héritier",
       "gardien"
      ],
-     "evenement": "Le gardien refuse de donner les clés à l'héritier."
+     "evenement": "Le gardien a changé toutes les serrures, et l'héritier dort dans sa voiture."
     },
     {
      "roles": [
@@ -3947,7 +3947,7 @@
       "notaire",
       "gardien"
      ],
-     "evenement": "Le notaire demande au gardien d'ouvrir le coffre, et le gardien dit qu'il n'y a pas de coffre."
+     "evenement": "Le notaire a la clé du coffre, et le gardien a muré la pièce où il se trouve."
     },
     {
      "roles": [
@@ -3996,35 +3996,35 @@
       "gardien",
       "médium"
      ],
-     "evenement": "Le médium demande au gardien d'éteindre toutes les lumières."
+     "evenement": "Le médium a fait éteindre toutes les lumières, et le gardien ne retrouve plus la sortie."
     },
     {
      "roles": [
       "gardien",
       "domestique"
      ],
-     "evenement": "Le gardien et le domestique veulent chacun la chambre du maître."
+     "evenement": "Le gardien et le domestique ont chacun posé leur valise dans la chambre du maître."
     },
     {
      "roles": [
       "gardien",
       "agent immobilier"
      ],
-     "evenement": "Le gardien refuse d'ouvrir la cave à l'agent immobilier."
+     "evenement": "Le gardien a cadenassé la cave, et l'agent immobilier a les acheteurs dans l'escalier."
     },
     {
      "roles": [
       "gardien",
       "historienne"
      ],
-     "evenement": "L'historienne demande au gardien ce qu'il a vu la nuit de l'incendie."
+     "evenement": "L'historienne a retrouvé une photo de la nuit de l'incendie, et le gardien est dessus."
     },
     {
      "roles": [
       "explorateur",
       "médium"
      ],
-     "evenement": "L'explorateur éclate de rire en pleine séance du médium."
+     "evenement": "L'explorateur a éclaté de rire en pleine séance du médium, et la table s'est mise à trembler."
     },
     {
      "roles": [
@@ -4045,7 +4045,7 @@
       "explorateur",
       "historienne"
      ],
-     "evenement": "L'explorateur a trouvé un vieux journal intime, et l'historienne le veut."
+     "evenement": "L'explorateur a trouvé un journal intime, et l'historienne y lit le nom de sa propre famille."
     },
     {
      "roles": [
@@ -4080,7 +4080,7 @@
       "domestique",
       "historienne"
      ],
-     "evenement": "L'historienne demande au domestique d'ouvrir la malle qu'il garde depuis trente ans."
+     "evenement": "L'historienne a forcé la malle que le domestique garde fermée depuis trente ans."
     },
     {
      "roles": [
@@ -4123,7 +4123,7 @@
       "conservateur",
       "visiteur"
      ],
-     "evenement": "Le visiteur touche le tableau devant le conservateur."
+     "evenement": "Le visiteur a touché le tableau devant le conservateur, et il reste une trace de doigt."
     },
     {
      "roles": [
@@ -4144,7 +4144,7 @@
       "conservateur",
       "journaliste"
      ],
-     "evenement": "Le journaliste demande au conservateur d'où vient vraiment la collection."
+     "evenement": "Le journaliste a la preuve que la collection a été volée, et le conservateur inaugure dans une heure."
     },
     {
      "roles": [
@@ -4158,21 +4158,21 @@
       "conservateur",
       "mécène"
      ],
-     "evenement": "Le mécène demande au conservateur de mettre son portrait dans la grande salle."
+     "evenement": "Le mécène a accroché son propre portrait dans la grande salle, à la place du chef-d'œuvre du conservateur."
     },
     {
      "roles": [
       "guide",
       "visiteur"
      ],
-     "evenement": "Le visiteur corrige le guide sur chaque date."
+     "evenement": "Le visiteur corrige le guide sur chaque date, et le groupe ne suit plus que lui."
     },
     {
      "roles": [
       "guide",
       "agent de sécurité"
      ],
-     "evenement": "L'agent de sécurité demande au guide de sortir son groupe : on évacue la salle."
+     "evenement": "L'alarme sonne, et l'agent de sécurité a enfermé le guide et son groupe dans la salle."
     },
     {
      "roles": [
@@ -4186,7 +4186,7 @@
       "guide",
       "journaliste"
      ],
-     "evenement": "Le journaliste suit la visite du guide en enregistrant tout."
+     "evenement": "Le journaliste a enregistré toute la visite du guide, y compris ce qu'il dit du conservateur."
     },
     {
      "roles": [
@@ -4200,7 +4200,7 @@
       "guide",
       "mécène"
      ],
-     "evenement": "Le mécène demande au guide une visite privée, maintenant, pour lui tout seul."
+     "evenement": "Le mécène a fait vider le musée pour sa visite privée, et le guide a trente enfants à la porte."
     },
     {
      "roles": [
@@ -4214,14 +4214,14 @@
       "visiteur",
       "restaurateur"
      ],
-     "evenement": "Le visiteur demande au restaurateur de réparer le cadre qu'il vient de faire tomber."
+     "evenement": "Le visiteur a fait tomber un cadre, et le restaurateur y travaillait depuis deux ans."
     },
     {
      "roles": [
       "visiteur",
       "journaliste"
      ],
-     "evenement": "Le journaliste demande au visiteur ce qu'il pense de l'exposition, et il n'a rien compris."
+     "evenement": "Le visiteur n'a rien compris à l'exposition, et le journaliste le filme en direct."
     },
     {
      "roles": [
@@ -4263,7 +4263,7 @@
       "agent de sécurité",
       "mécène"
      ],
-     "evenement": "L'agent de sécurité demande au mécène de vider ses poches."
+     "evenement": "L'agent de sécurité a retrouvé une statuette dans la poche du mécène."
     },
     {
      "roles": [
@@ -4284,28 +4284,28 @@
       "restaurateur",
       "mécène"
      ],
-     "evenement": "Le mécène demande au restaurateur de rajeunir un portrait de sa famille."
+     "evenement": "Le restaurateur a rajeuni le portrait de famille du mécène, et la grand-mère a disparu du tableau."
     },
     {
      "roles": [
       "journaliste",
       "artiste exposé"
      ],
-     "evenement": "Le journaliste demande à l'artiste exposé ce que représente son tableau, et il ne sait pas."
+     "evenement": "Le journaliste a écrit que le tableau de l'artiste exposé était accroché à l'envers, et il l'était."
     },
     {
      "roles": [
       "journaliste",
       "mécène"
      ],
-     "evenement": "Le journaliste demande au mécène d'où vient son argent."
+     "evenement": "Le journaliste a découvert d'où vient l'argent du mécène, et il publie demain."
     },
     {
      "roles": [
       "artiste exposé",
       "mécène"
      ],
-     "evenement": "Le mécène veut acheter le tableau de l'artiste exposé pour le mettre dans sa salle de bains."
+     "evenement": "Le mécène a acheté le tableau de l'artiste exposé et l'a fait découper pour sa salle de bains."
     }
    ]
   },
@@ -4348,28 +4348,28 @@
       "conducteur",
       "musicien"
      ],
-     "evenement": "Le musicien monte jouer dans la cabine du conducteur."
+     "evenement": "Le musicien est monté jouer dans la cabine du conducteur, et la rame a raté trois stations."
     },
     {
      "roles": [
       "conducteur",
       "contrôleur"
      ],
-     "evenement": "Le contrôleur demande son titre de transport au conducteur."
+     "evenement": "Le contrôleur a surpris le conducteur qui fait monter sa famille sans ticket dans la cabine."
     },
     {
      "roles": [
       "conducteur",
       "agent de sécurité"
      ],
-     "evenement": "L'agent de sécurité demande au conducteur de ne pas repartir : il y a quelqu'un sur la voie."
+     "evenement": "Quelqu'un est descendu sur la voie, et l'agent de sécurité se met devant la rame du conducteur."
     },
     {
      "roles": [
       "conducteur",
       "touriste"
      ],
-     "evenement": "Le touriste demande au conducteur de le déposer devant la tour Eiffel."
+     "evenement": "Le touriste s'est endormi jusqu'au terminus, et le conducteur le trouve en rentrant au dépôt."
     },
     {
      "roles": [
@@ -4383,14 +4383,14 @@
       "agent de station",
       "voyageur"
      ],
-     "evenement": "Le voyageur demande à l'agent de station pourquoi le métro est en retard, tous les jours."
+     "evenement": "Le métro a une heure de retard, et le voyageur tient l'agent de station pour responsable de son renvoi."
     },
     {
      "roles": [
       "agent de station",
       "musicien"
      ],
-     "evenement": "L'agent de station demande au musicien de jouer ailleurs que devant son guichet."
+     "evenement": "Le musicien s'est installé devant le guichet de l'agent de station, et plus personne n'entend les annonces."
     },
     {
      "roles": [
@@ -4411,7 +4411,7 @@
       "agent de station",
       "touriste"
      ],
-     "evenement": "Le touriste demande son chemin à l'agent de station dans une langue qu'il ne connaît pas."
+     "evenement": "Le touriste a suivi les indications de l'agent de station, et il revient trois heures plus tard."
     },
     {
      "roles": [
@@ -4425,14 +4425,14 @@
       "voyageur",
       "musicien"
      ],
-     "evenement": "Le voyageur demande au musicien de jouer moins fort, puis de ne plus jouer."
+     "evenement": "Le musicien joue la même chanson depuis six stations, et le voyageur lui a pris son accordéon."
     },
     {
      "roles": [
       "voyageur",
       "contrôleur"
      ],
-     "evenement": "Le contrôleur demande son ticket au voyageur, qui fouille toutes ses poches."
+     "evenement": "Le contrôleur attend le ticket du voyageur, et le voyageur vient de l'avaler."
     },
     {
      "roles": [
@@ -4453,28 +4453,28 @@
       "voyageur",
       "agent de nettoyage"
      ],
-     "evenement": "Le voyageur jette son gobelet devant l'agent de nettoyage."
+     "evenement": "Le voyageur a jeté son gobelet aux pieds de l'agent de nettoyage, qui venait de finir le quai."
     },
     {
      "roles": [
       "musicien",
       "contrôleur"
      ],
-     "evenement": "Le contrôleur demande au musicien son autorisation de jouer."
+     "evenement": "Le contrôleur a mis une amende au musicien, qui n'a que sa guitare pour payer."
     },
     {
      "roles": [
       "musicien",
       "agent de sécurité"
      ],
-     "evenement": "L'agent de sécurité confisque la guitare du musicien."
+     "evenement": "L'agent de sécurité a confisqué la guitare du musicien, et il s'est assis dessus."
     },
     {
      "roles": [
       "musicien",
       "touriste"
      ],
-     "evenement": "Le touriste donne un billet de cinquante euros au musicien et lui demande la monnaie."
+     "evenement": "Le touriste a donné cinquante euros au musicien par erreur, et le musicien a déjà rangé sa guitare."
     },
     {
      "roles": [
@@ -4509,7 +4509,7 @@
       "agent de sécurité",
       "touriste"
      ],
-     "evenement": "Le touriste demande à l'agent de sécurité de le prendre en photo avec son chien."
+     "evenement": "Le chien du touriste a mordu l'agent de sécurité, et le touriste prend la photo."
     },
     {
      "roles": [
@@ -4523,7 +4523,7 @@
       "touriste",
       "agent de nettoyage"
      ],
-     "evenement": "Le touriste demande à l'agent de nettoyage où sont les toilettes, et il n'y en a pas."
+     "evenement": "Le touriste a enfermé l'agent de nettoyage dans le local à balais en cherchant les toilettes."
     }
    ]
   },
@@ -4552,7 +4552,7 @@
       "commandant",
       "croisiériste"
      ],
-     "evenement": "Le croisiériste demande au commandant de faire demi-tour : il a raté l'escale."
+     "evenement": "Le croisiériste a laissé sa femme à l'escale, et le commandant a déjà pris le large."
     },
     {
      "roles": [
@@ -4629,7 +4629,7 @@
       "croisiériste",
       "officier en second"
      ],
-     "evenement": "Le croisiériste demande à l'officier en second de lui laisser tenir la barre."
+     "evenement": "Le croisiériste a pris la barre pendant que l'officier en second regardait ailleurs, et le navire tourne."
     },
     {
      "roles": [
@@ -4643,7 +4643,7 @@
       "steward",
       "animateur"
      ],
-     "evenement": "L'animateur demande au steward de porter le costume de pirate ce soir."
+     "evenement": "L'animateur a annoncé un numéro de pirate, et le steward découvre que le pirate, c'est lui."
     },
     {
      "roles": [
@@ -4671,7 +4671,7 @@
       "steward",
       "chanteur du bord"
      ],
-     "evenement": "Le chanteur du bord demande au steward du thé au miel toutes les dix minutes."
+     "evenement": "Le chanteur du bord a perdu sa voix, et le steward vient de lui servir du thé glacé."
     },
     {
      "roles": [
@@ -4699,7 +4699,7 @@
       "animateur",
       "chanteur du bord"
      ],
-     "evenement": "L'animateur et le chanteur du bord veulent la scène à la même heure."
+     "evenement": "L'animateur et le chanteur du bord sont montés sur scène à la même heure, devant mille passagers."
     },
     {
      "roles": [
@@ -4720,7 +4720,7 @@
       "médecin de bord",
       "chanteur du bord"
      ],
-     "evenement": "Le chanteur du bord n'a plus de voix et supplie le médecin de bord de faire quelque chose."
+     "evenement": "Le chanteur du bord n'a plus de voix, et le médecin de bord a une heure avant le gala."
     },
     {
      "roles": [
@@ -4741,7 +4741,7 @@
       "officier en second",
       "chanteur du bord"
      ],
-     "evenement": "L'officier en second demande au chanteur du bord de chanter moins fort : on ne s'entend plus sur la passerelle."
+     "evenement": "Le chanteur du bord répète sur la passerelle, et l'officier en second n'a pas entendu l'alerte."
     }
    ]
   },
@@ -4770,7 +4770,7 @@
       "président",
       "conseiller"
      ],
-     "evenement": "Le conseiller réveille le président à trois heures du matin."
+     "evenement": "Le conseiller a réveillé le président à trois heures du matin, et il a oublié pourquoi."
     },
     {
      "roles": [
@@ -4854,21 +4854,21 @@
       "conseiller",
       "cuisinier du palais"
      ],
-     "evenement": "Le conseiller demande au cuisinier du palais de refaire tout le menu, une heure avant le dîner."
+     "evenement": "Le conseiller a changé d'invité d'honneur à une heure du dîner, et le cuisinier du palais a tout préparé au porc."
     },
     {
      "roles": [
       "garde du corps",
       "secrétaire"
      ],
-     "evenement": "Le garde du corps fouille le bureau du secrétaire."
+     "evenement": "Le garde du corps a fouillé le bureau du secrétaire, et il y a lu sa lettre de démission."
     },
     {
      "roles": [
       "garde du corps",
       "diplomate"
      ],
-     "evenement": "Le garde du corps demande au diplomate d'ouvrir sa valise."
+     "evenement": "Le garde du corps a ouvert la valise du diplomate, et c'était le cadeau pour le président."
     },
     {
      "roles": [
@@ -4896,21 +4896,21 @@
       "secrétaire",
       "diplomate"
      ],
-     "evenement": "Le secrétaire fait attendre le diplomate depuis trois heures."
+     "evenement": "Le secrétaire a fait attendre le diplomate trois heures, et le diplomate menace de rompre les relations."
     },
     {
      "roles": [
       "secrétaire",
       "majordome"
      ],
-     "evenement": "Le secrétaire et le majordome veulent chacun porter le courrier au président."
+     "evenement": "Le secrétaire et le majordome ont tiré sur la même lettre urgente pour le président, et elle s'est déchirée."
     },
     {
      "roles": [
       "secrétaire",
       "journaliste accrédité"
      ],
-     "evenement": "Le journaliste accrédité lit par-dessus l'épaule du secrétaire."
+     "evenement": "Le journaliste accrédité a lu par-dessus l'épaule du secrétaire le nom du prochain ministre."
     },
     {
      "roles": [
@@ -4931,7 +4931,7 @@
       "diplomate",
       "journaliste accrédité"
      ],
-     "evenement": "Le journaliste accrédité demande au diplomate pourquoi il est venu en pleine nuit."
+     "evenement": "Le journaliste accrédité a vu le diplomate entrer par la porte de service en pleine nuit, et il a la photo."
     },
     {
      "roles": [
@@ -4959,7 +4959,7 @@
       "journaliste accrédité",
       "cuisinier du palais"
      ],
-     "evenement": "Le journaliste accrédité demande au cuisinier du palais ce que mange vraiment le président."
+     "evenement": "Le cuisinier du palais a raconté au journaliste accrédité ce que mange vraiment le président, et c'est imprimé."
     }
    ]
   },
@@ -5037,14 +5037,14 @@
       "invité",
       "caméraman"
      ],
-     "evenement": "L'invité demande au caméraman de ne filmer que son bon profil."
+     "evenement": "Le caméraman a filmé l'invité sous son mauvais profil, en gros plan et en direct."
     },
     {
      "roles": [
       "invité",
       "producteur"
      ],
-     "evenement": "Le producteur demande à l'invité de pleurer à l'antenne."
+     "evenement": "Le producteur a annoncé des larmes à l'antenne, et l'invité n'a jamais pleuré de sa vie."
     },
     {
      "roles": [
@@ -5058,28 +5058,28 @@
       "invité",
       "maquilleur"
      ],
-     "evenement": "L'invité refuse que le maquilleur le touche."
+     "evenement": "L'invité a refusé le maquilleur, et il brille comme un phare sous les projecteurs, en direct."
     },
     {
      "roles": [
       "invité",
       "candidat"
      ],
-     "evenement": "Le candidat reconnaît l'invité et lui demande un autographe en plein jeu."
+     "evenement": "Le candidat reconnaît l'invité : c'est lui qui l'a battu en finale du jeu il y a dix ans."
     },
     {
      "roles": [
       "invité",
       "chauffeur de salle"
      ],
-     "evenement": "Le chauffeur de salle demande au public de huer l'invité."
+     "evenement": "Le chauffeur de salle a fait huer l'invité par erreur, et l'invité se lève pour partir."
     },
     {
      "roles": [
       "caméraman",
       "producteur"
      ],
-     "evenement": "Le producteur demande au caméraman de filmer les larmes en gros plan."
+     "evenement": "Le caméraman a coupé juste avant les larmes, et le producteur avait vendu la séquence."
     },
     {
      "roles": [
@@ -5121,7 +5121,7 @@
       "producteur",
       "maquilleur"
      ],
-     "evenement": "Le producteur demande au maquilleur de vieillir le présentateur de dix ans."
+     "evenement": "Le producteur a promis à la chaîne un présentateur plus jeune, et le maquilleur a dix minutes."
     },
     {
      "roles": [
@@ -5135,7 +5135,7 @@
       "producteur",
       "chauffeur de salle"
      ],
-     "evenement": "Le producteur demande au chauffeur de salle de faire pleurer le public."
+     "evenement": "Le producteur a vendu une émission émouvante, et le chauffeur de salle a fait rire le public aux larmes."
     },
     {
      "roles": [
@@ -5220,14 +5220,14 @@
       "capitaine de port",
       "douanier"
      ],
-     "evenement": "Le douanier demande au capitaine de port pourquoi un bateau n'est sur aucun registre."
+     "evenement": "Le douanier a trouvé un bateau inscrit sur aucun registre, amarré à la place du capitaine de port."
     },
     {
      "roles": [
       "capitaine de port",
       "armateur"
      ],
-     "evenement": "L'armateur exige du capitaine de port le meilleur quai pour son nouveau navire."
+     "evenement": "L'armateur a amarré son navire au meilleur quai, et le capitaine de port l'avait promis à un autre."
     },
     {
      "roles": [
@@ -5255,7 +5255,7 @@
       "marin",
       "docker"
      ],
-     "evenement": "Le marin demande au docker de charger sa moto en cachette."
+     "evenement": "Le docker a chargé en cachette la moto du marin, et elle est tombée à l'eau."
     },
     {
      "roles": [
@@ -5283,21 +5283,21 @@
       "marin",
       "poissonnière"
      ],
-     "evenement": "Le marin demande à la poissonnière de lui faire crédit jusqu'au retour."
+     "evenement": "Le marin doit trois mois à la poissonnière, et son bateau part ce soir."
     },
     {
      "roles": [
       "marin",
       "plaisancier"
      ],
-     "evenement": "Le plaisancier demande au marin comment on fait un nœud, juste avant de partir."
+     "evenement": "Le marin a laissé le plaisancier faire le nœud, et le bateau s'éloigne du quai."
     },
     {
      "roles": [
       "docker",
       "douanier"
      ],
-     "evenement": "Le douanier demande au docker d'ouvrir le conteneur du fond, celui qu'on n'ouvre jamais."
+     "evenement": "Le douanier a fait ouvrir par le docker le conteneur qu'on n'ouvre jamais, et quelqu'un vit dedans."
     },
     {
      "roles": [
@@ -5318,14 +5318,14 @@
       "docker",
       "poissonnière"
      ],
-     "evenement": "Le docker demande à la poissonnière ses invendus, comme tous les soirs."
+     "evenement": "Le docker emporte chaque soir les invendus de la poissonnière, et ce soir elle l'a vu les revendre."
     },
     {
      "roles": [
       "docker",
       "plaisancier"
      ],
-     "evenement": "Le plaisancier demande au docker de soulever son voilier avec la grue."
+     "evenement": "Le docker a soulevé le voilier du plaisancier avec sa grue, et la grue est tombée en panne."
     },
     {
      "roles": [
@@ -5346,7 +5346,7 @@
       "douanier",
       "poissonnière"
      ],
-     "evenement": "Le douanier demande à la poissonnière d'où viennent ses langoustes."
+     "evenement": "Le douanier a trouvé des langoustes sans papiers sous l'étal de la poissonnière."
     },
     {
      "roles": [
@@ -5360,14 +5360,14 @@
       "armateur",
       "pêcheur"
      ],
-     "evenement": "L'armateur veut racheter le bateau du pêcheur."
+     "evenement": "L'armateur a racheté tout le quai, et la barque du pêcheur doit partir avant ce soir."
     },
     {
      "roles": [
       "armateur",
       "poissonnière"
      ],
-     "evenement": "L'armateur demande à la poissonnière de déplacer son étal : il gêne ses camions."
+     "evenement": "Les camions de l'armateur ont renversé l'étal de la poissonnière."
     },
     {
      "roles": [
@@ -5395,7 +5395,7 @@
       "poissonnière",
       "plaisancier"
      ],
-     "evenement": "Le plaisancier demande à la poissonnière de lui apprendre à vider un poisson."
+     "evenement": "Le plaisancier montre son premier poisson, et la poissonnière reconnaît une daurade de son étal."
     }
    ]
   },
@@ -5431,7 +5431,7 @@
       "directeur",
       "détenu"
      ],
-     "evenement": "Le détenu demande au directeur une cellule avec vue."
+     "evenement": "Le détenu sait quelque chose sur le directeur, et il vient d'obtenir la cellule avec vue."
     },
     {
      "roles": [
@@ -5445,21 +5445,21 @@
       "directeur",
       "visiteur"
      ],
-     "evenement": "Le visiteur demande au directeur de garder son frère un an de plus."
+     "evenement": "Le visiteur a apporté une enveloppe au directeur pour qu'il garde son frère un an de plus."
     },
     {
      "roles": [
       "directeur",
       "médecin"
      ],
-     "evenement": "Le médecin demande au directeur de fermer une aile entière : il y a la gale."
+     "evenement": "Le médecin a trouvé la gale dans une aile, et le directeur reçoit le ministre demain."
     },
     {
      "roles": [
       "directeur",
       "aumônier"
      ],
-     "evenement": "L'aumônier demande au directeur de libérer les détenus pour la messe de minuit."
+     "evenement": "L'aumônier a promis la messe de minuit aux détenus, et le directeur n'a que trois gardiens."
     },
     {
      "roles": [
@@ -5480,7 +5480,7 @@
       "gardien",
       "avocat"
      ],
-     "evenement": "Le gardien refuse de laisser entrer l'avocat avec son téléphone."
+     "evenement": "Le gardien a confisqué le téléphone de l'avocat, et le juge appelle dessus."
     },
     {
      "roles": [
@@ -5501,28 +5501,28 @@
       "gardien",
       "aumônier"
      ],
-     "evenement": "L'aumônier demande au gardien de le laisser seul avec un détenu, sans surveillance."
+     "evenement": "L'aumônier a obtenu du gardien d'être seul avec un détenu, et la porte est restée ouverte."
     },
     {
      "roles": [
       "gardien",
       "cuisinier de la cantine"
      ],
-     "evenement": "Le gardien réclame une deuxième assiette au cuisinier de la cantine."
+     "evenement": "Le gardien mange chaque jour la part d'un détenu, et le cuisinier de la cantine tient les comptes."
     },
     {
      "roles": [
       "détenu",
       "avocat"
      ],
-     "evenement": "Le détenu annonce à l'avocat qu'il veut se défendre tout seul."
+     "evenement": "Le détenu a renvoyé l'avocat la veille du procès pour se défendre tout seul."
     },
     {
      "roles": [
       "détenu",
       "visiteur"
      ],
-     "evenement": "Le détenu demande au visiteur d'échanger leurs vêtements."
+     "evenement": "Le détenu et le visiteur ont échangé leurs vêtements, et la sonnerie de fin de parloir retentit."
     },
     {
      "roles": [
@@ -5557,21 +5557,21 @@
       "avocat",
       "médecin"
      ],
-     "evenement": "L'avocat demande au médecin un certificat pour faire sortir son client."
+     "evenement": "Le médecin a signé un certificat pour l'avocat, et son client mourant fait des pompes dans la cour."
     },
     {
      "roles": [
       "avocat",
       "aumônier"
      ],
-     "evenement": "L'avocat demande à l'aumônier de témoigner au procès."
+     "evenement": "L'aumônier a entendu la confession du client de l'avocat, et il est cité comme témoin demain."
     },
     {
      "roles": [
       "avocat",
       "cuisinier de la cantine"
      ],
-     "evenement": "L'avocat demande au cuisinier de la cantine un repas spécial pour son client."
+     "evenement": "L'avocat a fait livrer un homard à son client, et le cuisinier de la cantine a deux cents détenus furieux."
     },
     {
      "roles": [
@@ -5585,7 +5585,7 @@
       "visiteur",
       "aumônier"
      ],
-     "evenement": "Le visiteur demande à l'aumônier de faire passer une lettre."
+     "evenement": "L'aumônier a fait passer la lettre du visiteur, et il vient de comprendre ce qu'elle contenait."
     },
     {
      "roles": [
@@ -5606,14 +5606,14 @@
       "médecin",
       "cuisinier de la cantine"
      ],
-     "evenement": "Le médecin interdit le sel au cuisinier de la cantine."
+     "evenement": "Le médecin a interdit le sel au cuisinier de la cantine, et les détenus renvoient leurs plateaux."
     },
     {
      "roles": [
       "aumônier",
       "cuisinier de la cantine"
      ],
-     "evenement": "L'aumônier demande au cuisinier de la cantine un repas de fête pour dimanche."
+     "evenement": "L'aumônier a promis un repas de fête pour dimanche, et le cuisinier de la cantine n'a que des lentilles."
     }
    ]
   },
@@ -5656,7 +5656,7 @@
       "gardien",
       "secouriste"
      ],
-     "evenement": "Le secouriste demande au gardien de vider le dortoir pour poser l'hélicoptère."
+     "evenement": "Le secouriste a posé son hélicoptère sur le potager du gardien."
     },
     {
      "roles": [
@@ -5677,7 +5677,7 @@
       "gardien",
       "alpiniste célèbre"
      ],
-     "evenement": "L'alpiniste célèbre exige du gardien une chambre pour lui tout seul."
+     "evenement": "L'alpiniste célèbre s'est installé dans la chambre du gardien, la seule qui ferme à clé."
     },
     {
      "roles": [
@@ -5691,7 +5691,7 @@
       "guide",
       "randonneur"
      ],
-     "evenement": "Le randonneur en baskets demande au guide de l'emmener au sommet."
+     "evenement": "Le randonneur est monté en baskets, et le guide doit le redescendre avant la nuit."
     },
     {
      "roles": [
@@ -5705,14 +5705,14 @@
       "guide",
       "cuisinier"
      ],
-     "evenement": "Le guide demande au cuisinier trente sandwichs pour cinq heures du matin."
+     "evenement": "Le guide part à cinq heures avec trente clients, et le cuisinier n'a plus de pain."
     },
     {
      "roles": [
       "guide",
       "météorologue"
      ],
-     "evenement": "Le guide veut partir malgré l'avis du météorologue."
+     "evenement": "Le guide a promis le sommet à son client, et le météorologue annonce la tempête pour midi."
     },
     {
      "roles": [
@@ -5726,7 +5726,7 @@
       "guide",
       "berger"
      ],
-     "evenement": "Le guide demande son chemin au berger, devant ses clients."
+     "evenement": "Le guide s'est perdu devant ses clients, et le berger est le seul à connaître le chemin."
     },
     {
      "roles": [
@@ -5740,21 +5740,21 @@
       "randonneur",
       "cuisinier"
      ],
-     "evenement": "Le randonneur demande au cuisinier un plat sans gluten, sans lait et sans œufs."
+     "evenement": "Le randonneur est allergique à tout, et le cuisinier n'a fait que de la tartiflette."
     },
     {
      "roles": [
       "randonneur",
       "météorologue"
      ],
-     "evenement": "Le randonneur demande au météorologue s'il fera beau, et n'aime pas la réponse."
+     "evenement": "Le randonneur a posé trois jours de congé pour ce sommet, et le météorologue lui annonce trois jours de pluie."
     },
     {
      "roles": [
       "randonneur",
       "alpiniste célèbre"
      ],
-     "evenement": "Le randonneur demande à l'alpiniste célèbre de porter son sac."
+     "evenement": "Le randonneur a donné son sac à porter à l'alpiniste célèbre, sans le reconnaître."
     },
     {
      "roles": [
@@ -5775,21 +5775,21 @@
       "secouriste",
       "météorologue"
      ],
-     "evenement": "Le secouriste demande au météorologue une fenêtre de dix minutes pour décoller."
+     "evenement": "Un blessé attend au sommet, et le météorologue ne donne que dix minutes de ciel au secouriste."
     },
     {
      "roles": [
       "secouriste",
       "alpiniste célèbre"
      ],
-     "evenement": "Le secouriste a dû aller chercher l'alpiniste célèbre, qui ne veut pas que ça se sache."
+     "evenement": "Le secouriste a redescendu l'alpiniste célèbre sur son dos, et toute la vallée l'a vu."
     },
     {
      "roles": [
       "secouriste",
       "berger"
      ],
-     "evenement": "Le berger demande au secouriste d'aller chercher une brebis tombée dans une crevasse."
+     "evenement": "Une brebis du berger est tombée dans une crevasse, et le secouriste n'a le droit de sauver que des gens."
     },
     {
      "roles": [
@@ -5803,21 +5803,21 @@
       "cuisinier",
       "alpiniste célèbre"
      ],
-     "evenement": "L'alpiniste célèbre renvoie la soupe du cuisinier."
+     "evenement": "L'alpiniste célèbre a renvoyé la soupe du cuisinier devant tout le refuge."
     },
     {
      "roles": [
       "cuisinier",
       "berger"
      ],
-     "evenement": "Le cuisinier veut acheter un agneau au berger pour ce soir."
+     "evenement": "Le cuisinier a servi de l'agneau ce soir, et le berger compte une bête en moins."
     },
     {
      "roles": [
       "météorologue",
       "alpiniste célèbre"
      ],
-     "evenement": "L'alpiniste célèbre demande au météorologue de lui dire qu'il fera beau demain."
+     "evenement": "L'alpiniste célèbre a convoqué la presse au sommet demain, et le météorologue annonce la tempête."
     },
     {
      "roles": [
@@ -5831,7 +5831,7 @@
       "alpiniste célèbre",
       "berger"
      ],
-     "evenement": "L'alpiniste célèbre demande au berger de déplacer ses moutons : ils gâchent sa photo."
+     "evenement": "Les moutons du berger ont mangé la corde et la tente de l'alpiniste célèbre."
     }
    ]
   },
@@ -5867,7 +5867,7 @@
       "chef étoilé",
       "client"
      ],
-     "evenement": "Le client demande du ketchup au chef étoilé."
+     "evenement": "Le client a noyé de ketchup le plat signature du chef étoilé, qui regarde depuis la cuisine."
     },
     {
      "roles": [
@@ -5895,7 +5895,7 @@
       "chef étoilé",
       "plongeur"
      ],
-     "evenement": "Le chef étoilé demande au plongeur de remplacer un cuisinier, tout de suite."
+     "evenement": "Un cuisinier vient de partir en plein service, et le chef étoilé met un couteau dans la main du plongeur."
     },
     {
      "roles": [
@@ -5951,14 +5951,14 @@
       "client",
       "sommelier"
      ],
-     "evenement": "Le client demande au sommelier le vin le moins cher, à voix basse."
+     "evenement": "Le client a commandé le vin le plus cher sans regarder, et le sommelier voit sa carte refusée."
     },
     {
      "roles": [
       "client",
       "commis"
      ],
-     "evenement": "Le commis renverse l'assiette sur le client."
+     "evenement": "Le commis a renversé l'assiette sur le client, le soir de sa demande en mariage."
     },
     {
      "roles": [
@@ -5979,7 +5979,7 @@
       "client",
       "fournisseur"
      ],
-     "evenement": "Le client demande au fournisseur où il peut acheter les mêmes tomates."
+     "evenement": "Le fournisseur a dit au client d'où viennent ses tomates : du supermarché d'en face."
     },
     {
      "roles": [
@@ -6014,14 +6014,14 @@
       "commis",
       "critique culinaire"
      ],
-     "evenement": "Le commis apporte au critique culinaire le plat d'un autre."
+     "evenement": "Le commis a servi au critique culinaire le plat d'un autre, et il est déjà en train de noter."
     },
     {
      "roles": [
       "commis",
       "plongeur"
      ],
-     "evenement": "Le commis demande au plongeur de cacher une casserole brûlée."
+     "evenement": "Le commis a brûlé la casserole du chef, et le plongeur l'a cachée dans son bac."
     },
     {
      "roles": [
@@ -6042,7 +6042,7 @@
       "critique culinaire",
       "fournisseur"
      ],
-     "evenement": "Le critique culinaire demande au fournisseur si le poisson est vraiment frais."
+     "evenement": "Le critique culinaire a suivi le camion du fournisseur, et le poisson « du jour » a trois jours."
     },
     {
      "roles": [
@@ -6078,7 +6078,7 @@
       "coach",
       "adhérent"
      ],
-     "evenement": "Le coach ajoute vingt kilos à la barre de l'adhérent."
+     "evenement": "Le coach a ajouté vingt kilos à la barre de l'adhérent, qui est coincé dessous."
     },
     {
      "roles": [
@@ -6092,14 +6092,14 @@
       "coach",
       "kinésithérapeute"
      ],
-     "evenement": "Le kinésithérapeute interdit au coach de faire courir son client."
+     "evenement": "Le kinésithérapeute a interdit la course au client du coach, à une semaine du marathon."
     },
     {
      "roles": [
       "coach",
       "gérant"
      ],
-     "evenement": "Le gérant demande au coach de vendre des abonnements pendant ses cours."
+     "evenement": "Le gérant paie désormais le coach à l'abonnement vendu, et le coach n'en a vendu aucun."
     },
     {
      "roles": [
@@ -6127,7 +6127,7 @@
       "adhérent",
       "réceptionniste"
      ],
-     "evenement": "L'adhérent veut résilier son abonnement, et le réceptionniste a une réponse à tout."
+     "evenement": "L'adhérent n'est pas venu depuis deux ans, et le réceptionniste lui présente la facture."
     },
     {
      "roles": [
@@ -6141,7 +6141,7 @@
       "adhérent",
       "gérant"
      ],
-     "evenement": "L'adhérent se plaint au gérant qu'il n'a pas maigri."
+     "evenement": "L'adhérent n'a pas perdu un gramme en un an, et il réclame ses douze mois au gérant."
     },
     {
      "roles": [
@@ -6190,21 +6190,21 @@
       "réceptionniste",
       "culturiste"
      ],
-     "evenement": "Le culturiste demande au réceptionniste de mettre sa photo à l'entrée."
+     "evenement": "Le culturiste a collé sa photo géante à l'entrée, et le réceptionniste voit les clients faire demi-tour."
     },
     {
      "roles": [
       "réceptionniste",
       "professeur de yoga"
      ],
-     "evenement": "Le professeur de yoga demande au réceptionniste de couper la musique de l'accueil."
+     "evenement": "Le réceptionniste a mis la musique à fond, et le professeur de yoga a trente élèves en pleine méditation."
     },
     {
      "roles": [
       "kinésithérapeute",
       "gérant"
      ],
-     "evenement": "Le kinésithérapeute annonce au gérant que trois machines sont dangereuses."
+     "evenement": "Le kinésithérapeute a condamné trois machines dangereuses, et le gérant ouvre dans dix minutes."
     },
     {
      "roles": [
@@ -6232,14 +6232,14 @@
       "gérant",
       "agent d'entretien"
      ],
-     "evenement": "Le gérant demande à l'agent d'entretien de nettoyer aussi le parking."
+     "evenement": "Le gérant a renvoyé l'équipe de ménage, et l'agent d'entretien a tout le club pour lui seul."
     },
     {
      "roles": [
       "gérant",
       "culturiste"
      ],
-     "evenement": "Le gérant demande au culturiste de s'entraîner en vitrine."
+     "evenement": "Le gérant a installé le culturiste en vitrine pour attirer les clients, et il s'est blessé devant tout le monde."
     },
     {
      "roles": [
@@ -6267,7 +6267,7 @@
       "culturiste",
       "professeur de yoga"
      ],
-     "evenement": "Le professeur de yoga demande au culturiste de crier moins fort."
+     "evenement": "Le culturiste hurle à chaque haltère, et le professeur de yoga vient de perdre son dernier élève."
     }
    ]
   },
@@ -6303,7 +6303,7 @@
       "commandant",
       "sonariste"
      ],
-     "evenement": "Le sonariste entend quelque chose, et le commandant veut savoir quoi."
+     "evenement": "Le sonariste entend un bruit qui se rapproche, et le commandant doit décider dans la minute."
     },
     {
      "roles": [
@@ -6359,14 +6359,14 @@
       "navigateur",
       "médecin de bord"
      ],
-     "evenement": "Le navigateur demande au médecin de bord quelque chose pour rester éveillé."
+     "evenement": "Le navigateur n'a pas dormi depuis trois jours, et le médecin de bord l'a vu tracer la route à l'envers."
     },
     {
      "roles": [
       "navigateur",
       "officier"
      ],
-     "evenement": "L'officier refait tous les calculs du navigateur."
+     "evenement": "L'officier a refait les calculs du navigateur, et ils ne trouvent pas la même position."
     },
     {
      "roles": [
@@ -6380,7 +6380,7 @@
       "navigateur",
       "jeune recrue"
      ],
-     "evenement": "Le navigateur laisse la jeune recrue tracer la route."
+     "evenement": "Le navigateur a laissé la jeune recrue tracer la route, et le sous-marin tourne en rond."
     },
     {
      "roles": [
@@ -6401,7 +6401,7 @@
       "sonariste",
       "officier"
      ],
-     "evenement": "L'officier demande le silence, et le sonariste éternue."
+     "evenement": "L'officier a ordonné le silence total, et le sonariste vient d'éternuer."
     },
     {
      "roles": [
@@ -6429,7 +6429,7 @@
       "technicien",
       "officier"
      ],
-     "evenement": "L'officier demande au technicien de réparer la fuite sans faire le moindre bruit."
+     "evenement": "La fuite grossit, et l'officier interdit au technicien de faire le moindre bruit pour la réparer."
     },
     {
      "roles": [
@@ -6450,7 +6450,7 @@
       "médecin de bord",
       "officier"
      ],
-     "evenement": "Le médecin de bord ordonne à l'officier d'aller dormir."
+     "evenement": "Le médecin de bord a ordonné à l'officier d'aller dormir, en pleine alerte."
     },
     {
      "roles": [
@@ -6471,7 +6471,7 @@
       "officier",
       "cuisinier du bord"
      ],
-     "evenement": "L'officier inspecte la cuisine du cuisinier du bord."
+     "evenement": "L'officier a inspecté la cuisine du cuisinier du bord, et il y a trouvé un chat."
     },
     {
      "roles": [
@@ -6514,7 +6514,7 @@
       "entraîneur",
       "joueur"
      ],
-     "evenement": "L'entraîneur fait sortir le joueur à la dixième minute."
+     "evenement": "L'entraîneur a sorti le joueur à la dixième minute, devant sa famille venue le voir."
     },
     {
      "roles": [
@@ -6535,7 +6535,7 @@
       "entraîneur",
       "commentateur"
      ],
-     "evenement": "Le commentateur demande à l'entraîneur pourquoi il a perdu, en direct."
+     "evenement": "L'entraîneur vient de perdre la finale, et le commentateur lui tend le micro en direct."
     },
     {
      "roles": [
@@ -6598,14 +6598,14 @@
       "joueur",
       "président du club"
      ],
-     "evenement": "Le joueur demande une augmentation au président du club, à la mi-temps."
+     "evenement": "Le joueur a signé ailleurs à la mi-temps, et le président du club l'apprend dans le vestiaire."
     },
     {
      "roles": [
       "arbitre",
       "supporter"
      ],
-     "evenement": "Le supporter attend l'arbitre à la sortie du vestiaire."
+     "evenement": "L'arbitre a refusé le but, et le supporter l'attend à la sortie du vestiaire."
     },
     {
      "roles": [
@@ -6619,7 +6619,7 @@
       "arbitre",
       "agent de sécurité"
      ],
-     "evenement": "L'arbitre demande à l'agent de sécurité de l'escorter jusqu'à sa voiture."
+     "evenement": "L'arbitre a sifflé le penalty de trop, et l'agent de sécurité doit le sortir du stade entier."
     },
     {
      "roles": [
@@ -6647,28 +6647,28 @@
       "supporter",
       "agent de sécurité"
      ],
-     "evenement": "L'agent de sécurité confisque le tambour du supporter."
+     "evenement": "L'agent de sécurité a confisqué le tambour du supporter, qui en joue ici depuis trente ans."
     },
     {
      "roles": [
       "supporter",
       "mascotte"
      ],
-     "evenement": "Le supporter veut enlever la tête de la mascotte pour voir qui est dedans."
+     "evenement": "Le supporter a arraché la tête de la mascotte, et c'était quelqu'un de l'équipe adverse."
     },
     {
      "roles": [
       "supporter",
       "président du club"
      ],
-     "evenement": "Le supporter demande au président du club de vendre le club."
+     "evenement": "Le supporter a racheté assez de parts pour renvoyer le président du club, et il vient le lui dire."
     },
     {
      "roles": [
       "commentateur",
       "agent de sécurité"
      ],
-     "evenement": "L'agent de sécurité coupe le micro du commentateur."
+     "evenement": "L'agent de sécurité a coupé le micro du commentateur en pleine finale."
     },
     {
      "roles": [
@@ -6696,7 +6696,7 @@
       "agent de sécurité",
       "président du club"
      ],
-     "evenement": "L'agent de sécurité demande au président du club de quitter la pelouse."
+     "evenement": "Le président du club est descendu sur la pelouse en plein match, et l'agent de sécurité doit l'expulser."
     },
     {
      "roles": [
@@ -6739,7 +6739,7 @@
       "gérant",
       "client"
      ],
-     "evenement": "Le client demande au gérant de lui rembourser un plein."
+     "evenement": "Le client a mis du diesel dans sa voiture à essence, et il accuse la pompe du gérant."
     },
     {
      "roles": [
@@ -6753,7 +6753,7 @@
       "gérant",
       "mécanicien"
      ],
-     "evenement": "Le gérant demande au mécanicien de réparer aussi la machine à café."
+     "evenement": "Le mécanicien a démonté la machine à café du gérant, et il lui reste des pièces."
     },
     {
      "roles": [
@@ -6781,21 +6781,21 @@
       "caissier",
       "client"
      ],
-     "evenement": "Le client veut payer le caissier avec un billet de cinq cents euros."
+     "evenement": "Le client a fait le plein et n'a qu'un billet de cinq cents euros, que le caissier croit faux."
     },
     {
      "roles": [
       "caissier",
       "livreur"
      ],
-     "evenement": "Le livreur demande au caissier de signer pour un colis qu'il n'a pas vu."
+     "evenement": "Le caissier a signé pour un colis du livreur sans regarder, et le colis aboie."
     },
     {
      "roles": [
       "caissier",
       "mécanicien"
      ],
-     "evenement": "Le caissier demande au mécanicien de tenir la caisse cinq minutes."
+     "evenement": "Le caissier a confié la caisse au mécanicien cinq minutes, et la caisse est vide."
     },
     {
      "roles": [
@@ -6816,14 +6816,14 @@
       "caissier",
       "auto-stoppeur"
      ],
-     "evenement": "L'auto-stoppeur demande au caissier un sandwich à crédit."
+     "evenement": "L'auto-stoppeur a mangé un sandwich dans le rayon, et le caissier lui présente la note."
     },
     {
      "roles": [
       "client",
       "livreur"
      ],
-     "evenement": "Le camion du livreur bloque la voiture du client."
+     "evenement": "Le camion du livreur bloque la voiture du client, et sa femme accouche sur le siège arrière."
     },
     {
      "roles": [
@@ -6837,7 +6837,7 @@
       "client",
       "agent de sécurité"
      ],
-     "evenement": "L'agent de sécurité demande au client d'éteindre sa cigarette, à côté de la pompe."
+     "evenement": "Le client fume à côté de la pompe, et l'agent de sécurité voit l'essence couler à ses pieds."
     },
     {
      "roles": [
@@ -6858,21 +6858,21 @@
       "livreur",
       "mécanicien"
      ],
-     "evenement": "Le livreur demande au mécanicien de regarder son camion, qui fume."
+     "evenement": "Le camion du livreur fume devant les pompes, et le mécanicien a déjà fermé son atelier."
     },
     {
      "roles": [
       "livreur",
       "agent de sécurité"
      ],
-     "evenement": "L'agent de sécurité demande au livreur d'ouvrir son camion."
+     "evenement": "L'agent de sécurité a ouvert le camion du livreur, et il y a quelqu'un dedans."
     },
     {
      "roles": [
       "livreur",
       "routier"
      ],
-     "evenement": "Le livreur et le routier veulent tous les deux la même place."
+     "evenement": "Le livreur et le routier sont coincés nez à nez à l'entrée, et aucun ne recule."
     },
     {
      "roles": [
@@ -6900,7 +6900,7 @@
       "mécanicien",
       "auto-stoppeur"
      ],
-     "evenement": "L'auto-stoppeur propose au mécanicien de l'aider contre un trajet."
+     "evenement": "L'auto-stoppeur a réparé en dix minutes la voiture sur laquelle le mécanicien bute depuis trois jours."
     },
     {
      "roles": [
@@ -6914,14 +6914,14 @@
       "agent de sécurité",
       "auto-stoppeur"
      ],
-     "evenement": "L'agent de sécurité demande à l'auto-stoppeur de quitter la station."
+     "evenement": "L'auto-stoppeur campe sur le parking depuis trois jours, et l'agent de sécurité a ordre de le faire partir."
     },
     {
      "roles": [
       "routier",
       "auto-stoppeur"
      ],
-     "evenement": "L'auto-stoppeur demande au routier de l'emmener, et le routier va dans l'autre sens."
+     "evenement": "L'auto-stoppeur est monté dans le camion du routier pendant qu'il payait, et le routier va dans l'autre sens."
     }
    ]
   },
@@ -6964,7 +6964,7 @@
       "commandant",
       "médecin"
      ],
-     "evenement": "Le médecin interdit au commandant de sortir de la station."
+     "evenement": "Le médecin a interdit au commandant de sortir, et la réparation ne peut pas attendre."
     },
     {
      "roles": [
@@ -6978,14 +6978,14 @@
       "commandant",
       "technicien"
      ],
-     "evenement": "Le technicien a perdu une vis, et le commandant veut savoir où elle flotte."
+     "evenement": "Le technicien a perdu une vis, et le commandant la voit flotter vers le moteur."
     },
     {
      "roles": [
       "commandant",
       "touriste de l'espace"
      ],
-     "evenement": "Le touriste de l'espace demande au commandant de lui laisser les commandes."
+     "evenement": "Le touriste de l'espace a payé pour piloter, et il s'est assis à la place du commandant."
     },
     {
      "roles": [
@@ -7013,14 +7013,14 @@
       "astronaute",
       "officier de liaison"
      ],
-     "evenement": "L'astronaute demande à l'officier de liaison de lui passer sa famille."
+     "evenement": "L'astronaute attend un appel de sa famille, et l'officier de liaison sait pourquoi elle n'appelle pas."
     },
     {
      "roles": [
       "astronaute",
       "technicien"
      ],
-     "evenement": "L'astronaute tient le technicien par les pieds pendant la réparation."
+     "evenement": "L'astronaute tient le technicien par les pieds, et sa main commence à glisser."
     },
     {
      "roles": [
@@ -7041,14 +7041,14 @@
       "ingénieur",
       "médecin"
      ],
-     "evenement": "Le médecin ordonne à l'ingénieur de dormir, en pleine panne."
+     "evenement": "Le médecin a ordonné à l'ingénieur de dormir, et la panne s'aggrave."
     },
     {
      "roles": [
       "ingénieur",
       "officier de liaison"
      ],
-     "evenement": "L'ingénieur demande à l'officier de liaison de ne rien dire à la Terre."
+     "evenement": "L'ingénieur a cassé le panneau solaire, et l'officier de liaison fait son rapport à la Terre dans cinq minutes."
     },
     {
      "roles": [
@@ -7062,7 +7062,7 @@
       "ingénieur",
       "touriste de l'espace"
      ],
-     "evenement": "Le touriste de l'espace demande à l'ingénieur à quoi sert le bouton rouge, le doigt dessus."
+     "evenement": "Le touriste de l'espace a appuyé sur le bouton rouge, et l'ingénieur a trente secondes pour tout annuler."
     },
     {
      "roles": [
@@ -7076,7 +7076,7 @@
       "médecin",
       "officier de liaison"
      ],
-     "evenement": "Le médecin demande à l'officier de liaison de cacher un résultat à la Terre."
+     "evenement": "Le médecin a un mauvais résultat pour le commandant, et l'officier de liaison doit le transmettre à la Terre."
     },
     {
      "roles": [
@@ -7097,14 +7097,14 @@
       "médecin",
       "biologiste"
      ],
-     "evenement": "Le biologiste demande au médecin d'examiner sa plante, qui tousse."
+     "evenement": "La plante du biologiste a contaminé l'air, et le médecin compte déjà trois malades."
     },
     {
      "roles": [
       "officier de liaison",
       "technicien"
      ],
-     "evenement": "L'officier de liaison demande au technicien de réparer la radio avant la conférence avec la Terre."
+     "evenement": "La radio du technicien est en panne, et l'officier de liaison a la Terre en conférence dans dix minutes."
     },
     {
      "roles": [
@@ -7118,7 +7118,7 @@
       "officier de liaison",
       "biologiste"
      ],
-     "evenement": "Le biologiste demande à l'officier de liaison d'annoncer sa découverte à la Terre, tout de suite."
+     "evenement": "Le biologiste a découvert une forme de vie, et l'officier de liaison a ordre de ne rien transmettre."
     },
     {
      "roles": [
@@ -7139,7 +7139,7 @@
       "touriste de l'espace",
       "biologiste"
      ],
-     "evenement": "Le touriste de l'espace veut rapporter en souvenir une plante du biologiste."
+     "evenement": "Le touriste de l'espace a glissé dans sa valise la seule plante du biologiste qui ait poussé."
     }
    ]
   },
@@ -7175,7 +7175,7 @@
       "manager",
       "client"
      ],
-     "evenement": "Le client demande au manager de lui ouvrir une caisse rien que pour lui."
+     "evenement": "Le client a attendu deux heures à la caisse et vide son chariot sur le bureau du manager."
     },
     {
      "roles": [
@@ -7189,7 +7189,7 @@
       "manager",
       "réassortisseur"
      ],
-     "evenement": "Le manager demande au réassortisseur de refaire tout le rayon avant l'ouverture."
+     "evenement": "Le manager a changé tous les prix cette nuit, et le réassortisseur a une heure pour tout étiqueter."
     },
     {
      "roles": [
@@ -7210,21 +7210,21 @@
       "manager",
       "boucher"
      ],
-     "evenement": "Le manager demande au boucher de vendre la viande d'hier."
+     "evenement": "Le manager a remis en rayon la viande d'hier, et le boucher refuse de la servir."
     },
     {
      "roles": [
       "caissier",
       "client"
      ],
-     "evenement": "Le client conteste chaque prix devant le caissier."
+     "evenement": "Le client conteste chaque prix, et le caissier voit la file atteindre le fond du magasin."
     },
     {
      "roles": [
       "caissier",
       "agent de sécurité"
      ],
-     "evenement": "L'agent de sécurité demande au caissier d'ouvrir son sac à la fin du service."
+     "evenement": "L'agent de sécurité a trouvé dans le sac du caissier un jambon qui n'est pas passé en caisse."
     },
     {
      "roles": [
@@ -7238,14 +7238,14 @@
       "caissier",
       "livreur"
      ],
-     "evenement": "Le livreur veut passer avec sa palette par la caisse du caissier."
+     "evenement": "Le livreur a coincé sa palette dans la caisse du caissier, et trente clients attendent derrière."
     },
     {
      "roles": [
       "caissier",
       "démonstratrice"
      ],
-     "evenement": "La démonstratrice installe son stand devant la caisse du caissier."
+     "evenement": "La démonstratrice a installé son stand devant la caisse du caissier, et plus personne ne passe payer."
     },
     {
      "roles": [
@@ -7259,7 +7259,7 @@
       "client",
       "agent de sécurité"
      ],
-     "evenement": "L'agent de sécurité suit le client dans tous les rayons."
+     "evenement": "L'agent de sécurité a suivi le client dans tous les rayons, et le client a appelé la police."
     },
     {
      "roles": [
@@ -7287,35 +7287,35 @@
       "client",
       "boucher"
      ],
-     "evenement": "Le client demande au boucher une tranche plus fine, encore plus fine."
+     "evenement": "Le client a fait recouper dix fois sa tranche, et le boucher s'est coupé."
     },
     {
      "roles": [
       "agent de sécurité",
       "réassortisseur"
      ],
-     "evenement": "L'agent de sécurité trouve le réassortisseur endormi dans la réserve."
+     "evenement": "L'agent de sécurité a trouvé le réassortisseur endormi dans la réserve, sur les cartons de chips écrasés."
     },
     {
      "roles": [
       "agent de sécurité",
       "livreur"
      ],
-     "evenement": "L'agent de sécurité veut fouiller le camion du livreur."
+     "evenement": "L'agent de sécurité a ouvert le camion du livreur et y a trouvé la moitié du magasin."
     },
     {
      "roles": [
       "agent de sécurité",
       "démonstratrice"
      ],
-     "evenement": "L'agent de sécurité mange tous les échantillons de la démonstratrice."
+     "evenement": "L'agent de sécurité a mangé tous les échantillons de la démonstratrice avant l'ouverture."
     },
     {
      "roles": [
       "agent de sécurité",
       "boucher"
      ],
-     "evenement": "L'agent de sécurité demande au boucher où sont passés dix kilos de steaks."
+     "evenement": "Dix kilos de steaks ont disparu, et l'agent de sécurité a vu le boucher partir avec une glacière."
     },
     {
      "roles": [
@@ -7414,7 +7414,7 @@
       "metteur en scène",
       "producteur"
      ],
-     "evenement": "Le producteur demande au metteur en scène de couper une heure de spectacle."
+     "evenement": "Le producteur a vendu un spectacle d'une heure, et celui du metteur en scène en dure trois."
     },
     {
      "roles": [
@@ -7491,14 +7491,14 @@
       "régisseur",
       "producteur"
      ],
-     "evenement": "Le producteur demande au régisseur de faire le spectacle avec une seule ampoule."
+     "evenement": "Le producteur a rendu les projecteurs pour faire des économies, et le régisseur n'a plus qu'une ampoule."
     },
     {
      "roles": [
       "régisseur",
       "souffleur"
      ],
-     "evenement": "Le régisseur éteint la lampe du souffleur en pleine représentation."
+     "evenement": "Le régisseur a éteint la lampe du souffleur en pleine représentation, et plus personne ne sait son texte."
     },
     {
      "roles": [
@@ -7512,21 +7512,21 @@
       "costumier",
       "ouvreuse"
      ],
-     "evenement": "Le costumier demande à l'ouvreuse de porter un costume de la pièce pour accueillir le public."
+     "evenement": "Le costumier a habillé l'ouvreuse en reine pour l'accueil, et le public la prend pour la vedette."
     },
     {
      "roles": [
       "costumier",
       "producteur"
      ],
-     "evenement": "Le producteur refuse de payer les plumes du costumier."
+     "evenement": "Le producteur a refusé de payer les plumes du costumier, et le costumier a repris tous les costumes."
     },
     {
      "roles": [
       "costumier",
       "souffleur"
      ],
-     "evenement": "Le costumier veut mettre un costume au souffleur, que personne ne voit."
+     "evenement": "Le costumier a cousu le souffleur dans un costume de buisson, et il ne voit plus son texte."
     },
     {
      "roles": [
@@ -7540,7 +7540,7 @@
       "ouvreuse",
       "producteur"
      ],
-     "evenement": "Le producteur demande à l'ouvreuse de dire que c'est complet, devant une salle vide."
+     "evenement": "Le producteur a fait afficher « complet », et l'ouvreuse renvoie les seuls spectateurs de la soirée."
     },
     {
      "roles": [
@@ -7554,7 +7554,7 @@
       "ouvreuse",
       "spectateur"
      ],
-     "evenement": "L'ouvreuse demande au spectateur d'éteindre son téléphone, pour la troisième fois."
+     "evenement": "Le téléphone du spectateur a sonné trois fois, et l'ouvreuse vient de le lui confisquer."
     },
     {
      "roles": [
@@ -7568,7 +7568,7 @@
       "producteur",
       "spectateur"
      ],
-     "evenement": "Le spectateur demande au producteur de le rembourser, à l'entracte."
+     "evenement": "Le spectateur s'est remboursé dans la caisse à l'entracte, et le producteur le rattrape à la sortie."
     },
     {
      "roles": [
@@ -7604,14 +7604,14 @@
       "juge",
       "procureur"
      ],
-     "evenement": "Le juge demande au procureur de se taire."
+     "evenement": "Le procureur a coupé trois fois la parole au juge, et le juge vient de le condamner pour outrage."
     },
     {
      "roles": [
       "juge",
       "avocat"
      ],
-     "evenement": "L'avocat demande au juge de se retirer de l'affaire."
+     "evenement": "L'avocat a découvert que le juge dîne avec la partie adverse, et il le dit en pleine audience."
     },
     {
      "roles": [
@@ -7660,49 +7660,49 @@
       "procureur",
       "accusé"
      ],
-     "evenement": "Le procureur montre une photo à l'accusé, et l'accusé demande à la garder."
+     "evenement": "Le procureur montre une photo à l'accusé, et l'accusé y reconnaît le procureur."
     },
     {
      "roles": [
       "procureur",
       "greffier"
      ],
-     "evenement": "Le procureur demande au greffier de relire une phrase que personne n'a dite."
+     "evenement": "Le procureur fait relire une phrase que personne n'a dite, et le greffier l'a notée quand même."
     },
     {
      "roles": [
       "procureur",
       "huissier"
      ],
-     "evenement": "L'huissier apporte au procureur le mauvais sac de preuves."
+     "evenement": "L'huissier a apporté au procureur le mauvais sac de preuves, et il l'a ouvert devant les jurés."
     },
     {
      "roles": [
       "procureur",
       "témoin"
      ],
-     "evenement": "Le procureur interroge le témoin, qui se met à pleurer."
+     "evenement": "Le procureur a fait pleurer le témoin, et c'était son propre témoin."
     },
     {
      "roles": [
       "procureur",
       "juré"
      ],
-     "evenement": "Le juré s'endort pendant le discours du procureur."
+     "evenement": "Le juré s'est endormi pendant le discours du procureur, et il ronfle."
     },
     {
      "roles": [
       "avocat",
       "accusé"
      ],
-     "evenement": "L'accusé contredit l'avocat devant tout le monde."
+     "evenement": "L'accusé a contredit l'avocat devant tout le monde, et il vient d'avouer."
     },
     {
      "roles": [
       "avocat",
       "greffier"
      ],
-     "evenement": "L'avocat parle trop vite, et le greffier lui demande de tout répéter."
+     "evenement": "L'avocat a plaidé une heure, et le greffier avait oublié d'allumer sa machine."
     },
     {
      "roles": [
@@ -7730,14 +7730,14 @@
       "accusé",
       "greffier"
      ],
-     "evenement": "L'accusé dicte ses propres phrases au greffier."
+     "evenement": "L'accusé a dicté ses propres phrases au greffier, et elles sont dans le procès-verbal."
     },
     {
      "roles": [
       "accusé",
       "huissier"
      ],
-     "evenement": "L'accusé demande à l'huissier de lui desserrer les menottes, juste un peu."
+     "evenement": "L'huissier a desserré les menottes de l'accusé, et l'accusé n'est plus dans le box."
     },
     {
      "roles": [
@@ -7758,21 +7758,21 @@
       "greffier",
       "huissier"
      ],
-     "evenement": "Le greffier demande à l'huissier de retrouver le dossier avant le retour du juge."
+     "evenement": "Le greffier a perdu le dossier, et l'huissier annonce le retour du juge."
     },
     {
      "roles": [
       "greffier",
       "témoin"
      ],
-     "evenement": "Le greffier fait répéter trois fois son nom au témoin."
+     "evenement": "Le greffier a écorché le nom du témoin, et toute la déposition est annulée."
     },
     {
      "roles": [
       "greffier",
       "juré"
      ],
-     "evenement": "Le juré demande au greffier ce qu'on mange à midi."
+     "evenement": "Le juré a passé un mot au greffier, et le greffier l'a lu à voix haute."
     },
     {
      "roles": [
@@ -7822,21 +7822,21 @@
       "doyen",
       "professeur"
      ],
-     "evenement": "Le doyen annonce au professeur que son cours est supprimé."
+     "evenement": "Le doyen a supprimé le cours du professeur, et trois cents étudiants l'attendent dans l'amphi."
     },
     {
      "roles": [
       "doyen",
       "étudiant"
      ],
-     "evenement": "L'étudiant vient contester sa note directement chez le doyen."
+     "evenement": "L'étudiant a contesté sa note chez le doyen, et le doyen découvre que la copie n'a jamais été lue."
     },
     {
      "roles": [
       "doyen",
       "chercheur"
      ],
-     "evenement": "Le chercheur demande au doyen de l'argent pour étudier les escargots."
+     "evenement": "Le chercheur a dépensé tout le budget du doyen pour étudier les escargots."
     },
     {
      "roles": [
@@ -7864,7 +7864,7 @@
       "doyen",
       "président du BDE"
      ],
-     "evenement": "Le président du BDE demande au doyen le grand amphi pour une soirée."
+     "evenement": "Le président du BDE a fait sa soirée dans le grand amphi, et le doyen y donne un discours dans une heure."
     },
     {
      "roles": [
@@ -7899,7 +7899,7 @@
       "professeur",
       "bibliothécaire"
      ],
-     "evenement": "Le bibliothécaire réclame au professeur un livre emprunté il y a douze ans."
+     "evenement": "Le professeur a perdu un livre rare emprunté il y a douze ans, et le bibliothécaire en a besoin aujourd'hui."
     },
     {
      "roles": [
@@ -7920,14 +7920,14 @@
       "étudiant",
       "assistant"
      ],
-     "evenement": "L'étudiant demande à l'assistant les sujets de l'examen."
+     "evenement": "L'assistant a laissé les sujets de l'examen sur la photocopieuse, et l'étudiant les a dans son sac."
     },
     {
      "roles": [
       "étudiant",
       "agent d'accueil"
      ],
-     "evenement": "L'étudiant demande à l'agent d'accueil où est sa salle, et l'examen a commencé."
+     "evenement": "L'examen a commencé, et l'agent d'accueil a envoyé l'étudiant dans le mauvais bâtiment."
     },
     {
      "roles": [
@@ -7969,14 +7969,14 @@
       "chercheur",
       "président du BDE"
      ],
-     "evenement": "Le président du BDE veut emprunter le squelette du chercheur pour une fête."
+     "evenement": "Le président du BDE a emprunté le squelette du chercheur pour une fête, et il lui manque un bras."
     },
     {
      "roles": [
       "assistant",
       "agent d'accueil"
      ],
-     "evenement": "L'assistant demande à l'agent d'accueil de dire qu'il est déjà parti."
+     "evenement": "L'agent d'accueil a dit que l'assistant était déjà parti, et l'assistant sort de l'ascenseur."
     },
     {
      "roles": [
@@ -7990,14 +7990,14 @@
       "assistant",
       "président du BDE"
      ],
-     "evenement": "Le président du BDE demande à l'assistant de l'aider à tricher, juste une fois."
+     "evenement": "L'assistant a aidé le président du BDE à tricher, et ils ont rendu la même copie."
     },
     {
      "roles": [
       "agent d'accueil",
       "bibliothécaire"
      ],
-     "evenement": "L'agent d'accueil envoie tous les visiteurs perdus chez le bibliothécaire."
+     "evenement": "L'agent d'accueil envoie tous les visiteurs perdus chez le bibliothécaire, et ils sont quarante en salle de lecture."
     },
     {
      "roles": [
@@ -8040,7 +8040,7 @@
       "contremaître",
       "ouvrier"
      ],
-     "evenement": "Le contremaître demande à l'ouvrier de faire deux postes d'affilée."
+     "evenement": "Le contremaître a promis la commande pour demain, et l'ouvrier finit sa journée dans cinq minutes."
     },
     {
      "roles": [
@@ -8061,7 +8061,7 @@
       "contremaître",
       "inspecteur"
      ],
-     "evenement": "L'inspecteur demande au contremaître pourquoi l'issue de secours est condamnée."
+     "evenement": "L'inspecteur trouve l'issue de secours condamnée, et le contremaître a la clé dans sa poche."
     },
     {
      "roles": [
@@ -8096,28 +8096,28 @@
       "ouvrier",
       "syndicaliste"
      ],
-     "evenement": "Le syndicaliste demande à l'ouvrier de faire grève, aujourd'hui."
+     "evenement": "Le syndicaliste a lancé la grève aujourd'hui, et l'ouvrier est le seul à être venu travailler."
     },
     {
      "roles": [
       "ouvrier",
       "inspecteur"
      ],
-     "evenement": "L'inspecteur demande à l'ouvrier où est son casque."
+     "evenement": "L'inspecteur a trouvé l'ouvrier sans casque, et l'usine joue sa fermeture."
     },
     {
      "roles": [
       "ouvrier",
       "vigile"
      ],
-     "evenement": "Le vigile fouille le sac de l'ouvrier à la sortie."
+     "evenement": "Le vigile a fouillé le sac de l'ouvrier à la sortie, et il y a trouvé une pièce de la machine."
     },
     {
      "roles": [
       "ouvrier",
       "directrice des ressources humaines"
      ],
-     "evenement": "L'ouvrier demande à la directrice des ressources humaines une augmentation, devant tout l'atelier."
+     "evenement": "L'ouvrier a lu sa fiche de paie au mégaphone, devant la directrice des ressources humaines."
     },
     {
      "roles": [
@@ -8145,14 +8145,14 @@
       "ingénieur",
       "vigile"
      ],
-     "evenement": "Le vigile surprend l'ingénieur dans l'usine à minuit."
+     "evenement": "Le vigile a surpris l'ingénieur dans l'usine à minuit, en train de démonter sa propre machine."
     },
     {
      "roles": [
       "ingénieur",
       "directrice des ressources humaines"
      ],
-     "evenement": "L'ingénieur demande dix embauches à la directrice des ressources humaines, qui en supprime dix."
+     "evenement": "L'ingénieur a promis dix embauches à son équipe, et la directrice des ressources humaines en supprime dix."
     },
     {
      "roles": [
@@ -8173,7 +8173,7 @@
       "syndicaliste",
       "vigile"
      ],
-     "evenement": "Le vigile bloque le syndicaliste à l'entrée avec ses banderoles."
+     "evenement": "Le vigile a bloqué le syndicaliste à l'entrée, et trois cents ouvriers attendent derrière lui."
     },
     {
      "roles": [
@@ -8194,21 +8194,21 @@
       "inspecteur",
       "vigile"
      ],
-     "evenement": "L'inspecteur arrive par surprise, et le vigile ne veut pas le laisser entrer."
+     "evenement": "L'inspecteur arrive par surprise, et le vigile l'a enfermé dans sa guérite."
     },
     {
      "roles": [
       "inspecteur",
       "directrice des ressources humaines"
      ],
-     "evenement": "L'inspecteur demande à la directrice des ressources humaines la liste des accidents."
+     "evenement": "L'inspecteur a trouvé le cahier des accidents, et la directrice des ressources humaines en a arraché des pages."
     },
     {
      "roles": [
       "inspecteur",
       "intérimaire"
      ],
-     "evenement": "L'inspecteur demande à l'intérimaire qui l'a formé, et personne ne l'a formé."
+     "evenement": "L'intérimaire a dit à l'inspecteur que personne ne l'avait formé, la main sur la machine."
     },
     {
      "roles": [
@@ -8258,7 +8258,7 @@
       "soigneur",
       "vétérinaire"
      ],
-     "evenement": "Le vétérinaire veut endormir le lion du soigneur pour lui soigner une dent."
+     "evenement": "Le vétérinaire a endormi le lion du soigneur, et le lion ne se réveille pas."
     },
     {
      "roles": [
@@ -8272,7 +8272,7 @@
       "soigneur",
       "visiteur"
      ],
-     "evenement": "Le visiteur donne des chips aux singes du soigneur."
+     "evenement": "Le visiteur a donné des chips aux singes du soigneur, et le plus vieux s'étouffe."
     },
     {
      "roles": [
@@ -8286,7 +8286,7 @@
       "soigneur",
       "dresseur"
      ],
-     "evenement": "Le dresseur veut apprendre un tour à l'ours que le soigneur élève depuis dix ans."
+     "evenement": "Le dresseur a appris à danser à l'ours que le soigneur élève depuis dix ans, et l'ours ne mange plus."
     },
     {
      "roles": [
@@ -8300,7 +8300,7 @@
       "soigneur",
       "photographe"
      ],
-     "evenement": "Le photographe demande au soigneur d'entrer dans la cage pour la photo."
+     "evenement": "Le photographe a fait entrer le soigneur dans la cage pour la photo, et la porte s'est refermée."
     },
     {
      "roles": [
@@ -8314,7 +8314,7 @@
       "vétérinaire",
       "visiteur"
      ],
-     "evenement": "Le visiteur apporte son hamster malade au vétérinaire."
+     "evenement": "Le visiteur a apporté son hamster malade, et le vétérinaire est en train d'opérer un lion."
     },
     {
      "roles": [
@@ -8328,7 +8328,7 @@
       "vétérinaire",
       "dresseur"
      ],
-     "evenement": "Le vétérinaire interdit au dresseur de faire travailler son tigre."
+     "evenement": "Le vétérinaire a interdit de scène le tigre du dresseur, et la salle est pleine."
     },
     {
      "roles": [
@@ -8349,7 +8349,7 @@
       "directeur",
       "visiteur"
      ],
-     "evenement": "Le visiteur réclame au directeur son remboursement : le panda dormait."
+     "evenement": "Le visiteur a payé pour voir le panda, et le directeur a mis un employé dans un costume."
     },
     {
      "roles": [
@@ -8363,7 +8363,7 @@
       "directeur",
       "dresseur"
      ],
-     "evenement": "Le directeur demande au dresseur un numéro avec les crocodiles pour dimanche."
+     "evenement": "Le directeur a vendu un numéro de crocodiles pour dimanche, et le dresseur n'a que des perroquets."
     },
     {
      "roles": [
@@ -8398,7 +8398,7 @@
       "visiteur",
       "guide du zoo"
      ],
-     "evenement": "Le visiteur demande au guide du zoo de lui trouver un animal qui ne dort pas."
+     "evenement": "Le visiteur a tapé sur toutes les vitres, et le guide du zoo voit le gorille se lever."
     },
     {
      "roles": [
@@ -8419,14 +8419,14 @@
       "agent de sécurité",
       "guide du zoo"
      ],
-     "evenement": "L'agent de sécurité demande au guide du zoo d'évacuer son groupe, sans dire pourquoi."
+     "evenement": "L'agent de sécurité a perdu le python, et le guide du zoo fait asseoir trente enfants dans l'herbe."
     },
     {
      "roles": [
       "agent de sécurité",
       "photographe"
      ],
-     "evenement": "L'agent de sécurité surprend le photographe dans l'enclos des loups."
+     "evenement": "L'agent de sécurité a trouvé le photographe dans l'enclos des loups, et les loups approchent."
     },
     {
      "roles": [
@@ -8440,14 +8440,14 @@
       "dresseur",
       "photographe"
      ],
-     "evenement": "Le photographe demande au dresseur de faire sourire le tigre."
+     "evenement": "Le photographe a utilisé son flash, et le tigre du dresseur a sauté la barrière."
     },
     {
      "roles": [
       "guide du zoo",
       "photographe"
      ],
-     "evenement": "Le photographe demande au guide du zoo de pousser son groupe hors du cadre."
+     "evenement": "Le photographe a poussé le groupe du guide du zoo hors du cadre, jusque dans l'enclos des autruches."
     }
    ]
   },
@@ -8532,7 +8532,7 @@
       "élève",
       "surveillant"
      ],
-     "evenement": "Le surveillant attrape l'élève en train d'escalader le portail."
+     "evenement": "Le surveillant a attrapé l'élève à cheval sur le portail, et son pantalon y est resté accroché."
     },
     {
      "roles": [
@@ -8546,7 +8546,7 @@
       "élève",
       "concierge"
      ],
-     "evenement": "L'élève a envoyé le ballon sur le toit et demande l'échelle au concierge."
+     "evenement": "L'élève a pris l'échelle du concierge pour chercher son ballon, et il est coincé sur le toit."
     },
     {
      "roles": [
@@ -8560,7 +8560,7 @@
       "élève",
       "cuisinière de la cantine"
      ],
-     "evenement": "L'élève réclame des frites à la cuisinière de la cantine, pour la dixième fois."
+     "evenement": "L'élève a lancé la grève des épinards, et la cuisinière de la cantine a deux cents assiettes pleines."
     },
     {
      "roles": [
@@ -8581,7 +8581,7 @@
       "principal",
       "concierge"
      ],
-     "evenement": "Le principal demande au concierge de repeindre le préau avant demain."
+     "evenement": "Le principal reçoit l'inspection demain, et le concierge a repeint le préau en rose."
     },
     {
      "roles": [
@@ -8623,14 +8623,14 @@
       "surveillant",
       "cuisinière de la cantine"
      ],
-     "evenement": "Le surveillant demande à la cuisinière de la cantine de garder un plateau pour un élève puni."
+     "evenement": "Le surveillant a puni un élève à midi, et la cuisinière de la cantine lui a servi un plateau en cachette."
     },
     {
      "roles": [
       "parent",
       "concierge"
      ],
-     "evenement": "Le parent gare sa voiture devant le portail du concierge."
+     "evenement": "Le parent a garé sa voiture devant le portail du concierge, et le car scolaire ne peut plus sortir."
     },
     {
      "roles": [
@@ -8708,7 +8708,7 @@
       "prêtre",
       "choriste"
      ],
-     "evenement": "Le choriste chante plus fort que le prêtre ne parle."
+     "evenement": "Le choriste chante plus fort que le prêtre ne parle, et les fidèles n'écoutent plus que lui."
     },
     {
      "roles": [
@@ -8729,42 +8729,42 @@
       "prêtre",
       "mariée"
      ],
-     "evenement": "La mariée demande au prêtre d'attendre encore : le marié n'est pas là."
+     "evenement": "La mariée attend le marié depuis une heure, et le prêtre a un enterrement dans dix minutes."
     },
     {
      "roles": [
       "prêtre",
       "touriste"
      ],
-     "evenement": "Le touriste prend le prêtre en photo pendant la messe."
+     "evenement": "Le touriste a pris le prêtre en photo au flash, au moment le plus sacré de la messe."
     },
     {
      "roles": [
       "fidèle",
       "sacristain"
      ],
-     "evenement": "Le fidèle s'assoit à la place du sacristain."
+     "evenement": "Le fidèle s'est assis à la place du sacristain, et il a commencé à servir la messe."
     },
     {
      "roles": [
       "fidèle",
       "choriste"
      ],
-     "evenement": "Le fidèle demande au choriste de chanter moins faux."
+     "evenement": "Le fidèle a enregistré le choriste qui chante faux, et il le fait écouter à toute la paroisse."
     },
     {
      "roles": [
       "fidèle",
       "organiste"
      ],
-     "evenement": "Le fidèle demande à l'organiste de jouer sa chanson préférée."
+     "evenement": "Le fidèle a payé l'organiste pour jouer sa chanson préférée, en plein enterrement."
     },
     {
      "roles": [
       "fidèle",
       "bedeau"
      ],
-     "evenement": "Le bedeau passe la quête, et le fidèle demande la monnaie."
+     "evenement": "Le fidèle a repris sa pièce dans le panier de la quête, et le bedeau l'a vu."
     },
     {
      "roles": [
@@ -8799,7 +8799,7 @@
       "sacristain",
       "bedeau"
      ],
-     "evenement": "Le sacristain et le bedeau veulent chacun allumer les cierges."
+     "evenement": "Le sacristain et le bedeau ont allumé les cierges en même temps, et la nappe de l'autel a pris feu."
     },
     {
      "roles": [
@@ -8827,21 +8827,21 @@
       "choriste",
       "bedeau"
      ],
-     "evenement": "Les cloches du bedeau couvrent le solo du choriste."
+     "evenement": "Les cloches du bedeau ont couvert le solo du choriste, le jour où l'évêque est venu l'écouter."
     },
     {
      "roles": [
       "choriste",
       "mariée"
      ],
-     "evenement": "La mariée demande au choriste de chanter une chanson de son groupe préféré."
+     "evenement": "Le choriste a remplacé le chant d'entrée de la mariée par sa propre composition."
     },
     {
      "roles": [
       "choriste",
       "touriste"
      ],
-     "evenement": "Le touriste filme le choriste et lui demande de recommencer."
+     "evenement": "Le touriste a filmé la fausse note du choriste, et la vidéo est déjà en ligne."
     },
     {
      "roles": [
@@ -8876,14 +8876,14 @@
       "bedeau",
       "touriste"
      ],
-     "evenement": "Le touriste demande au bedeau de le laisser sonner les cloches."
+     "evenement": "Le touriste a sonné les cloches à la volée, et le bedeau voit tout le village arriver."
     },
     {
      "roles": [
       "mariée",
       "touriste"
      ],
-     "evenement": "Le touriste demande à la mariée de poser avec lui devant l'église."
+     "evenement": "Le touriste s'est glissé sur la photo de mariage, à côté de la mariée, et c'est la seule réussie."
     }
    ]
   }

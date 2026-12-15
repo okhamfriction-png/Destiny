@@ -86197,7 +86197,7 @@ s=s.a6b(s.w+1)}return s},
 $S:0}
 A.a0_.prototype={
 t(a3){var s,r,q,p,o,n,m,l,k,j,i,h,g,f=null,e=A.w(a3).f,d=A.w(a3).r,c=A.a7(a3),b=new A.apG(d),a=b.$1("titre"),a0=A.c8(A.oj(A.aU(22),A.NC("assets/images/logo_destiny.png",new A.apF(c),f,!1,92,92),B.bI),f,f),a1=b.$1("sous_titre"),a2=t.N
-a2=b.$2("version",A.B(["version","2.23.0"],a2,a2))
+a2=b.$2("version",A.B(["version","2.23.1"],a2,a2))
 s=c.a
 a2=A.c8(A.d(a2,f,f,f,f,f,A.I(f,f,s?B.L:B.K,f,f,f,f,f,"Montserrat",f,f,13.5,f,f,f,f,f,!0,f,f,f,f,f,f,f,f),f,f,f),f,f)
 r=b.$1("ce_qu_on_y_fait")
@@ -87896,7 +87896,7 @@ $2(a,b){return this.a.O("credits."+a,b)},
 $1(a){return this.$2(a,B.I)},
 $S:6}
 A.b4z.prototype={
-$0(){return A.c7U(this.b.b,"2.23.0",this.a)},
+$0(){return A.c7U(this.b.b,"2.23.1",this.a)},
 $S:0}
 A.b4A.prototype={
 $0(){return A.a_u(A.i7(this.a.d,0,null),B.vK,null)},
@@ -88795,7 +88795,7 @@ h.push(a2.$5(B.acb,q,a0.$1("grammaire"),a0.$1("grammaire_aide"),new A.aTF(s,a3))
 h.push(new A.ah(a0.$1("aide"),A.a([a2.$5(B.DS,q,a0.$1("decouvrir"),a0.$1("decouvrir_aide"),new A.aTG(s,a3)),a2.$5(B.a9w,q,a0.$1("contact"),a0.$1("contact_aide"),new A.aTH(s,a3)),a2.$5(B.a9U,q,a0.$1("credits"),a0.$1("credits_aide"),new A.aTI(s,a3)),a2.$5(B.Dy,q,a0.$1("a_propos"),a0.$1("a_propos_aide"),new A.aTJ(s,a3))],i),26,a))
 h.push(B.aj)
 i=t.N
-h.push(A.c8(A.d(a0.$2("version",A.B(["version","2.23.0"],i,i)),a,a,a,a,a,A.N(a3).ok.Q,a,a,a),a,a))
+h.push(A.c8(A.d(a0.$2("version",A.B(["version","2.23.1"],i,i)),a,a,a,a,a,A.N(a3).ok.Q,a,a,a),a,a))
 h.push(new A.Kq(s.c,s.d,a))
 return A.bF(a,h,a,!0,a1)},
 $S:29}
