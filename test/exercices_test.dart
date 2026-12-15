@@ -95,9 +95,9 @@ void main() {
       // 2.18.0 : l'Impro filée (le Duo), « Scène en trois répliques » (CROW en
       // deux répliques) et « Une phrase chacun » (« Oui, et »).
       // En 2.19.0, neuf exercices de « Jouer ensemble » (écoute, accepter et
-      // construire, dialogue) s'ajoutent.
-      expect(carnet.exercices, hasLength(40));
-      expect(carnet.exercices.where((e) => e.categorie != 'Destiny'), hasLength(37));
+      // construire, dialogue) s'ajoutent ; en 2.20.0, Tilt !.
+      expect(carnet.exercices, hasLength(41));
+      expect(carnet.exercices.where((e) => e.categorie != 'Destiny'), hasLength(38));
       for (final id in ['destiny_impro_filee', 'trois_repliques', 'phrase_chacun']) {
         expect(carnet.exercices.map((e) => e.id), isNot(contains(id)));
       }
@@ -311,7 +311,7 @@ void main() {
             return const SizedBox.shrink();
           }));
       expect(repertoire.categories, hasLength(7), reason: 'rien dans « Autres »');
-      expect(repertoire.toutes, hasLength(100));
+      expect(repertoire.toutes, hasLength(101));
       for (final c in repertoire.categories) {
         await _ouvrir(
             tester,
@@ -331,7 +331,10 @@ void main() {
               e.id
           ];
       expect(ids('ensemble', 'ecoute'), containsAll(['compter_ensemble', 'zip_zap_boing', 'balle_sonore', 'clap_qui_circule',
-          'histoire_relais', 'switch_personnages']));
+          'histoire_relais']));
+      // Change, Switch et Tilt : des exercices à part, rangés ensemble.
+      expect(ids('ensemble', 'appels'), ['change', 'switch_personnages', 'tilt']);
+      expect(ids('echauffer', 'spontaneite'), isNot(contains('change')));
       expect(ids('ensemble', 'construire'), containsAll(['oui_mais_oui_et', 'heureusement_malheureusement']));
       expect(ids('ensemble', 'dialogue'), contains('questions_seulement'));
       final maniere = r.categories.firstWhere((c) => c.id == 'maniere');
@@ -349,9 +352,10 @@ void main() {
       // Le Switch a sa fiche, avec son appel.
       final sw = carnet.exercices.firstWhere((e) => e.id == 'switch_personnages');
       expect(sw.appelsCoach, ['Switch !']);
+      expect(carnet.exercices.firstWhere((e) => e.id == 'tilt').appelsCoach, ['Tilt !']);
       final duo = carnet.exercices.firstWhere((e) => e.id == 'destiny_duo');
-      expect(duo.appelsCoach, ['Change !', 'Switch !']);
-      expect(duo.aideAppels, hasLength(2));
+      expect(duo.appelsCoach, isEmpty);
+      expect(duo.explication!.etapes.join(), isNot(contains('Switch')));
     });
 
     testWidgets('un Duo Destiny en deux touches : lieu au hasard, 2 min, pause', (tester) async {
@@ -366,19 +370,15 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('exercice_destiny_duo')));
       await tester.pumpAndSettle();
       expect(find.byType(PreparationExerciceDestinyScreen), findsOneWidget);
-      // Les appels du coach se voient avant de jouer, expliqués.
-      await tester.ensureVisible(find.byKey(const ValueKey('appels_preparation')));
-      expect(find.text('Change !'), findsOneWidget);
-      expect(find.text('Switch !'), findsOneWidget);
-      expect(find.textContaining('On échange les personnages'), findsOneWidget);
+      // Change et Switch ne sont plus dans le Duo : ce sont des exercices à part.
+      expect(find.byKey(const ValueKey('appels_preparation')), findsNothing);
       await tester.ensureVisible(find.byKey(const ValueKey('lancer_exercice_destiny')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('lancer_exercice_destiny')));
       await tester.pumpAndSettle();
       expect(find.byType(ExerciceDestinyScreen), findsOneWidget);
       expect(find.text('02:00'), findsOneWidget);
-      // Et pendant la scène, sous le chrono.
-      expect(find.byKey(const ValueKey('appels_exercice')), findsOneWidget);
+      expect(find.byKey(const ValueKey('appels_exercice')), findsNothing);
       await tester.pump(const Duration(seconds: 3));
       expect(find.text('01:57'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('pause_exercice')));

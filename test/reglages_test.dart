@@ -140,6 +140,9 @@ void main() {
       ),
     );
     expect(find.text(t.t('reglages.destiny')), findsOneWidget);
+    // Les rôles et les banques ont quitté l'accueil : ils sont ici.
+    expect(find.byKey(const ValueKey('entree_roles')), findsOneWidget);
+    expect(find.byKey(const ValueKey('entree_banques')), findsOneWidget);
     expect(find.textContaining('dé'), findsNothing);
     expect(find.textContaining(kVersionAppli), findsOneWidget);
   });

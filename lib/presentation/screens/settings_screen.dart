@@ -19,6 +19,8 @@ import '../destiny/page.dart';
 import '../notes/acces_admin_section.dart';
 import '../theme/destiny_theme.dart';
 import '../reglages/editeur_catalogue_screen.dart';
+import '../roles/panneau_roles.dart' show RolesScreen;
+import '../banques/banques_screen.dart' show BanquesScreen;
 import '../reglages/editeur_dilemmes_screen.dart';
 import '../reglages/grammaire_admin_screen.dart';
 import '../reglages/reglages_destiny_screen.dart';
@@ -100,6 +102,16 @@ class SettingsScreen extends StatelessWidget {
           entree(Icons.palette_outlined, DestinyCouleurs.rose, k('apparence'), k('apparence_aide'),
               () => _ouvrir(context, AppearanceScreen(visualSettings: visualSettings, reglages: reglages))),
           SectionDestiny(titre: k('donnees'), enfants: [
+            KeyedSubtree(
+              key: const ValueKey('entree_roles'),
+              child: entree(Icons.badge_outlined, DestinyCouleurs.rose, t.t('troupe.entrees.roles'),
+                  t.t('troupe.entrees.roles_aide'), () => _ouvrir(context, RolesScreen(catalogue: catalogStore))),
+            ),
+            KeyedSubtree(
+              key: const ValueKey('entree_banques'),
+              child: entree(Icons.inventory_2_outlined, DestinyCouleurs.lavande, t.t('troupe.entrees.banques'),
+                  t.t('troupe.entrees.banques_aide'), () => _ouvrir(context, BanquesScreen(catalogue: catalogStore))),
+            ),
             entree(Icons.tune_rounded, DestinyCouleurs.corail, k('catalogue'), k('catalogue_aide'),
                 () => _ouvrir(context, EditeurCatalogueScreen(catalogue: catalogStore))),
             entree(Icons.place_outlined, DestinyCouleurs.turquoise, k('details_lieux'), k('details_lieux_aide'),

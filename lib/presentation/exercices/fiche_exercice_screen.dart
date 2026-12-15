@@ -510,6 +510,11 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> with Pastille
                   conduite: conduite,
                 ),
               ),
+              // Ce que le coach peut crier (« Change ! »), sous le chrono.
+              if (e.appelsCoach.isNotEmpty) ...[
+                const SizedBox(height: 18),
+                AppelsCoach(key: const ValueKey('fiche_appels'), appels: e.appelsCoach, aides: e.aideAppels),
+              ],
               // L'outil du coach des exercices de danger : les niveaux, le
               // ralenti, les statuts.
               if (conduite != null && e.outil != OutilCoach.aucun) ...[

@@ -2,6 +2,12 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.20.0 — L'accueil plus clair (décembre 2026)
+
+- **L'accueil va droit au but.** « Préparer un spectacle », puis trois grosses icônes sans texte : le Duo à gauche (prêt à lancer), les exercices au milieu, l'historique des spectacles à droite. « Jouer une histoire », la Bibliothèque et le minuteur ne sont plus sur l'accueil (ils ont leur onglet ou leur bouton).
+- **Les Rôles et les Banques sont dans les réglages**, rubrique « Les données ».
+- **Change, Switch et Tilt : des exercices à part entière.** Ils quittent le Duo et se retrouvent ensemble dans Jouer ensemble › Les appels du coach. Nouveau : **Tilt !**, on installe une routine tranquille, et au signal du coach un événement casse la routine et change ce qui lie les personnages.
+
 ## 2.19.0 — Les favoris d'abord, et jouer ensemble (décembre 2026)
 
 - **On arrive sur les favoris.** L'onglet Favoris est à gauche et s'ouvre d'office ; les catégories sont à droite. Le « principe du jour » a disparu.

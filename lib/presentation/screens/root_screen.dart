@@ -182,9 +182,7 @@ class _RootScreenState extends State<RootScreen> {
       ),
       TroupeScreen(
         contexte: contexteTroupe,
-        versJouer: () => setState(() => _index = 0),
         versExercices: () => setState(() => _index = 2),
-        versBibliotheque: _ouvrirBibliotheque,
       ),
       ExercicesScreen(
         audioService: widget.audioService,

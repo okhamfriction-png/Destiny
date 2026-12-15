@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../../application/exercices/seance_exercice_destiny.dart';
 import '../../application/son/regie_son.dart';
 import '../../application/services/assistant_jeu.dart';
 import '../../application/services/audio_service.dart';
@@ -11,16 +12,16 @@ import '../../application/state/reglages_destiny.dart';
 import '../../application/state/relation_cheatsheet.dart';
 import '../../application/state/troupe_store.dart';
 import '../../application/state/visual_settings.dart';
+import '../../domain/exercices/exercices_destiny.dart';
 import '../../domain/grammaire/chronos.dart';
 import '../../domain/grammaire/textes.dart';
 import '../../domain/repositories/catalog_store.dart';
 import '../../domain/troupe/session.dart';
-import '../banques/banques_screen.dart';
+import '../../infrastructure/datasources/exercices_source.dart';
 import '../destiny/composants.dart';
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
-import '../minuteur/minuteur_screen.dart';
-import '../roles/panneau_roles.dart';
+import '../exercices/destiny/exercices_destiny_section.dart';
 import '../theme/destiny_theme.dart';
 import 'debrief_screen.dart';
 import 'echauffement_screen.dart';
@@ -123,15 +124,11 @@ class TroupeScreen extends StatelessWidget {
   const TroupeScreen({
     super.key,
     required this.contexte,
-    required this.versJouer,
     required this.versExercices,
-    required this.versBibliotheque,
   });
 
   final ContexteTroupe contexte;
-  final VoidCallback versJouer;
   final VoidCallback versExercices;
-  final VoidCallback versBibliotheque;
 
   @override
   Widget build(BuildContext context) {
@@ -208,51 +205,35 @@ class TroupeScreen extends StatelessWidget {
                       onPressed: () => _nouveau(context),
                       label: Text(t.t('troupe.preparer')),
                     ),
-                  const SizedBox(height: 24),
-                  ElementListe(
-                    titre: t.t('troupe.entrees.jouer'),
-                    devant: const Icon(Icons.auto_stories_rounded, color: DestinyCouleurs.corail),
-                    onTap: versJouer,
-                  ),
-                  ElementListe(
-                    titre: t.t('troupe.entrees.bibliotheque'),
-                    devant: Icon(Icons.menu_book_rounded, color: c.or),
-                    onTap: versBibliotheque,
-                  ),
-                  ElementListe(
-                    key: const ValueKey('entree_minuteur'),
-                    titre: t.t('troupe.entrees.minuteur'),
-                    sousTitre: t.t('troupe.entrees.minuteur_aide'),
-                    devant: const Icon(Icons.timer_outlined, color: DestinyCouleurs.ambre),
-                    onTap: () => ouvrirMinuteurLibre(context),
-                  ),
-                  ElementListe(
-                    key: const ValueKey('entree_roles'),
-                    titre: t.t('troupe.entrees.roles'),
-                    sousTitre: t.t('troupe.entrees.roles_aide'),
-                    devant: const Icon(Icons.badge_outlined, color: DestinyCouleurs.rose),
-                    onTap: () => Navigator.of(context)
-                        .push(MaterialPageRoute(builder: (_) => RolesScreen(catalogue: contexte.catalogue))),
-                  ),
-                  ElementListe(
-                    titre: t.t('troupe.entrees.exercice'),
-                    devant: const Icon(Icons.self_improvement_rounded, color: DestinyCouleurs.turquoise),
-                    onTap: versExercices,
-                  ),
-                  ElementListe(
-                    titre: t.t('troupe.entrees.historique'),
-                    devant: const Icon(Icons.history_rounded, color: DestinyCouleurs.ciel),
-                    onTap: () => Navigator.of(context)
-                        .push(MaterialPageRoute(builder: (_) => HistoriqueScreen(contexte: contexte))),
-                  ),
-                  ElementListe(
-                    key: const ValueKey('entree_banques'),
-                    titre: t.t('troupe.entrees.banques'),
-                    sousTitre: t.t('troupe.entrees.banques_aide'),
-                    devant: const Icon(Icons.inventory_2_outlined, color: DestinyCouleurs.lavande),
-                    onTap: () => Navigator.of(context)
-                        .push(MaterialPageRoute(builder: (_) => BanquesScreen(catalogue: contexte.catalogue))),
-                  ),
+                  const SizedBox(height: 16),
+                  // Trois grosses icônes, sans texte : le Duo, les exercices,
+                  // l'historique des spectacles.
+                  Row(children: [
+                    _Tuile(
+                      key: const ValueKey('accueil_duo'),
+                      icone: Icons.people_alt_rounded,
+                      couleur: DestinyCouleurs.rose,
+                      libelle: t.t('exercices.destiny.duo'),
+                      onTap: () => _ouvrirDuo(context),
+                    ),
+                    const SizedBox(width: 12),
+                    _Tuile(
+                      key: const ValueKey('accueil_exercices'),
+                      icone: Icons.self_improvement_rounded,
+                      couleur: DestinyCouleurs.turquoise,
+                      libelle: t.t('troupe.entrees.exercice'),
+                      onTap: versExercices,
+                    ),
+                    const SizedBox(width: 12),
+                    _Tuile(
+                      key: const ValueKey('accueil_historique'),
+                      icone: Icons.history_rounded,
+                      couleur: DestinyCouleurs.ciel,
+                      libelle: t.t('troupe.entrees.historique'),
+                      onTap: () => Navigator.of(context)
+                          .push(MaterialPageRoute(builder: (_) => HistoriqueScreen(contexte: contexte))),
+                    ),
+                  ]),
                 ]),
               ),
             ),
@@ -262,9 +243,63 @@ class TroupeScreen extends StatelessWidget {
     );
   }
 
+  /// Le Duo, comme depuis les favoris : réglé pour lancer tout de suite.
+  Future<void> _ouvrirDuo(BuildContext context) async {
+    final ctx = ContexteExercicesDestiny.courant ??
+        ContexteExercicesDestiny(
+          audio: contexte.audio,
+          reglages: ReglagesExercicesDestinyStore()..charger(),
+          carnet: await chargerCarnetExercices(),
+          regieSon: contexte.regieSon,
+          musique: contexte.musique,
+          catalogue: contexte.catalogue,
+        );
+    if (!context.mounted) return;
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+        builder: (_) => PreparationExerciceDestinyScreen(contexte: ctx, exercice: ExerciceDestiny.duo)));
+  }
+
   Future<void> _nouveau(BuildContext context) async {
     final s = await contexte.store.nouvelle();
     if (context.mounted) await ouvrirEtape(context, contexte, s);
+  }
+}
+
+/// Une grosse icône de l'accueil, sans texte (son nom est lu par le lecteur
+/// d'écran et s'affiche au survol).
+class _Tuile extends StatelessWidget {
+  const _Tuile({super.key, required this.icone, required this.couleur, required this.libelle, required this.onTap});
+
+  final IconData icone;
+  final Color couleur;
+  final String libelle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.destiny;
+    return Expanded(
+      child: Tooltip(
+        message: libelle,
+        child: Semantics(
+          button: true,
+          label: libelle,
+          excludeSemantics: true,
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(16),
+              onTap: onTap,
+              child: Ink(
+                height: 96,
+                decoration: decorCarte(c),
+                child: Center(child: Icon(icone, size: 48, color: couleur)),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 

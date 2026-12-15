@@ -19,7 +19,9 @@ import 'package:destiny/domain/troupe/session.dart';
 import 'package:destiny/presentation/destiny/donnees.dart';
 import 'package:destiny/presentation/theme/destiny_theme.dart';
 import 'package:destiny/presentation/destiny/composants.dart';
+import 'package:destiny/presentation/exercices/destiny/exercices_destiny_section.dart';
 import 'package:destiny/presentation/troupe/composants_troupe.dart';
+import 'package:destiny/presentation/troupe/historique_screen.dart';
 import 'package:destiny/presentation/troupe/echauffement_screen.dart';
 import 'package:destiny/presentation/troupe/regie_screen.dart';
 import 'package:destiny/presentation/troupe/troupe_screen.dart';
@@ -183,13 +185,71 @@ void main() {
         theme: themeDestiny(g, sombre: true),
         builder: (context, child) => DestinyDonnees(grammaire: g, textes: t, child: child!),
         home: Scaffold(
-          body: TroupeScreen(contexte: ctx, versJouer: () {}, versExercices: () {}, versBibliotheque: () {}),
+          body: TroupeScreen(contexte: ctx, versExercices: () {}),
         ),
       ));
       await tester.pumpAndSettle();
       expect(find.text(t.t('troupe.reprendre_type.${type.name}')), findsOneWidget, reason: type.name);
       expect(find.text(t.t('troupe.reprendre', {'etape': t.t('troupe.etapes.regie')})), findsNothing);
     }
+  });
+
+  testWidgets('l\'accueil : préparer un spectacle, puis trois grosses icônes sans texte (Duo, exercices, historique)',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    var versExercices = 0;
+    final ctx = ContexteTroupe(
+      store: TroupeStore(),
+      reglages: ReglagesDestiny(),
+      catalogue: catalogue,
+      audio: AudioService()..setMuted(true),
+      musique: MusicController(),
+      visuels: VisualSettings(),
+    );
+    await tester.pumpWidget(MaterialApp(
+      theme: themeDestiny(g, sombre: true),
+      builder: (context, child) => DestinyDonnees(grammaire: g, textes: t, child: child!),
+      home: Scaffold(body: TroupeScreen(contexte: ctx, versExercices: () => versExercices++)),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text(t.t('troupe.preparer')), findsOneWidget);
+    // Plus de « Jouer une histoire », de bibliothèque, de minuteur, de rôles
+    // ni de banques (rôles et banques sont dans les réglages).
+    for (final x in ['Jouer une histoire', 'Explorer la bibliothèque', 'Minuteur', 'Rôles', 'Banques']) {
+      expect(find.text(x), findsNothing, reason: x);
+    }
+    for (final k in ['entree_minuteur', 'entree_roles', 'entree_banques']) {
+      expect(find.byKey(ValueKey(k)), findsNothing, reason: k);
+    }
+    // Les trois icônes, sans texte, sous « Préparer un spectacle » : le Duo à
+    // gauche, l'historique à droite.
+    final duo = tester.getCenter(find.byKey(const ValueKey('accueil_duo')));
+    final exos = tester.getCenter(find.byKey(const ValueKey('accueil_exercices')));
+    final histo = tester.getCenter(find.byKey(const ValueKey('accueil_historique')));
+    expect(duo.dx, lessThan(exos.dx));
+    expect(exos.dx, lessThan(histo.dx));
+    expect(duo.dy, greaterThan(tester.getCenter(find.text(t.t('troupe.preparer'))).dy));
+    expect(find.text(t.t('troupe.entrees.historique')), findsNothing);
+    expect(find.text(t.t('troupe.entrees.exercice')), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('accueil_exercices')));
+    expect(versExercices, 1);
+    await tester.tap(find.byKey(const ValueKey('accueil_historique')));
+    await tester.pumpAndSettle();
+    expect(find.byType(HistoriqueScreen), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.runAsync(() async {
+      await tester.tap(find.byKey(const ValueKey('accueil_duo')));
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    });
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byType(PreparationExerciceDestinyScreen), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('un spectacle de bout en bout', (tester) async {
@@ -212,7 +272,7 @@ void main() {
       theme: themeDestiny(g, sombre: true),
       builder: (context, child) => DestinyDonnees(grammaire: g, textes: t, child: child!),
       home: Scaffold(
-        body: TroupeScreen(contexte: ctx, versJouer: () {}, versExercices: () {}, versBibliotheque: () {}),
+        body: TroupeScreen(contexte: ctx, versExercices: () {}),
       ),
     ));
     await tester.pumpAndSettle();

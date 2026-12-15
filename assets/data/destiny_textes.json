@@ -623,12 +623,8 @@
       "terminee": "terminé"
     },
     "entrees": {
-      "jouer": "Jouer une histoire",
-      "bibliotheque": "Explorer la bibliothèque",
       "exercice": "Faire un exercice",
       "historique": "Historique des spectacles",
-      "minuteur": "Minuteur",
-      "minuteur_aide": "Un minuteur libre, avec tours et pauses",
       "roles": "Rôles",
       "roles_aide": "Tirer prénoms, rôles et relations par duo",
       "banques": "Banques",

@@ -134,7 +134,7 @@ void main() {
       );
       await _ouvrir(
         tester,
-        Scaffold(body: TroupeScreen(contexte: ctx, versJouer: () {}, versExercices: () {}, versBibliotheque: () {})),
+        Scaffold(body: TroupeScreen(contexte: ctx, versExercices: () {})),
       );
       expect(tester.takeException(), isNull);
     });
