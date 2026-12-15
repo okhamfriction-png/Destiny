@@ -83,10 +83,31 @@ class SettingsScreen extends StatelessWidget {
         );
 
     return ListenableBuilder(
-      listenable: Listenable.merge([visualSettings, aiSettings]),
+      listenable: Listenable.merge([visualSettings, aiSettings, reglages]),
       builder: (context, _) => PageDestiny(
         titre: k('titre'),
         enfants: [
+          // Le thème, sous la main : sombre, clair, ou comme le téléphone.
+          SegmentedButton<ThemeDestiny>(
+            key: const ValueKey('choix_theme'),
+            showSelectedIcon: false,
+            segments: [
+              for (final (th, icone) in const [
+                (ThemeDestiny.sombre, Icons.dark_mode_rounded),
+                (ThemeDestiny.clair, Icons.light_mode_rounded),
+                (ThemeDestiny.auto, Icons.brightness_auto_rounded),
+              ])
+                ButtonSegment(
+                  value: th,
+                  icon: Icon(icone),
+                  label: Text(k('themes_courts.${th.name}'), maxLines: 1, softWrap: false),
+                  tooltip: k('themes.${th.name}'),
+                ),
+            ],
+            selected: {reglages.theme},
+            onSelectionChanged: (x) => reglages.changer(theme: x.first),
+          ),
+          const SizedBox(height: 14),
           entree(Icons.flash_on_rounded, c.bleuDestiny, k('destiny'), k('destiny_aide'), () => _ouvrir(
                 context,
                 ReglagesDestinyScreen(

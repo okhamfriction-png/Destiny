@@ -143,6 +143,14 @@ void main() {
     // Les rôles et les banques ont quitté l'accueil : ils sont ici.
     expect(find.byKey(const ValueKey('entree_roles')), findsOneWidget);
     expect(find.byKey(const ValueKey('entree_banques')), findsOneWidget);
+    // Le thème, tout en haut : sombre, clair, ou comme le téléphone.
+    final theme = find.byKey(const ValueKey('choix_theme'));
+    expect(r.theme, ThemeDestiny.sombre);
+    for (final (nom, attendu) in [('Clair', ThemeDestiny.clair), ('Auto', ThemeDestiny.auto), ('Sombre', ThemeDestiny.sombre)]) {
+      await tester.tap(find.descendant(of: theme, matching: find.text(nom)));
+      await tester.pumpAndSettle();
+      expect(r.theme, attendu, reason: nom);
+    }
     expect(find.textContaining('dé'), findsNothing);
     expect(find.textContaining(kVersionAppli), findsOneWidget);
   });

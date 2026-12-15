@@ -293,11 +293,22 @@ void main() {
       await tester.pumpAndSettle();
       final r = tester.widget<PanneauRoles>(_cle('exercice_roles')).controleur;
       complet(r, joueurs);
+      // Dans un exercice : rien que les rôles et « Tout relancer » (ni
+      // annonce en grand, ni règles de la relation).
+      expect(_cle('roles_tout_relancer'), findsOneWidget);
+      expect(_cle('roles_annonce'), findsNothing);
+      expect(_cle('roles_regles'), findsNothing);
+      // F ou M : dans les filtres du comédien.
+      expect(_cle('genre_0'), findsNothing);
+      await tester.tap(_cle('filtres_0'));
+      await tester.pumpAndSettle();
       for (final (cle, feminin) in [('genre_f', true), ('genre_m', false)]) {
         await tester.tap(find.descendant(of: _cle('genre_0'), matching: find.text(t.t('roles.$cle'))));
         await tester.pump();
         expect(r.tirage.roles[0].feminin, feminin);
       }
+      Navigator.of(tester.element(_cle('genre_0'))).pop();
+      await tester.pumpAndSettle();
       await tester.tap(_cle('lancer_exercice_destiny'));
       await tester.pumpAndSettle();
       // Pendant le jeu : tout est sous les yeux, figé.

@@ -84,7 +84,7 @@ void main() {
     });
   });
 
-  testWidgets('dans le panneau des rôles, un menu par comédien : « Occidental » par défaut', (tester) async {
+  testWidgets('dans le panneau des rôles, les filtres de chaque comédien : « Occidental » par défaut', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -96,23 +96,28 @@ void main() {
       home: Scaffold(body: SingleChildScrollView(child: PanneauRoles(controleur: r, reglerNombre: false))),
     ));
     await tester.pumpAndSettle();
-    expect(find.descendant(of: find.byKey(const ValueKey('origine_0')), matching: find.text('Occidental')),
-        findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('origine_0')));
+    // Les filtres du comédien : son genre et l'origine de son prénom.
+    await tester.tap(find.byKey(const ValueKey('filtres_0')));
     await tester.pumpAndSettle();
     for (final o in ['Occidental', 'Maghrébin', 'Africain', 'Asiatique', 'Tous mélangés']) {
-      expect(find.text(o), findsWidgets, reason: o);
+      expect(find.text(o), findsOneWidget, reason: o);
     }
+    ChoiceChip puce(String o) => tester.widget<ChoiceChip>(find.byKey(ValueKey('origine_0_$o')));
+    expect(puce('occidental').selected, isTrue);
     await tester.tap(find.byKey(const ValueKey('origine_0_asiatique')));
     await tester.pumpAndSettle();
-    expect(find.descendant(of: find.byKey(const ValueKey('origine_0')), matching: find.text('Asiatique')),
-        findsOneWidget);
+    expect(puce('asiatique').selected, isTrue);
+    expect(puce('occidental').selected, isFalse);
+    // Le prénom change tout de suite, dans les filtres comme sur la carte.
     final prenom = tester.widget<Text>(find.byKey(const ValueKey('prenom_0'))).data!;
     expect(banque.origineDe(prenom), OriginePrenom.asiatique);
+    expect(tester.widget<Text>(find.byKey(const ValueKey('filtres_prenom_0'))).data, prenom);
+    Navigator.of(tester.element(find.byKey(const ValueKey('filtres_prenom_0')))).pop();
+    await tester.pumpAndSettle();
     // Verrouillé pendant le jeu : plus de menu.
     r.verrouiller();
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('origine_0')), findsNothing);
+    expect(find.byKey(const ValueKey('filtres_0')), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

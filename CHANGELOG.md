@@ -2,6 +2,14 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.21.0 — Les exercices, plus propres (décembre 2026)
+
+- **Les exercices, plus propres.** Le lieu en haut, avec son **dé** à droite : on le touche, il tourne et tire un autre lieu. Les rôles tout de suite dessous : une pastille de couleur par comédien, le prénom en grand, le rôle, ce qui les lie, ce qui se passe. « Tout relancer » seul, au milieu. La musique et la durée en deux petites lignes à icône.
+- **Trois durées seulement : 2 min, 3 min, ou Libre.** Partout dans les exercices.
+- **Moins de boutons.** « Annoncer en grand » et « Les règles de la relation » quittent les écrans d'exercice (les règles restent dans le « ? »). F / M et l'origine du prénom sont dans les filtres du comédien, l'icône à côté de son prénom.
+- **La règle d'or du jour en une phrase** sur l'accueil ; on la touche pour la lire en entier.
+- **Sombre, Clair ou Auto** : le thème se choisit d'une touche, tout en haut des réglages.
+
 ## 2.20.0 — L'accueil plus clair (décembre 2026)
 
 - **L'accueil va droit au but.** « Préparer un spectacle », puis trois grosses icônes sans texte : le Duo à gauche (prêt à lancer), les exercices au milieu, l'historique des spectacles à droite. « Jouer une histoire », la Bibliothèque et le minuteur ne sont plus sur l'accueil (ils ont leur onglet ou leur bouton).

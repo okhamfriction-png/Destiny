@@ -460,8 +460,10 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> with Pastille
                 label: Text(k('ouvrir_exercice_lie')),
               ),
             ],
+            // Le lieu (et son dé), puis les rôles : pas de titre, les icônes
+            // disent ce que c'est.
             if (_avecLieu)
-              SectionDestiny(titre: _avecRoles ? k('lieu_et_roles') : k('lieu'), enfants: [
+              _Bloc(enfants: [
                 if (_lieux == null)
                   const Center(child: CircularProgressIndicator())
                 else
@@ -480,6 +482,7 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> with Pastille
                   PanneauRoles(
                     controleur: roles,
                     conduite: conduite,
+                    epure: true,
                     // A et B : toujours deux.
                     reglerNombre: !e.inverseParTour,
                     nombreMin: _nombreMin,
@@ -491,13 +494,7 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> with Pastille
                 ],
               ]),
             if (aTirer.isNotEmpty) SectionDestiny(titre: k('coach.preparer'), enfants: aTirer),
-            if (musique != null && !libre)
-              SectionDestiny(
-                key: const ValueKey('fiche_musique'),
-                titre: k('musique'),
-                enfants: [ChoixMusiqueActe(musique: musique)],
-              ),
-            SectionDestiny(titre: k('chrono'), enfants: [
+            _Bloc(enfants: [
               ListenableBuilder(
                 listenable: _m,
                 builder: (context, _) => ChronoExercice(
@@ -510,6 +507,11 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> with Pastille
                   conduite: conduite,
                 ),
               ),
+              // La musique, sous la durée : une ligne.
+              if (musique != null && !libre) ...[
+                const SizedBox(height: 12),
+                ChoixMusiqueActe(key: const ValueKey('fiche_musique'), musique: musique),
+              ],
               // Ce que le coach peut crier (« Change ! »), sous le chrono.
               if (e.appelsCoach.isNotEmpty) ...[
                 const SizedBox(height: 18),
@@ -570,6 +572,19 @@ class BoutonEvenement extends StatelessWidget {
       },
     );
   }
+}
+
+/// Un bloc de la fiche, sans titre : il se reconnaît à ses icônes.
+class _Bloc extends StatelessWidget {
+  const _Bloc({required this.enfants});
+
+  final List<Widget> enfants;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: 22),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: enfants),
+      );
 }
 
 /// Tout ce qui explique un exercice de la grammaire, dans la bulle d'aide :

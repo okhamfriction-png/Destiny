@@ -6,6 +6,7 @@ import '../../application/minuteur/minuteur_controller.dart';
 import '../../domain/grammaire/modeles.dart';
 import '../destiny/donnees.dart';
 import '../minuteur/minuteur_screen.dart';
+import 'reglages_compacts.dart';
 import '../theme/destiny_theme.dart';
 
 /// Le chrono d'un exercice, sur sa fiche : un seul temps, sans tours. Il
@@ -133,10 +134,15 @@ class ChronoExercice extends StatelessWidget {
               ]),
             ]),
           ),
-          // La durée se règle tant que le chrono n'est pas parti.
+          // La durée se règle tant que le chrono n'est pas parti : 2 min,
+          // 3 min, ou libre.
           if (!lance) ...[
-            const SizedBox(height: 10),
-            EditeurReglageMinuteur(reglage: reglage, onChanged: onReglage, avecTours: false),
+            const SizedBox(height: 14),
+            ChoixDureeExercice(
+              dureeS: reglage.dureeS,
+              pasS: reglage.dureeS < 60 ? 5 : 30,
+              onChanged: (s) => onReglage(reglage.copie(dureeS: s)),
+            ),
           ],
         ]);
       },
@@ -153,26 +159,26 @@ class ChoixMusiqueActe extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.textes;
-    final c = context.destiny;
     return ListenableBuilder(
       listenable: musique,
       builder: (context, _) {
-        Widget puce(int acte) {
-          final choisi = musique.acte == acte;
-          return ChoiceChip(
-            key: ValueKey('musique_acte_$acte'),
-            label: Text(acte == 0
-                ? t.t('exercices.musique_sans')
-                : t.t('exercices.destiny.acte_n', {'n': '$acte'})),
-            selected: choisi,
-            showCheckmark: false,
-            selectedColor: c.or.withValues(alpha: 0.3),
-            side: BorderSide(color: choisi ? c.titre : c.filet),
-            onSelected: (_) => musique.acte = acte,
-          );
-        }
-
-        return Wrap(spacing: 8, runSpacing: 8, children: [for (var a = 0; a <= 4; a++) puce(a)]);
+        const couleur = DestinyCouleurs.lavande;
+        return LigneReglage(
+          icone: Icons.music_note_rounded,
+          couleur: couleur,
+          nom: t.t('exercices.musique'),
+          child: Wrap(spacing: 8, runSpacing: 6, children: [
+            for (var a = 0; a <= 4; a++)
+              PuceReglage(
+                key: ValueKey('musique_acte_$a'),
+                texte: a == 0 ? t.t('exercices.musique_sans_court') : '$a',
+                tooltip: a == 0 ? t.t('exercices.musique_sans') : t.t('exercices.destiny.acte_n', {'n': '$a'}),
+                choisi: musique.acte == a,
+                couleur: couleur,
+                onTap: () => musique.acte = a,
+              ),
+          ]),
+        );
       },
     );
   }

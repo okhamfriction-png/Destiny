@@ -125,10 +125,15 @@ class TroupeScreen extends StatelessWidget {
     super.key,
     required this.contexte,
     required this.versExercices,
+    this.tirage,
   });
 
   final ContexteTroupe contexte;
   final VoidCallback versExercices;
+
+  /// Le tirage de l'accueil (pair : la règle d'or ; impair : la réplique).
+  /// Au hasard à chaque ouverture de l'appli s'il n'est pas donné.
+  final int? tirage;
 
   @override
   Widget build(BuildContext context) {
@@ -137,7 +142,7 @@ class TroupeScreen extends StatelessWidget {
     final c = context.destiny;
     // Tirées au hasard à chaque ouverture de l'appli (et pas à chaque
     // reconstruction de l'écran) : une autre réplique à chaque chargement.
-    final jour = _tirageAccueil;
+    final jour = tirage ?? _tirageAccueil;
     final regle = g.reglesDOr[jour % g.reglesDOr.length];
     final animal = g.animaux[(jour ~/ 2) % g.animaux.length];
     final couleurAnimal = c.famille(g.archetype(animal.archetypeId)!.famille);
@@ -157,18 +162,29 @@ class TroupeScreen extends StatelessWidget {
                   const SizedBox(height: 14),
                   // La règle d'or ou la réplique du jour, au hasard.
                   if (jour.isEven)
-                    CadreLisere(
-                      couleur: c.or,
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        _Surtitre(t.t('troupe.regle_du_jour')),
-                        const SizedBox(height: 6),
-                        Text(regle.titre,
-                            style: TextStyle(
-                                fontFamily: kPoliceTexte, fontWeight: FontWeight.w700, fontSize: 17.5, color: c.titre)),
-                        const SizedBox(height: 4),
-                        Text(regle.texte,
-                            style: TextStyle(fontFamily: kPoliceTexte, fontSize: 15, height: 1.45, color: c.texte)),
-                      ]),
+                    // Une phrase, pas plus : le détail s'ouvre d'une touche.
+                    InkWell(
+                      key: const ValueKey('regle_du_jour'),
+                      borderRadius: BorderRadius.circular(16),
+                      onTap: () => _lireRegle(context, regle.titre, regle.texte),
+                      child: CadreLisere(
+                        couleur: c.or,
+                        child: Row(children: [
+                          Expanded(
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              _Surtitre(t.t('troupe.regle_du_jour')),
+                              const SizedBox(height: 6),
+                              Text(regle.titre,
+                                  style: TextStyle(
+                                      fontFamily: kPoliceTexte,
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 17.5,
+                                      color: c.titre)),
+                            ]),
+                          ),
+                          Icon(Icons.chevron_right_rounded, color: c.texteSecondaire),
+                        ]),
+                      ),
                     )
                   else
                     CadreLisere(
@@ -240,6 +256,28 @@ class TroupeScreen extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+
+  /// La règle d'or en entier, pour qui veut la lire.
+  void _lireRegle(BuildContext context, String titre, String texte) {
+    final c = context.destiny;
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(titre,
+                style: TextStyle(fontFamily: kPoliceTitres, fontSize: 21, fontWeight: FontWeight.w900, color: c.titre)),
+            const SizedBox(height: 10),
+            Text(texte,
+                key: const ValueKey('regle_du_jour_texte'),
+                style: TextStyle(fontFamily: kPoliceTexte, fontSize: 16, height: 1.45, color: c.texte)),
+          ]),
+        ),
+      ),
     );
   }
 

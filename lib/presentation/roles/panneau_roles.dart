@@ -11,6 +11,7 @@ import '../../domain/roles/roles.dart';
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
 import '../exercices/conduite_vues.dart';
+import '../exercices/reglages_compacts.dart';
 import '../theme/destiny_theme.dart';
 import 'cartes_duos.dart';
 
@@ -50,10 +51,15 @@ class PanneauRoles extends StatelessWidget {
     this.nombreMax = 8,
     this.nomsJoueurs = const [],
     this.conduite,
+    this.epure = false,
   });
 
   final RolesController controleur;
   final bool reglerNombre;
+
+  /// Dans un exercice : rien que les rôles et « Tout relancer », au milieu
+  /// (ni annonce en grand, ni règles de la relation).
+  final bool epure;
   final int nombreMin;
   final int nombreMax;
 
@@ -76,10 +82,26 @@ class PanneauRoles extends StatelessWidget {
         final fige = r.verrouille;
         String joueur(int i) =>
             i < nomsJoueurs.length && nomsJoueurs[i].trim().isNotEmpty ? nomsJoueurs[i] : k('joueur', {'n': '${i + 1}'});
+        // Le nom du comédien ne s'affiche que s'il en a un vrai (au spectacle).
+        String? nom(int i) => i < nomsJoueurs.length && nomsJoueurs[i].trim().isNotEmpty ? nomsJoueurs[i] : null;
+        final plusieurs = tirage.duos.length + (tirage.seul == null ? 0 : 1) > 1;
+        final relancer = FilledButton.tonalIcon(
+          key: const ValueKey('roles_tout_relancer'),
+          onPressed: r.lieu.isEmpty && tirage.estVide
+              ? null
+              : () {
+                  r.tirer();
+                  conduite?.tirerArchetypes();
+                },
+          icon: const Icon(Icons.shuffle_rounded),
+          label: Text(k('tout_relancer')),
+        );
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (fige) const CadenasRoles(),
           if (reglerNombre && !fige)
             Row(children: [
+              const PastilleIcone(Icons.groups_rounded, couleur: DestinyCouleurs.rose, taille: 40),
+              const SizedBox(width: 12),
               Expanded(
                 child: Text(k('joueurs'),
                     style: TextStyle(fontFamily: kPoliceTexte, fontSize: 15, fontWeight: FontWeight.w700, color: c.texte)),
@@ -100,49 +122,73 @@ class PanneauRoles extends StatelessWidget {
                 icon: const Icon(Icons.add_circle_outline_rounded),
               ),
             ]),
+          if (reglerNombre && !fige) const SizedBox(height: 8),
           if (tirage.estVide)
             Paragraphe(k('vide'), italique: true)
           else ...[
             if (r.lieuSansSituation)
               Paragraphe(k('sans_situation'), key: const ValueKey('sans_situation'), italique: true),
             for (var d = 0; d < tirage.duos.length; d++)
-              _CarteDuo(key: ValueKey('duo_$d'), controleur: r, duo: d, joueur: joueur, conduite: conduite),
-            if (tirage.seul != null) _CarteDuo(key: const ValueKey('duo_seul'), controleur: r, joueur: joueur, conduite: conduite),
+              _CarteDuo(
+                  key: ValueKey('duo_$d'),
+                  controleur: r,
+                  duo: d,
+                  joueur: joueur,
+                  nom: nom,
+                  titre: plusieurs,
+                  conduite: conduite),
+            if (tirage.seul != null)
+              _CarteDuo(
+                  key: const ValueKey('duo_seul'), controleur: r, joueur: joueur, nom: nom, titre: true, conduite: conduite),
           ],
-          const SizedBox(height: 10),
-          Wrap(spacing: 10, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+          if (epure) ...[
+            // Au milieu, et discret : « Lancer » reste le seul bouton plein.
             if (!fige)
-              FilledButton.tonalIcon(
-                key: const ValueKey('roles_tout_relancer'),
-                onPressed: r.lieu.isEmpty && tirage.estVide
-                    ? null
-                    : () {
-                        r.tirer();
-                        conduite?.tirerArchetypes();
-                      },
-                icon: const Icon(Icons.shuffle_rounded),
-                label: Text(k('tout_relancer')),
+              Center(
+                child: OutlinedButton.icon(
+                  key: const ValueKey('roles_tout_relancer'),
+                  onPressed: relancer.onPressed,
+                  icon: const Icon(Icons.shuffle_rounded),
+                  label: Text(k('tout_relancer')),
+                ),
               ),
-            if (!tirage.estVide)
-              OutlinedButton.icon(
-                key: const ValueKey('roles_annonce'),
-                onPressed: () => Navigator.of(context)
-                    .push(MaterialPageRoute<void>(builder: (_) => AnnonceRolesScreen(controleur: r, conduite: conduite))),
-                icon: const Icon(Icons.campaign_outlined),
-                label: Text(k('annonce')),
+          ] else ...[
+            const SizedBox(height: 4),
+            Wrap(spacing: 10, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+              if (!fige) relancer,
+              if (!tirage.estVide)
+                OutlinedButton.icon(
+                  key: const ValueKey('roles_annonce'),
+                  onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(builder: (_) => AnnonceRolesScreen(controleur: r, conduite: conduite))),
+                  icon: const Icon(Icons.campaign_outlined),
+                  label: Text(k('annonce')),
+                ),
+              TextButton.icon(
+                key: const ValueKey('roles_regles'),
+                onPressed: () => ouvrirReglesRelation(context),
+                icon: const Icon(Icons.help_outline_rounded),
+                label: Text(k('regles_titre')),
               ),
-            TextButton.icon(
-              key: const ValueKey('roles_regles'),
-              onPressed: () => ouvrirReglesRelation(context),
-              icon: const Icon(Icons.help_outline_rounded),
-              label: Text(k('regles_titre')),
-            ),
-          ]),
+            ]),
+          ],
         ]);
       },
     );
   }
 }
+
+/// Une couleur par comédien, pour les repérer d'un coup d'œil.
+const List<Color> kCouleursComediens = [
+  DestinyCouleurs.rose,
+  DestinyCouleurs.turquoise,
+  DestinyCouleurs.ciel,
+  DestinyCouleurs.ambre,
+  DestinyCouleurs.lavande,
+  DestinyCouleurs.corail,
+  DestinyCouleurs.cyan,
+  DestinyCouleurs.ia,
+];
 
 /// « Rôles verrouillés jusqu'à la fin ».
 class CadenasRoles extends StatelessWidget {
@@ -168,14 +214,28 @@ class CadenasRoles extends StatelessWidget {
   }
 }
 
-/// La carte d'un duo (ou du joueur seul, [duo] null) : ses comédiens, sa
-/// relation, sa situation, chacun avec son bouton « Relancer ».
+/// La carte d'un duo (ou du joueur seul, [duo] null) : ses comédiens (une
+/// pastille de couleur, le prénom en grand, le rôle), puis ce qui les lie
+/// et ce qui se passe. Chaque élément se relance d'une touche ; le genre et
+/// l'origine du prénom sont dans les filtres du comédien.
 class _CarteDuo extends StatelessWidget {
-  const _CarteDuo({super.key, required this.controleur, required this.joueur, this.duo, this.conduite});
+  const _CarteDuo({
+    super.key,
+    required this.controleur,
+    required this.joueur,
+    required this.nom,
+    required this.titre,
+    this.duo,
+    this.conduite,
+  });
 
   final RolesController controleur;
   final int? duo;
   final String Function(int) joueur;
+  final String? Function(int) nom;
+
+  /// « Duo 1 », « Seul en scène » : inutile quand il n'y a qu'un duo.
+  final bool titre;
   final ConduiteExercice? conduite;
 
   @override
@@ -195,128 +255,142 @@ class _CarteDuo extends StatelessWidget {
             tooltip: k('relancer_$quoi'),
             visualDensity: VisualDensity.compact,
             onPressed: f,
-            icon: Icon(Icons.refresh_rounded, color: c.titre),
+            icon: Icon(Icons.refresh_rounded, size: 21, color: c.texteSecondaire),
           );
     Widget comedien(int i) {
       final role = tirage.roles[i];
-      return Column(key: ValueKey('role_$i'), crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: 8,
-          runSpacing: 4,
-          children: [
-            Text(joueur(i),
+      final couleur = kCouleursComediens[i % kCouleursComediens.length];
+      final filtre = (i < r.genres.length && r.genres[i] != GenreDemande.peuImporte) ||
+          (i < r.origines.length && r.origines[i] != OriginePrenom.occidental);
+      return Row(key: ValueKey('role_$i'), crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 5),
+          child: Container(
+            width: 32,
+            height: 32,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: couleur, shape: BoxShape.circle),
+            child: Text('${i + 1}',
                 style: TextStyle(
-                    fontFamily: kPoliceTexte, fontSize: 13, fontWeight: FontWeight.w700, color: c.texteSecondaire)),
-            if (!fige)
-              SegmentedButton<GenreDemande>(
-                key: ValueKey('genre_$i'),
-                style: const ButtonStyle(
-                  visualDensity: VisualDensity.compact,
-                  padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 6)),
-                  textStyle: WidgetStatePropertyAll(TextStyle(fontFamily: kPoliceTexte, fontSize: 12.5)),
-                ),
-                showSelectedIcon: false,
-                segments: [
-                  for (final (g, cle) in const [
-                    (GenreDemande.feminin, 'genre_f'),
-                    (GenreDemande.masculin, 'genre_m'),
-                    (GenreDemande.peuImporte, 'genre_x'),
-                  ])
-                    ButtonSegment(value: g, label: Text(k(cle), maxLines: 1, softWrap: false)),
-                ],
-                selected: {r.genres[i]},
-                onSelectionChanged: (s) => r.changerGenre(i, s.first),
-              ),
-            if (!fige) ChoixOriginePrenom(controleur: r, i: i),
-          ],
+                    fontFamily: kPoliceTitres, fontSize: 16, fontWeight: FontWeight.w900, color: c.surOr)),
+          ),
         ),
-        Row(children: [
-          Expanded(
-            child: Text(role.prenom,
-                key: ValueKey('prenom_$i'),
-                style: TextStyle(fontFamily: kPoliceTitres, fontSize: 24, fontWeight: FontWeight.w900, color: c.texte)),
-          ),
-          relance('relancer_prenom_$i', 'prenom', () => r.relancerPrenom(i)),
-        ]),
-        Row(children: [
-          Expanded(
-            child: Text(role.roleAccorde.isEmpty ? '—' : role.roleAccorde,
-                key: ValueKey('metier_$i'),
-                style: TextStyle(fontFamily: kPoliceTexte, fontSize: 16.5, fontWeight: FontWeight.w600, color: c.texte)),
-          ),
-          relance('relancer_metier_$i', 'role', () => r.relancerRole(i)),
-        ]),
-        if (conduite case final x? when !x.secret)
-          if (x.archetypeVisible(i) case final a?)
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            if (nom(i) case final x?)
+              Text(x,
+                  style: TextStyle(
+                      fontFamily: kPoliceTexte, fontSize: 13, fontWeight: FontWeight.w700, color: c.texteSecondaire)),
             Row(children: [
-              Expanded(child: LigneArchetype(key: ValueKey('archetype_$i'), nom: '', archetype: a, taille: 16.5)),
-              relance('relancer_archetype_$i', 'archetype', () => x.relancerArchetype(i)),
+              Expanded(
+                child: Text(role.prenom,
+                    key: ValueKey('prenom_$i'),
+                    style: TextStyle(
+                        fontFamily: kPoliceTitres, fontSize: 24, height: 1.15, fontWeight: FontWeight.w900, color: c.texte)),
+              ),
+              if (!fige)
+                IconButton(
+                  key: ValueKey('filtres_$i'),
+                  tooltip: k('filtres'),
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () => ouvrirFiltresPrenom(context, r, i, joueur(i)),
+                  icon: Icon(Icons.tune_rounded, size: 21, color: filtre ? c.accent(couleur) : c.texteSecondaire),
+                ),
+              relance('relancer_prenom_$i', 'prenom', () => r.relancerPrenom(i)),
             ]),
+            Row(children: [
+              Expanded(
+                child: Text(role.roleAccorde.isEmpty ? '—' : role.roleAccorde,
+                    key: ValueKey('metier_$i'),
+                    style: TextStyle(
+                        fontFamily: kPoliceTexte, fontSize: 16.5, fontWeight: FontWeight.w600, color: c.accent(couleur))),
+              ),
+              relance('relancer_metier_$i', 'role', () => r.relancerRole(i)),
+            ]),
+            if (conduite case final x? when !x.secret)
+              if (x.archetypeVisible(i) case final a?)
+                Row(children: [
+                  Expanded(child: LigneArchetype(key: ValueKey('archetype_$i'), nom: '', archetype: a, taille: 16.5)),
+                  relance('relancer_archetype_$i', 'archetype', () => x.relancerArchetype(i)),
+                ]),
+          ]),
+        ),
       ]);
     }
 
     final relation = d == null ? '' : phraseRelationDuo(context, tirage, d);
     final type = d == null ? null : tirage.duos[d].type;
     final situation = d == null ? '' : tirage.duos[d].situation;
+    Widget ligne(IconData icone, Color couleur, Widget texte, Widget apres) =>
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 2, left: 4, right: 16),
+            child: Icon(icone, size: 24, color: c.accent(couleur)),
+          ),
+          Expanded(child: Padding(padding: const EdgeInsets.only(top: 3), child: texte)),
+          apres,
+        ]);
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.fromLTRB(14, 12, 6, 12),
-      decoration: decorCarte(c, rayon: 14, bordure: actif ? c.titre : null, largeur: actif ? 3 : 1.5),
+      decoration: decorCarte(c, rayon: 16, bordure: actif ? c.titre : null, largeur: actif ? 3 : 1.5),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-          Text((d == null ? k('seul') : k('duo', {'n': '${d + 1}'})).toUpperCase(),
-              style: TextStyle(
-                  fontFamily: kPoliceTexte,
-                  fontSize: 12.5,
-                  letterSpacing: 1.1,
-                  fontWeight: FontWeight.w800,
-                  color: c.titre)),
-          if (actif)
-            Text(k('a_vous'),
-                key: const ValueKey('duo_actif'),
-                style: TextStyle(fontFamily: kPoliceTexte, fontSize: 13, fontWeight: FontWeight.w800, color: c.titre)),
-        ]),
-        const SizedBox(height: 6),
-        comedien(d == null ? tirage.seul! : 2 * d),
-        if (d != null) ...[
-          const SizedBox(height: 8),
-          comedien(2 * d + 1),
-          Divider(color: c.filet, endIndent: 8),
-          Row(children: [
-            Expanded(
-              child: Text.rich(
-                TextSpan(children: [
-                  if (type != null)
-                    TextSpan(
-                        text: '${libelleTypeRelation(context, type)} · ',
-                        style: TextStyle(fontWeight: FontWeight.w800, color: c.titre)),
-                  TextSpan(text: relation),
-                ]),
-                key: ValueKey('lien_$d'),
-                style: TextStyle(fontFamily: kPoliceTexte, fontSize: 15.5, height: 1.35, color: c.texte),
-              ),
-            ),
-            relance('relancer_lien_$d', 'relation', () => r.relancerRelation(d)),
-          ]),
-          if (r.avecSituation && !r.lieuSansSituation) ...[
-            const SizedBox(height: 10),
-            Row(children: [
-              Expanded(
-                child: Text(
-                  situation.isEmpty ? k('sans_situation_paire') : k('situation_phrase', {'texte': situation}),
-                  key: ValueKey('situation_$d'),
+        if (titre || actif) ...[
+          Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            if (titre)
+              Text((d == null ? k('seul') : k('duo', {'n': '${d + 1}'})).toUpperCase(),
                   style: TextStyle(
                       fontFamily: kPoliceTexte,
-                      fontSize: 15.5,
-                      height: 1.35,
-                      fontStyle: situation.isEmpty ? FontStyle.italic : FontStyle.normal,
-                      color: c.texte),
-                ),
+                      fontSize: 12.5,
+                      letterSpacing: 1.1,
+                      fontWeight: FontWeight.w800,
+                      color: c.titre)),
+            if (actif)
+              Text(k('a_vous'),
+                  key: const ValueKey('duo_actif'),
+                  style: TextStyle(fontFamily: kPoliceTexte, fontSize: 13, fontWeight: FontWeight.w800, color: c.titre)),
+          ]),
+          const SizedBox(height: 6),
+        ],
+        comedien(d == null ? tirage.seul! : 2 * d),
+        if (d != null) ...[
+          const SizedBox(height: 10),
+          comedien(2 * d + 1),
+          Divider(color: c.filet, endIndent: 8, height: 22),
+          ligne(
+            type == TypeRelation.famille ? Icons.family_restroom_rounded : Icons.handshake_rounded,
+            DestinyCouleurs.ambre,
+            Text.rich(
+              TextSpan(children: [
+                if (type != null)
+                  TextSpan(
+                      text: '${libelleTypeRelation(context, type)} · ',
+                      style: TextStyle(fontWeight: FontWeight.w800, color: c.titre)),
+                TextSpan(text: relation),
+              ]),
+              key: ValueKey('lien_$d'),
+              style: TextStyle(fontFamily: kPoliceTexte, fontSize: 15.5, height: 1.35, color: c.texte),
+            ),
+            relance('relancer_lien_$d', 'relation', () => r.relancerRelation(d)),
+          ),
+          if (r.avecSituation && !r.lieuSansSituation) ...[
+            const SizedBox(height: 8),
+            ligne(
+              Icons.bolt_rounded,
+              DestinyCouleurs.corail,
+              Text(
+                situation.isEmpty ? k('sans_situation_paire') : k('situation_phrase', {'texte': situation}),
+                key: ValueKey('situation_$d'),
+                style: TextStyle(
+                    fontFamily: kPoliceTexte,
+                    fontSize: 15.5,
+                    height: 1.35,
+                    fontStyle: situation.isEmpty ? FontStyle.italic : FontStyle.normal,
+                    color: c.texte),
               ),
               relance('relancer_situation_$d', 'situation', () => r.relancerSituation(d)),
-            ]),
+            ),
           ],
         ],
       ]),
@@ -324,44 +398,85 @@ class _CarteDuo extends StatelessWidget {
   }
 }
 
-/// L'origine du prénom d'un comédien (occidental par défaut) : un menu, à
-/// côté de son genre ; un autre choix retire son prénom.
-class ChoixOriginePrenom extends StatelessWidget {
-  const ChoixOriginePrenom({super.key, required this.controleur, required this.i});
-
-  final RolesController controleur;
-  final int i;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.textes;
-    final c = context.destiny;
-    final r = controleur;
-    final actuelle = i < r.origines.length ? r.origines[i] : OriginePrenom.occidental;
-    String nom(OriginePrenom o) => t.t('roles.origine.${o.name}');
-    return PopupMenuButton<OriginePrenom>(
-      key: ValueKey('origine_$i'),
-      tooltip: t.t('roles.origine_titre'),
-      initialValue: actuelle,
-      onSelected: (o) => r.changerOrigine(i, o),
-      itemBuilder: (_) => [
-        for (final o in OriginePrenom.values)
-          PopupMenuItem(key: ValueKey('origine_${i}_${o.name}'), value: o, child: Text(nom(o))),
-      ],
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(10, 6, 4, 6),
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), border: Border.all(color: c.filet)),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Text(nom(actuelle), style: TextStyle(fontFamily: kPoliceTexte, fontSize: 12.5, color: c.texte)),
-          Icon(Icons.arrow_drop_down_rounded, size: 20, color: c.texteSecondaire),
-        ]),
+/// Les filtres du prénom d'un comédien : F, M ou peu importe, et l'origine
+/// (occidental par défaut). Un autre choix retire son prénom tout de suite.
+Future<void> ouvrirFiltresPrenom(BuildContext context, RolesController r, int i, String titre) =>
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => ListenableBuilder(
+        listenable: r,
+        builder: (context, _) {
+          final t = context.textes;
+          final c = context.destiny;
+          String k(String x) => t.t('roles.$x');
+          if (i >= r.tirage.roles.length || i >= r.genres.length) return const SizedBox.shrink();
+          final couleur = kCouleursComediens[i % kCouleursComediens.length];
+          final origine = i < r.origines.length ? r.origines[i] : OriginePrenom.occidental;
+          Widget surtitre(String x) => Padding(
+                padding: const EdgeInsets.only(top: 16, bottom: 8),
+                child: Text(x.toUpperCase(),
+                    style: TextStyle(
+                        fontFamily: kPoliceTexte,
+                        fontSize: 12.5,
+                        letterSpacing: 1,
+                        fontWeight: FontWeight.w800,
+                        color: c.texteSecondaire)),
+              );
+          return SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+              child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Text(titre,
+                    style: TextStyle(
+                        fontFamily: kPoliceTexte, fontSize: 13, fontWeight: FontWeight.w700, color: c.texteSecondaire)),
+                Text(r.tirage.roles[i].prenom,
+                    key: ValueKey('filtres_prenom_$i'),
+                    style: TextStyle(
+                        fontFamily: kPoliceTitres, fontSize: 26, fontWeight: FontWeight.w900, color: c.accent(couleur))),
+                surtitre(k('genre_titre')),
+                SegmentedButton<GenreDemande>(
+                  key: ValueKey('genre_$i'),
+                  showSelectedIcon: false,
+                  style: const ButtonStyle(
+                    padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 4)),
+                    textStyle: WidgetStatePropertyAll(
+                        TextStyle(fontFamily: kPoliceTexte, fontSize: 13.5, fontWeight: FontWeight.w700)),
+                  ),
+                  segments: [
+                    for (final (g, cle) in const [
+                      (GenreDemande.feminin, 'genre_f'),
+                      (GenreDemande.masculin, 'genre_m'),
+                      (GenreDemande.peuImporte, 'genre_x'),
+                    ])
+                      ButtonSegment(value: g, label: Text(k(cle), maxLines: 1, softWrap: false)),
+                  ],
+                  selected: {r.genres[i]},
+                  onSelectionChanged: (s) => r.changerGenre(i, s.first),
+                ),
+                surtitre(k('origine_titre')),
+                Wrap(spacing: 8, runSpacing: 6, children: [
+                  for (final o in OriginePrenom.values)
+                    ChoiceChip(
+                      key: ValueKey('origine_${i}_${o.name}'),
+                      label: Text(t.t('roles.origine.${o.name}')),
+                      selected: origine == o,
+                      showCheckmark: false,
+                      selectedColor: c.teinte(couleur),
+                      side: BorderSide(color: origine == o ? c.accent(couleur) : c.filet),
+                      onSelected: (_) => r.changerOrigine(i, o),
+                    ),
+                ]),
+              ]),
+            ),
+          );
+        },
       ),
     );
-  }
-}
 
-/// Le choix du lieu pour les rôles : le lieu tiré ou choisi dans la liste,
-/// « Tirer un lieu », ou un lieu tapé à la main (rôles de secours).
+/// Le choix du lieu pour les rôles : le lieu choisi dans la liste, et à sa
+/// droite un lieu tapé à la main (rôles de secours) et le dé, qui en tire
+/// un autre.
 class ChoixLieuRoles extends StatefulWidget {
   const ChoixLieuRoles({
     super.key,
@@ -410,6 +525,10 @@ class _ChoixLieuRolesState extends State<ChoixLieuRoles> {
     widget.onLieu(source[_rng.nextInt(source.length)]);
   }
 
+  /// « Taper un lieu… », en tête de la liste.
+  static const _libre = '\u0000libre';
+  int _rev = 0;
+
   Future<void> _taper() async {
     final t = context.textes;
     final ctrl = TextEditingController();
@@ -450,36 +569,74 @@ class _ChoixLieuRolesState extends State<ChoixLieuRoles> {
           child: Text(widget.lieu,
               style: TextStyle(fontFamily: kPoliceTitres, fontSize: 20, fontWeight: FontWeight.w800, color: c.texte)),
         ),
-      DropdownButtonFormField<String>(
-        key: const ValueKey('choix_lieu'),
-        initialValue: valeur,
-        isExpanded: true,
-        decoration: InputDecoration(labelText: t.t('roles.lieu')),
-        items: [for (final n in noms) DropdownMenuItem(value: n, child: Text(n))],
-        onChanged: widget.verrouille
-            ? null
-            : (n) {
-                final l = widget.lieux.where((x) => x.nom == n).firstOrNull;
-                if (l != null) widget.onLieu(l);
-              },
-      ),
-      const SizedBox(height: 8),
-      if (!widget.verrouille)
-        Wrap(spacing: 8, runSpacing: 6, children: [
-          FilledButton.tonalIcon(
-            key: const ValueKey('tirer_lieu'),
-            onPressed: widget.lieux.isEmpty ? null : _tirer,
-            icon: const Icon(Icons.casino_outlined),
-            label: Text(t.t('roles.tirer_lieu')),
-          ),
-          if (widget.libre)
-            TextButton.icon(
-              key: const ValueKey('taper_lieu'),
-              onPressed: _taper,
-              icon: const Icon(Icons.edit_outlined),
-              label: Text(t.t('roles.lieu_libre')),
+      Row(children: [
+        Tooltip(
+          message: t.t('roles.lieu'),
+          child: const PastilleIcone(Icons.place_rounded, couleur: DestinyCouleurs.turquoise, taille: 52),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: KeyedSubtree(
+            // La liste suit le lieu tiré.
+            key: ValueKey('liste_lieu_${valeur}_$_rev'),
+            child: DropdownButtonFormField<String>(
+              key: const ValueKey('choix_lieu'),
+              initialValue: valeur,
+              isExpanded: true,
+              hint: Text(t.t('roles.lieu')),
+              style: TextStyle(fontFamily: kPoliceTitres, fontSize: 18, fontWeight: FontWeight.w800, color: c.texte),
+              // Dans le champ : le nom seul ; dans la liste : « Taper un
+              // lieu… » d'abord, puis les lieux.
+              selectedItemBuilder: (_) => [
+                if (widget.libre) const SizedBox.shrink(),
+                for (final n in noms)
+                  Align(alignment: Alignment.centerLeft, child: Text(n, maxLines: 1, overflow: TextOverflow.ellipsis)),
+              ],
+              items: [
+                if (widget.libre)
+                  DropdownMenuItem(
+                    key: const ValueKey('taper_lieu'),
+                    value: _libre,
+                    child: Row(children: [
+                      Icon(Icons.edit_outlined, size: 20, color: c.texteSecondaire),
+                      const SizedBox(width: 10),
+                      Flexible(
+                        child: Text(t.t('roles.lieu_libre'),
+                            style: TextStyle(
+                                fontFamily: kPoliceTexte,
+                                fontSize: 15.5,
+                                fontWeight: FontWeight.w600,
+                                color: c.texteSecondaire)),
+                      ),
+                    ]),
+                  ),
+                for (final n in noms) DropdownMenuItem(value: n, child: Text(n)),
+              ],
+              onChanged: widget.verrouille
+                  ? null
+                  : (n) {
+                      if (n == _libre) {
+                        // Le champ revient au lieu en cours.
+                        setState(() => _rev++);
+                        _taper();
+                        return;
+                      }
+                      final l = widget.lieux.where((x) => x.nom == n).firstOrNull;
+                      if (l != null) widget.onLieu(l);
+                    },
             ),
-        ]),
+          ),
+        ),
+        if (!widget.verrouille) ...[
+          const SizedBox(width: 10),
+          BoutonDe(
+            key: const ValueKey('tirer_lieu'),
+            tooltip: t.t('roles.tirer_lieu'),
+            couleur: DestinyCouleurs.turquoise,
+            onTap: widget.lieux.isEmpty ? null : _tirer,
+          ),
+        ],
+      ]),
     ]);
   }
 }

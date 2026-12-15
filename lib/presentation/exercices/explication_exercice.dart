@@ -195,7 +195,8 @@ class _FicheCarnetScreenState extends State<FicheCarnetScreen> with PastilleMasq
       ],
       enfants: [
         BandeauAffiche(titre: e.nom),
-        SectionDestiny(titre: context.textes.t('exercices.chrono'), enfants: [
+        const SizedBox(height: 22),
+        ...[
           ListenableBuilder(
             listenable: _m,
             builder: (context, _) => ChronoExercice(
@@ -207,7 +208,7 @@ class _FicheCarnetScreenState extends State<FicheCarnetScreen> with PastilleMasq
               onDemarrer: _demarrer,
             ),
           ),
-        ]),
+        ],
         if (e.appelsCoach.isNotEmpty) ...[
           const SizedBox(height: 22),
           AppelsCoach(key: const ValueKey('fiche_appels'), appels: e.appelsCoach, aides: e.aideAppels),

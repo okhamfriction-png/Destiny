@@ -33,8 +33,9 @@ enum ExerciceDestiny {
   bool get minute => this != longForm;
 }
 
-/// Les durées proposées sur l'écran de préparation d'un exercice minuté.
-const List<int> kDureesProposeesS = [90, 120, 180, 300, 480];
+/// Les durées proposées d'office dans un exercice : 2 min, 3 min, puis
+/// « Libre » pour toute autre durée.
+const List<int> kDureesProposeesS = [120, 180];
 
 /// Les réglages des exercices Destiny. Ils ne touchent pas à ceux de la
 /// régie du spectacle.

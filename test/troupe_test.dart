@@ -212,10 +212,19 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       theme: themeDestiny(g, sombre: true),
       builder: (context, child) => DestinyDonnees(grammaire: g, textes: t, child: child!),
-      home: Scaffold(body: TroupeScreen(contexte: ctx, versExercices: () => versExercices++)),
+      home: Scaffold(body: TroupeScreen(contexte: ctx, versExercices: () => versExercices++, tirage: 0)),
     ));
     await tester.pumpAndSettle();
     expect(find.text(t.t('troupe.preparer')), findsOneWidget);
+    // La règle d'or du jour : une phrase. Le détail s'ouvre d'une touche.
+    final regle = g.reglesDOr.first;
+    expect(find.text(regle.titre), findsOneWidget);
+    expect(find.text(regle.texte), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('regle_du_jour')));
+    await tester.pumpAndSettle();
+    expect(tester.widget<Text>(find.byKey(const ValueKey('regle_du_jour_texte'))).data, regle.texte);
+    Navigator.of(tester.element(find.byKey(const ValueKey('regle_du_jour_texte')))).pop();
+    await tester.pumpAndSettle();
     // Plus de « Jouer une histoire », de bibliothèque, de minuteur, de rôles
     // ni de banques (rôles et banques sont dans les réglages).
     for (final x in ['Jouer une histoire', 'Explorer la bibliothèque', 'Minuteur', 'Rôles', 'Banques']) {

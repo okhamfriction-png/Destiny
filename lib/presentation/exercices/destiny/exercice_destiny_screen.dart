@@ -123,7 +123,7 @@ class _ExerciceDestinyScreenState extends State<ExerciceDestinyScreen> {
                             // Un nouveau lieu tiré : les rôles d'abord, on joue ensuite.
                             if (s.roles != null && !s.lance && !s.fini) ...[
                               const SizedBox(height: 14),
-                              PanneauRoles(controleur: s.roles!, reglerNombre: false),
+                              PanneauRoles(controleur: s.roles!, reglerNombre: false, epure: true),
                             ],
                             // Les exercices courts : qui est qui, et ce qui se passe
                             // entre eux, sous les yeux pendant qu'on joue.

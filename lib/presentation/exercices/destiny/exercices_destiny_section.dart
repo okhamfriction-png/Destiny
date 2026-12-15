@@ -24,6 +24,7 @@ import '../../roles/panneau_roles.dart';
 import '../../minuteur/minuteur_screen.dart' show AppelsCoach;
 import '../../theme/destiny_theme.dart';
 import '../explication_exercice.dart';
+import '../reglages_compacts.dart';
 import '../repertoire_exercices.dart';
 import 'exercice_destiny_screen.dart';
 
@@ -434,37 +435,47 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
                       const SizedBox(height: 14),
                       BoutonEntree(conduite: widget.contexte.regieSon?.conduite),
                     ],
-                    SectionDestiny(titre: k('lieu'), espace: 14, enfants: [
-                      KeyedSubtree(
-                        // La liste suit le lieu tiré.
-                        key: ValueKey('lieu_$_lieu'),
-                        child: DropdownButtonFormField<String?>(
-                          key: const ValueKey('choix_lieu'),
-                          initialValue: _lieu,
-                          isExpanded: true,
-                          items: [
-                            DropdownMenuItem(value: null, child: Text(k('au_hasard'))),
-                            for (final l in lieux) DropdownMenuItem(value: l.id, child: Text(l.nom)),
-                          ],
-                          onChanged: (x) {
-                            _couperEntree();
-                            setState(() => _choisirLieu(x));
-                          },
+                    const SizedBox(height: 8),
+                    // Le lieu, et son dé à droite : on le touche, il tourne et
+                    // tire un autre lieu.
+                    Row(children: [
+                      Tooltip(
+                        message: k('lieu'),
+                        child: const PastilleIcone(Icons.place_rounded, couleur: DestinyCouleurs.turquoise, taille: 52),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: KeyedSubtree(
+                          // La liste suit le lieu tiré.
+                          key: ValueKey('lieu_$_lieu'),
+                          child: DropdownButtonFormField<String?>(
+                            key: const ValueKey('choix_lieu'),
+                            initialValue: _lieu,
+                            isExpanded: true,
+                            style: TextStyle(
+                                fontFamily: kPoliceTitres, fontSize: 18, fontWeight: FontWeight.w800, color: c.texte),
+                            items: [
+                              DropdownMenuItem(value: null, child: Text(k('au_hasard'))),
+                              for (final l in lieux) DropdownMenuItem(value: l.id, child: Text(l.nom)),
+                            ],
+                            onChanged: (x) {
+                              _couperEntree();
+                              setState(() => _choisirLieu(x));
+                            },
+                          ),
                         ),
                       ),
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: TextButton.icon(
-                          key: const ValueKey('nouveau_lieu_preparation'),
-                          onPressed: lieux.isEmpty
-                              ? null
-                              : () {
-                                  _couperEntree();
-                                  setState(() => _choisirLieu(null));
-                                },
-                          icon: const Icon(Icons.casino_outlined, size: 18),
-                          label: Text(k('nouveau_lieu')),
-                        ),
+                      const SizedBox(width: 10),
+                      BoutonDe(
+                        key: const ValueKey('nouveau_lieu_preparation'),
+                        tooltip: k('nouveau_lieu'),
+                        couleur: DestinyCouleurs.turquoise,
+                        onTap: lieux.isEmpty
+                            ? null
+                            : () {
+                                _couperEntree();
+                                setState(() => _choisirLieu(null));
+                              },
                       ),
                     ]),
                     if (_longForm)
@@ -476,46 +487,51 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
                           key: const ValueKey('protagonistes'),
                         ),
                       ]),
-                    if (_roles != null)
-                      SectionDestiny(titre: t.t('roles.titre'), espace: 14, enfants: [
-                        PanneauRoles(
-                            key: const ValueKey('exercice_roles'), controleur: _roles!, reglerNombre: false),
-                      ]),
+                    if (_roles != null) ...[
+                      const SizedBox(height: 14),
+                      PanneauRoles(
+                          key: const ValueKey('exercice_roles'), controleur: _roles!, reglerNombre: false, epure: true),
+                    ],
                     if (widget.contexte.appels(widget.exercice) case (:final appels, :final aides)
                         when appels.isNotEmpty) ...[
                       const SizedBox(height: 18),
                       AppelsCoach(key: const ValueKey('appels_preparation'), appels: appels, aides: aides),
                     ],
-                    if (!_longForm)
-                      SectionDestiny(titre: k('acte'), espace: 14, enfants: [
-                        Wrap(spacing: 8, runSpacing: 8, children: [
+                    // La musique et la durée : deux lignes, une icône chacune.
+                    if (!_longForm) ...[
+                      const SizedBox(height: 16),
+                      LigneReglage(
+                        icone: Icons.music_note_rounded,
+                        couleur: DestinyCouleurs.lavande,
+                        nom: k('acte'),
+                        child: Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                          Text(k('acte_court'), style: style.copyWith(fontSize: 14.5, fontWeight: FontWeight.w600)),
                           for (var a = 1; a <= 4; a++)
-                            puce(k('acte_n', {'n': '$a'}), _acte == a, () => setState(() => _acte = a),
-                                key: ValueKey('acte_$a')),
+                            PuceReglage(
+                              key: ValueKey('acte_$a'),
+                              texte: '$a',
+                              tooltip: k('acte_n', {'n': '$a'}),
+                              choisi: _acte == a,
+                              couleur: DestinyCouleurs.lavande,
+                              onTap: () => setState(() => _acte = a),
+                            ),
                         ]),
-                      ]),
-                    SectionDestiny(titre: _longForm ? k('duree_totale') : k('duree'), espace: 14, enfants: [
-                      if (_longForm)
+                      ),
+                      const SizedBox(height: 12),
+                      ChoixDureeExercice(key: const ValueKey('duree_exercice'), dureeS: _dureeS, onChanged: _changerDuree),
+                    ],
+                    if (_longForm)
+                      SectionDestiny(titre: k('duree_totale'), espace: 14, enfants: [
                         pas(
                           dureeLisible(context, _dureeS),
                           _dureeS > 300 ? () => _changerDuree(_dureeS - 300) : () => _changerDuree(_dureeS - 60),
                           () => _changerDuree(_dureeS + 300),
                           key: const ValueKey('duree_totale'),
                         ),
-                      Wrap(spacing: 8, runSpacing: 8, children: [
-                        if (!_longForm)
-                          for (final s in kDureesProposeesS)
-                            puce(dureeLisible(context, s), _dureeS == s, () => _changerDuree(s), key: ValueKey('duree_$s')),
-                        puce(
-                          _longForm || kDureesProposeesS.contains(_dureeS)
-                              ? k('duree_libre')
-                              : '${k('duree_libre')} · ${dureeLisible(context, _dureeS)}',
-                          !_longForm && !kDureesProposeesS.contains(_dureeS),
-                          _dureeLibre,
-                          key: const ValueKey('duree_libre_bouton'),
-                        ),
+                        Wrap(spacing: 8, runSpacing: 8, children: [
+                          puce(k('duree_libre'), false, _dureeLibre, key: const ValueKey('duree_libre_bouton')),
+                        ]),
                       ]),
-                    ]),
                     if (_longForm)
                       SectionDestiny(titre: k('moments'), espace: 14, enfants: [
                         Text(k('moments_aide'), style: style),
