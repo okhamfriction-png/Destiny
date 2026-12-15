@@ -407,6 +407,19 @@ void main() {
       expect(x.journal.last, 'musique:arreter');
     });
 
+    test('sans musique (acte 0) : aucune musique ne part, le chrono tourne et la cloche sonne', () async {
+      final x = exercice(ExerciceDestiny.duo, acte: 0, dureeS: 2);
+      await x.seance.lancer();
+      await laisserTourner();
+      expect(x.journal.where((j) => j.startsWith('musique:jouer:')), isEmpty);
+      expect(x.seance.enCours, isTrue);
+      x.seance.tic();
+      x.seance.tic();
+      await laisserTourner();
+      expect(x.seance.fini, isTrue);
+      expect(x.journal.where((j) => j.contains('Cloche')), hasLength(1));
+    });
+
     test('à zéro, la cloche sonne une fois', () async {
       final x = exercice(ExerciceDestiny.duo, dureeS: 3);
       await x.seance.lancer();

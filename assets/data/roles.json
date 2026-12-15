@@ -1120,60 +1120,36 @@
   "livreur"
  ],
  "phrases_relations": {
-  "lycee": {
+  "comme_fratrie": {
    "a": {
-    "F": "{nom} est la meilleure amie de {autre} depuis le lycée",
-    "M": "{nom} est le meilleur ami de {autre} depuis le lycée"
+    "F": "{nom} est comme une sœur pour {autre}",
+    "M": "{nom} est comme un frère pour {autre}"
    }
   },
-  "maternelle": {
+  "mentor": {
    "a": {
-    "F": "{nom} est l'amie de {autre} depuis la maternelle",
-    "M": "{nom} est l'ami de {autre} depuis la maternelle"
-   }
-  },
-  "coequipiers": {
-   "a": {
-    "F": "{nom} est la coéquipière de {autre} au foot",
-    "M": "{nom} est le coéquipier de {autre} au foot"
-   }
-  },
-  "temoins": {
-   "a": {
-    "F": "{nom} est l'amie de {autre} et a été témoin à son mariage",
-    "M": "{nom} est l'ami de {autre} et a été témoin à son mariage"
-   }
-  },
-  "groupe": {
-   "a": {
-    "F": "{nom} joue dans le même groupe de musique que {autre}",
-    "M": "{nom} joue dans le même groupe de musique que {autre}"
-   }
-  },
-  "jogging": {
-   "a": {
-    "F": "{nom} court tous les dimanches avec {autre}",
-    "M": "{nom} court tous les dimanches avec {autre}"
-   }
-  },
-  "parrain_ami": {
-   "a": {
-    "F": "{nom} est la marraine de l'enfant de {autre}",
-    "M": "{nom} est le parrain de l'enfant de {autre}"
+    "F": "{nom} est le mentor de {autre} : elle lui a tout appris",
+    "M": "{nom} est le mentor de {autre} : il lui a tout appris"
    },
    "b": {
-    "F": "{nom} est la mère du filleul de {autre}",
-    "M": "{nom} est le père du filleul de {autre}"
+    "F": "{nom} est la protégée de {autre}, qui lui a tout appris",
+    "M": "{nom} est le protégé de {autre}, qui lui a tout appris"
    }
   },
-  "famille_recomposee": {
+  "premier_chef": {
    "a": {
-    "F": "{nom} est la belle-mère de {autre} (la nouvelle femme de son père)",
-    "M": "{nom} est le beau-père de {autre} (le nouveau mari de sa mère)"
+    "F": "{nom} a été la première cheffe de {autre}",
+    "M": "{nom} a été le premier chef de {autre}"
    },
    "b": {
-    "F": "{nom} est la belle-fille de {autre}",
-    "M": "{nom} est le beau-fils de {autre}"
+    "F": "{nom} a fait ses débuts sous les ordres de {autre}",
+    "M": "{nom} a fait ses débuts sous les ordres de {autre}"
+   }
+  },
+  "debuts": {
+   "a": {
+    "F": "{nom} a fait ses débuts avec {autre} : inséparables depuis le premier jour",
+    "M": "{nom} a fait ses débuts avec {autre} : inséparables depuis le premier jour"
    }
   }
  },

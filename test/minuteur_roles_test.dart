@@ -80,6 +80,20 @@ void main() {
       }
     });
 
+    test('une situation : une seule phrase courte, qui met les deux rôles dans le même événement', () {
+      for (final l in evenements['lieux'] as List) {
+        for (final e in (l as Map)['evenements'] as List) {
+          final texte = '${(e as Map)['evenement']}';
+          final bas = texte.toLowerCase();
+          for (final r in e['roles'] as List) {
+            expect(bas, contains('$r'.toLowerCase()), reason: '${l['nom']} : $texte');
+          }
+          expect(texte.endsWith('.') && '.'.allMatches(texte).length == 1, isTrue, reason: texte);
+          expect(texte.split(' ').length, lessThanOrEqualTo(22), reason: texte);
+        }
+      }
+    });
+
     test('la situation d\'une paire est la même dans les deux ordres', () {
       for (final l in g.lieux) {
         for (final (a, b) in pairesDe(l.roles)) {
@@ -89,7 +103,9 @@ void main() {
         }
       }
       expect(banque.situation('Supermarché', 'caissier', 'manager'),
-          'Le manager veut que le caissier sourie davantage, et il a un chronomètre.');
+          'Le manager chronomètre le caissier pendant qu\'il passe les articles.');
+      expect(banque.situation('Camping', 'gérant', 'vacancier'),
+          'Le vacancier plante sa tente sur l\'emplacement réservé du gérant.');
     });
 
     test('les lieux du catalogue retrouvent leurs situations, malgré d\'autres identifiants', () async {
@@ -98,11 +114,19 @@ void main() {
       }
     });
 
-    test('les relations : famille ou amis, jamais collègues', () {
+    test('les relations : treize liens forts et simples (famille, amis de toujours, travail qui compte)', () {
       expect({for (final r in banque.relations) r.type}, TypeRelation.values.toSet());
-      expect([for (final x in TypeRelation.values) x.name], ['famille', 'amis']);
-      expect(banque.relationsDe(TypeRelation.famille), hasLength(12));
-      expect(banque.relationsDe(TypeRelation.amis), hasLength(14));
+      expect([for (final x in TypeRelation.values) x.name], ['famille', 'amis', 'travail']);
+      expect([for (final r in banque.relationsDe(TypeRelation.famille)) r.id],
+          ['fratrie', 'jumeaux', 'cousins', 'parent_enfant', 'oncle_neveu', 'grand_parent', 'parrain']);
+      expect([for (final r in banque.relationsDe(TypeRelation.amis)) r.id], ['enfance', 'meilleur_ami', 'comme_fratrie']);
+      expect([for (final r in banque.relationsDe(TypeRelation.travail)) r.id], ['mentor', 'premier_chef', 'debuts']);
+      // Plus de liens faibles : ni voisins, ni colocataires, ni partenaires
+      // de belote, ni cousins éloignés.
+      final tout = jsonEncode((evenements['relations'] as Map)['liste']);
+      for (final x in ['voisin', 'coloc', 'belote', 'jogging', 'éloigné', 'voyage', 'fac']) {
+        expect(tout, isNot(contains(x)), reason: x);
+      }
       expect(roles.containsKey('relations'), isFalse, reason: 'une seule source : roles_evenements.json');
     });
 
@@ -111,6 +135,12 @@ void main() {
           banque.relations.firstWhere((r) => r.id == id).phrase(coteA: a, feminin: f, nom: nom, autre: autre);
       expect(phrase('parent_enfant'), 'Julie est la mère de Kevin');
       expect(phrase('parent_enfant', a: false, f: false, nom: 'Kevin', autre: 'Anaïs'), 'Kevin est le fils d\'Anaïs');
+      expect(phrase('comme_fratrie'), 'Julie est comme une sœur pour Kevin');
+      expect(phrase('mentor', f: false, nom: 'Kevin', autre: 'Julie'), 'Kevin est le mentor de Julie : il lui a tout appris');
+      expect(phrase('mentor', a: false), 'Julie est la protégée de Kevin, qui lui a tout appris');
+      expect(phrase('premier_chef', nom: 'Julie', autre: 'Anaïs'), 'Julie a été la première cheffe d\'Anaïs');
+      // Un duo mixte : la phrase ne dit ni « ils » ni « elles ».
+      expect(phrase('debuts'), 'Julie a fait ses débuts avec Kevin : inséparables depuis le premier jour');
       for (final r in banque.relations) {
         for (final a in [true, false]) {
           for (final f in [true, false]) {
@@ -160,9 +190,9 @@ void main() {
       await store.enregistrerRelation(const ModeleRelation(
           id: 'parent_enfant', type: TypeRelation.famille, a: {'F': 'maman', 'M': 'papa'}, b: {'F': 'fille', 'M': 'fils'}));
       expect(store.banque.relations.firstWhere((r) => r.id == 'parent_enfant').a['F'], 'maman');
-      expect(store.banque.relations, hasLength(26));
+      expect(store.banque.relations, hasLength(13));
       await store.retirerRelation('parent_enfant');
-      expect(store.banque.relations, hasLength(25));
+      expect(store.banque.relations, hasLength(12));
     });
 
     test('un 9e rôle signale ses 8 paires sans situation ; un rôle renommé garde les siennes', () async {

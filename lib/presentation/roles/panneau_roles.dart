@@ -359,7 +359,11 @@ class _CarteDuo extends StatelessWidget {
           comedien(2 * d + 1),
           Divider(color: c.filet, endIndent: 8, height: 22),
           ligne(
-            type == TypeRelation.famille ? Icons.family_restroom_rounded : Icons.handshake_rounded,
+            switch (type) {
+              TypeRelation.famille => Icons.family_restroom_rounded,
+              TypeRelation.travail => Icons.work_rounded,
+              _ => Icons.handshake_rounded,
+            },
             DestinyCouleurs.ambre,
             Text.rich(
               TextSpan(children: [
@@ -380,7 +384,8 @@ class _CarteDuo extends StatelessWidget {
               Icons.bolt_rounded,
               DestinyCouleurs.corail,
               Text(
-                situation.isEmpty ? k('sans_situation_paire') : k('situation_phrase', {'texte': situation}),
+                // L'éclair dit déjà « situation » : la phrase seule.
+                situation.isEmpty ? k('sans_situation_paire') : situation,
                 key: ValueKey('situation_$d'),
                 style: TextStyle(
                     fontFamily: kPoliceTexte,

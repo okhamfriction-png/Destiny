@@ -422,9 +422,15 @@ void main() {
       expect(find.descendant(of: musique, matching: find.text('1')), findsOneWidget);
       await tester.tap(musique);
       await tester.pumpAndSettle();
-      for (var a = 1; a <= 4; a++) {
+      // « Sans musique » est aussi au menu : l'icône passe à la note barrée.
+      for (var a = 0; a <= 4; a++) {
         expect(find.byKey(ValueKey('acte_$a')), findsOneWidget);
       }
+      await tester.tap(find.byKey(const ValueKey('acte_0')));
+      await tester.pumpAndSettle();
+      expect(find.descendant(of: musique, matching: find.byIcon(Icons.music_off_rounded)), findsOneWidget);
+      await tester.tap(musique);
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('acte_3')));
       await tester.pumpAndSettle();
       expect(find.descendant(of: musique, matching: find.text('3')), findsOneWidget);

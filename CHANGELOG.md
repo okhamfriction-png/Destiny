@@ -2,6 +2,12 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.23.0 — Des relations fortes, des situations en une phrase (décembre 2026)
+
+- **Des relations toujours fortes et simples.** Treize liens, pas un de plus : frère ou sœur, jumeaux, cousins, parent et enfant, oncle ou tante, grand-parent, parrain ou marraine ; ami d'enfance, meilleur ami, « comme un frère » ; et au travail, le mentor, le premier chef, le collègue de la première heure. Plus de voisins, de colocataires ni de partenaires de belote : on est dans le même lieu, et on compte l'un pour l'autre.
+- **Les 1 120 situations réécrites.** Une seule phrase courte, qui met les deux rôles dans le même événement, chacun à sa place dans le lieu : « Le vacancier plante sa tente sur l'emplacement réservé du gérant. » On lit, on comprend, on joue.
+- **Sans musique, partout.** Le Duo et le Trio peuvent aussi se jouer sans musique : on touche la note, on choisit « Sans musique », elle se barre. Les autres exercices démarrent sans musique, comme avant ; l'acte 1 à 4 reste à une touche.
+
 ## 2.22.0 — Une barre en haut de chaque exercice (décembre 2026)
 
 - **La musique et le chrono : deux icônes en haut, à droite du dé.** On touche la note pour choisir l'acte (ou « Sans musique »), le chrono pour choisir 2 min, 3 min ou Libre. Plus de lignes de réglage sous les rôles ni sous le chrono.

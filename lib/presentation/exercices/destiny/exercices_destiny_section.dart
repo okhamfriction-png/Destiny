@@ -483,7 +483,6 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
                         BoutonMusiqueActe(
                           key: const ValueKey('bouton_musique'),
                           acte: _acte,
-                          avecSans: false,
                           cle: 'acte',
                           onChanged: (a) => setState(() => _acte = a),
                         ),

@@ -10,12 +10,15 @@ enum GenreDemande { feminin, masculin, peuImporte }
 /// « peuImporte » mélange toutes les banques.
 enum OriginePrenom { occidental, maghrebin, africain, asiatique, peuImporte }
 
-/// Les deux types de relation. Le travail n'en est pas un : c'est le rôle
-/// qui dit le statut. Le couple non plus : il peut naître du jeu, il n'est
-/// jamais tiré.
+/// Les types de relation : toujours un lien fort et simple entre deux
+/// personnes du même lieu. La famille, une amitié de toujours, ou un lien
+/// de travail qui compte (le mentor, le premier chef) : le rôle dit le
+/// statut d'aujourd'hui, la relation dit ce qui les attache. Le couple n'en
+/// est pas un : il peut naître du jeu, il n'est jamais tiré.
 enum TypeRelation {
   famille,
-  amis;
+  amis,
+  travail;
 
   static TypeRelation? depuisTexte(String? s) {
     for (final t in values) {

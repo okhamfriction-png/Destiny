@@ -150,7 +150,8 @@ class SeanceExerciceDestiny extends ChangeNotifier {
   /// La durée totale, en secondes.
   final int dureeS;
 
-  /// L'acte dont la musique accompagne un exercice minuté (1 à 4).
+  /// L'acte dont la musique accompagne un exercice minuté (1 à 4) ; 0 : sans
+  /// musique.
   final int acte;
 
   /// Le long form : le nombre de protagonistes (2 à 8).
@@ -249,7 +250,8 @@ class SeanceExerciceDestiny extends ChangeNotifier {
     conduite.preparer(lieuId: _lieuId, dangerId: '', acte: 1);
     _demarrerMinuteur();
     notifyListeners();
-    await conduite.ouverture(acte: longForm ? 1 : acte);
+    // Un exercice minuté peut se jouer sans musique (acte 0).
+    if (longForm || acte > 0) await conduite.ouverture(acte: longForm ? 1 : acte);
   }
 
   void _demarrerMinuteur() {

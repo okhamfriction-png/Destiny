@@ -118,7 +118,7 @@ class _ExerciceDestinyScreenState extends State<ExerciceDestinyScreen> {
                               ),
                             ]),
                             if (!s.longForm)
-                              Text(k('acte_n', {'n': '${s.acte}'}),
+                              Text(s.acte == 0 ? t.t('exercices.musique_sans') : k('acte_n', {'n': '${s.acte}'}),
                                   style: TextStyle(fontFamily: kPoliceTexte, fontSize: 14, color: c.texteSecondaire)),
                             // Un nouveau lieu tiré : les rôles d'abord, on joue ensuite.
                             if (s.roles != null && !s.lance && !s.fini) ...[
