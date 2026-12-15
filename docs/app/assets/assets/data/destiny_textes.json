@@ -714,7 +714,7 @@
       "une équipe de travail",
       "des associés",
       "une bande d'amis",
-      "des voisins",
+      "des amis d'enfance",
       "des collègues de longue date",
       "une troupe"
     ],
@@ -2723,7 +2723,8 @@
   "roles": {
     "types": {
       "famille": "Famille",
-      "amis": "Amis"
+      "amis": "Amis",
+      "travail": "Travail"
     },
     "verrouilles": "Rôles verrouillés jusqu’à la fin",
     "joueurs": "Comédiens",
@@ -2753,7 +2754,7 @@
     "lieu": "Lieu",
     "tirer_lieu": "Tirer un lieu",
     "historique": "Historique des tirages",
-    "aide": "Un prénom et un rôle du lieu pour chaque comédien, et une seule relation par duo : famille ou amis. Les rôles donnent le statut, la relation donne le lien. Relance un élément ou tout, puis annonce-les en grand.",
+    "aide": "Un prénom et un rôle du lieu pour chaque comédien, et une seule relation par duo, toujours un lien fort : famille, amis de toujours, ou un lien de travail qui compte. Les rôles donnent le statut, la relation donne le lien. Relance un élément ou tout, puis annonce-les en grand.",
     "effacer": "Effacer",
     "effacer_titre": "Effacer l’historique de la séance ?",
     "historique_vide": "Aucun tirage pour l’instant.",
@@ -2778,7 +2779,7 @@
     "changer": "Changer un élément",
     "regles_titre": "Les règles de la relation",
     "regles": [
-      "La relation précise se dit dans la première réplique. On dit « ma sœur », « mon beau-père », « mon ami d'enfance », jamais seulement « famille » ou « ami ».",
+      "La relation précise se dit dans la première réplique. On dit « ma sœur », « mon parrain », « mon ami d'enfance », « celui qui m'a tout appris », jamais seulement « famille » ou « ami ». C'est toujours un lien fort : on est dans le même lieu, et on compte l'un pour l'autre.",
       "Le statut vient des rôles, le lien vient de la relation. On joue les deux à la fois : le manager commande au caissier, et c'est aussi son fils.",
       "À l'acte 1, les liens tiennent. On peut se chamailler, mais rien n'est cassé : c'est le danger qui cassera les liens plus tard.",
       "L'objectif naît du rôle, de la relation et de la situation. C'est une petite envie qui compte énormément, et la situation dit pourquoi c'est aujourd'hui.",
@@ -2804,6 +2805,7 @@
       "prenoms_mixtes": "Prénoms mixtes",
       "relations_famille": "Relations — famille",
       "relations_amis": "Relations — amis",
+      "relations_travail": "Relations — travail",
       "banques_emotions": "Émotions",
       "banques_objets": "Objets",
       "banques_premieres_repliques": "Premières répliques",
