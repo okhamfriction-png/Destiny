@@ -1982,6 +1982,8 @@
       "aucun_resultat": "Aucun exercice trouvé. Essaie un autre mot : « écoute », « duo », « statut »…",
       "favoris_vide": "Aucun favori pour l’instant. Touche le cœur à côté d’un exercice pour le retrouver ici.",
       "favoris_aide": "Touche le cœur d’un exercice pour l’ajouter ici ou l’enlever.",
+      "favoris_aide_ordre": "Fais glisser un exercice par sa poignée pour changer l’ordre. Le cœur l’enlève.",
+      "deplacer_favori": "Déplacer « {nom} »",
       "ajouter_favori": "Ajouter « {nom} » aux favoris",
       "retirer_favori": "Retirer « {nom} » des favoris",
       "tout": "Tout",
