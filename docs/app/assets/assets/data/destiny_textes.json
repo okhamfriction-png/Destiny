@@ -2035,7 +2035,6 @@
       "au_hasard": "Au hasard",
       "nouveau_lieu": "Nouveau lieu",
       "acte": "Acte de la musique",
-      "acte_court": "Acte",
       "acte_n": "Acte {n}",
       "duree": "Durée",
       "duree_libre": "Libre",
@@ -2163,7 +2162,7 @@
     "ouvrir_exercice_lie": "Ouvrir l'exercice",
     "musique": "Musique",
     "musique_sans": "Sans musique",
-    "musique_sans_court": "Sans",
+    "duree_libre_titre": "Durée libre",
     "evenement_ajouter": "Ajouter l'événement",
     "evenement_retirer": "Retirer l'événement",
     "questions_theme": "Les questions du thème"
