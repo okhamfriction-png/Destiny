@@ -2,6 +2,10 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.23.1 — Des situations avec un enjeu (décembre 2026)
+
+- **Des situations avec un enjeu.** Plus de « X demande à Y… » : 452 situations reprises pour dire un fait déjà arrivé et ce que l'autre risque d'y perdre. « L'inspecteur trouve l'issue de secours condamnée, et le contremaître a la clé dans sa poche. » « Le guide a promis le sommet à son client, et le météorologue annonce la tempête pour midi. » Toujours une seule phrase, les deux rôles dedans, chacun dans son métier.
+
 ## 2.23.0 — Des relations fortes, des situations en une phrase (décembre 2026)
 
 - **Des relations toujours fortes et simples.** Treize liens, pas un de plus : frère ou sœur, jumeaux, cousins, parent et enfant, oncle ou tante, grand-parent, parrain ou marraine ; ami d'enfance, meilleur ami, « comme un frère » ; et au travail, le mentor, le premier chef, le collègue de la première heure. Plus de voisins, de colocataires ni de partenaires de belote : on est dans le même lieu, et on compte l'un pour l'autre.

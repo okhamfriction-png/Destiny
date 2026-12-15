@@ -80,7 +80,7 @@ void main() {
       }
     });
 
-    test('une situation : une seule phrase courte, qui met les deux rôles dans le même événement', () {
+    test('une situation : une seule phrase courte, les deux rôles dans le même événement, avec un enjeu', () {
       for (final l in evenements['lieux'] as List) {
         for (final e in (l as Map)['evenements'] as List) {
           final texte = '${(e as Map)['evenement']}';
@@ -90,6 +90,9 @@ void main() {
           }
           expect(texte.endsWith('.') && '.'.allMatches(texte).length == 1, isTrue, reason: texte);
           expect(texte.split(' ').length, lessThanOrEqualTo(22), reason: texte);
+          // Un fait et son enjeu, jamais une simple demande (« X demande à Y… »).
+          expect(RegExp(r"\b(demande|demandent) (à|au|aux|son|sa|ses|une?|du|de|d')").hasMatch(texte), isFalse,
+              reason: texte);
         }
       }
     });
@@ -104,6 +107,8 @@ void main() {
       }
       expect(banque.situation('Supermarché', 'caissier', 'manager'),
           'Le manager chronomètre le caissier pendant qu\'il passe les articles.');
+      expect(banque.situation('Usine', 'inspecteur', 'contremaître'),
+          'L\'inspecteur trouve l\'issue de secours condamnée, et le contremaître a la clé dans sa poche.');
       expect(banque.situation('Camping', 'gérant', 'vacancier'),
           'Le vacancier plante sa tente sur l\'emplacement réservé du gérant.');
     });
