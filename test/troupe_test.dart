@@ -216,15 +216,25 @@ void main() {
     ));
     await tester.pumpAndSettle();
     expect(find.text(t.t('troupe.preparer')), findsOneWidget);
-    // La règle d'or du jour : une phrase. Le détail s'ouvre d'une touche.
-    final regle = g.reglesDOr.first;
-    expect(find.text(regle.titre), findsOneWidget);
-    expect(find.text(regle.texte), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('regle_du_jour')));
-    await tester.pumpAndSettle();
-    expect(tester.widget<Text>(find.byKey(const ValueKey('regle_du_jour_texte'))).data, regle.texte);
-    Navigator.of(tester.element(find.byKey(const ValueKey('regle_du_jour_texte')))).pop();
-    await tester.pumpAndSettle();
+    // La maxime du jour : une phrase d'un grand auteur, signée. Plus de
+    // règle d'or sur l'accueil.
+    final maximes = maximesDuJour(t);
+    expect(maximes.length, greaterThanOrEqualTo(50));
+    expect(tester.widget<Text>(find.byKey(const ValueKey('maxime_texte'))).data, '« ${maximes.first.texte} »');
+    expect(maximes.first.texte, startsWith('Le monde entier est un théâtre'));
+    expect(tester.widget<Text>(find.byKey(const ValueKey('maxime_auteur'))).data,
+        '— William Shakespeare, Comme il vous plaira');
+    expect(find.text(t.t('troupe.maxime_du_jour').toUpperCase()), findsOneWidget);
+    expect(find.text(g.reglesDOr.first.titre), findsNothing);
+    // Chaque maxime : une phrase courte, son auteur et son œuvre, sans doublon.
+    expect({for (final m in maximes) m.texte}, hasLength(maximes.length));
+    for (final m in maximes) {
+      expect(m.texte.split(' ').length, lessThanOrEqualTo(26), reason: m.texte);
+      expect(m.auteur, isNotEmpty, reason: m.texte);
+      expect(m.oeuvre, isNotEmpty, reason: m.texte);
+      expect(m.texte, isNot(contains('|')));
+    }
+    expect({for (final m in maximes) m.auteur}, containsAll(['La Rochefoucauld', 'Molière', 'Montaigne', 'Sénèque']));
     // Plus de « Jouer une histoire », de bibliothèque, de minuteur, de rôles
     // ni de banques (rôles et banques sont dans les réglages).
     for (final x in ['Jouer une histoire', 'Explorer la bibliothèque', 'Minuteur', 'Rôles', 'Banques']) {

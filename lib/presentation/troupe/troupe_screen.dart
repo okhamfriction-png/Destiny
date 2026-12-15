@@ -29,9 +29,24 @@ import 'historique_screen.dart';
 import 'preparer_screen.dart';
 
 /// Ce dont le mode Troupe a besoin de l'appli. Tout fonctionne sans réseau.
-/// Le tirage de l'accueil (la règle d'or ou la réplique du jour), fait une
+/// Le tirage de l'accueil (la maxime ou la réplique du jour), fait une
 /// fois par lancement de l'appli.
 final int _tirageAccueil = Random().nextInt(1 << 30);
+
+/// Une maxime d'un grand auteur : la phrase, qui l'a écrite, et où.
+typedef Maxime = ({String texte, String auteur, String oeuvre});
+
+extension SignatureMaxime on Maxime {
+  /// « — Molière, La Critique de l'École des femmes ».
+  String get signature => oeuvre.isEmpty ? '— $auteur' : '— $auteur, $oeuvre';
+}
+
+/// Les maximes de l'accueil (`troupe.maximes` : « phrase|auteur|œuvre »).
+List<Maxime> maximesDuJour(TextesDestiny t) => [
+      for (final ligne in t.liste('troupe.maximes'))
+        if (ligne.split('|') case [final texte, final auteur, ...final reste])
+          (texte: texte.trim(), auteur: auteur.trim(), oeuvre: reste.isEmpty ? '' : reste.first.trim()),
+    ];
 
 class ContexteTroupe implements SourcesSon {
   const ContexteTroupe({
@@ -131,7 +146,7 @@ class TroupeScreen extends StatelessWidget {
   final ContexteTroupe contexte;
   final VoidCallback versExercices;
 
-  /// Le tirage de l'accueil (pair : la règle d'or ; impair : la réplique).
+  /// Le tirage de l'accueil (pair : la maxime ; impair : la réplique).
   /// Au hasard à chaque ouverture de l'appli s'il n'est pas donné.
   final int? tirage;
 
@@ -143,7 +158,8 @@ class TroupeScreen extends StatelessWidget {
     // Tirées au hasard à chaque ouverture de l'appli (et pas à chaque
     // reconstruction de l'écran) : une autre réplique à chaque chargement.
     final jour = tirage ?? _tirageAccueil;
-    final regle = g.reglesDOr[jour % g.reglesDOr.length];
+    final maximes = maximesDuJour(t);
+    final maxime = maximes.isEmpty ? null : maximes[(jour ~/ 2) % maximes.length];
     final animal = g.animaux[(jour ~/ 2) % g.animaux.length];
     final couleurAnimal = c.famille(g.archetype(animal.archetypeId)!.famille);
 
@@ -160,31 +176,33 @@ class TroupeScreen extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   BandeauAffiche(titre: g.nom.toUpperCase(), surtitre: t.t('troupe.titre'), sousTitre: g.promesse),
                   const SizedBox(height: 14),
-                  // La règle d'or ou la réplique du jour, au hasard.
-                  if (jour.isEven)
-                    // Une phrase, pas plus : le détail s'ouvre d'une touche.
-                    InkWell(
-                      key: const ValueKey('regle_du_jour'),
-                      borderRadius: BorderRadius.circular(16),
-                      onTap: () => _lireRegle(context, regle.titre, regle.texte),
-                      child: CadreLisere(
-                        couleur: c.or,
-                        child: Row(children: [
-                          Expanded(
-                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                              _Surtitre(t.t('troupe.regle_du_jour')),
-                              const SizedBox(height: 6),
-                              Text(regle.titre,
-                                  style: TextStyle(
-                                      fontFamily: kPoliceTexte,
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 17.5,
-                                      color: c.titre)),
-                            ]),
-                          ),
-                          Icon(Icons.chevron_right_rounded, color: c.texteSecondaire),
-                        ]),
-                      ),
+                  // La maxime ou la réplique du jour, au hasard.
+                  if (jour.isEven && maxime != null)
+                    // Une phrase d'un grand auteur, dans l'esprit de l'impro.
+                    CadreLisere(
+                      key: const ValueKey('maxime_du_jour'),
+                      couleur: c.or,
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        _Surtitre(t.t('troupe.maxime_du_jour')),
+                        const SizedBox(height: 8),
+                        Text('« ${maxime.texte} »',
+                            key: const ValueKey('maxime_texte'),
+                            style: TextStyle(
+                                fontFamily: kPoliceTexte,
+                                fontWeight: FontWeight.w700,
+                                fontStyle: FontStyle.italic,
+                                fontSize: 17,
+                                height: 1.35,
+                                color: c.titre)),
+                        const SizedBox(height: 8),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: Text(maxime.signature,
+                              key: const ValueKey('maxime_auteur'),
+                              textAlign: TextAlign.right,
+                              style: TextStyle(fontFamily: kPoliceTexte, fontSize: 13.5, color: c.texteSecondaire)),
+                        ),
+                      ]),
                     )
                   else
                     CadreLisere(
@@ -256,28 +274,6 @@ class TroupeScreen extends StatelessWidget {
           ],
         );
       },
-    );
-  }
-
-  /// La règle d'or en entier, pour qui veut la lire.
-  void _lireRegle(BuildContext context, String titre, String texte) {
-    final c = context.destiny;
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      builder: (context) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(titre,
-                style: TextStyle(fontFamily: kPoliceTitres, fontSize: 21, fontWeight: FontWeight.w900, color: c.titre)),
-            const SizedBox(height: 10),
-            Text(texte,
-                key: const ValueKey('regle_du_jour_texte'),
-                style: TextStyle(fontFamily: kPoliceTexte, fontSize: 16, height: 1.45, color: c.texte)),
-          ]),
-        ),
-      ),
     );
   }
 

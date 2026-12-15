@@ -2,6 +2,10 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.24.0 — La maxime du jour (décembre 2026)
+
+- **La maxime du jour.** Sur l'accueil, la règle d'or laisse la place à une phrase d'un grand auteur, dans l'esprit de l'impro : Shakespeare, La Rochefoucauld, Molière, Montaigne, Sénèque, La Bruyère, Hugo… Soixante maximes, chacune signée avec son œuvre. « Le monde entier est un théâtre, et tous, hommes et femmes, n'en sont que les acteurs. » Les règles d'or restent dans le livret.
+
 ## 2.23.1 — Des situations avec un enjeu (décembre 2026)
 
 - **Des situations avec un enjeu.** Plus de « X demande à Y… » : 452 situations reprises pour dire un fait déjà arrivé et ce que l'autre risque d'y perdre. « L'inspecteur trouve l'issue de secours condamnée, et le contremaître a la clé dans sa poche. » « Le guide a promis le sommet à son client, et le météorologue annonce la tempête pour midi. » Toujours une seule phrase, les deux rôles dedans, chacun dans son métier.
