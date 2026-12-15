@@ -2,6 +2,11 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.22.0 — Une barre en haut de chaque exercice (décembre 2026)
+
+- **La musique et le chrono : deux icônes en haut, à droite du dé.** On touche la note pour choisir l'acte (ou « Sans musique »), le chrono pour choisir 2 min, 3 min ou Libre. Plus de lignes de réglage sous les rôles ni sous le chrono.
+- **La même barre dans tous les exercices** : le lieu, le dé, la musique, la durée. Les exercices du carnet (Le miroir, Tilt !…) et ceux qui n'avaient pas de lieu l'ont aussi : le lieu y est au choix, et choisir une musique sans lieu en tire un.
+
 ## 2.21.0 — Les exercices, plus propres (décembre 2026)
 
 - **Les exercices, plus propres.** Le lieu en haut, avec son **dé** à droite : on le touche, il tourne et tire un autre lieu. Les rôles tout de suite dessous : une pastille de couleur par comédien, le prénom en grand, le rôle, ce qui les lie, ce qui se passe. « Tout relancer » seul, au milieu. La musique et la durée en deux petites lignes à icône.

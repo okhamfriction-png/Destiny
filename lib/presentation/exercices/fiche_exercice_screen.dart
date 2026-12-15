@@ -18,6 +18,7 @@ import '../minuteur/minuteur_screen.dart';
 import '../roles/panneau_roles.dart';
 import '../theme/destiny_theme.dart';
 import 'chrono_exercice.dart';
+import 'reglages_compacts.dart';
 import 'conduite_vues.dart';
 import 'destiny/exercices_destiny_section.dart';
 import 'etapes_seance.dart';
@@ -257,6 +258,13 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> with Pastille
   ExerciceGrammaire get _e => widget.exercice;
   ContexteExercicesDestiny? get _destiny => widget.destiny ?? ContexteExercicesDestiny.courant;
   bool get _avecLieu => _e.lieu != ModeLieu.aucun;
+
+  /// Une étape de séance sans exercice (« Pause », « Débrief »).
+  bool get _libre => widget.etape != null && !widget.etape!.etape.estExercice;
+
+  /// Tout exercice a sa barre : le lieu (et son dé), la musique, la durée.
+  /// Le lieu n'est tiré d'office que si l'exercice le demande.
+  bool get _barre => _avecLieu || !_libre;
   bool get _avecRoles => _e.roles && _e.nbJoueurs > 0;
 
   /// Ce minuteur-ci (et pas celui d'un autre exercice).
@@ -273,13 +281,13 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> with Pastille
       if (_m.musique case final MusiqueExercice x) _musique = x;
       _reglage = _m.reglage;
     }
-    if (_musique == null && _avecLieu) _musique = _destiny?.musiqueExercice();
+    if (_musique == null && _barre) _musique = _destiny?.musiqueExercice();
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_avecLieu && _lieux == null) {
+    if (_barre && _lieux == null) {
       lieuxPourRoles(widget.catalogue ?? widget.bibliotheque?.catalogue, context.grammaire).then((l) {
         if (mounted) setState(() => _lieux = l);
       });
@@ -326,6 +334,28 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> with Pastille
     if (_avecRoles && _banques.charge) _controleurRoles().definirLieu(l.nom, l.roles);
     _musiqueSurLeLieu(l.nom);
   }
+
+  /// Une musique choisie sans lieu : on en tire un, pour qu'elle joue.
+  void _lieuPourLaMusique(int acte) {
+    final lieux = _lieux;
+    if (acte == 0 || _lieu.isNotEmpty || lieux == null || lieux.isEmpty) return;
+    _choisirLieu(lieux[Random().nextInt(lieux.length)]);
+  }
+
+  /// La durée, dans la barre : cachée dès que le chrono est parti.
+  Widget _boutonDuree() => ListenableBuilder(
+        listenable: _m,
+        builder: (context, _) {
+          if (_monMinuteur && _m.phase != PhaseMinuteur.pret) return const SizedBox.shrink();
+          final r = _monMinuteur ? _m.reglage : _reglage;
+          return BoutonDuree(
+            key: const ValueKey('bouton_duree'),
+            dureeS: r.dureeS,
+            avecValeur: false,
+            onChanged: (s) => _regler(r.copie(dureeS: s)),
+          );
+        },
+      );
 
   /// La musique suit le lieu tiré.
   Future<void> _musiqueSurLeLieu(String nom) async {
@@ -391,8 +421,7 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> with Pastille
     final banquesConduites = e.tirageAuto || e.outil == OutilCoach.reactions;
     final g = context.grammaire;
     final theme = widget.theme ?? g.themeExercice(e.themeId);
-    // Une étape de séance sans exercice (« Pause », « Débrief »).
-    final libre = etape != null && !etape.etape.estExercice;
+    final libre = _libre;
     final niveauEmotions = theme?.acte == 1 ? 'leger' : '';
     final lie = etape == null || etape.etape.exerciceLie.isEmpty ? null : etape.pageExercice?.call(etape.etape.exerciceLie);
 
@@ -446,7 +475,7 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> with Pastille
           enfants: [
             BandeauAffiche(titre: e.titre),
             // Une étape libre n'a que sa note : c'est tout ce qu'il y a à faire.
-            if (libre && etape.etape.note.isNotEmpty) ...[
+            if (etape != null && libre && etape.etape.note.isNotEmpty) ...[
               const SizedBox(height: 14),
               NoteCoach(etape.etape.note),
             ],
@@ -460,12 +489,12 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> with Pastille
                 label: Text(k('ouvrir_exercice_lie')),
               ),
             ],
-            // Le lieu (et son dé), puis les rôles : pas de titre, les icônes
-            // disent ce que c'est.
-            if (_avecLieu)
+            // La barre : le lieu et son dé, la musique, la durée. Puis les
+            // rôles. Pas de titre, les icônes disent ce que c'est.
+            if (_barre)
               _Bloc(enfants: [
                 if (_lieux == null)
-                  const Center(child: CircularProgressIndicator())
+                  const SizedBox(height: kTailleBoutonBarre)
                 else
                   ChoixLieuRoles(
                     key: const ValueKey('fiche_lieu'),
@@ -474,6 +503,12 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> with Pastille
                     tirerAuDebut: e.lieu == ModeLieu.tire && (roles?.tirage.estVide ?? true),
                     verrouille: roles?.verrouille ?? false,
                     onLieu: _choisirLieu,
+                    apres: [
+                      if (musique != null)
+                        BoutonMusiqueExercice(
+                            key: const ValueKey('fiche_musique'), musique: musique, onChoisi: _lieuPourLaMusique),
+                      _boutonDuree(),
+                    ],
                   ),
                 if (e.lieu == ModeLieu.choisi && _lieu.isEmpty && (roles?.tirage.estVide ?? true))
                   Paragraphe(k('lieu_a_choisir'), italique: true),
@@ -495,6 +530,8 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> with Pastille
               ]),
             if (aTirer.isNotEmpty) SectionDestiny(titre: k('coach.preparer'), enfants: aTirer),
             _Bloc(enfants: [
+              // Une étape libre n'a pas de barre : sa durée, à droite.
+              if (!_barre) ...[Align(alignment: Alignment.centerRight, child: _boutonDuree()), const SizedBox(height: 10)],
               ListenableBuilder(
                 listenable: _m,
                 builder: (context, _) => ChronoExercice(
@@ -502,16 +539,10 @@ class _FicheExerciceScreenState extends State<FicheExerciceScreen> with Pastille
                   minuteur: _m,
                   mien: _monMinuteur,
                   reglage: _monMinuteur ? _m.reglage : _reglage,
-                  onReglage: _regler,
                   onDemarrer: _demarrer,
                   conduite: conduite,
                 ),
               ),
-              // La musique, sous la durée : une ligne.
-              if (musique != null && !libre) ...[
-                const SizedBox(height: 12),
-                ChoixMusiqueActe(key: const ValueKey('fiche_musique'), musique: musique),
-              ],
               // Ce que le coach peut crier (« Change ! »), sous le chrono.
               if (e.appelsCoach.isNotEmpty) ...[
                 const SizedBox(height: 18),

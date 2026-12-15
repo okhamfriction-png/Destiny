@@ -474,6 +474,28 @@ Future<void> ouvrirFiltresPrenom(BuildContext context, RolesController r, int i,
       ),
     );
 
+/// Le champ du lieu dans la barre d'un exercice : serré, pour laisser la
+/// place au nom.
+InputDecoration decorChampLieu() =>
+    const InputDecoration(isDense: true, contentPadding: EdgeInsets.fromLTRB(12, 10, 4, 10));
+
+/// Le nom du lieu choisi, dans son champ : sur deux lignes s'il est long
+/// (« Restaurant gastronomique »).
+class NomLieuChoisi extends StatelessWidget {
+  const NomLieuChoisi(this.nom, {super.key});
+
+  final String nom;
+
+  @override
+  Widget build(BuildContext context) => Align(
+        alignment: Alignment.centerLeft,
+        child: Text(nom,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: nom.length > 14 ? const TextStyle(fontSize: 13.5, height: 1.1) : null),
+      );
+}
+
 /// Le choix du lieu pour les rôles : le lieu choisi dans la liste, et à sa
 /// droite un lieu tapé à la main (rôles de secours) et le dé, qui en tire
 /// un autre.
@@ -487,7 +509,12 @@ class ChoixLieuRoles extends StatefulWidget {
     this.libre = true,
     this.verrouille = false,
     this.hasard,
+    this.apres = const [],
   });
+
+  /// Les icônes à droite du dé (la musique, la durée) : la barre d'un
+  /// exercice. Avec elles, pas de pastille devant le lieu.
+  final List<Widget> apres;
 
   final List<LieuPourRoles> lieux;
   final String lieu;
@@ -570,11 +597,13 @@ class _ChoixLieuRolesState extends State<ChoixLieuRoles> {
               style: TextStyle(fontFamily: kPoliceTitres, fontSize: 20, fontWeight: FontWeight.w800, color: c.texte)),
         ),
       Row(children: [
-        Tooltip(
-          message: t.t('roles.lieu'),
-          child: const PastilleIcone(Icons.place_rounded, couleur: DestinyCouleurs.turquoise, taille: 52),
-        ),
-        const SizedBox(width: 10),
+        if (widget.apres.isEmpty) ...[
+          Tooltip(
+            message: t.t('roles.lieu'),
+            child: const PastilleIcone(Icons.place_rounded, couleur: DestinyCouleurs.turquoise, taille: 44),
+          ),
+          const SizedBox(width: 8),
+        ],
         Expanded(
           child: KeyedSubtree(
             // La liste suit le lieu tiré.
@@ -584,13 +613,13 @@ class _ChoixLieuRolesState extends State<ChoixLieuRoles> {
               initialValue: valeur,
               isExpanded: true,
               hint: Text(t.t('roles.lieu')),
-              style: TextStyle(fontFamily: kPoliceTitres, fontSize: 18, fontWeight: FontWeight.w800, color: c.texte),
+              decoration: decorChampLieu(),
+              style: TextStyle(fontFamily: kPoliceTitres, fontSize: 17, fontWeight: FontWeight.w800, color: c.texte),
               // Dans le champ : le nom seul ; dans la liste : « Taper un
               // lieu… » d'abord, puis les lieux.
               selectedItemBuilder: (_) => [
                 if (widget.libre) const SizedBox.shrink(),
-                for (final n in noms)
-                  Align(alignment: Alignment.centerLeft, child: Text(n, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                for (final n in noms) NomLieuChoisi(n),
               ],
               items: [
                 if (widget.libre)
@@ -628,7 +657,7 @@ class _ChoixLieuRolesState extends State<ChoixLieuRoles> {
           ),
         ),
         if (!widget.verrouille) ...[
-          const SizedBox(width: 10),
+          const SizedBox(width: 6),
           BoutonDe(
             key: const ValueKey('tirer_lieu'),
             tooltip: t.t('roles.tirer_lieu'),
@@ -636,6 +665,7 @@ class _ChoixLieuRolesState extends State<ChoixLieuRoles> {
             onTap: widget.lieux.isEmpty ? null : _tirer,
           ),
         ],
+        for (final x in widget.apres) ...[const SizedBox(width: 6), x],
       ]),
     ]);
   }

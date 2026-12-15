@@ -1,4 +1,8 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
+
+import '../../application/exercices/musique_exercice.dart';
 
 import '../../domain/entities/exercice.dart';
 import '../../domain/grammaire/modeles.dart';
@@ -7,7 +11,10 @@ import '../destiny/donnees.dart';
 import '../destiny/page.dart';
 import '../../application/minuteur/minuteur_controller.dart';
 import '../minuteur/minuteur_screen.dart';
+import '../roles/panneau_roles.dart';
 import 'chrono_exercice.dart';
+import 'destiny/exercices_destiny_section.dart';
+import 'reglages_compacts.dart';
 import '../theme/destiny_theme.dart';
 import 'repertoire_exercices.dart';
 
@@ -170,11 +177,62 @@ class _FicheCarnetScreenState extends State<FicheCarnetScreen> with PastilleMasq
 
   bool get _mien => _m.titre == _e.nom && _m.roles == null && _m.conduite == null;
 
+  // Le lieu et la musique, comme dans tout exercice : au choix, jamais
+  // tirés d'office (le carnet n'en a pas besoin pour jouer).
+  List<LieuPourRoles>? _lieux;
+  LieuPourRoles? _lieuChoisi;
+  MusiqueExercice? _musique;
+  ContexteExercicesDestiny? get _destiny => ContexteExercicesDestiny.courant;
+
+  @override
+  void initState() {
+    super.initState();
+    // Revenir sur la fiche d'un exercice en cours : sa musique, sa durée.
+    if (_m.actif && _mien) {
+      if (_m.musique case final MusiqueExercice x) _musique = x;
+      _reglage = _m.reglage;
+    }
+    _musique ??= _destiny?.musiqueExercice();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_lieux == null) {
+      lieuxPourRoles(_destiny?.catalogue, context.grammaire).then((l) {
+        if (mounted) setState(() => _lieux = l);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    // La musique reste au minuteur tant qu'il tourne.
+    if (!identical(_m.musique, _musique)) _musique?.dispose();
+    super.dispose();
+  }
+
+  Future<void> _choisirLieu(LieuPourRoles l) async {
+    setState(() => _lieuChoisi = l);
+    final x = _musique;
+    final d = _destiny;
+    if (x == null || d == null) return;
+    final id = await d.idDuLieu(l.nom);
+    if (mounted && identical(x, _musique)) x.lieuId = id;
+  }
+
+  /// Une musique choisie sans lieu : on en tire un, pour qu'elle joue.
+  void _lieuPourLaMusique(int acte) {
+    final lieux = _lieux;
+    if (acte == 0 || _lieuChoisi != null || lieux == null || lieux.isEmpty) return;
+    _choisirLieu(lieux[Random().nextInt(lieux.length)]);
+  }
+
   Future<void> _demarrer() async {
     if (!_mien || !_m.actif) {
       final ok = await preparerMinuteur(context, _reglage, titre: _e.nom, ouvrir: false, controleur: _m);
       if (!ok) return;
-      if (_m.reglage.dureeS != _reglage.dureeS) _m.preparer(_reglage, titre: _e.nom);
+      _m.preparer(_reglage, titre: _e.nom, musique: _musique);
     }
     _m.demarrer();
   }
@@ -187,6 +245,8 @@ class _FicheCarnetScreenState extends State<FicheCarnetScreen> with PastilleMasq
   @override
   Widget build(BuildContext context) {
     final e = _e;
+    final lieux = _lieux;
+    final musique = _musique;
     return PageDestiny(
       titre: widget.rubrique ?? e.categorie,
       actions: [
@@ -196,19 +256,46 @@ class _FicheCarnetScreenState extends State<FicheCarnetScreen> with PastilleMasq
       enfants: [
         BandeauAffiche(titre: e.nom),
         const SizedBox(height: 22),
-        ...[
-          ListenableBuilder(
-            listenable: _m,
-            builder: (context, _) => ChronoExercice(
-              key: const ValueKey('fiche_chrono'),
-              minuteur: _m,
-              mien: _mien,
-              reglage: _mien ? _m.reglage : _reglage,
-              onReglage: _regler,
-              onDemarrer: _demarrer,
-            ),
+        // La barre : le lieu et son dé, la musique, la durée.
+        if (lieux == null)
+          const SizedBox(height: kTailleBoutonBarre)
+        else
+          ChoixLieuRoles(
+            key: const ValueKey('fiche_lieu'),
+            lieux: lieux,
+            lieu: _lieuChoisi?.nom ?? '',
+            tirerAuDebut: false,
+            onLieu: _choisirLieu,
+            apres: [
+              if (musique != null)
+                BoutonMusiqueExercice(
+                    key: const ValueKey('fiche_musique'), musique: musique, onChoisi: _lieuPourLaMusique),
+              ListenableBuilder(
+                listenable: _m,
+                builder: (context, _) {
+                  if (_mien && _m.phase != PhaseMinuteur.pret) return const SizedBox.shrink();
+                  final r = _mien ? _m.reglage : _reglage;
+                  return BoutonDuree(
+                    key: const ValueKey('bouton_duree'),
+                    dureeS: r.dureeS,
+                    avecValeur: false,
+                    onChanged: (s) => _regler(r.copie(dureeS: s)),
+                  );
+                },
+              ),
+            ],
           ),
-        ],
+        const SizedBox(height: 14),
+        ListenableBuilder(
+          listenable: _m,
+          builder: (context, _) => ChronoExercice(
+            key: const ValueKey('fiche_chrono'),
+            minuteur: _m,
+            mien: _mien,
+            reglage: _mien ? _m.reglage : _reglage,
+            onDemarrer: _demarrer,
+          ),
+        ),
         if (e.appelsCoach.isNotEmpty) ...[
           const SizedBox(height: 22),
           AppelsCoach(key: const ValueKey('fiche_appels'), appels: e.appelsCoach, aides: e.aideAppels),

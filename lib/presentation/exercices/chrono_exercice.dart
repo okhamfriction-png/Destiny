@@ -10,8 +10,8 @@ import 'reglages_compacts.dart';
 import '../theme/destiny_theme.dart';
 
 /// Le chrono d'un exercice, sur sa fiche : un seul temps, sans tours. Il
-/// démarre, se met en pause, repart, se remet à zéro. Arrêté, on règle sa
-/// durée. Orange dans les 30 dernières secondes, rouge dans les 10
+/// démarre, se met en pause, repart, se remet à zéro. Sa durée se règle
+/// dans la barre de l'exercice. Orange dans les 30 dernières secondes, rouge dans les 10
 /// dernières ; « RALENTI » quand le coach l'appelle.
 class ChronoExercice extends StatelessWidget {
   const ChronoExercice({
@@ -19,7 +19,6 @@ class ChronoExercice extends StatelessWidget {
     required this.minuteur,
     required this.mien,
     required this.reglage,
-    required this.onReglage,
     required this.onDemarrer,
     this.conduite,
   });
@@ -31,7 +30,6 @@ class ChronoExercice extends StatelessWidget {
 
   /// La durée choisie, tant que le chrono n'est pas lancé.
   final ReglageMinuteur reglage;
-  final ValueChanged<ReglageMinuteur> onReglage;
 
   /// Démarrer quand le minuteur n'est pas encore à cet exercice.
   final VoidCallback onDemarrer;
@@ -134,54 +132,33 @@ class ChronoExercice extends StatelessWidget {
               ]),
             ]),
           ),
-          // La durée se règle tant que le chrono n'est pas parti : 2 min,
-          // 3 min, ou libre.
-          if (!lance) ...[
-            const SizedBox(height: 14),
-            ChoixDureeExercice(
-              dureeS: reglage.dureeS,
-              pasS: reglage.dureeS < 60 ? 5 : 30,
-              onChanged: (s) => onReglage(reglage.copie(dureeS: s)),
-            ),
-          ],
         ]);
       },
     );
   }
 }
 
-/// La musique de l'exercice : sans, ou celle de l'acte 1, 2, 3 ou 4 du lieu.
-class ChoixMusiqueActe extends StatelessWidget {
-  const ChoixMusiqueActe({super.key, required this.musique});
+/// La musique de l'exercice, en une icône de la barre : sans, ou celle de
+/// l'acte 1, 2, 3 ou 4 du lieu.
+class BoutonMusiqueExercice extends StatelessWidget {
+  const BoutonMusiqueExercice({super.key, required this.musique, this.onChoisi});
 
   final MusiqueExercice musique;
 
+  /// Après le choix (pour tirer un lieu s'il n'y en a pas encore).
+  final ValueChanged<int>? onChoisi;
+
   @override
-  Widget build(BuildContext context) {
-    final t = context.textes;
-    return ListenableBuilder(
-      listenable: musique,
-      builder: (context, _) {
-        const couleur = DestinyCouleurs.lavande;
-        return LigneReglage(
-          icone: Icons.music_note_rounded,
-          couleur: couleur,
-          nom: t.t('exercices.musique'),
-          child: Wrap(spacing: 8, runSpacing: 6, children: [
-            for (var a = 0; a <= 4; a++)
-              PuceReglage(
-                key: ValueKey('musique_acte_$a'),
-                texte: a == 0 ? t.t('exercices.musique_sans_court') : '$a',
-                tooltip: a == 0 ? t.t('exercices.musique_sans') : t.t('exercices.destiny.acte_n', {'n': '$a'}),
-                choisi: musique.acte == a,
-                couleur: couleur,
-                onTap: () => musique.acte = a,
-              ),
-          ]),
-        );
-      },
-    );
-  }
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: musique,
+        builder: (context, _) => BoutonMusiqueActe(
+          acte: musique.acte,
+          onChanged: (a) {
+            musique.acte = a;
+            onChoisi?.call(a);
+          },
+        ),
+      );
 }
 
 /// Le chrono tourne sur la page : la pastille flottante du minuteur se

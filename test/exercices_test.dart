@@ -374,17 +374,27 @@ void main() {
       expect(find.byType(PreparationExerciceDestinyScreen), findsOneWidget);
       // Change et Switch ne sont plus dans le Duo : ce sont des exercices à part.
       expect(find.byKey(const ValueKey('appels_preparation')), findsNothing);
-      // L'écran va à l'essentiel : le lieu et son dé, les rôles, « Tout
-      // relancer », puis deux lignes (musique, durée).
+      // L'écran va à l'essentiel. En haut, la barre : le lieu, son dé, puis
+      // la musique et la durée, une icône chacune. Dessous, les rôles et
+      // « Tout relancer ».
       final roles = tester.widget<PanneauRoles>(find.byKey(const ValueKey('exercice_roles'))).controleur;
       expect(find.text(t.t('exercices.destiny.nouveau_lieu')), findsNothing);
       expect(find.byKey(const ValueKey('roles_tout_relancer')), findsOneWidget);
       expect(find.byKey(const ValueKey('roles_annonce')), findsNothing);
       expect(find.byKey(const ValueKey('roles_regles')), findsNothing);
-      // Le dé, à droite du lieu : il tourne et tire un autre lieu.
       final de = find.byKey(const ValueKey('nouveau_lieu_preparation'));
+      final musique = find.byKey(const ValueKey('bouton_musique'));
+      final duree = find.byKey(const ValueKey('bouton_duree'));
+      double x(Finder f) => tester.getCenter(f).dx;
       expect(tester.widget(de), isA<BoutonDe>());
-      expect(tester.getCenter(de).dx, greaterThan(tester.getCenter(find.byKey(const ValueKey('choix_lieu'))).dx));
+      expect(x(de), greaterThan(x(find.byKey(const ValueKey('choix_lieu')))));
+      expect(x(musique), greaterThan(x(de)));
+      expect(x(duree), greaterThan(x(musique)));
+      for (final f in [musique, duree]) {
+        expect(tester.getCenter(f).dy, moreOrLessEquals(tester.getCenter(de).dy, epsilon: 1));
+        expect(tester.getCenter(f).dy, lessThan(tester.getTopLeft(find.byKey(const ValueKey('exercice_roles'))).dy));
+      }
+      // Le dé tourne et tire un autre lieu.
       final avant = roles.lieu;
       await tester.tap(de);
       await tester.pump();
@@ -393,18 +403,31 @@ void main() {
           greaterThan(0));
       await tester.pumpAndSettle();
       expect(roles.lieu, isNot(avant));
-      // Les durées : 2 min (d'office), 3 min, ou libre.
-      ChoiceChip puce(String cle) => tester.widget<ChoiceChip>(
-          find.descendant(of: find.byKey(ValueKey(cle)), matching: find.byType(ChoiceChip)));
-      expect(puce('duree_120').selected, isTrue);
-      expect(puce('duree_180').selected, isFalse);
+      // La durée : 2 min d'office ; on touche l'icône pour 3 min ou libre.
+      expect(find.descendant(of: duree, matching: find.text('2:00')), findsOneWidget);
+      await tester.tap(duree);
+      await tester.pumpAndSettle();
       for (final s in [90, 300, 480]) {
         expect(find.byKey(ValueKey('duree_$s')), findsNothing);
       }
       expect(find.byKey(const ValueKey('duree_libre_bouton')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('duree_180')));
+      await tester.pumpAndSettle();
+      expect(find.descendant(of: duree, matching: find.text('3:00')), findsOneWidget);
+      await tester.tap(duree);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('duree_120')));
+      await tester.pumpAndSettle();
+      // La musique : l'acte 1 d'office, les quatre actes dans le menu.
+      expect(find.descendant(of: musique, matching: find.text('1')), findsOneWidget);
+      await tester.tap(musique);
+      await tester.pumpAndSettle();
       for (var a = 1; a <= 4; a++) {
         expect(find.byKey(ValueKey('acte_$a')), findsOneWidget);
       }
+      await tester.tap(find.byKey(const ValueKey('acte_3')));
+      await tester.pumpAndSettle();
+      expect(find.descendant(of: musique, matching: find.text('3')), findsOneWidget);
       await tester.ensureVisible(find.byKey(const ValueKey('lancer_exercice_destiny')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('lancer_exercice_destiny')));
@@ -539,8 +562,18 @@ void main() {
       expect(find.text(premier.consigne), findsNothing);
       expect(find.byType(ExplicationVue), findsNothing);
       expect(find.byKey(const ValueKey('reglage_tours_valeur')), findsNothing, reason: 'pas de tours');
+      // Comme tout exercice, il a sa barre : un lieu au choix (rien n'est
+      // tiré d'office), le dé, la durée.
+      expect(find.byKey(const ValueKey('choix_lieu')), findsOneWidget);
+      expect(find.byKey(const ValueKey('bouton_duree')), findsOneWidget);
+      final fiche = tester.widget<ChoixLieuRoles>(find.byKey(const ValueKey('fiche_lieu')));
+      expect(fiche.lieu, isEmpty);
+      await tester.tap(find.byKey(const ValueKey('tirer_lieu')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<ChoixLieuRoles>(find.byKey(const ValueKey('fiche_lieu'))).lieu, isNotEmpty);
       await tester.tap(find.byKey(const ValueKey('chrono_demarrer')));
       await tester.pump(const Duration(seconds: 2));
+      expect(find.byKey(const ValueKey('bouton_duree')), findsNothing, reason: 'pas de réglage pendant le jeu');
       expect(find.byType(MinuteurScreen), findsNothing, reason: 'le chrono est sur la fiche');
       expect(m.titre, premier.nom);
       expect(m.reglage.dureeS, premier.reglageMinuteur.dureeS);
@@ -628,30 +661,34 @@ void main() {
 
       // Le chrono : 3 min, un seul temps, sans tours.
       expect(e.minuteur.dureeS, 180);
-      // Les durées : 2 min, 3 min, ou libre. Rien d'autre.
-      final trois = find.byKey(const ValueKey('duree_180'));
-      await tester.scrollUntilVisible(trois, 200);
-      ChoiceChip puce(String cle) => tester.widget<ChoiceChip>(
-          find.descendant(of: find.byKey(ValueKey(cle)), matching: find.byType(ChoiceChip)));
-      expect(puce('duree_180').selected, isTrue);
-      expect(puce('duree_120').selected, isFalse);
+      // La barre : le lieu et son dé, puis la durée en une icône (2 min,
+      // 3 min, ou libre). Plus de réglage sous le chrono.
+      final duree = find.byKey(const ValueKey('bouton_duree'));
+      await tester.ensureVisible(duree);
+      expect(find.byKey(const ValueKey('choix_lieu')), findsOneWidget);
+      expect(tester.getCenter(duree).dx, greaterThan(tester.getCenter(find.byKey(const ValueKey('tirer_lieu'))).dx));
       expect(find.byKey(const ValueKey('reglage_min_valeur')), findsNothing);
       expect(find.byKey(const ValueKey('reglage_tours_valeur')), findsNothing);
       expect(find.byKey(const ValueKey('prereglage_30')), findsNothing);
+      String chrono() => tester.widget<Text>(find.byKey(const ValueKey('chrono_temps'))).data!;
+      expect(chrono(), '3:00');
+      await tester.tap(duree);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('duree_180')), findsOneWidget);
+      expect(find.byKey(const ValueKey('duree_libre_bouton')), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('duree_120')));
       await tester.pumpAndSettle();
-      expect(tester.widget<Text>(find.byKey(const ValueKey('chrono_temps'))).data, '2:00');
-      // « Libre » ouvre un réglage par pas de 30 secondes.
+      expect(chrono(), '2:00');
+      // « Libre » : plus ou moins 30 secondes.
+      await tester.tap(duree);
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('duree_libre_bouton')));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.byKey(const ValueKey('duree_plus')));
       await tester.tap(find.byKey(const ValueKey('duree_plus')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('duree_valider')));
       await tester.pumpAndSettle();
-      expect(tester.widget<Text>(find.byKey(const ValueKey('chrono_temps'))).data, '2:30');
-      await tester.tap(find.byKey(const ValueKey('duree_180')));
-      await tester.pumpAndSettle();
-      expect(tester.widget<Text>(find.byKey(const ValueKey('chrono_temps'))).data, '3:00');
-      expect(find.byKey(const ValueKey('duree_plus')), findsNothing);
+      expect(chrono(), '2:30');
       expect(find.text('« ${e.debrief} »'), findsNothing);
 
       await tester.tap(find.byKey(const ValueKey('aide_exercice')));

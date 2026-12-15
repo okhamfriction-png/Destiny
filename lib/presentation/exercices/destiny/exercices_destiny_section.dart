@@ -436,14 +436,10 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
                       BoutonEntree(conduite: widget.contexte.regieSon?.conduite),
                     ],
                     const SizedBox(height: 8),
-                    // Le lieu, et son dé à droite : on le touche, il tourne et
-                    // tire un autre lieu.
+                    // La barre de l'exercice : le lieu, son dé (on le touche,
+                    // il tourne et tire un autre lieu), puis la musique et la
+                    // durée, une icône chacune.
                     Row(children: [
-                      Tooltip(
-                        message: k('lieu'),
-                        child: const PastilleIcone(Icons.place_rounded, couleur: DestinyCouleurs.turquoise, taille: 52),
-                      ),
-                      const SizedBox(width: 10),
                       Expanded(
                         child: KeyedSubtree(
                           // La liste suit le lieu tiré.
@@ -452,8 +448,13 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
                             key: const ValueKey('choix_lieu'),
                             initialValue: _lieu,
                             isExpanded: true,
+                            decoration: decorChampLieu(),
                             style: TextStyle(
-                                fontFamily: kPoliceTitres, fontSize: 18, fontWeight: FontWeight.w800, color: c.texte),
+                                fontFamily: kPoliceTitres, fontSize: 17, fontWeight: FontWeight.w800, color: c.texte),
+                            selectedItemBuilder: (_) => [
+                              NomLieuChoisi(k('au_hasard')),
+                              for (final l in lieux) NomLieuChoisi(l.nom),
+                            ],
                             items: [
                               DropdownMenuItem(value: null, child: Text(k('au_hasard'))),
                               for (final l in lieux) DropdownMenuItem(value: l.id, child: Text(l.nom)),
@@ -465,7 +466,7 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
                           ),
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: 6),
                       BoutonDe(
                         key: const ValueKey('nouveau_lieu_preparation'),
                         tooltip: k('nouveau_lieu'),
@@ -477,6 +478,18 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
                                 setState(() => _choisirLieu(null));
                               },
                       ),
+                      if (!_longForm) ...[
+                        const SizedBox(width: 6),
+                        BoutonMusiqueActe(
+                          key: const ValueKey('bouton_musique'),
+                          acte: _acte,
+                          avecSans: false,
+                          cle: 'acte',
+                          onChanged: (a) => setState(() => _acte = a),
+                        ),
+                        const SizedBox(width: 6),
+                        BoutonDuree(key: const ValueKey('bouton_duree'), dureeS: _dureeS, onChanged: _changerDuree),
+                      ],
                     ]),
                     if (_longForm)
                       SectionDestiny(titre: k('protagonistes'), espace: 14, enfants: [
@@ -496,29 +509,6 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
                         when appels.isNotEmpty) ...[
                       const SizedBox(height: 18),
                       AppelsCoach(key: const ValueKey('appels_preparation'), appels: appels, aides: aides),
-                    ],
-                    // La musique et la durée : deux lignes, une icône chacune.
-                    if (!_longForm) ...[
-                      const SizedBox(height: 16),
-                      LigneReglage(
-                        icone: Icons.music_note_rounded,
-                        couleur: DestinyCouleurs.lavande,
-                        nom: k('acte'),
-                        child: Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                          Text(k('acte_court'), style: style.copyWith(fontSize: 14.5, fontWeight: FontWeight.w600)),
-                          for (var a = 1; a <= 4; a++)
-                            PuceReglage(
-                              key: ValueKey('acte_$a'),
-                              texte: '$a',
-                              tooltip: k('acte_n', {'n': '$a'}),
-                              choisi: _acte == a,
-                              couleur: DestinyCouleurs.lavande,
-                              onTap: () => setState(() => _acte = a),
-                            ),
-                        ]),
-                      ),
-                      const SizedBox(height: 12),
-                      ChoixDureeExercice(key: const ValueKey('duree_exercice'), dureeS: _dureeS, onChanged: _changerDuree),
                     ],
                     if (_longForm)
                       SectionDestiny(titre: k('duree_totale'), espace: 14, enfants: [
