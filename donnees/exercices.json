@@ -3,28 +3,28 @@
     {
       "id": "prix_a_payer_a_quatre",
       "nom": "Le prix à payer à quatre",
-      "consigne": "Le dernier acte à quatre : le danger frappe, chacun choisit, un seul s'en sort.",
+      "consigne": "Jouez le dernier acte à quatre dans un lieu fermé. Un seul survivra. Chacun prend une décision qui change le sort d’un autre. Restez visibles jusqu’au noir.",
       "place": "personnage/blessure",
-      "duree": 360,
+      "duree": 1200,
       "minuteur": {
-        "duree_s": 360,
+        "duree_s": 1200,
         "tours": 1,
         "pause_s": 0
       },
       "travaille": [
-        "danger",
-        "histoire"
+        "relation",
+        "enjeu"
       ],
       "explication": {
-        "but": "Jouer le choix de l'acte 4 à plusieurs : chacun paie un prix, et toute la salle le voit.",
-        "joueurs": "à quatre (deux duos réunis)",
-        "astuce": "Gardez les gestes violents à distance : le danger se joue dans les corps, sans contact.",
+        "but": "Rendre visible ce que chacun sacrifie quand son envie menace un lien.",
+        "joueurs": "Quatre sur scène, une personne à la conduite si possible",
+        "astuce": "Un personnage mort reste dans l’image. Pour un geste violent, jouez à distance, sans contact. Laissez le dernier tableau exister avant le noir.",
         "etapes": [
-          "Réunissez deux duos de la séance : quatre comédiens, tous visibles (2 min).",
-          "Jouez 6 min de dernier acte : le danger frappe, chacun choisit entre ce qu'il veut et ce dont il a besoin, un seul s'en sort.",
-          "Nommez en 2 min le prix que chacun a payé.",
-          "Rejouez 6 min en changeant la première décision.",
-          "Débrief de 4 min : choisissez une priorité pour toute la troupe."
+          "2 min pour fixer le lieu et former deux duos. Chacun veut obtenir un geste du partenaire. Posez un objet et une habitude commune.",
+          "6 min de jeu. Le danger frappe dès la reprise. Laissez trois secondes à chacun pour recevoir le choc. Faites revenir l’objet. Coupez dès que le dernier choix est lisible.",
+          "2 min de retour. Qui a choisi quoi, pour qui, et à quel prix ? Les témoins parlent avant les joueurs.",
+          "6 min pour rejouer. Gardez les envies, changez la première décision. Laissez le nouveau survivant émerger du jeu.",
+          "4 min de débrief. Chacun nomme un geste du partenaire qui a changé sa décision. Retenez une seule priorité pour la prochaine scène."
         ]
       }
     }
