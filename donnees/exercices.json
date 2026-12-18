@@ -1,0 +1,33 @@
+{
+  "exercices": [
+    {
+      "id": "prix_a_payer_a_quatre",
+      "nom": "Le prix à payer à quatre",
+      "consigne": "Jouez le dernier acte à quatre dans un lieu fermé. Un seul survivra. Chacun prend une décision qui change le sort d’un autre. Restez visibles jusqu’au noir.",
+      "place": "personnage/blessure",
+      "duree": 1200,
+      "minuteur": {
+        "duree_s": 1200,
+        "tours": 1,
+        "pause_s": 0
+      },
+      "travaille": [
+        "relation",
+        "enjeu"
+      ],
+      "explication": {
+        "but": "Rendre visible ce que chacun sacrifie quand son envie menace un lien.",
+        "joueurs": "Quatre sur scène, une personne à la conduite si possible",
+        "astuce": "Un personnage mort reste dans l’image. Pour un geste violent, jouez à distance, sans contact. Laissez le dernier tableau exister avant le noir.",
+        "etapes": [
+          "2 min pour fixer le lieu et former deux duos. Chacun veut obtenir un geste du partenaire. Posez un objet et une habitude commune.",
+          "6 min de jeu. Le danger frappe dès la reprise. Laissez trois secondes à chacun pour recevoir le choc. Faites revenir l’objet. Coupez dès que le dernier choix est lisible.",
+          "2 min de retour. Qui a choisi quoi, pour qui, et à quel prix ? Les témoins parlent avant les joueurs.",
+          "6 min pour rejouer. Gardez les envies, changez la première décision. Laissez le nouveau survivant émerger du jeu.",
+          "4 min de débrief. Chacun nomme un geste du partenaire qui a changé sa décision. Retenez une seule priorité pour la prochaine scène."
+        ]
+      }
+    }
+  ],
+  "retires": []
+}
