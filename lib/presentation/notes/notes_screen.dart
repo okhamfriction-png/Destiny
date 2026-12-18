@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../application/exercices/exercices_perso_store.dart';
 import '../../application/notes/notes_controller.dart';
+import '../../domain/notes/exercices_de_seance.dart';
 import '../../domain/notes/notes.dart';
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
+import '../exercices/gerer_exercices.dart';
 import '../theme/destiny_theme.dart';
 import 'agenda_notes.dart';
 import 'favoris_seance.dart';
@@ -387,6 +391,87 @@ class _VueSeanceState extends State<VueSeance> {
   /// et les exercices).
   final _ouvertes = <String>{'repete', 'echauffements', 'exercices'};
 
+  /// Le catalogue d'exercices : chaque ligne de la séance s'y ouvre.
+  CatalogueSeance? _catalogue;
+
+  /// Les exercices faits pendant la répète (sur ce téléphone), et la séance
+  /// à laquelle ils se rapportent.
+  Set<String> _faits = {};
+  String? _faitsDe;
+
+  @override
+  void initState() {
+    super.initState();
+    ExercicesPersoStore.instance.addListener(_charger);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _charger());
+  }
+
+  @override
+  void dispose() {
+    ExercicesPersoStore.instance.removeListener(_charger);
+    super.dispose();
+  }
+
+  Future<CatalogueSeance?> _charger() async {
+    if (!mounted) return null;
+    final c = await repertoirePourSeance(context);
+    if (mounted && c != null) setState(() => _catalogue = c);
+    return c;
+  }
+
+  static String _cleFaits(ProchaineSeance s) => 'seance_faits_${s.cle}';
+
+  Future<void> _chargerFaits(ProchaineSeance s) async {
+    final p = await SharedPreferences.getInstance();
+    final l = p.getStringList(_cleFaits(s)) ?? const <String>[];
+    if (mounted && _faitsDe == s.cle) setState(() => _faits = {...l});
+  }
+
+  Future<void> _marquer(ProchaineSeance s, String id, {bool? fait}) async {
+    setState(() => (fait ?? !_faits.contains(id)) ? _faits.add(id) : _faits.remove(id));
+    final p = await SharedPreferences.getInstance();
+    await p.setStringList(_cleFaits(s), [..._faits]);
+  }
+
+  /// Une ligne qui n'est pas dans le catalogue : on crée l'exercice, avec sa
+  /// règle ; s'il change de nom, la séance suit.
+  Future<void> _absent(ProchaineSeance s, String ligne, {required bool echauffement}) async {
+    final t = context.textes;
+    final titre = titreDeLigne(ligne);
+    final creer = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(t.t('notes.hors_catalogue_titre')),
+        content: Text(t.t('notes.hors_catalogue_un', {'nom': titre})),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(t.t('notes.annuler'))),
+          FilledButton(
+              key: const ValueKey('creer_depuis_seance'),
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(t.t('notes.creer_exercice'))),
+        ],
+      ),
+    );
+    final c = _catalogue;
+    if (creer != true || c == null || !mounted) return;
+    final cree = await creerExercicePourSeance(context,
+        acces: widget.notes.acces, carnet: c.carnet, repertoire: c.repertoire, nom: titre, echauffement: echauffement);
+    if (cree == null || !mounted) return;
+    final apres = await _charger();
+    if (apres == null || exerciceDeLigne(apres, ligne) != null || !mounted) return;
+    final nouvelle = ligneDeroule(cree, dureeDeLigne(ligne));
+    List<String> remplacer(List<String> l) => [for (final x in l) x == ligne ? nouvelle : x];
+    final n = widget.notes;
+    await enregistrerNote(
+        context,
+        n,
+        () => n.enregistrerSeance(ProchaineSeance.depuisJson({
+              ...s.versJson(),
+              'echauffements': remplacer(s.echauffements),
+              'deroule': remplacer(s.deroule),
+            })));
+  }
+
   @override
   Widget build(BuildContext context) {
     final notes = widget.notes;
@@ -394,6 +479,11 @@ class _VueSeanceState extends State<VueSeance> {
     final d = context.destiny;
     String k(String x, [Map<String, String> v = const {}]) => t.t('notes.$x', v);
     final s = widget.seance ?? notes.seance;
+    if (s != null && _faitsDe != s.cle) {
+      _faitsDe = s.cle;
+      _faits = {};
+      _chargerFaits(s);
+    }
     final prochaine = widget.seance == null;
     final passee = s != null && s.date.compareTo(notes.aujourdhui) < 0;
     final petit = TextStyle(fontFamily: kPoliceTexte, fontSize: 15, color: d.texte, height: 1.4);
@@ -408,6 +498,57 @@ class _VueSeanceState extends State<VueSeance> {
             Expanded(child: Text(texte, style: petit)),
           ]),
         );
+    // Un exercice de la séance : un appui l'ouvre (règle, chrono) ; au retour,
+    // le jour de la répète, il est coché. Le numéro se coche aussi à la main.
+    Widget exercice(ProchaineSeance s, String partie, int i, String ligne) {
+      final c = _catalogue;
+      final e = c == null ? null : exerciceDeLigne(c, ligne);
+      final absent = c != null && e == null;
+      final id = '$partie:$ligne';
+      final fait = _faits.contains(id);
+      return InkWell(
+        key: ValueKey('ouvrir_${partie}_$i'),
+        borderRadius: BorderRadius.circular(10),
+        onTap: e != null
+            ? () async {
+                await Navigator.of(context).push(MaterialPageRoute<void>(builder: e.page));
+                if (mounted && s.date == notes.aujourdhui) _marquer(s, id, fait: true);
+              }
+            : absent
+                ? () => _absent(s, ligne, echauffement: partie == 'echauffements')
+                : null,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Row(children: [
+            InkResponse(
+              key: ValueKey('fait_${partie}_$i'),
+              radius: 18,
+              onTap: () => _marquer(s, id),
+              child: SizedBox(
+                width: 30,
+                child: fait
+                    ? Icon(Icons.check_circle_rounded, size: 21, color: d.accent(DestinyCouleurs.turquoise))
+                    : Text('${i + 1}.', style: petit.copyWith(color: d.titre)),
+              ),
+            ),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(ligne, style: fait ? petit.copyWith(color: d.texteSecondaire) : petit),
+                if (absent)
+                  Text(k('hors_catalogue'),
+                      style: petit.copyWith(
+                          fontSize: 12.5, fontWeight: FontWeight.w700, color: d.accent(DestinyCouleurs.ambre))),
+              ]),
+            ),
+            if (e != null)
+              Icon(Icons.play_circle_outline_rounded, size: 24, color: d.accent(DestinyCouleurs.turquoise))
+            else if (absent)
+              Icon(Icons.add_circle_outline_rounded, size: 22, color: d.accent(DestinyCouleurs.ambre)),
+          ]),
+        ),
+      );
+    }
+
     void modifier() {
       if (s == null) return;
       Navigator.of(context)
@@ -597,13 +738,13 @@ class _VueSeanceState extends State<VueSeance> {
       if (s.echauffements.isNotEmpty)
         partie('echauffements', Icons.local_fire_department_rounded, DestinyCouleurs.corail, k('echauffement'),
             nombre: s.echauffements.length, [
-          for (final (i, e) in s.echauffements.indexed) puce(e, marque: '${i + 1}.'),
+          for (final (i, e) in s.echauffements.indexed) exercice(s, 'echauffements', i, e),
         ]),
       // Les exercices : toujours là, pour y mettre ses favoris.
       if (s.programmee || s.deroule.isNotEmpty)
       partie('exercices', Icons.fitness_center_rounded, DestinyCouleurs.turquoise, k('exercices'), nombre: s.deroule.length, [
         if (s.deroule.isEmpty) Text(k('exercices_vide'), style: petit.copyWith(color: d.texteSecondaire)),
-        for (final (i, e) in s.deroule.indexed) puce(e, marque: '${i + 1}.'),
+        for (final (i, e) in s.deroule.indexed) exercice(s, 'exercices', i, e),
         const SizedBox(height: 6),
         if (!passee)
         SizedBox(

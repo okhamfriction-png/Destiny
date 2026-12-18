@@ -243,27 +243,84 @@ void main() {
     await tester.tap(cle('programmer_repetition'));
     await tester.pumpAndSettle();
     expect(find.text('Dimanche 29 novembre'), findsOneWidget);
-    await tester.tap(cle('ecrire_echauffements'));
+    // De vrais exercices : choisis dans le catalogue (plus de ligne libre).
+    expect(cle('ecrire_exercices'), findsNothing);
+    expect(cle('creer_exercices'), findsOneWidget);
+    await tester.tap(cle('choisir_echauffements'));
     await tester.pumpAndSettle();
-    await tester.enterText(cle('ligne_echauffements'), 'Le miroir · 5 min');
-    await tester.tap(cle('valider_ligne_echauffements'));
+    await tester.tap(cle('choix_sept_huit'));
+    await tester.pump();
+    await tester.tap(cle('choix_valider'));
     await tester.pumpAndSettle();
-    await tester.tap(cle('ecrire_exercices'));
+    await tester.tap(cle('choisir_exercices'));
     await tester.pumpAndSettle();
-    await tester.enterText(cle('ligne_exercices'), 'Trio · 8 min');
-    await tester.tap(cle('valider_ligne_exercices'));
+    await tester.tap(cle('choix_destiny_trio'));
+    await tester.pump();
+    await tester.tap(cle('choix_valider'));
     await tester.pumpAndSettle();
-    expect(find.text('1 · 5 min'), findsOneWidget);
+    expect(find.text('1 · 2 min'), findsOneWidget);
+    expect(find.byKey(const ValueKey('hors_catalogue_exercices_0')), findsNothing);
     expect(tester.takeException(), isNull);
     await tester.tap(cle('enregistrer_seance'));
     await laisserEnregistrer(tester);
     final nouvelle = n.agenda.seances.firstWhere((s) => s.date == '2026-11-29');
     expect(nouvelle.type, TypeNote.repetition);
-    expect(nouvelle.echauffements, ['Le miroir · 5 min']);
-    expect(nouvelle.deroule, ['Trio · 8 min']);
+    expect(nouvelle.echauffements, ['Le huit compté · 2 min']);
+    expect(nouvelle.deroule.single, startsWith('Trio'));
     // Le lieu et l'heure viennent de la dernière répétition.
     expect(nouvelle.lieu, 'Salle Vilar');
     expect(find.text('${k('a_venir')} · 2'), findsOneWidget);
+  });
+
+  testWidgets('pendant la répète : un exercice s\'ouvre d\'un appui et se coche au retour ; un inconnu est signalé',
+      (tester) async {
+    await preparer(tester,
+        prochaine: ProchaineSeance.depuisJson({
+          ...seance.versJson(),
+          'date': '2026-11-21',
+          'echauffements': ['Le huit compté · 2 min'],
+          'deroule': ['Un exercice inventé · 5 min'],
+        }));
+    await ouvrir(tester, NotesScreen(notes: n));
+    expect(find.text('Le huit compté · 2 min'), findsOneWidget);
+    // L'inconnu : signalé, à créer.
+    expect(find.text(k('hors_catalogue')), findsOneWidget);
+    // Le vrai exercice s'ouvre : sa fiche, puis retour, coché.
+    expect(find.descendant(of: cle('fait_echauffements_0'), matching: find.byIcon(Icons.check_circle_rounded)),
+        findsNothing);
+    await tester.tap(cle('ouvrir_echauffements_0'));
+    await tester.pumpAndSettle();
+    expect(find.byType(NotesScreen), findsNothing);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: cle('fait_echauffements_0'), matching: find.byIcon(Icons.check_circle_rounded)),
+        findsOneWidget);
+    // Le numéro se décoche à la main.
+    await tester.tap(cle('fait_echauffements_0'));
+    await tester.pumpAndSettle();
+    expect(find.text('1.'), findsNWidgets(2));
+    // Toucher l'inconnu propose de le créer.
+    await tester.ensureVisible(cle('ouvrir_exercices_0'));
+    await tester.pumpAndSettle();
+    await tester.tap(cle('ouvrir_exercices_0'));
+    await tester.pumpAndSettle();
+    expect(cle('creer_depuis_seance'), findsOneWidget);
+    await tester.tap(find.text(k('annuler')));
+    await tester.pumpAndSettle();
+
+    // Dans l'éditeur : l'inconnu est marqué, et la séance ne s'enregistre pas.
+    await tester.ensureVisible(cle('modifier_seance'));
+    await tester.pumpAndSettle();
+    await tester.tap(cle('modifier_seance'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(cle('hors_catalogue_exercices_0'), 200,
+        scrollable: find.byType(Scrollable).first);
+    expect(cle('hors_catalogue_exercices_0'), findsOneWidget);
+    await tester.tap(cle('enregistrer_seance'));
+    await tester.pumpAndSettle();
+    expect(cle('hors_catalogue_dialogue'), findsOneWidget);
+    expect(find.textContaining('« Un exercice inventé »'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('modifier un exercice de l\'appli : seul ce qui change part dans les données de la troupe',

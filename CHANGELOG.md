@@ -2,6 +2,12 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.29.0 — De vrais exercices dans les séances (décembre 2026)
+
+- **De vrais exercices dans les séances.** L'échauffement et les exercices d'une séance viennent tous du catalogue de l'appli. Le jour de la répète, on touche un exercice : sa fiche s'ouvre (la règle, le chrono) ; on la quitte, il est coché. Le numéro se coche ou se décoche aussi à la main.
+- **Un exercice qui manque se crée sur place.** En programmant une séance, « Créer » remplace « Écrire » : l'exercice entre au catalogue avec sa règle, pour toute la troupe. Une ligne qui n'est pas dans le catalogue est signalée « Pas dans le catalogue · à créer » et se crée d'un appui ; une séance à venir ne s'enregistre pas tant qu'il en reste une.
+- **Les conversations suivent la même règle.** En ligne de commande, une séance n'accepte que des exercices du catalogue (cités par leur nom ou leur id), et un exercice qui existe déjà n'est jamais écrasé par mégarde.
+
 ## 2.28.0 — L'agenda des séances, les exercices de la troupe (décembre 2026)
 
 - **L'agenda des séances.** Dans Destiny Note, un onglet **Agenda** : les séances **À venir** et l'**Historique**. Une séance passée y va toute seule, et on la rouvre quand on veut ; « Reprogrammer » recopie son programme au prochain jour libre. En ouvrant Notes, on tombe directement sur la prochaine séance.

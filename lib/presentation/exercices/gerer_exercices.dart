@@ -13,7 +13,6 @@ import '../destiny/page.dart';
 import '../theme/destiny_theme.dart';
 import '../../infrastructure/datasources/exercices_source.dart';
 import 'destiny/exercices_destiny_section.dart';
-import 'explication_exercice.dart' show minutesExercice;
 import 'repertoire_exercices.dart';
 
 /// Les exercices de la troupe (accès admin) : en ajouter, en modifier, en
@@ -338,6 +337,29 @@ class _FeuilleExistantState extends State<_FeuilleExistant> {
   }
 }
 
+/// Depuis une séance : créer l'exercice qui manque au catalogue, avec sa
+/// règle. Rend son nom une fois enregistré (sinon null).
+Future<String?> creerExercicePourSeance(
+  BuildContext context, {
+  required AccesAdmin acces,
+  required CarnetExercices carnet,
+  required RepertoireExercices repertoire,
+  String nom = '',
+  bool echauffement = false,
+  ExercicesPersoStore? store,
+}) =>
+    Navigator.of(context).push<String>(MaterialPageRoute<String>(
+      builder: (_) => EditionExerciceScreen(
+        acces: acces,
+        store: store ?? ExercicesPersoStore.instance,
+        exercice: {'nom': nom, 'place': echauffement ? 'echauffer' : 'scene'},
+        nouveau: true,
+        rangement: carnet.rangement,
+        categories: repertoire.categories,
+        idsPris: {for (final e in repertoire.toutes) e.id},
+      ),
+    ));
+
 /// Enregistre un changement des exercices de la troupe, avec un message.
 Future<bool> _enregistrer(
   BuildContext context,
@@ -483,7 +505,8 @@ class _EditionExerciceScreenState extends State<EditionExerciceScreen> {
         message: 'donnees: exercice « ${complet['nom']} »');
     if (!mounted) return;
     if (ok) {
-      Navigator.of(context).pop();
+      // Le nom enregistré : une séance qui l'a demandé l'ajoute aussitôt.
+      Navigator.of(context).pop('${complet['nom']}');
     } else {
       setState(() => _envoi = false);
     }

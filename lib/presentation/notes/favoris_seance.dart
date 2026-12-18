@@ -5,6 +5,8 @@ import '../../application/exercices/favoris_exercices_store.dart';
 import '../../application/exercices/seance_exercice_destiny.dart';
 import '../../application/notes/notes_controller.dart';
 import '../../application/services/audio_service.dart';
+import '../../domain/entities/exercice.dart';
+import '../../domain/notes/exercices_de_seance.dart';
 import '../../domain/notes/notes.dart';
 import '../../infrastructure/datasources/exercices_source.dart';
 import '../destiny/donnees.dart';
@@ -18,10 +20,32 @@ import 'programmer_seance.dart';
 /// Un favori à cocher pour la répétition : son titre, sa durée, son icône.
 typedef FavoriSeance = ({String id, String titre, String duree, IconData icone, Color couleur});
 
+/// Le catalogue d'exercices vu d'une séance : tous les exercices, rangés, les
+/// favoris dans l'ordre qu'on leur a donné, et le carnet d'où ils viennent.
+typedef CatalogueSeance = ({RepertoireExercices repertoire, List<String> favoris, CarnetExercices carnet});
+
+/// L'exercice du catalogue que cite une ligne de séance (« Duo · 2 min »),
+/// par son nom ou son id, sans tenir compte des accents ni des majuscules.
+EntreeExercice? exerciceDeLigne(CatalogueSeance c, String ligne) {
+  final brut = ligne.trim();
+  if (c.repertoire.entree(brut) case final e?) return e;
+  final titre = normaliserRecherche(titreDeLigne(brut));
+  if (titre.isEmpty) return null;
+  for (final e in c.repertoire.toutes) {
+    if (normaliserRecherche(e.titre) == titre) return e;
+  }
+  // Le nom du carnet, quand l'appli en montre un autre (exercices en musique).
+  for (final x in c.carnet.exercices) {
+    if (normaliserRecherche(x.nom) == titre) return c.repertoire.entree(x.id);
+  }
+  return null;
+}
+
 /// Tous les exercices, rangés, et les favoris dans l'ordre qu'on leur a donné.
-Future<({RepertoireExercices repertoire, List<String> favoris})?> repertoirePourSeance(BuildContext context) async {
+Future<CatalogueSeance?> repertoirePourSeance(BuildContext context) async {
   var destiny = ContexteExercicesDestiny.courant;
-  final carnet = destiny?.carnet ?? await chargerCarnetExercices(ajouts: ExercicesPersoStore.instance.ajouts);
+  // Toujours relu : un exercice créé depuis la séance y est aussitôt.
+  final carnet = await chargerCarnetExercices(ajouts: ExercicesPersoStore.instance.ajouts);
   final favoris = FavorisExercicesStore.instance;
   await favoris.charger(depart: carnet.rangement.favorisDeDepart);
   if (!context.mounted) return null;
@@ -30,7 +54,11 @@ Future<({RepertoireExercices repertoire, List<String> favoris})?> repertoirePour
     reglages: ReglagesExercicesDestinyStore()..charger(),
     carnet: carnet,
   );
-  return (repertoire: RepertoireExercices.construire(context, carnet: carnet, destiny: destiny), favoris: favoris.ids);
+  return (
+    repertoire: RepertoireExercices.construire(context, carnet: carnet, destiny: destiny),
+    favoris: favoris.ids,
+    carnet: carnet,
+  );
 }
 
 /// Un exercice tel qu'on le choisit pour une séance.

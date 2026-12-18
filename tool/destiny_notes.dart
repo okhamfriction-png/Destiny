@@ -16,6 +16,10 @@
 //       [--remplacer]   (sans lui, échauffements, exercices… s'ajoutent à ceux déjà prévus)
 //       [--retirer]     (retire la séance de l'agenda)
 //   Sans --type : le jour habituel décide (le dimanche : répétition ; le vendredi : spectacle).
+//   Échauffements et exercices sont de VRAIS exercices du catalogue (son id ou son nom, avec ou
+//   sans durée : --exercice bascule_de_statut, --exercice "La bascule de statut · 15 min") :
+//   pendant la répète, on les ouvre d'un appui. Un exercice absent du catalogue est refusé ;
+//   on le crée d'abord, avec sa règle : dart run tool/destiny_donnees.dart exercice --nom "…" …
 //
 // Le mot de passe est lu SEULEMENT dans la variable d'environnement
 // DESTINY_NOTES_PASSWORD. Il n'est jamais écrit, affiché ni journalisé.
@@ -24,7 +28,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:cryptography/cryptography.dart';
+import 'package:destiny/domain/exercices/exercices_perso.dart';
 import 'package:destiny/domain/notes/chiffrement_notes.dart';
+import 'package:destiny/domain/notes/exercices_de_seance.dart';
 import 'package:destiny/domain/notes/notes.dart';
 
 const _branche = 'destiny-story-data';
@@ -46,7 +52,7 @@ Future<void> main(List<String> args) async {
       await _push(i >= 0 && i + 1 < args.length ? args[i + 1] : null);
     case 'agenda':
       await _pull();
-      _montrerAgenda(_lireAgenda());
+      _montrerAgenda(_lireAgenda(), catalogue: await _catalogue());
     case 'seance':
       await _seance(args.skip(1).toList());
     default:
@@ -251,7 +257,30 @@ AgendaNotes _lireAgenda() {
       : null);
 }
 
-void _montrerAgenda(AgendaNotes a) {
+/// Le catalogue d'exercices de l'appli : le carnet et la grammaire publiés,
+/// plus les exercices de la troupe (`donnees/exercices.json`).
+Future<Map<String, ExerciceCatalogue>> _catalogue() async {
+  Future<String> montrer(String chemin) async {
+    final r = await Process.run('git', ['show', chemin]);
+    return r.exitCode == 0 ? r.stdout as String : '';
+  }
+
+  Map<String, dynamic> json(String texte, String repli) =>
+      jsonDecode(texte.trim().isEmpty ? File(repli).readAsStringSync() : texte) as Map<String, dynamic>;
+  final base = json(await montrer('HEAD:assets/data/exercices.json'), 'assets/data/exercices.json');
+  final grammaire = json(await montrer('HEAD:assets/data/destiny_grammaire.json'), 'assets/data/destiny_grammaire.json');
+  final troupe = await montrer('origin/$_branche:donnees/exercices.json');
+  final ajouts = troupe.trim().isEmpty ? null : jsonDecode(troupe) as Map<String, dynamic>;
+  return catalogueExercices(fusionnerCarnet(base, ajouts), grammaire);
+}
+
+/// Les lignes qui ne sont pas des exercices du catalogue.
+List<String> _horsCatalogue(ProchaineSeance s, Map<String, ExerciceCatalogue> catalogue) => [
+      for (final l in [...s.echauffements, ...s.deroule])
+        if (chercherAuCatalogue(catalogue, l) == null) l,
+    ];
+
+void _montrerAgenda(AgendaNotes a, {Map<String, ExerciceCatalogue>? catalogue}) {
   final jour = _aujourdhui();
   String ligne(ProchaineSeance s) {
     final quoi = [
@@ -265,6 +294,9 @@ void _montrerAgenda(AgendaNotes a) {
   stdout.writeln('À venir :');
   for (final s in a.aVenir(jour)) {
     stdout.writeln(ligne(s));
+    for (final l in catalogue == null ? const <String>[] : _horsCatalogue(s, catalogue)) {
+      stdout.writeln('    ⚠ pas dans le catalogue : « $l » — à créer (destiny_donnees.dart exercice) ou à retirer');
+    }
   }
   stdout.writeln('\nHistorique :');
   for (final s in a.passees(jour).take(10)) {
@@ -304,6 +336,29 @@ Future<void> _seance(List<String> args) async {
     _stop('--date AAAA-MM-JJ est obligatoire (ex. --date 2026-12-20).');
   }
   await _pull();
+  // Les échauffements et les exercices : de vrais exercices du catalogue.
+  final catalogue = await _catalogue();
+  final inconnus = <String>[];
+  for (final cle in const ['echauffement', 'exercice']) {
+    final l = listes[cle];
+    if (l == null) continue;
+    listes[cle] = [
+      for (final v in l)
+        if (chercherAuCatalogue(catalogue, v) case final e?)
+          ligneDuCatalogue(e, duree: dureeDeLigne(v))
+        else
+          (inconnus..add(v)).last,
+    ];
+  }
+  if (inconnus.isNotEmpty) {
+    _stop('Pas dans le catalogue d\'exercices : ${inconnus.map((x) => '« $x »').join(', ')}.\n'
+        'Une séance ne prend que de vrais exercices, qu\'on ouvre d\'un appui pendant la répète.\n'
+        'Crée-le d\'abord, avec sa règle, puis relance cette commande :\n'
+        '  dart run tool/destiny_donnees.dart exercice --nom "…" --place … --minutes … --consigne "…" '
+        '--but "…" --joueurs "…" --etape "…" --etape "…" --astuce "…" --travaille …\n'
+        '  dart run tool/destiny_donnees.dart push -m "donnees: …"\n'
+        '(dart run tool/destiny_donnees.dart liste pour voir le catalogue, places pour les places.)');
+  }
   var agenda = _lireAgenda();
   final jour = DateTime.parse(date).weekday;
   final type = switch (valeurs['type']) {
@@ -345,5 +400,5 @@ Future<void> _seance(List<String> args) async {
   await _push(retirer
       ? 'notes: séance du $date retirée'
       : 'notes: ${type.libelle.toLowerCase()} du $date${existante == null ? ' programmée' : ' modifiée'}');
-  _montrerAgenda(agenda);
+  _montrerAgenda(agenda, catalogue: catalogue);
 }

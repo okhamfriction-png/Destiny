@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../application/notes/notes_controller.dart';
+import '../../domain/notes/exercices_de_seance.dart';
 import '../../domain/notes/notes.dart';
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
+import '../exercices/gerer_exercices.dart';
 import '../exercices/repertoire_exercices.dart';
 import '../theme/destiny_theme.dart';
 import 'favoris_seance.dart';
@@ -17,9 +19,13 @@ Color couleurSeance(TypeNote t) =>
     t == TypeNote.spectacle ? DestinyCouleurs.ambre : DestinyCouleurs.turquoise;
 
 /// Programmer une séance, sur un téléphone : le type, le jour (calendrier en
-/// français), l'heure et le lieu, puis l'échauffement et les exercices
-/// (choisis dans les favoris ou le répertoire, ou écrits), qu'on range du
-/// doigt. Le reste (ce qu'on travaille, le tour de cercle…) en dessous.
+/// français), l'heure et le lieu, puis l'échauffement et les exercices, qu'on
+/// range du doigt. Le reste (ce qu'on travaille, le tour de cercle…) en
+/// dessous.
+///
+/// Échauffements et exercices sont de vrais exercices du catalogue (choisis,
+/// ou créés sur place avec leur règle) : pendant la répète, on les ouvre d'un
+/// appui. Une séance à venir ne s'enregistre pas avec un exercice inconnu.
 class ProgrammerSeanceScreen extends StatefulWidget {
   const ProgrammerSeanceScreen(
       {required this.notes,
@@ -60,11 +66,45 @@ class _ProgrammerSeanceScreenState extends State<ProgrammerSeanceScreen> {
   bool _change = false;
   bool _envoi = false;
 
+  /// Le catalogue d'exercices (null le temps de le charger).
+  CatalogueSeance? _catalogue;
+
   NotesController get n => widget.notes;
+
+  Future<CatalogueSeance?> _charger() async {
+    final c = await repertoirePourSeance(context);
+    if (mounted && c != null) setState(() => _catalogue = c);
+    return c;
+  }
+
+  EntreeExercice? _trouver(String ligne) =>
+      _catalogue == null ? null : exerciceDeLigne(_catalogue!, ligne);
+
+  void _ouvrirExercice(EntreeExercice e) =>
+      Navigator.of(context).push(MaterialPageRoute<void>(builder: e.page));
+
+  /// Créer l'exercice qui manque, avec sa règle ; rend sa ligne de séance.
+  Future<String?> _creer(String nom, {required bool echauffement}) async {
+    final c = _catalogue ?? await _charger();
+    if (c == null || !mounted) return null;
+    final cree = await creerExercicePourSeance(context,
+        acces: n.acces,
+        carnet: c.carnet,
+        repertoire: c.repertoire,
+        nom: nom,
+        echauffement: echauffement);
+    if (cree == null || !mounted) return null;
+    final apres = await _charger();
+    final e = apres == null ? null : exerciceDeLigne(apres, cree);
+    return e == null ? cree : ligneDeroule(e.titre, e.duree);
+  }
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _charger();
+    });
     for (final c in [
       _heure, _lieu, _objectif, _ouverture, _organisation, _aPreparer, //
       _distribution, _spectacle, _devise, _retourTitre, _retour, _contenu,
@@ -104,6 +144,32 @@ class _ProgrammerSeanceScreenState extends State<ProgrammerSeanceScreen> {
 
   Future<void> _enregistrer() async {
     if (_envoi) return;
+    // Une séance à venir ne prend que de vrais exercices.
+    final c = _catalogue;
+    if (c != null && _date.compareTo(n.aujourdhui) >= 0) {
+      final hors = [
+        for (final l in [..._echauffements, ..._exercices])
+          if (exerciceDeLigne(c, l) == null) titreDeLigne(l)
+      ];
+      if (hors.isNotEmpty) {
+        final t = context.textes;
+        await showDialog<void>(
+          context: context,
+          builder: (context) => AlertDialog(
+            key: const ValueKey('hors_catalogue_dialogue'),
+            title: Text(t.t('notes.hors_catalogue_titre')),
+            content: Text(t.t('notes.hors_catalogue_texte',
+                {'liste': hors.map((x) => '« $x »').join(', ')})),
+            actions: [
+              FilledButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: Text(t.t('notes.compris'))),
+            ],
+          ),
+        );
+        return;
+      }
+    }
     setState(() => _envoi = true);
     final ok =
         await enregistrerNote(context, n, () => n.enregistrerSeance(_seance()));
@@ -332,6 +398,9 @@ class _ProgrammerSeanceScreenState extends State<ProgrammerSeanceScreen> {
                         setState(() => (_echauffements = l, _change = true)),
                     choisir: () => choisirExercices(context,
                         echauffement: true, deja: _echauffements),
+                    trouver: _catalogue == null ? null : _trouver,
+                    ouvrir: _ouvrirExercice,
+                    creer: (nom) => _creer(nom, echauffement: true),
                   ),
                 ],
               ),
@@ -349,6 +418,9 @@ class _ProgrammerSeanceScreenState extends State<ProgrammerSeanceScreen> {
                         setState(() => (_exercices = l, _change = true)),
                     choisir: () => choisirExercices(context,
                         echauffement: false, deja: _exercices),
+                    trouver: _catalogue == null ? null : _trouver,
+                    ouvrir: _ouvrirExercice,
+                    creer: (nom) => _creer(nom, echauffement: false),
                   ),
                 ],
               ),
@@ -525,8 +597,13 @@ class _BlocState extends State<_Bloc> {
 }
 
 /// Une liste de lignes qu'on range du doigt : la poignée à gauche, la croix
-/// à droite ; on touche une ligne pour la corriger. Dessous : « Choisir » (les
-/// exercices de l'appli) et « Écrire » (une ligne libre).
+/// à droite. Dessous : « Choisir » (les exercices de l'appli) et « Écrire »
+/// (une ligne libre).
+///
+/// Avec [creer], ce sont de vrais exercices : « Créer » remplace « Écrire »
+/// (l'exercice entre au catalogue, avec sa règle), une ligne absente du
+/// catalogue ([trouver]) est signalée et se crée d'un appui ; les autres
+/// s'ouvrent ([ouvrir]).
 class ListeLignes extends StatelessWidget {
   const ListeLignes({
     required this.cle,
@@ -534,6 +611,9 @@ class ListeLignes extends StatelessWidget {
     required this.onChanged,
     required this.choisir,
     this.vide = '',
+    this.trouver,
+    this.creer,
+    this.ouvrir,
     super.key,
   });
 
@@ -542,6 +622,9 @@ class ListeLignes extends StatelessWidget {
   final ValueChanged<List<String>> onChanged;
   final Future<List<String>?> Function() choisir;
   final String vide;
+  final EntreeExercice? Function(String ligne)? trouver;
+  final Future<String?> Function(String nom)? creer;
+  final void Function(EntreeExercice e)? ouvrir;
 
   Future<String?> _ecrire(BuildContext context, {String texte = ''}) {
     final t = context.textes;
@@ -601,7 +684,10 @@ class ListeLignes extends StatelessWidget {
           l.insert(nouveau > ancien ? nouveau - 1 : nouveau, x);
           onChanged(l);
         },
-        itemBuilder: (context, i) => Padding(
+        itemBuilder: (context, i) {
+          final exercice = trouver?.call(lignes[i]);
+          final absent = creer != null && trouver != null && exercice == null;
+          return Padding(
           key: ValueKey('${cle}_${i}_${lignes[i]}'),
           padding: const EdgeInsets.only(bottom: 2),
           child: Row(children: [
@@ -624,6 +710,18 @@ class ListeLignes extends StatelessWidget {
                 key: ValueKey('ligne_${cle}_$i'),
                 borderRadius: BorderRadius.circular(8),
                 onTap: () async {
+                  if (exercice != null && ouvrir != null) {
+                    ouvrir!(exercice);
+                    return;
+                  }
+                  if (creer != null) {
+                    // Pas dans le catalogue : on le crée, avec sa règle.
+                    final nouvelle = await creer!(titreDeLigne(lignes[i]));
+                    if (nouvelle == null) return;
+                    onChanged([...lignes]..[i] = nouvelle);
+                    return;
+                  }
+                  if (!context.mounted) return;
                   final v = await _ecrire(context, texte: lignes[i]);
                   if (v == null) return;
                   final l = [...lignes];
@@ -636,7 +734,24 @@ class ListeLignes extends StatelessWidget {
                 },
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 10),
-                  child: Text(lignes[i], style: style),
+                  child: Row(children: [
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(lignes[i], style: style),
+                        if (absent)
+                          Text(t.t('notes.hors_catalogue'),
+                              key: ValueKey('hors_catalogue_${cle}_$i'),
+                              style: style.copyWith(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: d.accent(DestinyCouleurs.ambre))),
+                      ]),
+                    ),
+                    if (absent)
+                      Icon(Icons.add_circle_outline_rounded, size: 20, color: d.accent(DestinyCouleurs.ambre))
+                    else if (exercice != null && ouvrir != null)
+                      Icon(Icons.chevron_right_rounded, size: 20, color: d.texteSecondaire),
+                  ]),
                 ),
               ),
             ),
@@ -649,7 +764,8 @@ class ListeLignes extends StatelessWidget {
                   Icon(Icons.close_rounded, size: 20, color: d.texteSecondaire),
             ),
           ]),
-        ),
+        );
+        },
       ),
       Padding(
         padding: const EdgeInsets.only(top: 6, bottom: 8),
@@ -674,18 +790,31 @@ class ListeLignes extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: OutlinedButton.icon(
-              key: ValueKey('ecrire_$cle'),
-              onPressed: () async {
-                final v = await _ecrire(context);
-                if (v == null || v.trim().isEmpty) return;
-                onChanged([...lignes, v.trim()]);
-              },
-              icon: const Icon(Icons.edit_rounded, size: 18),
-              label: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(t.t('notes.ecrire'), maxLines: 1)),
-            ),
+            child: creer != null
+                ? OutlinedButton.icon(
+                    key: ValueKey('creer_$cle'),
+                    onPressed: () async {
+                      final nouvelle = await creer!('');
+                      if (nouvelle == null) return;
+                      onChanged([...lignes, nouvelle]);
+                    },
+                    icon: const Icon(Icons.add_circle_outline_rounded, size: 18),
+                    label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(t.t('notes.creer_exercice'), maxLines: 1)),
+                  )
+                : OutlinedButton.icon(
+                    key: ValueKey('ecrire_$cle'),
+                    onPressed: () async {
+                      final v = await _ecrire(context);
+                      if (v == null || v.trim().isEmpty) return;
+                      onChanged([...lignes, v.trim()]);
+                    },
+                    icon: const Icon(Icons.edit_rounded, size: 18),
+                    label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(t.t('notes.ecrire'), maxLines: 1)),
+                  ),
           ),
         ]),
       ),

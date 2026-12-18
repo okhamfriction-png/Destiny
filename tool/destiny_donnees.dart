@@ -11,8 +11,9 @@
 //   dart run tool/destiny_donnees.dart exercice --nom "Le miroir" --place echauffer/corps_voix \
 //       --minutes 5 --consigne "…" --but "…" --joueurs "Par deux" \
 //       --etape "…" --etape "…" --astuce "…" --travaille corps,ecoute
-//       ajoute l'exercice (ou le modifie : même --id, ou même nom), puis pousse.
-//       Pour modifier, seuls les champs donnés changent.
+//       ajoute l'exercice, puis pousse. S'il existe déjà (même --id ou même nom), l'outil
+//       refuse : regarde-le d'abord (montrer <id>) — une autre conversation l'a peut-être créé.
+//       Pour le modifier quand même, ajoute --modifier : seuls les champs donnés changent.
 //   dart run tool/destiny_donnees.dart retirer <id>     le cache du menu
 //   dart run tool/destiny_donnees.dart remettre <id>    annule une modification ou un retrait
 //   dart run tool/destiny_donnees.dart montrer <id>     le JSON de l'exercice
@@ -204,8 +205,13 @@ void _places() {
 Future<void> _exercice(List<String> args) async {
   final valeurs = <String, String>{};
   final etapes = <String>[];
+  var modifier = false;
   for (var i = 0; i < args.length; i++) {
     final a = args[i];
+    if (a == '--modifier') {
+      modifier = true;
+      continue;
+    }
     if (!a.startsWith('--') || i + 1 >= args.length) _stop('Option incomprise : $a');
     final v = args[++i];
     if (a == '--etape') {
@@ -235,6 +241,14 @@ Future<void> _exercice(List<String> args) async {
     ...?(ajouts['exercices'] as List).cast<Map>().where((e) => e['id'] == id).firstOrNull?.cast<String, dynamic>(),
   };
   final dansLAppli = id != null && (exercices.any((e) => e['id'] == id) || grammaire.containsKey(id));
+  // Ne jamais écraser sans le vouloir ce qu'une autre conversation a écrit.
+  if (!modifier && (dansLAppli || existant.isNotEmpty)) {
+    final nom = exercices.where((x) => x['id'] == id).firstOrNull?['nom'] ?? grammaire[id]?.$1 ?? id;
+    _stop('« $nom » ($id) existe déjà dans le catalogue : rien n\'est changé.\n'
+        'Regarde-le : dart run tool/destiny_donnees.dart montrer $id\n'
+        'Pour une séance, il suffit de le citer (--exercice $id).\n'
+        'Pour le modifier quand même, relance avec --modifier : seuls les champs donnés changent.');
+  }
   if (id == null || !dansLAppli && existant.isEmpty) {
     if (valeurs['nom'] == null) _stop('Un nouvel exercice a besoin de --nom.');
     id ??= idDepuisNom(valeurs['nom']!);
