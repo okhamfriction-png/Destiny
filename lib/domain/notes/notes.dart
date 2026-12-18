@@ -234,7 +234,9 @@ class SeanceAVenir {
 /// La prochaine séance (`prochaine_seance.enc`).
 class ProchaineSeance {
   const ProchaineSeance({
+    this.id = '',
     required this.date,
+    this.echauffements = const [],
     this.heure = '',
     this.lieu = '',
     this.type = TypeNote.repetition,
@@ -254,8 +256,17 @@ class ProchaineSeance {
     this.suivantes = const [],
   });
 
+  /// Son identifiant dans l'agenda (il reste quand on change la date).
+  final String id;
+
   /// AAAA-MM-JJ.
   final String date;
+
+  /// Les échauffements, un par ligne (« Le miroir · 5 min »).
+  final List<String> echauffements;
+
+  /// L'identifiant, ou à défaut la date et le type.
+  String get cle => id.isNotEmpty ? id : '${date}_${type.id}';
 
   /// Les séances d'après, dans l'ordre : quand celle-ci est passée, la
   /// première prend sa place.
@@ -295,7 +306,9 @@ class ProchaineSeance {
   final String misAJourLe;
 
   factory ProchaineSeance.depuisJson(Map<String, dynamic> j) => ProchaineSeance(
+        id: j['id'] as String? ?? '',
         date: j['date'] as String? ?? '',
+        echauffements: _liste(j['echauffements']),
         heure: j['heure'] as String? ?? '',
         lieu: j['lieu'] as String? ?? '',
         type: TypeNote.depuis(j['type'] as String? ?? 'repetition'),
@@ -325,10 +338,12 @@ class ProchaineSeance {
   List<SeanceAVenir> suivantesApres(String jour) => [for (final x in suivantes) if (x.date.compareTo(jour) >= 0) x];
 
   Map<String, Object?> versJson() => {
+        if (id.isNotEmpty) 'id': id,
         'date': date,
         'heure': heure,
         'lieu': lieu,
         'type': type.id,
+        if (echauffements.isNotEmpty) 'echauffements': echauffements,
         'objectif': objectif,
         'ouverture': ouverture,
         'organisation': organisation,
@@ -345,6 +360,227 @@ class ProchaineSeance {
         'suivantes': [for (final x in suivantes) x.versJson()],
       };
 }
+
+/// Rien n'est programmé : ni échauffement, ni exercice, ni objectif.
+extension ProgrammeSeance on ProchaineSeance {
+  bool get programmee =>
+      echauffements.isNotEmpty || deroule.isNotEmpty || objectif.isNotEmpty || ouverture.isNotEmpty || organisation.isNotEmpty;
+
+  /// Les minutes annoncées dans les lignes (« Duo · 2 min », « Long form · 1 h »).
+  int get minutes => minutesDesLignes([...echauffements, ...deroule]);
+}
+
+/// La somme des durées écrites dans les [lignes] : « 5 min », « 1 h », « 1 h 30 ».
+int minutesDesLignes(Iterable<String> lignes) {
+  var total = 0.0;
+  for (final l in lignes) {
+    final m = RegExp(r'(?:(\d+)\s*h(?:\s*(\d+))?|(\d+(?:[.,]\d+)?)\s*min)\s*$').firstMatch(l.trim());
+    if (m == null) continue;
+    if (m.group(3) != null) {
+      total += double.parse(m.group(3)!.replaceAll(',', '.'));
+    } else {
+      total += int.parse(m.group(1)!) * 60 + int.parse(m.group(2) ?? '0');
+    }
+  }
+  return total.round();
+}
+
+/// « 1 h 20 », « 45 min ».
+String dureeLisibleMinutes(int minutes) {
+  if (minutes < 60) return '$minutes min';
+  final h = minutes ~/ 60, m = minutes % 60;
+  return m == 0 ? '$h h' : '$h h ${m.toString().padLeft(2, '0')}';
+}
+
+/// L'agenda de la troupe (`agenda.enc`) : toutes les séances, répétitions et
+/// spectacles, programmées ou non. Celles dont le jour est passé forment
+/// l'historique, sans rien recopier. Les répétitions tombent d'habitude le
+/// dimanche, les spectacles le vendredi (modifiable).
+class AgendaNotes {
+  const AgendaNotes({
+    this.seances = const [],
+    this.jourRepetition = DateTime.sunday,
+    this.jourSpectacle = DateTime.friday,
+    this.misAJourLe = '',
+  });
+
+  final List<ProchaineSeance> seances;
+
+  /// Le jour habituel (1 = lundi … 7 = dimanche).
+  final int jourRepetition;
+  final int jourSpectacle;
+  final String misAJourLe;
+
+  factory AgendaNotes.depuisJson(Map<String, dynamic> j) => AgendaNotes(
+        seances: _trier([
+          for (final x in (j['seances'] as List?) ?? const []) ProchaineSeance.depuisJson(x as Map<String, dynamic>),
+        ]),
+        jourRepetition: (j['jour_repetition'] as num?)?.toInt() ?? DateTime.sunday,
+        jourSpectacle: (j['jour_spectacle'] as num?)?.toInt() ?? DateTime.friday,
+        misAJourLe: j['mis_a_jour_le'] as String? ?? '',
+      );
+
+  /// Avant l'agenda : la prochaine séance et ses « séances suivantes ».
+  factory AgendaNotes.depuisAncienne(ProchaineSeance? s) {
+    if (s == null) return const AgendaNotes();
+    final principale = ProchaineSeance.depuisJson({...s.versJson(), 'suivantes': const []});
+    return AgendaNotes(seances: _trier([
+      principale,
+      for (final x in s.suivantes)
+        if (!(x.date == s.date && x.type == s.type))
+          ProchaineSeance(date: x.date, heure: x.heure, lieu: x.lieu, type: x.type),
+    ]));
+  }
+
+  Map<String, Object?> versJson() => {
+        'seances': [for (final x in seances) x.versJson()],
+        'jour_repetition': jourRepetition,
+        'jour_spectacle': jourSpectacle,
+        'mis_a_jour_le': misAJourLe,
+      };
+
+  static List<ProchaineSeance> _trier(List<ProchaineSeance> l) {
+    // Chacune a son identifiant ; pas deux fois la même.
+    final vues = <String>{};
+    final sorties = <ProchaineSeance>[];
+    for (final x in l) {
+      final avecId = x.id.isNotEmpty ? x : ProchaineSeance.depuisJson({...x.versJson(), 'id': x.cle});
+      if (vues.add(avecId.id)) sorties.add(avecId);
+    }
+    return sorties..sort((a, b) {
+        final d = a.date.compareTo(b.date);
+        return d != 0 ? d : a.type.index.compareTo(b.type.index);
+      });
+  }
+
+  /// À partir du [jour] (AAAA-MM-JJ), la plus proche d'abord.
+  List<ProchaineSeance> aVenir(String jour) => [for (final x in seances) if (x.date.compareTo(jour) >= 0) x];
+
+  /// L'historique : les séances passées, la plus récente d'abord.
+  List<ProchaineSeance> passees(String jour) =>
+      [for (final x in seances.reversed) if (x.date.compareTo(jour) < 0) x];
+
+  /// La prochaine séance (d'un [type], si on le donne).
+  ProchaineSeance? prochaine(String jour, {TypeNote? type}) {
+    for (final x in aVenir(jour)) {
+      if (type == null || x.type == type) return x;
+    }
+    return null;
+  }
+
+  ProchaineSeance? parId(String id) {
+    for (final x in seances) {
+      if (x.id == id) return x;
+    }
+    return null;
+  }
+
+  int jourDe(TypeNote type) => type == TypeNote.spectacle ? jourSpectacle : jourRepetition;
+
+  /// Le premier jour habituel du [type] à partir du [jour] où rien de ce type
+  /// n'est encore prévu.
+  String prochaineDateLibre(TypeNote type, String jour) {
+    var d = _jourIso(jour) ?? DateTime.now();
+    final pris = {for (final x in seances) if (x.type == type) x.date};
+    for (var i = 0; i < 800; i++) {
+      final iso = _iso(d);
+      if (d.weekday == jourDe(type) && !pris.contains(iso)) return iso;
+      d = DateTime(d.year, d.month, d.day + 1);
+    }
+    return _iso(d);
+  }
+
+  /// Une nouvelle séance du [type] : la date libre, l'heure et le lieu de la
+  /// dernière du même type.
+  ProchaineSeance nouvelle(TypeNote type, String jour, {String? date}) {
+    ProchaineSeance? derniere;
+    for (final x in seances) {
+      if (x.type == type) derniere = x;
+    }
+    final quand = date ?? prochaineDateLibre(type, jour);
+    return ProchaineSeance(
+      id: '${quand}_${type.id}_${DateTime.now().microsecondsSinceEpoch}',
+      date: quand,
+      type: type,
+      heure: derniere?.heure ?? '',
+      lieu: derniere?.lieu ?? '',
+    );
+  }
+
+  /// La même, avec [s] ajoutée ou remplacée (même identifiant).
+  AgendaNotes avec(ProchaineSeance s, {String? jour}) {
+    final propre = ProchaineSeance.depuisJson({...s.versJson(), 'id': s.cle, 'suivantes': const []});
+    return AgendaNotes(
+      seances: _trier([for (final x in seances) if (x.id != propre.id) x, propre]),
+      jourRepetition: jourRepetition,
+      jourSpectacle: jourSpectacle,
+      misAJourLe: jour ?? misAJourLe,
+    );
+  }
+
+  AgendaNotes sans(String id, {String? jour}) => AgendaNotes(
+        seances: [for (final x in seances) if (x.id != id) x],
+        jourRepetition: jourRepetition,
+        jourSpectacle: jourSpectacle,
+        misAJourLe: jour ?? misAJourLe,
+      );
+
+  AgendaNotes avecJours({int? repetition, int? spectacle, String? jour}) => AgendaNotes(
+        seances: seances,
+        jourRepetition: repetition ?? jourRepetition,
+        jourSpectacle: spectacle ?? jourSpectacle,
+        misAJourLe: jour ?? misAJourLe,
+      );
+}
+
+String _iso(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+/// « dimanche », « lundi »… (1 = lundi).
+String nomDuJour(int jour) => _jours[(jour - 1).clamp(0, 6)];
+
+/// « 20 déc. » : pour les petites cartes.
+String dateAbregee(String iso) {
+  final d = _jourIso(iso);
+  if (d == null) return iso;
+  return '${d.day == 1 ? '1er' : d.day} ${moisAbrege(d.month)}';
+}
+
+/// « déc. » (1-12).
+String moisAbrege(int mois) => const [
+      'janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.', //
+    ][(mois - 1).clamp(0, 11)];
+
+/// Le jour [iso] décalé de [jours] jours.
+String decalerJour(String iso, int jours) {
+  final d = _jourIso(iso) ?? DateTime.now();
+  return _iso(DateTime(d.year, d.month, d.day + jours));
+}
+
+/// Le nombre de jours entre [depuis] et [iso] (0 : le même jour).
+int joursEntre(String depuis, String iso) {
+  final a = _jourIso(depuis), b = _jourIso(iso);
+  if (a == null || b == null) return 0;
+  return DateTime.utc(b.year, b.month, b.day).difference(DateTime.utc(a.year, a.month, a.day)).inDays;
+}
+
+/// Le mois de [iso] : année, mois (1-12).
+({int annee, int mois}) moisDe(String iso) {
+  final d = _jourIso(iso) ?? DateTime.now();
+  return (annee: d.year, mois: d.month);
+}
+
+/// « Décembre » (1-12).
+String nomDuMois(int mois) {
+  final m = _mois[(mois - 1).clamp(0, 11)];
+  return '${m[0].toUpperCase()}${m.substring(1)}';
+}
+
+/// L'AAAA-MM-JJ d'un jour.
+String isoDe(int annee, int mois, int jour) => _iso(DateTime(annee, mois, jour));
+
+/// Le jour de la semaine (1 = lundi) d'un AAAA-MM-JJ.
+int jourSemaine(String iso) => (_jourIso(iso) ?? DateTime.now()).weekday;
 
 /// Un texte daté en markdown : les règles en vigueur.
 class TexteNote {
@@ -451,6 +687,9 @@ const String modeleProchaineSeance = '''🎭 *Destiny — répète du {jour date
 
 🧩 *L'organisation*
 • {organisation}
+
+🔥 *L'échauffement*
+• {échauffement}
 
 🗓️ *Les exercices*
 1️⃣ {étape}
@@ -642,7 +881,14 @@ String whatsappSeance(ProchaineSeance s, String modele) {
     'devise': s.devise,
     'jour': jourDeLaSemaine(s.date),
   };
-  final listes = {'organisation': s.organisation, 'étape': s.deroule, 'à préparer': s.aPreparer};
+  // Un modèle sans partie « échauffement » les met en tête des exercices.
+  final avecEchauffement = modele.contains('{échauffement');
+  final listes = {
+    'organisation': s.organisation,
+    'échauffement': s.echauffements,
+    'étape': avecEchauffement ? s.deroule : [...s.echauffements, ...s.deroule],
+    'à préparer': s.aPreparer,
+  };
   final vides = {
     for (final e in valeurs.entries)
       if (e.value.isEmpty) e.key,

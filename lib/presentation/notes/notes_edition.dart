@@ -215,7 +215,6 @@ class ApercuWhatsApp extends StatelessWidget {
 }
 
 List<String> _virgules(String s) => [for (final x in s.split(',')) if (x.trim().isNotEmpty) x.trim()];
-List<String> _lignes(String s) => [for (final x in s.split('\n')) if (x.trim().isNotEmpty) x.trim()];
 bool _dateValide(String s) => RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(s) && DateTime.tryParse(s) != null;
 
 /// Créer ou corriger une note : titre, date, type, résumé, compte rendu,
@@ -339,121 +338,6 @@ class _EditionEntreeScreenState extends State<EditionEntreeScreen> {
         ),
       ],
     );
-  }
-}
-
-/// Modifier la prochaine séance (et les séances suivantes).
-class EditionSeanceScreen extends StatefulWidget {
-  const EditionSeanceScreen({required this.notes, required this.seance, super.key});
-
-  final NotesController notes;
-  final ProchaineSeance? seance;
-
-  @override
-  State<EditionSeanceScreen> createState() => _EditionSeanceScreenState();
-}
-
-class _EditionSeanceScreenState extends State<EditionSeanceScreen> {
-  late final s = widget.seance;
-  late final _date = TextEditingController(text: s?.date ?? widget.notes.aujourdhui);
-  late final _heure = TextEditingController(text: s?.heure ?? '14 h – 17 h');
-  late final _lieu = TextEditingController(text: s?.lieu ?? '');
-  late TypeNote _type = s?.type ?? TypeNote.repetition;
-  late final _objectif = TextEditingController(text: s?.objectif ?? '');
-  late final _ouverture = TextEditingController(text: s?.ouverture ?? '');
-  late final _organisation = TextEditingController(text: s?.organisation.join('\n') ?? '');
-  late final _retourTitre = TextEditingController(text: s?.retourTitre ?? '');
-  late final _retour = TextEditingController(text: s?.retourMd ?? '');
-  late final _deroule = TextEditingController(text: s?.deroule.join('\n') ?? '');
-  late final _distribution = TextEditingController(text: s?.distribution ?? '');
-  late final _aPreparer = TextEditingController(text: s?.aPreparer.join('\n') ?? '');
-  late final _spectacle = TextEditingController(text: s?.prochainSpectacle ?? '');
-  late final _devise = TextEditingController(text: s?.devise ?? '');
-  late final _contenu = TextEditingController(text: s?.contenuMd ?? '');
-  late final _suivantes = TextEditingController(
-      text: s?.suivantes.map((x) => [x.date, x.heure, x.lieu, if (x.type == TypeNote.spectacle) 'spectacle'].join(' · ')).join('\n') ??
-          '');
-  String? _erreur;
-
-  List<SeanceAVenir> _lireSuivantes() => [
-        for (final l in _lignes(_suivantes.text))
-          if (l.split('·').map((x) => x.trim()).toList() case final p when _dateValide(p.first))
-            SeanceAVenir(
-              date: p.first,
-              heure: p.length > 1 ? p[1] : '',
-              lieu: p.length > 2 ? p[2] : '',
-              type: p.length > 3 && p[3].toLowerCase().startsWith('spectacle') ? TypeNote.spectacle : TypeNote.repetition,
-            ),
-      ];
-
-  Future<void> _enregistrer() async {
-    final t = context.textes;
-    if (!_dateValide(_date.text.trim())) return setState(() => _erreur = t.t('notes.date_invalide'));
-    final nouvelle = ProchaineSeance(
-      date: _date.text.trim(),
-      heure: _heure.text.trim(),
-      lieu: _lieu.text.trim(),
-      type: _type,
-      objectif: _objectif.text.trim(),
-      ouverture: _ouverture.text.trim(),
-      organisation: _lignes(_organisation.text),
-      retourTitre: _retourTitre.text.trim(),
-      retourMd: _retour.text,
-      deroule: _lignes(_deroule.text),
-      distribution: _distribution.text.trim(),
-      aPreparer: _lignes(_aPreparer.text),
-      prochainSpectacle: _spectacle.text.trim(),
-      devise: _devise.text.trim(),
-      contenuMd: _contenu.text,
-      whatsapp: s?.whatsapp ?? '',
-      misAJourLe: widget.notes.aujourdhui,
-      suivantes: _lireSuivantes(),
-    );
-    final ok = await enregistrerNote(context, widget.notes, () => widget.notes.enregistrerSeance(nouvelle));
-    if (ok && mounted) Navigator.of(context).pop();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.textes;
-    String k(String x) => t.t('notes.$x');
-    Widget champ(String cle, TextEditingController c, {int lignes = 1}) => Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: TextField(
-            controller: c,
-            minLines: lignes,
-            maxLines: lignes == 1 ? 1 : lignes + 8,
-            decoration: InputDecoration(labelText: k(cle), alignLabelWithHint: lignes > 1),
-          ),
-        );
-    return PageDestiny(titre: k('modifier_seance'), enfants: [
-      champ('champ_date', _date),
-      Wrap(spacing: 6, children: [
-        for (final type in [TypeNote.repetition, TypeNote.spectacle])
-          ChoiceChip(label: Text(type.libelle), selected: _type == type, onSelected: (_) => setState(() => _type = type)),
-      ]),
-      const SizedBox(height: 12),
-      champ('champ_heure', _heure),
-      champ('champ_lieu', _lieu),
-      champ('champ_ouverture', _ouverture, lignes: 2),
-      champ('champ_objectif', _objectif, lignes: 2),
-      champ('champ_organisation', _organisation, lignes: 3),
-      champ('champ_retour_titre', _retourTitre),
-      champ('champ_retour', _retour, lignes: 5),
-      champ('champ_deroule', _deroule, lignes: 4),
-      champ('champ_distribution', _distribution, lignes: 2),
-      champ('champ_a_preparer', _aPreparer, lignes: 2),
-      champ('champ_prochain_spectacle', _spectacle),
-      champ('champ_devise', _devise),
-      champ('champ_contenu_seance', _contenu, lignes: 4),
-      champ('champ_suivantes', _suivantes, lignes: 3),
-      if (_erreur != null) Text(_erreur!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
-      FilledButton.icon(
-        onPressed: _enregistrer,
-        icon: const Icon(Icons.lock_rounded, size: 18),
-        label: Text(k('enregistrer')),
-      ),
-    ]);
   }
 }
 

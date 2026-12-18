@@ -50,3 +50,4 @@ app.*.map.json
 
 # Destiny Note : notes déchiffrées en local (jamais commitées)
 /.destiny_notes/
+/.destiny_donnees/

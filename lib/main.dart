@@ -5,6 +5,7 @@ import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
+import 'application/exercices/exercices_perso_store.dart';
 import 'application/notes/acces_admin.dart';
 import 'application/roles/banques_store.dart';
 import 'application/notes/notes_controller.dart';
@@ -35,6 +36,10 @@ import 'presentation/minuteur/pastille_minuteur.dart';
 import 'presentation/screens/credits_screen.dart';
 import 'presentation/screens/root_screen.dart';
 import 'presentation/theme/destiny_theme.dart';
+
+/// L'aperçu (`lib/main_apercu.dart`) ouvre Destiny Note sur des données
+/// d'essai ; l'appli, jamais.
+Future<(AccesAdmin, NotesController)> Function()? notesApercu;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -119,9 +124,18 @@ Future<void> _boot() async {
 
   // Destiny Note : l'accès administrateur (token et clé dans le coffre de
   // l'appareil) et les notes chiffrées.
-  final accesAdmin = AccesAdmin();
-  await accesAdmin.charger();
-  final notes = NotesController(acces: accesAdmin);
+  // Les exercices de la troupe : ceux gardés sur l'appareil, puis en ligne.
+  final apercu = notesApercu;
+  if (apercu == null) unawaited(ExercicesPersoStore.instance.charger());
+  final AccesAdmin accesAdmin;
+  final NotesController notes;
+  if (apercu != null) {
+    (accesAdmin, notes) = await apercu();
+  } else {
+    accesAdmin = AccesAdmin();
+    await accesAdmin.charger();
+    notes = NotesController(acces: accesAdmin);
+  }
 
   runApp(DestinyApp(
     grammaire: grammaire,

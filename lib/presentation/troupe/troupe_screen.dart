@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../../application/exercices/exercices_perso_store.dart';
 import '../../application/exercices/seance_exercice_destiny.dart';
 import '../../application/maximes.dart';
 import '../../application/son/regie_son.dart';
@@ -249,7 +250,7 @@ class TroupeScreen extends StatelessWidget {
         ContexteExercicesDestiny(
           audio: contexte.audio,
           reglages: ReglagesExercicesDestinyStore()..charger(),
-          carnet: await chargerCarnetExercices(),
+          carnet: await chargerCarnetExercices(ajouts: ExercicesPersoStore.instance.ajouts),
           regieSon: contexte.regieSon,
           musique: contexte.musique,
           catalogue: contexte.catalogue,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../application/exercices/exercices_perso_store.dart';
 import '../../application/exercices/favoris_exercices_store.dart';
 import '../../application/exercices/seance_exercice_destiny.dart';
 import '../../application/notes/notes_controller.dart';
@@ -12,62 +13,79 @@ import '../exercices/destiny/exercices_destiny_section.dart';
 import '../exercices/repertoire_exercices.dart';
 import '../theme/destiny_theme.dart';
 import 'notes_edition.dart';
+import 'programmer_seance.dart';
 
 /// Un favori à cocher pour la répétition : son titre, sa durée, son icône.
 typedef FavoriSeance = ({String id, String titre, String duree, IconData icone, Color couleur});
 
-/// Les favoris de l'onglet Exercices, dans l'ordre qu'on leur a donné.
-Future<List<FavoriSeance>> favorisPourSeance(BuildContext context) async {
+/// Tous les exercices, rangés, et les favoris dans l'ordre qu'on leur a donné.
+Future<({RepertoireExercices repertoire, List<String> favoris})?> repertoirePourSeance(BuildContext context) async {
   var destiny = ContexteExercicesDestiny.courant;
-  final carnet = destiny?.carnet ?? await chargerCarnetExercices();
+  final carnet = destiny?.carnet ?? await chargerCarnetExercices(ajouts: ExercicesPersoStore.instance.ajouts);
   final favoris = FavorisExercicesStore.instance;
   await favoris.charger(depart: carnet.rangement.favorisDeDepart);
-  if (!context.mounted) return const [];
+  if (!context.mounted) return null;
   destiny ??= ContexteExercicesDestiny(
     audio: AudioService()..setMuted(true),
     reglages: ReglagesExercicesDestinyStore()..charger(),
     carnet: carnet,
   );
-  final repertoire = RepertoireExercices.construire(context, carnet: carnet, destiny: destiny);
+  return (repertoire: RepertoireExercices.construire(context, carnet: carnet, destiny: destiny), favoris: favoris.ids);
+}
+
+/// Un exercice tel qu'on le choisit pour une séance.
+FavoriSeance versChoix(EntreeExercice e) => (
+      id: e.id,
+      titre: e.titre,
+      duree: e.duree,
+      icone: iconeCompetence(e.travaille.isEmpty ? '' : e.travaille.first.id),
+      couleur: couleurCompetence(e.travaille.isEmpty ? '' : e.travaille.first.id),
+    );
+
+/// Les favoris de l'onglet Exercices, dans l'ordre qu'on leur a donné.
+Future<List<FavoriSeance>> favorisPourSeance(BuildContext context) async {
+  final r = await repertoirePourSeance(context);
+  if (r == null) return const [];
   return [
-    for (final id in favoris.ids)
-      if (repertoire.entree(id) case final e?)
-        (
-          id: e.id,
-          titre: e.titre,
-          duree: e.duree,
-          icone: iconeCompetence(e.travaille.isEmpty ? '' : e.travaille.first.id),
-          couleur: couleurCompetence(e.travaille.isEmpty ? '' : e.travaille.first.id),
-        ),
+    for (final id in r.favoris)
+      if (r.repertoire.entree(id) case final e?) versChoix(e),
   ];
 }
 
 /// Ouvre la feuille « mes favoris dans la répétition ».
-Future<void> ouvrirFavorisSeance(BuildContext context, NotesController notes) async {
+///
+/// Sans [seance] : la prochaine répétition (à défaut, la prochaine séance).
+Future<void> ouvrirFavorisSeance(BuildContext context, NotesController notes, {ProchaineSeance? seance}) async {
   final favoris = await favorisPourSeance(context);
   if (!context.mounted) return;
+  final cible = seance ??
+      notes.agenda.prochaine(notes.aujourdhui, type: TypeNote.repetition) ??
+      notes.seance;
   await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (_) => FeuilleFavorisSeance(notes: notes, favoris: favoris),
+    builder: (_) => FeuilleFavorisSeance(notes: notes, favoris: favoris, seance: cible),
   );
 }
 
 /// Les favoris, à cocher : ceux qui sont cochés sont dans les exercices de la
 /// prochaine séance. On coche, on décoche, on enregistre.
 class FeuilleFavorisSeance extends StatefulWidget {
-  const FeuilleFavorisSeance({required this.notes, required this.favoris, super.key});
+  const FeuilleFavorisSeance({required this.notes, required this.favoris, this.seance, super.key});
 
   final NotesController notes;
   final List<FavoriSeance> favoris;
+
+  /// La séance où vont les favoris.
+  final ProchaineSeance? seance;
 
   @override
   State<FeuilleFavorisSeance> createState() => _FeuilleFavorisSeanceState();
 }
 
 class _FeuilleFavorisSeanceState extends State<FeuilleFavorisSeance> {
-  late final ProchaineSeance? _seance = widget.notes.seance;
+  late final ProchaineSeance? _seance = widget.seance;
 
   /// Ceux qui y étaient déjà à l'ouverture.
   late final Set<String> _dejaLa = {
@@ -126,9 +144,13 @@ class _FeuilleFavorisSeanceState extends State<FeuilleFavorisSeance> {
               FilledButton.icon(
                 key: const ValueKey('favoris_creer_seance'),
                 onPressed: () {
+                  final notes = widget.notes;
                   final navigateur = Navigator.of(context)..pop();
                   navigateur.push(MaterialPageRoute<void>(
-                      builder: (_) => EditionSeanceScreen(notes: widget.notes, seance: null)));
+                      builder: (_) => ProgrammerSeanceScreen(
+                          notes: notes,
+                          seance: notes.agenda.nouvelle(TypeNote.repetition, notes.aujourdhui),
+                          nouvelle: true)));
                 },
                 icon: const Icon(Icons.add_rounded),
                 label: Text(k('creer_seance')),

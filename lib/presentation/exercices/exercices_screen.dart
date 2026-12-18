@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../application/exercices/exercices_perso_store.dart';
 import '../../application/exercices/favoris_exercices_store.dart';
 import '../../application/notes/notes_controller.dart';
 import '../../application/exercices/seance_exercice_destiny.dart';
@@ -16,6 +17,7 @@ import '../theme/destiny_theme.dart';
 import 'categorie_screen.dart';
 import 'destiny/exercices_destiny_section.dart';
 import '../notes/favoris_seance.dart';
+import 'gerer_exercices.dart';
 import 'repertoire_exercices.dart';
 import 'seances_screen.dart';
 
@@ -74,10 +76,19 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
     if (carnet != null) {
       _recevoir(carnet);
     } else {
-      chargerCarnetExercices().then((c) {
-        if (mounted) setState(() => _recevoir(c));
-      });
+      // Le carnet de l'appli et les exercices de la troupe ; relu quand
+      // ceux-ci changent (en ligne, ou modifiés ici).
+      _perso.addListener(_charger);
+      _perso.charger().then((_) => _charger());
     }
+  }
+
+  final ExercicesPersoStore _perso = ExercicesPersoStore.instance;
+
+  void _charger() {
+    chargerCarnetExercices(ajouts: _perso.ajouts).then((c) {
+      if (mounted) setState(() => _recevoir(c));
+    });
   }
 
   void _recevoir(CarnetExercices carnet) {
@@ -96,6 +107,7 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
 
   @override
   void dispose() {
+    _perso.removeListener(_charger);
     _recherche.dispose();
     super.dispose();
   }
@@ -134,7 +146,7 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
                     key: const ValueKey('exercices_minuteur'),
                     onPressed: () => ouvrirMinuteurLibre(context),
                     icon: const Icon(Icons.timer_outlined),
-                    label: Text(t.t('minuteur.libre')),
+                    label: FittedBox(fit: BoxFit.scaleDown, child: Text(t.t('minuteur.libre'), maxLines: 1)),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -147,9 +159,19 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
                             rangement: carnet.rangement,
                             pageExercice: (id) => repertoire.entree(id)?.page)),
                     icon: const Icon(Icons.playlist_play_rounded),
-                    label: Text(t.t('seances.bouton')),
+                    label: FittedBox(fit: BoxFit.scaleDown, child: Text(t.t('seances.bouton'), maxLines: 1)),
                   ),
                 ),
+                // L'accès admin : modifier les exercices de la troupe.
+                if (widget.notes case final n?) ...[
+                  const SizedBox(width: 8),
+                  IconButton.outlined(
+                    key: const ValueKey('gerer_exercices'),
+                    tooltip: t.t('exercices.perso.titre'),
+                    onPressed: () => _ouvrir(GererExercicesScreen(acces: n.acces, carnet: carnet, destiny: destiny)),
+                    icon: const Icon(Icons.edit_note_rounded),
+                  ),
+                ],
               ]),
             ),
             TabBar(

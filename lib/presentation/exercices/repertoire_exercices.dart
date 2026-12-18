@@ -142,7 +142,7 @@ class RepertoireExercices {
     };
     final oublies = [
       for (final id in [...duCarnet.keys, ...deLaGrammaire.keys, if (carnet.virelangues.isNotEmpty) kIdVirelangues])
-        if (!ranges.contains(id)) id,
+        if (!ranges.contains(id) && !r.retires.contains(id)) id,
     ];
     final autres = t.t('exercices.menu.autres');
     final categories = [

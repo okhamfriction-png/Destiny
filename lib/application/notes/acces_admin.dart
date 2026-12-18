@@ -16,9 +16,14 @@ import '../../infrastructure/platform/coffre_secret.dart';
 /// déchiffre `notes/canari.enc` : si ça marche, le token et la clé (pas le
 /// mot de passe) vont dans le coffre de l'appareil. Sinon, rien n'est gardé.
 class AccesAdmin extends ChangeNotifier {
-  AccesAdmin({CoffreSecret? coffre, DepotNotes Function(String token)? fabriqueDepot, this.deriver = deriverCleEnFond})
-      : _coffre = coffre ?? CoffreAppareil(),
-        _fabrique = fabriqueDepot ?? ((token) => DepotNotesGithub(token: token));
+  AccesAdmin({
+    CoffreSecret? coffre,
+    DepotNotes Function(String token)? fabriqueDepot,
+    DepotNotes Function(String token)? fabriqueDonnees,
+    this.deriver = deriverCleEnFond,
+  })  : _coffre = coffre ?? CoffreAppareil(),
+        _fabrique = fabriqueDepot ?? ((token) => DepotNotesGithub(token: token)),
+        _fabriqueDonnees = fabriqueDonnees ?? ((token) => DepotNotesGithub(token: token, dossier: 'donnees'));
 
   static const kToken = 'destiny_note_token';
   static const kCle = 'destiny_note_cle';
@@ -26,6 +31,7 @@ class AccesAdmin extends ChangeNotifier {
 
   final CoffreSecret _coffre;
   final DepotNotes Function(String token) _fabrique;
+  final DepotNotes Function(String token) _fabriqueDonnees;
 
   /// La dérivation de la clé (longue : en tâche de fond sur téléphone).
   final Future<List<int>> Function(String motDePasse, Map<String, Object?> parametres) deriver;
@@ -49,6 +55,9 @@ class AccesAdmin extends ChangeNotifier {
 
   /// Le dépôt des notes, avec le token (null si l'accès est fermé).
   DepotNotes? get depot => _token == null ? null : _fabrique(_token!);
+
+  /// Le dossier `donnees/` (en clair) : les exercices de la troupe.
+  DepotNotes? get depotDonnees => _token == null ? null : _fabriqueDonnees(_token!);
 
   Future<void> charger() async {
     try {

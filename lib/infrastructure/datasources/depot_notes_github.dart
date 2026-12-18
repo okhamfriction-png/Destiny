@@ -14,6 +14,7 @@ class DepotNotesGithub implements DepotNotes {
     http.Client? client,
     this.depot = 'okhamfriction-png/Destiny',
     this.branche = 'destiny-story-data',
+    this.dossier = 'notes',
   })  : _token = token,
         _client = client ?? http.Client();
 
@@ -22,6 +23,9 @@ class DepotNotesGithub implements DepotNotes {
   final String depot;
   final String branche;
 
+  /// `notes` (chiffrées) ou `donnees` (en clair : les exercices de la troupe).
+  final String dossier;
+
   Map<String, String> get _entetes => {
         'Authorization': 'Bearer $_token',
         'Accept': 'application/vnd.github+json',
@@ -29,7 +33,7 @@ class DepotNotesGithub implements DepotNotes {
       };
 
   Uri _uri(String chemin, [Map<String, String>? requete]) =>
-      Uri.https('api.github.com', '/repos/$depot/contents/notes/$chemin', requete);
+      Uri.https('api.github.com', '/repos/$depot/contents/$dossier/$chemin', requete);
 
   Future<http.Response> _envoyer(Future<http.Response> Function() requete) async {
     try {

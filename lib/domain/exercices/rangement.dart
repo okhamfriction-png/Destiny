@@ -49,13 +49,25 @@ class CategorieExercices {
 }
 
 class RangementExercices {
-  const RangementExercices({this.competences = const [], this.categories = const [], this.favorisDeDepart = const []});
+  const RangementExercices({
+    this.competences = const [],
+    this.categories = const [],
+    this.favorisDeDepart = const [],
+    this.retires = const [],
+    this.ajouts = const [],
+  });
 
   final List<CompetenceExercice> competences;
   final List<CategorieExercices> categories;
 
   /// Les favoris tant que personne n'y a touché.
   final List<String> favorisDeDepart;
+
+  /// Les exercices que la troupe a retirés du menu.
+  final List<String> retires;
+
+  /// Les exercices que la troupe a ajoutés (absents de l'appli).
+  final List<String> ajouts;
 
   static const vide = RangementExercices();
 
@@ -70,6 +82,8 @@ class RangementExercices {
     List<String> textes(Object? l) => [for (final x in l is List ? l : const <Object?>[]) if (x is String) x];
     return RangementExercices(
       favorisDeDepart: textes(json['favoris_de_depart']),
+      retires: textes(json['retires']),
+      ajouts: textes(json['ajouts']),
       competences: liste(json['competences'], (j) => CompetenceExercice(id: s(j, 'id'), nom: s(j, 'nom'))),
       categories: liste(
         json['categories'],

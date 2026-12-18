@@ -12,6 +12,7 @@ import 'acces_admin.dart';
 abstract final class FichiersNotes {
   static const index = 'index.enc';
   static const seance = 'prochaine_seance.enc';
+  static const agenda = 'agenda.enc';
   static const regles = 'regles_en_vigueur.enc';
   static const journal = 'journal_decisions.enc';
   static const modeles = 'modeles.enc';
@@ -46,7 +47,7 @@ class NotesController extends ChangeNotifier {
   String get aujourdhui => _aujourdhui();
 
   List<ResumeNote> _index = const [];
-  ProchaineSeance? _seance;
+  AgendaNotes _agenda = const AgendaNotes();
   TexteNote? _regles;
   JournalDecisions? _journal;
   ModelesWhatsApp _modeles = const ModelesWhatsApp();
@@ -59,7 +60,11 @@ class NotesController extends ChangeNotifier {
   bool _premierChargement = false;
 
   List<ResumeNote> get index => _index;
-  ProchaineSeance? get seance => _seance;
+  /// La prochaine séance de l'agenda (aujourd'hui compris).
+  ProchaineSeance? get seance => _agenda.prochaine(aujourdhui);
+
+  /// Toutes les séances : à venir et passées.
+  AgendaNotes get agenda => _agenda;
   TexteNote? get regles => _regles;
   JournalDecisions? get journal => _journal;
   ModelesWhatsApp get modeles => _modeles;
@@ -95,7 +100,14 @@ class NotesController extends ChangeNotifier {
     try {
       await _envoyerEnAttente(depot);
       _horsLigne = false;
-      for (final f in [FichiersNotes.index, FichiersNotes.seance, FichiersNotes.regles, FichiersNotes.journal, FichiersNotes.modeles]) {
+      for (final f in [
+        FichiersNotes.index,
+        FichiersNotes.agenda,
+        FichiersNotes.seance,
+        FichiersNotes.regles,
+        FichiersNotes.journal,
+        FichiersNotes.modeles,
+      ]) {
         final d = await depot.lire(f);
         if (d != null) {
           _shas[f] = d.sha;
@@ -123,8 +135,14 @@ class NotesController extends ChangeNotifier {
       _index = trierIndex([
         for (final e in (index?['entrees'] as List?) ?? const []) ResumeNote.depuisJson(e as Map<String, dynamic>),
       ]);
-      final s = await lire(FichiersNotes.seance);
-      _seance = s == null ? null : ProchaineSeance.depuisJson(s);
+      // L'agenda ; avant lui, la prochaine séance et ses « suivantes ».
+      final a = await lire(FichiersNotes.agenda);
+      if (a != null) {
+        _agenda = AgendaNotes.depuisJson(a);
+      } else {
+        final s = await lire(FichiersNotes.seance);
+        _agenda = AgendaNotes.depuisAncienne(s == null ? null : ProchaineSeance.depuisJson(s));
+      }
       final r = await lire(FichiersNotes.regles);
       _regles = r == null ? null : TexteNote.depuisJson(r);
       final j = await lire(FichiersNotes.journal);
@@ -180,9 +198,17 @@ class NotesController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> enregistrerSeance(ProchaineSeance s) async {
-    await _ecrireJson(FichiersNotes.seance, s.versJson(), 'notes: prochaine séance du ${s.date}');
-    _seance = s;
+  /// Ajoute la séance à l'agenda, ou la remplace (même identifiant).
+  Future<void> enregistrerSeance(ProchaineSeance s) =>
+      enregistrerAgenda(_agenda.avec(s, jour: aujourdhui), message: 'notes: séance du ${s.date}');
+
+  /// Retire une séance de l'agenda.
+  Future<void> supprimerSeance(String id) =>
+      enregistrerAgenda(_agenda.sans(id, jour: aujourdhui), message: 'notes: séance retirée');
+
+  Future<void> enregistrerAgenda(AgendaNotes a, {String message = 'notes: agenda'}) async {
+    await _ecrireJson(FichiersNotes.agenda, a.versJson(), message);
+    _agenda = a;
     notifyListeners();
   }
 
@@ -269,7 +295,7 @@ class NotesController extends ChangeNotifier {
   /// Au verrouillage : on oublie tout (le cache chiffré aussi).
   Future<void> oublier() async {
     _index = const [];
-    _seance = null;
+    _agenda = const AgendaNotes();
     _regles = null;
     _journal = null;
     _modeles = const ModelesWhatsApp();

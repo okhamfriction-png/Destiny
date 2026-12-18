@@ -6,6 +6,17 @@
 //   dart run tool/destiny_notes.dart push [-m "notes: CR répète du 22/11"]
 //                                            chiffre .destiny_notes/ et pousse
 //
+// L'agenda, d'une commande (pull, modification, push) — pour Marouene ou une
+// conversation à qui il dit « mets-le dans l'appli » :
+//   dart run tool/destiny_notes.dart agenda          les séances à venir et passées
+//   dart run tool/destiny_notes.dart seance --date 2026-12-20 [--type repetition|spectacle]
+//       [--heure "14 h – 17 h"] [--lieu "Salle Vilar"] [--objectif "…"] [--ouverture "…"]
+//       [--echauffement "Le miroir · 5 min"]… [--exercice "Duo · 2 min"]…
+//       [--organisation "…"]… [--preparer "…"]… [--distribution "…"] [--devise "…"]
+//       [--remplacer]   (sans lui, échauffements, exercices… s'ajoutent à ceux déjà prévus)
+//       [--retirer]     (retire la séance de l'agenda)
+//   Sans --type : le jour habituel décide (le dimanche : répétition ; le vendredi : spectacle).
+//
 // Le mot de passe est lu SEULEMENT dans la variable d'environnement
 // DESTINY_NOTES_PASSWORD. Il n'est jamais écrit, affiché ni journalisé.
 // Rien n'est jamais supprimé de la branche : l'historique reste.
@@ -33,8 +44,14 @@ Future<void> main(List<String> args) async {
     case 'push':
       final i = args.indexOf('-m');
       await _push(i >= 0 && i + 1 < args.length ? args[i + 1] : null);
+    case 'agenda':
+      await _pull();
+      _montrerAgenda(_lireAgenda());
+    case 'seance':
+      await _seance(args.skip(1).toList());
     default:
-      stdout.writeln('Usage : dart run tool/destiny_notes.dart init | pull [--force] | push [-m "message"]');
+      stdout.writeln('Usage : dart run tool/destiny_notes.dart init | pull [--force] | push [-m "message"] | agenda | seance …\n'
+          '(le détail en tête de tool/destiny_notes.dart)');
       exit(64);
   }
 }
@@ -220,4 +237,113 @@ Future<void> _push(String? message) async {
   } finally {
     await _git(['worktree', 'remove', '--force', tmp.path], tolerer: true);
   }
+}
+
+String _aujourdhui() => DateTime.now().toIso8601String().substring(0, 10);
+
+/// L'agenda déchiffré ; avant lui, la prochaine séance et ses « suivantes ».
+AgendaNotes _lireAgenda() {
+  final f = File('$_local/notes/agenda.json');
+  if (f.existsSync()) return AgendaNotes.depuisJson(jsonDecode(f.readAsStringSync()) as Map<String, dynamic>);
+  final ancienne = File('$_local/notes/prochaine_seance.json');
+  return AgendaNotes.depuisAncienne(ancienne.existsSync()
+      ? ProchaineSeance.depuisJson(jsonDecode(ancienne.readAsStringSync()) as Map<String, dynamic>)
+      : null);
+}
+
+void _montrerAgenda(AgendaNotes a) {
+  final jour = _aujourdhui();
+  String ligne(ProchaineSeance s) {
+    final quoi = [
+      if (s.echauffements.isNotEmpty) '${s.echauffements.length} échauffement(s)',
+      if (s.deroule.isNotEmpty) '${s.deroule.length} exercice(s)',
+    ];
+    return '- ${s.date} · ${s.type.libelle}${s.heure.isEmpty ? '' : ' · ${s.heure}'}${s.lieu.isEmpty ? '' : ' · ${s.lieu}'}'
+        '${quoi.isEmpty ? ' · à programmer' : ' · ${quoi.join(', ')}'}';
+  }
+
+  stdout.writeln('À venir :');
+  for (final s in a.aVenir(jour)) {
+    stdout.writeln(ligne(s));
+  }
+  stdout.writeln('\nHistorique :');
+  for (final s in a.passees(jour).take(10)) {
+    stdout.writeln(ligne(s));
+  }
+  stdout.writeln('\nRépétitions le ${nomDuJour(a.jourRepetition)}, spectacles le ${nomDuJour(a.jourSpectacle)}.');
+}
+
+Future<void> _seance(List<String> args) async {
+  final valeurs = <String, String>{};
+  final listes = <String, List<String>>{};
+  var remplacer = false, retirer = false;
+  const simples = {'date', 'type', 'heure', 'lieu', 'objectif', 'ouverture', 'distribution', 'devise', 'spectacle'};
+  const multiples = {'echauffement', 'exercice', 'organisation', 'preparer'};
+  for (var i = 0; i < args.length; i++) {
+    final a = args[i];
+    if (a == '--remplacer') {
+      remplacer = true;
+      continue;
+    }
+    if (a == '--retirer') {
+      retirer = true;
+      continue;
+    }
+    if (!a.startsWith('--') || i + 1 >= args.length) _stop('Option incomprise : $a');
+    final k = a.substring(2), v = args[++i];
+    if (simples.contains(k)) {
+      valeurs[k] = v;
+    } else if (multiples.contains(k)) {
+      (listes[k] ??= []).add(v);
+    } else {
+      _stop('Option inconnue : $a');
+    }
+  }
+  final date = valeurs['date'];
+  if (date == null || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(date) || DateTime.tryParse(date) == null) {
+    _stop('--date AAAA-MM-JJ est obligatoire (ex. --date 2026-12-20).');
+  }
+  await _pull();
+  var agenda = _lireAgenda();
+  final jour = DateTime.parse(date).weekday;
+  final type = switch (valeurs['type']) {
+    'spectacle' => TypeNote.spectacle,
+    'repetition' || 'répétition' => TypeNote.repetition,
+    null => jour == agenda.jourSpectacle ? TypeNote.spectacle : TypeNote.repetition,
+    final t => _stop('--type : repetition ou spectacle (pas « $t »).'),
+  };
+  final existante = agenda.seances.where((s) => s.date == date && s.type == type).firstOrNull;
+  if (retirer) {
+    if (existante == null) _stop('Pas de ${type.libelle.toLowerCase()} le $date dans l\'agenda.');
+    agenda = agenda.sans(existante.cle, jour: _aujourdhui());
+  } else {
+    final base = existante ?? agenda.nouvelle(type, _aujourdhui(), date: date);
+    List<String> fusion(List<String> avant, String cle) =>
+        listes[cle] == null ? avant : (remplacer ? listes[cle]! : [...avant, ...listes[cle]!.where((x) => !avant.contains(x))]);
+    final j = {
+      ...base.versJson(),
+      'id': base.cle,
+      'type': type.id,
+      if (valeurs['heure'] != null) 'heure': valeurs['heure'],
+      if (valeurs['lieu'] != null) 'lieu': valeurs['lieu'],
+      if (valeurs['objectif'] != null) 'objectif': valeurs['objectif'],
+      if (valeurs['ouverture'] != null) 'ouverture': valeurs['ouverture'],
+      if (valeurs['distribution'] != null) 'distribution': valeurs['distribution'],
+      if (valeurs['devise'] != null) 'devise': valeurs['devise'],
+      if (valeurs['spectacle'] != null) 'prochain_spectacle': valeurs['spectacle'],
+      'echauffements': fusion(base.echauffements, 'echauffement'),
+      'deroule': fusion(base.deroule, 'exercice'),
+      'organisation': fusion(base.organisation, 'organisation'),
+      'a_preparer': fusion(base.aPreparer, 'preparer'),
+      'mis_a_jour_le': _aujourdhui(),
+    };
+    agenda = agenda.avec(ProchaineSeance.depuisJson(j), jour: _aujourdhui());
+  }
+  File('$_local/notes/agenda.json')
+    ..parent.createSync(recursive: true)
+    ..writeAsStringSync('${const JsonEncoder.withIndent('  ').convert(agenda.versJson())}\n');
+  await _push(retirer
+      ? 'notes: séance du $date retirée'
+      : 'notes: ${type.libelle.toLowerCase()} du $date${existante == null ? ' programmée' : ' modifiée'}');
+  _montrerAgenda(agenda);
 }

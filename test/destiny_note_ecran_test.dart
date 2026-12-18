@@ -3,10 +3,12 @@ import 'dart:io';
 
 import 'package:destiny/application/exercices/favoris_exercices_store.dart';
 import 'package:destiny/application/exercices/seance_exercice_destiny.dart';
+import 'package:destiny/application/exercices/exercices_perso_store.dart';
 import 'package:destiny/application/notes/acces_admin.dart';
 import 'package:destiny/application/notes/notes_controller.dart';
 import 'package:destiny/application/services/audio_service.dart';
 import 'package:destiny/domain/entities/exercice.dart';
+import 'package:destiny/domain/exercices/exercices_perso.dart';
 import 'package:destiny/domain/notes/notes.dart';
 import 'package:destiny/infrastructure/datasources/cache_notes.dart';
 import 'package:destiny/infrastructure/datasources/grammaire_source.dart';
@@ -14,6 +16,7 @@ import 'package:destiny/infrastructure/platform/coffre_secret.dart';
 import 'package:destiny/presentation/destiny/donnees.dart';
 import 'package:destiny/presentation/exercices/destiny/exercices_destiny_section.dart';
 import 'package:destiny/presentation/exercices/exercices_screen.dart';
+import 'package:destiny/presentation/exercices/gerer_exercices.dart';
 import 'package:destiny/presentation/notes/notes_screen.dart';
 import 'package:destiny/presentation/theme/destiny_theme.dart';
 import 'package:flutter/material.dart';
@@ -211,8 +214,111 @@ void main() {
     await preparer(tester, prochaine: null);
     await ouvrir(tester, NotesScreen(notes: n));
     expect(find.text(k('aucune_seance')), findsOneWidget);
-    expect(cle('creer_seance'), findsOneWidget);
+    expect(cle('programmer_repetition'), findsOneWidget);
+    expect(cle('programmer_spectacle'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('l\'agenda : à venir, l\'historique, et programmer une répétition au prochain dimanche libre',
+      (tester) async {
+    await preparer(tester);
+    await tester.runAsync(() => n.enregistrerSeance(const ProchaineSeance(
+        id: 'passee', date: '2026-11-15', lieu: 'Salle Claudel', deroule: ['Duo · 2 min'])));
+    await ouvrir(tester, NotesScreen(notes: n));
+    // On arrive sur la prochaine séance, pas sur celle qui est passée.
+    expect(find.text('Dimanche 22 novembre'), findsOneWidget);
+    await tester.tap(cle('notes_onglet_agenda'));
+    await tester.pumpAndSettle();
+    expect(find.text('${k('a_venir')} · 1'), findsOneWidget);
+    expect(find.text('${k('historique')} · 1'), findsOneWidget);
+    expect(cle('agenda_passee'), findsNothing);
+    await tester.tap(find.text('${k('historique')} · 1'));
+    await tester.pumpAndSettle();
+    expect(cle('agenda_passee'), findsOneWidget);
+    await tester.tap(find.text('${k('a_venir')} · 1'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    // Une nouvelle répétition : le dimanche suivant (le 22 est pris).
+    await tester.tap(cle('programmer_repetition'));
+    await tester.pumpAndSettle();
+    expect(find.text('Dimanche 29 novembre'), findsOneWidget);
+    await tester.tap(cle('ecrire_echauffements'));
+    await tester.pumpAndSettle();
+    await tester.enterText(cle('ligne_echauffements'), 'Le miroir · 5 min');
+    await tester.tap(cle('valider_ligne_echauffements'));
+    await tester.pumpAndSettle();
+    await tester.tap(cle('ecrire_exercices'));
+    await tester.pumpAndSettle();
+    await tester.enterText(cle('ligne_exercices'), 'Trio · 8 min');
+    await tester.tap(cle('valider_ligne_exercices'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 · 5 min'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.tap(cle('enregistrer_seance'));
+    await laisserEnregistrer(tester);
+    final nouvelle = n.agenda.seances.firstWhere((s) => s.date == '2026-11-29');
+    expect(nouvelle.type, TypeNote.repetition);
+    expect(nouvelle.echauffements, ['Le miroir · 5 min']);
+    expect(nouvelle.deroule, ['Trio · 8 min']);
+    // Le lieu et l'heure viennent de la dernière répétition.
+    expect(nouvelle.lieu, 'Salle Vilar');
+    expect(find.text('${k('a_venir')} · 2'), findsOneWidget);
+  });
+
+  testWidgets('modifier un exercice de l\'appli : seul ce qui change part dans les données de la troupe',
+      (tester) async {
+    await preparer(tester);
+    final donnees = DepotMemoire();
+    final store = ExercicesPersoStore(lecteur: () async => '');
+    final acces = AccesAdmin(
+        coffre: CoffreMemoire(),
+        fabriqueDepot: (_) => depot,
+        fabriqueDonnees: (_) => donnees,
+        deriver: deriverDirect);
+    await tester.runAsync(() => acces.deverrouiller(token: 'tok', motDePasse: 'le bon'));
+    final huit = carnet.exercices.firstWhere((e) => e.id == 'sept_huit');
+    await ouvrir(
+      tester,
+      EditionExerciceScreen(
+        acces: acces,
+        store: store,
+        exercice: {
+          'id': 'sept_huit',
+          'nom': huit.nom,
+          'consigne': huit.consigne,
+          'duree': huit.reglageMinuteur.dureeS,
+          'place': 'echauffer/corps_voix',
+          'travaille': const ['corps', 'voix'],
+          'explication': {
+            'but': huit.explication!.but,
+            'joueurs': huit.explication!.joueurs,
+            'etapes': huit.explication!.etapes,
+            'astuce': huit.explication!.astuce,
+          },
+        },
+        rangement: carnet.rangement,
+        categories: carnet.rangement.categories,
+        dansLAppli: true,
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    await tester.enterText(cle('perso_minutes'), '3');
+    await tester.scrollUntilVisible(cle('perso_astuce'), 200, scrollable: find.byType(Scrollable).first);
+    await tester.enterText(cle('perso_astuce'), 'Plus fort à chaque tour.');
+    await tester.ensureVisible(cle('perso_enregistrer'));
+    await tester.tap(cle('perso_enregistrer'));
+    await laisserEnregistrer(tester);
+    final ecrit = jsonDecode(donnees.fichiers[kFichierExercicesPerso]!.contenu) as Map<String, dynamic>;
+    expect(ecrit['exercices'], [
+      {
+        'id': 'sept_huit',
+        'duree': 180,
+        'minuteur': {'duree_s': 180, 'tours': 1, 'pause_s': 0},
+        'explication': {'astuce': 'Plus fort à chaque tour.'},
+      },
+    ]);
+    expect(store.ajouts, ecrit);
   });
 
   test('le déroulé : ajouter sans doublon, retirer, et ne pas toucher au reste', () {

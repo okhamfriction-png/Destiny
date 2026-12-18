@@ -2,6 +2,13 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.28.0 — L'agenda des séances, les exercices de la troupe (décembre 2026)
+
+- **L'agenda des séances.** Dans Destiny Note, un onglet **Agenda** : les séances **À venir** et l'**Historique**. Une séance passée y va toute seule, et on la rouvre quand on veut ; « Reprogrammer » recopie son programme au prochain jour libre. En ouvrant Notes, on tombe directement sur la prochaine séance.
+- **Programmer une séance sur le téléphone.** Répétition ou spectacle, le jour dans un calendrier en français (l'appli sait que les répétitions sont le dimanche et les spectacles le vendredi ; ça se change), l'heure et la salle reprises de la dernière fois. Puis **l'échauffement** et **les exercices** : « Choisir » les prend dans l'appli, « Écrire » ajoute une ligne libre ; on les range du doigt, la durée totale se calcule. Le message WhatsApp a sa partie échauffement.
+- **Les exercices de la troupe.** Avec l'accès admin, l'icône crayon de l'onglet Exercices ouvre « Mes exercices » : en créer, en modifier un (nom, rangement, durée, consigne, étapes, astuce), le retirer du menu. Toute la troupe les a au prochain lancement, sans nouvelle version de l'appli.
+- **Remplir l'appli depuis une conversation.** Les séances et les exercices se remplissent aussi en une commande, depuis le Mac (mode d'emploi : `docs/DONNEES.md`).
+
 ## 2.27.0 — Destiny Note sur le téléphone, les favoris dans la répétition (décembre 2026)
 
 - **Destiny Note, lisible sur le téléphone.** Trois onglets : **Séance** (la date, l'heure et la salle, « Modifier » et « WhatsApp » côte à côte, puis une carte par partie qu'on déplie), **Notes** (la recherche, les catégories sur une seule ligne avec leur nombre, une à la fois, et les notes rangées par mois avec l'icône de leur catégorie) et **Repères** (règles en vigueur, journal des décisions, modèles WhatsApp).

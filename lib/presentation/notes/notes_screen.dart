@@ -6,8 +6,10 @@ import '../../domain/notes/notes.dart';
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
 import '../theme/destiny_theme.dart';
+import 'agenda_notes.dart';
 import 'favoris_seance.dart';
 import 'notes_edition.dart';
+import 'programmer_seance.dart';
 
 /// L'icône et la couleur d'un type de note.
 IconData iconeTypeNote(TypeNote t) => switch (t) {
@@ -46,7 +48,7 @@ class NotesScreen extends StatefulWidget {
 }
 
 class _NotesScreenState extends State<NotesScreen> with SingleTickerProviderStateMixin {
-  late final TabController _onglets = TabController(length: 3, vsync: this)..addListener(_change);
+  late final TabController _onglets = TabController(length: 4, vsync: this)..addListener(_change);
   final TextEditingController _recherche = TextEditingController();
 
   /// La catégorie montrée (aucune : tout).
@@ -79,19 +81,18 @@ class _NotesScreenState extends State<NotesScreen> with SingleTickerProviderStat
     final t = context.textes;
     final d = context.destiny;
     String k(String x, [Map<String, String> v = const {}]) => t.t('notes.$x', v);
+    // Quatre onglets sur un téléphone : l'icône au-dessus du mot.
     Tab onglet(IconData icone, String texte, String cle) => Tab(
           key: ValueKey('notes_onglet_$cle'),
-          height: 48,
-          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Icon(icone, size: 20),
-            const SizedBox(width: 6),
-            Flexible(child: Text(texte, overflow: TextOverflow.ellipsis)),
-          ]),
+          height: 58,
+          iconMargin: const EdgeInsets.only(bottom: 3),
+          icon: Icon(icone, size: 22),
+          child: Text(texte, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12.5)),
         );
     return ListenableBuilder(
       listenable: n,
       builder: (context, _) => Scaffold(
-        floatingActionButton: _onglet != 1
+        floatingActionButton: _onglet != 2
             ? null
             : FloatingActionButton(
                 key: const ValueKey('nouvelle_note'),
@@ -116,6 +117,7 @@ class _NotesScreenState extends State<NotesScreen> with SingleTickerProviderStat
             indicatorWeight: 3,
             tabs: [
               onglet(Icons.event_rounded, k('onglet_seance'), 'seance'),
+              onglet(Icons.calendar_month_rounded, k('onglet_agenda'), 'agenda'),
               onglet(Icons.sticky_note_2_outlined, k('onglet_notes'), 'fil'),
               onglet(Icons.push_pin_outlined, k('onglet_reperes'), 'reperes'),
             ],
@@ -123,6 +125,7 @@ class _NotesScreenState extends State<NotesScreen> with SingleTickerProviderStat
           Expanded(
             child: TabBarView(controller: _onglets, children: [
               _page('notes_seance', [VueSeance(notes: n)]),
+              VueAgenda(notes: n),
               _fil(),
               _reperes(),
             ]),
@@ -365,17 +368,24 @@ class _LigneRepere extends StatelessWidget {
 /// WhatsApp), puis une carte par partie, qu'on déplie d'une touche. Les
 /// exercices sont toujours là, avec le bouton pour y mettre ses favoris.
 class VueSeance extends StatefulWidget {
-  const VueSeance({required this.notes, super.key});
+  const VueSeance({required this.notes, this.seance, this.ensuite = true, super.key});
 
   final NotesController notes;
+
+  /// La séance à montrer ; sans elle, la prochaine.
+  final ProchaineSeance? seance;
+
+  /// Montrer les séances d'après.
+  final bool ensuite;
 
   @override
   State<VueSeance> createState() => _VueSeanceState();
 }
 
 class _VueSeanceState extends State<VueSeance> {
-  /// Les parties dépliées (au départ : ce qu'on travaille et les exercices).
-  final _ouvertes = <String>{'repete', 'exercices'};
+  /// Les parties dépliées (au départ : ce qu'on travaille, l'échauffement
+  /// et les exercices).
+  final _ouvertes = <String>{'repete', 'echauffements', 'exercices'};
 
   @override
   Widget build(BuildContext context) {
@@ -383,7 +393,9 @@ class _VueSeanceState extends State<VueSeance> {
     final t = context.textes;
     final d = context.destiny;
     String k(String x, [Map<String, String> v = const {}]) => t.t('notes.$x', v);
-    final s = notes.seance;
+    final s = widget.seance ?? notes.seance;
+    final prochaine = widget.seance == null;
+    final passee = s != null && s.date.compareTo(notes.aujourdhui) < 0;
     final petit = TextStyle(fontFamily: kPoliceTexte, fontSize: 15, color: d.texte, height: 1.4);
     final etiquette = TextStyle(
         fontFamily: kPoliceTexte, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 1, color: d.titre);
@@ -396,8 +408,11 @@ class _VueSeanceState extends State<VueSeance> {
             Expanded(child: Text(texte, style: petit)),
           ]),
         );
-    void modifier() => Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => EditionSeanceScreen(notes: notes, seance: s)));
+    void modifier() {
+      if (s == null) return;
+      Navigator.of(context)
+          .push(MaterialPageRoute<void>(builder: (_) => ProgrammerSeanceScreen(notes: notes, seance: s)));
+    }
     // Une partie repliable : une icône, son nom, combien de lignes.
     Widget partie(String id, IconData icone, Color couleur, String titre, List<Widget> enfants, {int? nombre}) {
       final ouverte = _ouvertes.contains(id);
@@ -445,23 +460,31 @@ class _VueSeanceState extends State<VueSeance> {
     }
 
     if (s == null) {
-      return _cadre(
-        d,
-        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(k('prochaine_seance').toUpperCase(), style: etiquette),
-          const SizedBox(height: 6),
-          Text(k('aucune_seance'), style: petit),
-          const SizedBox(height: 10),
-          FilledButton.icon(
-            key: const ValueKey('creer_seance'),
-            onPressed: modifier,
-            icon: const Icon(Icons.add_rounded),
-            label: Text(k('creer_seance')),
-          ),
-        ]),
-      );
+      // Rien de prévu : la dernière séance est dans l'historique ; on
+      // programme la suivante d'une touche.
+      final derniere = notes.agenda.passees(notes.aujourdhui).firstOrNull;
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        _cadre(
+          d,
+          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(k('prochaine_seance').toUpperCase(), style: etiquette),
+            const SizedBox(height: 6),
+            Text(k('aucune_seance'), key: const ValueKey('aucune_seance'), style: petit),
+            if (derniere != null) ...[
+              const SizedBox(height: 4),
+              Text(k('derniere_seance', {'date': jourEtDate(derniere.date)}),
+                  style: petit.copyWith(color: d.texteSecondaire, fontSize: 13.5)),
+            ],
+          ]),
+        ),
+        const SizedBox(height: 12),
+        BoutonsProgrammer(notes: notes),
+      ]);
     }
-    final ensuite = s.suivantesApres(notes.aujourdhui).where((x) => x.date != s.date).toList();
+    final ensuite = !widget.ensuite
+        ? const <ProchaineSeance>[]
+        : [for (final x in notes.agenda.aVenir(notes.aujourdhui)) if (x.cle != s.cle) x].take(4).toList();
+    final quand = quandLisible(k, notes.aujourdhui, s.date);
     Widget repere(IconData icone, String texte) => Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(icone, size: 17, color: d.texteSecondaire),
           const SizedBox(width: 5),
@@ -474,7 +497,29 @@ class _VueSeanceState extends State<VueSeance> {
       _cadre(
         d,
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('${k('prochaine_seance')} · ${s.type.libelle}'.toUpperCase(), style: etiquette),
+          Row(children: [
+            Icon(iconeSeance(s.type), size: 18, color: d.accent(couleurSeance(s.type))),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(
+                  (prochaine ? '${k('prochaine_seance')} · ${s.type.libelle}' : s.type.libelle).toUpperCase(),
+                  style: etiquette),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              decoration: BoxDecoration(
+                color: couleurSeance(s.type).withValues(alpha: passee ? 0.08 : 0.2),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Text(quand,
+                  key: const ValueKey('quand_seance'),
+                  style: TextStyle(
+                      fontFamily: kPoliceTexte,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: passee ? d.texteSecondaire : d.accent(couleurSeance(s.type)))),
+            ),
+          ]),
           const SizedBox(height: 4),
           Text(
             _majuscule(jourEtDate(s.date)),
@@ -517,8 +562,20 @@ class _VueSeanceState extends State<VueSeance> {
           ]),
         ]),
       ),
+      if (!s.programmee)
+        Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: FilledButton.icon(
+            key: const ValueKey('programmer_seance_vide'),
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
+            onPressed: modifier,
+            icon: const Icon(Icons.edit_calendar_rounded),
+            label: Text(k('programmer_cette_seance')),
+          ),
+        ),
       if (s.ouverture.isNotEmpty || s.objectif.isNotEmpty || s.organisation.isNotEmpty)
-        partie('repete', Icons.theater_comedy_outlined, DestinyCouleurs.ambre, k('repete'), [
+        partie('repete', Icons.my_location_rounded, DestinyCouleurs.ambre,
+            k(s.type == TypeNote.spectacle ? 'le_spectacle' : 'repete'), [
           if (s.ouverture.isNotEmpty) ...[
             Text(k('ouverture'), style: sousEtiquette),
             const SizedBox(height: 2),
@@ -537,16 +594,23 @@ class _VueSeanceState extends State<VueSeance> {
             for (final e in s.organisation) puce(e),
           ],
         ]),
+      if (s.echauffements.isNotEmpty)
+        partie('echauffements', Icons.local_fire_department_rounded, DestinyCouleurs.corail, k('echauffement'),
+            nombre: s.echauffements.length, [
+          for (final (i, e) in s.echauffements.indexed) puce(e, marque: '${i + 1}.'),
+        ]),
       // Les exercices : toujours là, pour y mettre ses favoris.
+      if (s.programmee || s.deroule.isNotEmpty)
       partie('exercices', Icons.fitness_center_rounded, DestinyCouleurs.turquoise, k('exercices'), nombre: s.deroule.length, [
         if (s.deroule.isEmpty) Text(k('exercices_vide'), style: petit.copyWith(color: d.texteSecondaire)),
         for (final (i, e) in s.deroule.indexed) puce(e, marque: '${i + 1}.'),
         const SizedBox(height: 6),
+        if (!passee)
         SizedBox(
           width: double.infinity,
           child: OutlinedButton.icon(
             key: const ValueKey('seance_favoris'),
-            onPressed: () => ouvrirFavorisSeance(context, notes),
+            onPressed: () => ouvrirFavorisSeance(context, notes, seance: s),
             icon: const Icon(Icons.favorite_rounded, size: 18),
             label: Text(k('ajouter_favoris')),
           ),
@@ -570,7 +634,8 @@ class _VueSeanceState extends State<VueSeance> {
           for (final e in s.aPreparer) puce(e),
         ]),
       if (s.prochainSpectacle.isNotEmpty || s.distribution.isNotEmpty || s.devise.isNotEmpty)
-        partie('spectacle', Icons.movie_outlined, DestinyCouleurs.rose, k('prochain_spectacle'), [
+        partie('spectacle', Icons.movie_outlined, DestinyCouleurs.rose,
+            k(s.type == TypeNote.spectacle ? 'distribution' : 'prochain_spectacle'), [
           if (s.prochainSpectacle.isNotEmpty) Text(s.prochainSpectacle, style: petit.copyWith(fontWeight: FontWeight.w700)),
           if (s.distribution.isNotEmpty) ...[
             const SizedBox(height: 6),
@@ -582,15 +647,12 @@ class _VueSeanceState extends State<VueSeance> {
         ]),
       if (s.contenuMd.isNotEmpty)
         partie('notes', Icons.notes_rounded, DestinyCouleurs.lavande, k('autres_notes'), [TexteMarkdown(s.contenuMd)]),
-      if (ensuite.isNotEmpty)
-        partie('ensuite', Icons.calendar_month_outlined, DestinyCouleurs.cyan, k('ensuite'), nombre: ensuite.length, [
-          for (final x in ensuite)
-            puce(
-              '${_majuscule(jourEtDate(x.date))} · ${[x.heure, x.lieu].where((y) => y.isNotEmpty).join(' · ')}'
-              '${x.type == TypeNote.spectacle ? ' · ${x.type.libelle}' : ''}',
-              marque: x.type == TypeNote.spectacle ? '🎬' : '•',
-            ),
-        ]),
+      if (ensuite.isNotEmpty) ...[
+        const SizedBox(height: 18),
+        Text(k('ensuite').toUpperCase(), style: etiquette.copyWith(color: d.texteSecondaire)),
+        const SizedBox(height: 8),
+        for (final x in ensuite) CarteSeanceAgenda(notes: notes, seance: x),
+      ],
     ]);
   }
 
