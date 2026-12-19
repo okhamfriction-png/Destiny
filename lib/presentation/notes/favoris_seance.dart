@@ -49,6 +49,9 @@ Future<CatalogueSeance?> repertoirePourSeance(BuildContext context) async {
   final favoris = FavorisExercicesStore.instance;
   await favoris.charger(depart: carnet.rangement.favorisDeDepart);
   if (!context.mounted) return null;
+  // Les notes s'ouvrent parfois avant que l'onglet Exercices ait lu son
+  // carnet : le contexte prend quand même le vrai son.
+  destiny ??= ContexteExercicesDestiny.fabrique?.call(carnet);
   destiny ??= ContexteExercicesDestiny(
     audio: AudioService()..setMuted(true),
     reglages: ReglagesExercicesDestinyStore()..charger(),

@@ -12,7 +12,8 @@
 //   dart run tool/destiny_notes.dart seance --date 2026-12-20 [--type repetition|spectacle]
 //       [--heure "14 h – 17 h"] [--lieu "Salle Vilar"] [--objectif "…"] [--ouverture "…"]
 //       [--echauffement "Le miroir · 5 min"]… [--exercice "Duo · 2 min"]…
-//       [--organisation "…"]… [--preparer "…"]… [--distribution "…"] [--devise "…"]
+//       [--organisation "…"]… [--preparer "…"]… [--dire "…"]… [--distribution "…"] [--devise "…"]
+//   --dire : ce que le meneur a à dire (« ! » devant : important ; « Prénom : … » pour quelqu'un).
 //       [--remplacer]   (sans lui, échauffements, exercices… s'ajoutent à ceux déjà prévus)
 //       [--retirer]     (retire la séance de l'agenda)
 //   Sans --type : le jour habituel décide (le dimanche : répétition ; le vendredi : spectacle).
@@ -32,6 +33,7 @@ import 'package:destiny/domain/exercices/exercices_perso.dart';
 import 'package:destiny/domain/notes/chiffrement_notes.dart';
 import 'package:destiny/domain/notes/exercices_de_seance.dart';
 import 'package:destiny/domain/notes/notes.dart';
+import 'package:destiny/domain/notes/notes_a_dire.dart';
 
 const _branche = 'destiny-story-data';
 const _local = '.destiny_notes';
@@ -310,7 +312,7 @@ Future<void> _seance(List<String> args) async {
   final listes = <String, List<String>>{};
   var remplacer = false, retirer = false;
   const simples = {'date', 'type', 'heure', 'lieu', 'objectif', 'ouverture', 'distribution', 'devise', 'spectacle'};
-  const multiples = {'echauffement', 'exercice', 'organisation', 'preparer'};
+  const multiples = {'echauffement', 'exercice', 'organisation', 'preparer', 'dire'};
   for (var i = 0; i < args.length; i++) {
     final a = args[i];
     if (a == '--remplacer') {
@@ -337,6 +339,7 @@ Future<void> _seance(List<String> args) async {
   }
   await _pull();
   // Les échauffements et les exercices : de vrais exercices du catalogue.
+  if (listes['dire'] case final l?) listes['dire'] = [for (final x in l) ...lignesADire(x)];
   final catalogue = await _catalogue();
   final inconnus = <String>[];
   for (final cle in const ['echauffement', 'exercice']) {
@@ -390,6 +393,7 @@ Future<void> _seance(List<String> args) async {
       'deroule': fusion(base.deroule, 'exercice'),
       'organisation': fusion(base.organisation, 'organisation'),
       'a_preparer': fusion(base.aPreparer, 'preparer'),
+      'a_dire': fusion(base.aDire, 'dire'),
       'mis_a_jour_le': _aujourdhui(),
     };
     agenda = agenda.avec(ProchaineSeance.depuisJson(j), jour: _aujourdhui());

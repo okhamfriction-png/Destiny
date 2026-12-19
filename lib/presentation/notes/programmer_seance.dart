@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../application/notes/notes_controller.dart';
 import '../../domain/notes/exercices_de_seance.dart';
 import '../../domain/notes/notes.dart';
+import '../../domain/notes/notes_a_dire.dart';
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
 import '../exercices/gerer_exercices.dart';
@@ -57,6 +58,7 @@ class _ProgrammerSeanceScreenState extends State<ProgrammerSeanceScreen> {
   late final _organisation =
       TextEditingController(text: s.organisation.join('\n'));
   late final _aPreparer = TextEditingController(text: s.aPreparer.join('\n'));
+  late final _aDire = TextEditingController(text: s.aDire.join('\n'));
   late final _distribution = TextEditingController(text: s.distribution);
   late final _spectacle = TextEditingController(text: s.prochainSpectacle);
   late final _devise = TextEditingController(text: s.devise);
@@ -106,7 +108,7 @@ class _ProgrammerSeanceScreenState extends State<ProgrammerSeanceScreen> {
       if (mounted) _charger();
     });
     for (final c in [
-      _heure, _lieu, _objectif, _ouverture, _organisation, _aPreparer, //
+      _heure, _lieu, _objectif, _ouverture, _organisation, _aPreparer, _aDire, //
       _distribution, _spectacle, _devise, _retourTitre, _retour, _contenu,
     ]) {
       c.addListener(_modifie);
@@ -132,6 +134,7 @@ class _ProgrammerSeanceScreenState extends State<ProgrammerSeanceScreen> {
         ouverture: _ouverture.text.trim(),
         organisation: _lignes(_organisation.text),
         aPreparer: _lignes(_aPreparer.text),
+        aDire: lignesADire(_aDire.text),
         distribution: _distribution.text.trim(),
         prochainSpectacle: _spectacle.text.trim(),
         devise: _devise.text.trim(),
@@ -236,7 +239,7 @@ class _ProgrammerSeanceScreenState extends State<ProgrammerSeanceScreen> {
   @override
   void dispose() {
     for (final c in [
-      _heure, _lieu, _objectif, _ouverture, _organisation, _aPreparer, //
+      _heure, _lieu, _objectif, _ouverture, _organisation, _aPreparer, _aDire, //
       _distribution, _spectacle, _devise, _retourTitre, _retour, _contenu,
     ]) {
       c.dispose();
@@ -436,6 +439,15 @@ class _ProgrammerSeanceScreenState extends State<ProgrammerSeanceScreen> {
                       lignes: 2),
                   texte('champ_organisation', _organisation, k('organisation'),
                       lignes: 2, aide: k('une_par_ligne')),
+                ],
+              ),
+              _Bloc(
+                icone: Icons.campaign_rounded,
+                couleur: DestinyCouleurs.cyan,
+                titre: k('a_dire'),
+                children: [
+                  texte('champ_a_dire', _aDire, k('a_dire'),
+                      lignes: 3, aide: k('a_dire_aide')),
                 ],
               ),
               _Bloc(

@@ -31,12 +31,15 @@ Programmer ou compléter une séance (une commande : elle récupère, modifie, c
 dart run tool/destiny_notes.dart seance --date 2026-12-20 \
   --heure "14 h – 17 h" --lieu "Salle Vilar" --objectif "Les relations : des liens forts" \
   --echauffement sept_huit --echauffement "La machine collective · 5 min" \
-  --exercice bascule_de_statut --exercice "Les niveaux de danger · 20 min" --preparer "Une tenue noire"
+  --exercice bascule_de_statut --exercice "Les niveaux de danger · 20 min" --preparer "Une tenue noire" \
+  --dire "Bravo pour vendredi" --dire "! Ne jamais lâcher son partenaire" --dire "Gabriel : plus de voix"
 ```
 
 - Sans `--type`, le jour décide : le dimanche, une répétition ; le vendredi, un spectacle
   (`--type spectacle` ou `--type repetition` pour forcer).
-- Les échauffements, exercices, `--organisation`, `--preparer` **s'ajoutent** à ceux déjà prévus ;
+- `--dire` : ce que Marouane a à dire à la troupe (une note par option). L'appli les met au propre :
+  « ! » devant = important, « Prénom : … » = pour quelqu'un, une question finit par « ? ».
+- Les échauffements, exercices, `--organisation`, `--preparer`, `--dire` **s'ajoutent** à ceux déjà prévus ;
   `--remplacer` les remplace. `--retirer` enlève la séance de l'agenda.
 - Un échauffement ou un exercice se cite par son **id** (`bascule_de_statut`) ou son **nom** exact
   (accents et majuscules libres), avec ou sans durée (« La bascule de statut · 15 min ») : l'outil

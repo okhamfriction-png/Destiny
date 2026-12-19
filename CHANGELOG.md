@@ -2,6 +2,11 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.30.0 — « À dire », et la musique depuis les notes (décembre 2026)
+
+- **La musique des exercices, aussi depuis les notes.** Un exercice ouvert depuis la séance (Destiny Note) lance maintenant sa musique comme depuis l'onglet Exercices. Avant, s'il était ouvert avant que l'onglet Exercices ait fini de charger, il restait muet.
+- **« À dire » : tes notes pour la répète.** Dans la séance, une partie « À dire » : on tape une note (ou on en colle plusieurs d'un coup), elle se met au propre toute seule, une par ligne, avec son icône : « ! » devant pour l'important, « Gabriel : … » pour quelqu'un (le prénom ressort), une question, un bravo, un rappel. Pendant la répète, on touche l'icône quand c'est dit ; un appui long la modifie ou la retire. Elles sont aussi dans « Modifier », et se remplissent depuis une conversation (`--dire`).
+
 ## 2.29.0 — De vrais exercices dans les séances (décembre 2026)
 
 - **De vrais exercices dans les séances.** L'échauffement et les exercices d'une séance viennent tous du catalogue de l'appli. Le jour de la répète, on touche un exercice : sa fiche s'ouvre (la règle, le chrono) ; on la quitte, il est coché. Le numéro se coche ou se décoche aussi à la main.

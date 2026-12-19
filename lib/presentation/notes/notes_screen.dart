@@ -12,6 +12,7 @@ import '../exercices/gerer_exercices.dart';
 import '../theme/destiny_theme.dart';
 import 'agenda_notes.dart';
 import 'favoris_seance.dart';
+import 'notes_a_dire_vue.dart';
 import 'notes_edition.dart';
 import 'programmer_seance.dart';
 
@@ -389,7 +390,7 @@ class VueSeance extends StatefulWidget {
 class _VueSeanceState extends State<VueSeance> {
   /// Les parties dépliées (au départ : ce qu'on travaille, l'échauffement
   /// et les exercices).
-  final _ouvertes = <String>{'repete', 'echauffements', 'exercices'};
+  final _ouvertes = <String>{'a_dire', 'repete', 'echauffements', 'exercices'};
 
   /// Le catalogue d'exercices : chaque ligne de la séance s'y ouvre.
   CatalogueSeance? _catalogue;
@@ -757,6 +758,18 @@ class _VueSeanceState extends State<VueSeance> {
           ),
         ),
       ]),
+      // Ce que j'ai à dire : une note se tape ici, d'un geste, et se met au
+      // propre toute seule (une icône d'après ce qu'elle dit).
+      if (!passee || s.aDire.isNotEmpty)
+        partie('a_dire', Icons.campaign_rounded, DestinyCouleurs.cyan, k('a_dire'), nombre: s.aDire.length, [
+          ListeADire(
+            notes: notes,
+            seance: s,
+            ajout: !passee,
+            estDit: (l) => _faits.contains('dire:$l'),
+            basculer: (l) => _marquer(s, 'dire:$l'),
+          ),
+        ]),
       if (s.retourMd.isNotEmpty)
         partie('retour', Icons.forum_outlined, DestinyCouleurs.ciel, s.retourTitre.isEmpty ? k('retour') : s.retourTitre, [
           TexteMarkdown(s.retourMd),

@@ -101,6 +101,14 @@ Future<(AccesAdmin, NotesController)> notesDApercu({String? aujourdhui}) async {
       echauffements: const ['Le huit compté · 2 min', 'La machine collective · 5 min'],
       deroule: const ['Duo · 2 min', 'Trio · 8 min', 'La bascule de statut · 15 min', 'Long form · 45 min'],
       aPreparer: const ['Une tenue noire', 'Vos retours écrits'],
+      aDire: const [
+        'Bravo pour vendredi, la salle était pleine',
+        '! Ne jamais lâcher son partenaire',
+        'Gabriel : plus de voix sur les entrées',
+        'Penser aux places pour le spectacle du 9',
+        'Qui peut venir plus tôt dimanche ?',
+        'On garde 10 minutes pour le débrief',
+      ],
     ),
     if (vendredi == jour)
       ProchaineSeance(

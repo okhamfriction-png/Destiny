@@ -248,6 +248,7 @@ class ProchaineSeance {
     this.deroule = const [],
     this.distribution = '',
     this.aPreparer = const [],
+    this.aDire = const [],
     this.prochainSpectacle = '',
     this.devise = '',
     this.contenuMd = '',
@@ -296,6 +297,10 @@ class ProchaineSeance {
   final String distribution;
   final List<String> aPreparer;
 
+  /// Ce que le meneur a à dire à la troupe, une note par ligne (voir
+  /// `notes_a_dire.dart` : chacune prend son icône d'après ce qu'elle dit).
+  final List<String> aDire;
+
   /// « jeudi 3 décembre · Marouene, Gabriel, Elena… ».
   final String prochainSpectacle;
   final String devise;
@@ -320,6 +325,7 @@ class ProchaineSeance {
         deroule: _liste(j['deroule']),
         distribution: j['distribution'] as String? ?? '',
         aPreparer: _liste(j['a_preparer']),
+        aDire: _liste(j['a_dire']),
         prochainSpectacle: j['prochain_spectacle'] as String? ?? '',
         devise: j['devise'] as String? ?? '',
         contenuMd: j['contenu_md'] as String? ?? '',
@@ -352,6 +358,7 @@ class ProchaineSeance {
         'deroule': deroule,
         'distribution': distribution,
         'a_preparer': aPreparer,
+        if (aDire.isNotEmpty) 'a_dire': aDire,
         'prochain_spectacle': prochainSpectacle,
         'devise': devise,
         'contenu_md': contenuMd,

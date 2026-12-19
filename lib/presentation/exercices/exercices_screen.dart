@@ -72,6 +72,7 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
   @override
   void initState() {
     super.initState();
+    ContexteExercicesDestiny.fabrique = _contexte;
     final carnet = widget.carnet;
     if (carnet != null) {
       _recevoir(carnet);
@@ -94,16 +95,18 @@ class _ExercicesScreenState extends State<ExercicesScreen> {
   void _recevoir(CarnetExercices carnet) {
     _carnet = carnet;
     _favoris.charger(depart: carnet.rangement.favorisDeDepart);
-    _destiny = ContexteExercicesDestiny(
-      audio: widget.audioService,
-      reglages: _reglagesDestiny,
-      carnet: carnet,
-      regieSon: widget.regieSon,
-      musique: widget.musique,
-      catalogue: widget.bibliotheque?.catalogue,
-    );
+    _destiny = _contexte(carnet);
     ContexteExercicesDestiny.courant = _destiny;
   }
+
+  ContexteExercicesDestiny _contexte(CarnetExercices carnet) => ContexteExercicesDestiny(
+        audio: widget.audioService,
+        reglages: _reglagesDestiny,
+        carnet: carnet,
+        regieSon: widget.regieSon,
+        musique: widget.musique,
+        catalogue: widget.bibliotheque?.catalogue,
+      );
 
   @override
   void dispose() {

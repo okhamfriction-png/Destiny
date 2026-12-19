@@ -396,4 +396,51 @@ void main() {
     expect(moisEtAnnee('2026-12-15'), 'Décembre 2026');
     expect(moisEtAnnee('pas une date'), 'pas une date');
   });
+
+  testWidgets('à dire : une note se tape d\'un geste, se met au propre avec son icône, se coche, se retire',
+      (tester) async {
+    await preparer(tester, prochaine: ProchaineSeance.depuisJson({...seance.versJson(), 'date': '2026-11-21'}));
+    await ouvrir(tester, NotesScreen(notes: n));
+    await tester.ensureVisible(cle('a_dire_champ'));
+    await tester.enterText(cle('a_dire_champ'), '- Gabriel : plus de voix\n• ! ne pas lâcher son partenaire');
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(cle('a_dire_envoyer'));
+    await tester.pumpAndSettle();
+    await tester.tap(cle('a_dire_envoyer'));
+    await laisserEnregistrer(tester);
+    final s = n.agenda.seances.firstWhere((x) => x.date == '2026-11-21');
+    expect(s.aDire, ['Gabriel : plus de voix', '! ne pas lâcher son partenaire']);
+    // Au propre : sans puce, le prénom à part, chacune son icône.
+    expect(find.textContaining('Plus de voix', findRichText: true), findsOneWidget);
+    expect(find.textContaining('Gabriel · ', findRichText: true), findsOneWidget);
+    expect(find.descendant(of: cle('a_dire_dit_0'), matching: find.byIcon(Icons.person_rounded)), findsOneWidget);
+    expect(find.descendant(of: cle('a_dire_dit_1'), matching: find.byIcon(Icons.priority_high_rounded)), findsOneWidget);
+    // C'est dit : cochée.
+    await tester.tap(cle('a_dire_dit_0'));
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: cle('a_dire_dit_0'), matching: find.byIcon(Icons.check_circle_rounded)), findsOneWidget);
+    // Un appui long : on la retire.
+    await tester.ensureVisible(cle('a_dire_1'));
+    await tester.pumpAndSettle();
+    await tester.longPress(cle('a_dire_1'));
+    await tester.pumpAndSettle();
+    await tester.tap(cle('a_dire_supprimer'));
+    await laisserEnregistrer(tester);
+    expect(n.agenda.seances.firstWhere((x) => x.date == '2026-11-21').aDire, ['Gabriel : plus de voix']);
+  });
+
+  testWidgets('ouvertes avant l\'onglet Exercices, les notes prennent quand même le vrai son', (tester) async {
+    await preparer(tester);
+    var fabrique = 0;
+    ContexteExercicesDestiny.courant = null;
+    ContexteExercicesDestiny.fabrique = (c) {
+      fabrique++;
+      return ContexteExercicesDestiny(audio: AudioService(), reglages: ReglagesExercicesDestinyStore(), carnet: c);
+    };
+    addTearDown(() => ContexteExercicesDestiny.fabrique = null);
+    await ouvrir(tester, NotesScreen(notes: n));
+    await laisserEnregistrer(tester);
+    expect(fabrique, greaterThan(0));
+  });
+
 }

@@ -52,6 +52,11 @@ class ContexteExercicesDestiny {
   /// musique des actes.
   static ContexteExercicesDestiny? courant;
 
+  /// Le même, en attendant que l'onglet Exercices ait lu son carnet : posé
+  /// dès son ouverture, avec le vrai son (la régie, le pack, le lecteur). Sans
+  /// lui, un exercice ouvert depuis les notes jouait sans musique.
+  static ContexteExercicesDestiny Function(CarnetExercices carnet)? fabrique;
+
   PackAudio? _packVide;
   PackAudio get pack => regieSon?.pack ?? (_packVide ??= PackAudio());
 
