@@ -27,6 +27,35 @@
           "4 min de débrief. Chacun nomme un geste du partenaire qui a changé sa décision. Retenez une seule priorité pour la prochaine scène."
         ]
       }
+    },
+    {
+      "id": "balance_plateau",
+      "nom": "La balance du plateau",
+      "consigne": "Imaginez le plateau posé sur une pointe. Gardez-le en équilibre tout en laissant le public choisir clairement qui regarder.",
+      "place": "ensemble/ecoute",
+      "duree": 840,
+      "minuteur": {
+        "duree_s": 840,
+        "tours": 1,
+        "pause_s": 0
+      },
+      "travaille": [
+        "corps",
+        "ecoute",
+        "lieu",
+        "spontaneite"
+      ],
+      "explication": {
+        "but": "Sentir le poids des corps et du regard. Laisser de la place à celui qui joue.",
+        "joueurs": "Trois à six sur scène et un regard extérieur à tour de rôle.",
+        "astuce": "Équilibrer ne veut pas dire être symétriques. Si tout le monde court pour compenser, gelez l’image et ne laissez bouger qu’une personne.",
+        "etapes": [
+          "4 min • Le radeau. Marchez sans tourner en rond. Une personne s’arrête. Une seule autre se déplace pour retrouver l’équilibre. Au clap, photo. Où est le vide ? Changez de meneur.",
+          "4 min • Le musée. Une statue attire tous les regards. La suivante rééquilibre l’image en changeant de hauteur ou d’orientation, sans traverser la scène. Au signal, chacun désigne le foyer du regard. Recommencez en gardant votre animal.",
+          "4 min • Le trésor. Un duo se dispute une clé. Un troisième entre et comprend qui a besoin de lui. Qu’il choisisse une place où l’on voit les trois visages. Le quatrième peut servir la scène en restant immobile. Inversez les rôles.",
+          "2 min • Rejouez la meilleure image. Retirez un déplacement superflu, puis comparez depuis la salle."
+        ]
+      }
     }
   ],
   "retires": []
