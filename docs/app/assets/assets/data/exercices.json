@@ -16,6 +16,7 @@
         "joueurs": "2 joueurs",
         "etapes": [
           "L'appli tire un lieu, vos prénoms, vos rôles, votre lien et la situation. Lisez la carte à voix haute.",
+          "Une option, si vous voulez : « À la manière de » (un style tiré, son « ? » donne les codes), « Un style chacun », « Le style change » (le coach relance le style en pleine scène) ou « Doublage ». Le dé tire un autre style, jamais un déjà joué avant d'avoir fait le tour.",
           "Touchez « Lancer ». Pendant 20 secondes, la musique joue : personne ne parle. On entre, on touche les objets, on montre le lieu.",
           "Quand la musique baisse, on parle. La première réplique dit le prénom de l'autre et le lien.",
           "La cloche sonne : la scène est finie, même au milieu d'une phrase."
@@ -50,6 +51,7 @@
         "joueurs": "3 joueurs",
         "etapes": [
           "L'appli tire le lieu et les rôles. Les deux premiers ont un lien et une situation. Le troisième a un rôle : son lien s'invente en jouant.",
+          "Une option, si vous voulez : « À la manière de » (un style tiré, son « ? » donne les codes), « Un style chacun », « Le style change » (le coach relance le style en pleine scène) ou « Doublage ». Le dé tire un autre style, jamais un déjà joué avant d'avoir fait le tour.",
           "20 secondes de musique en silence, chacun dans son coin du lieu.",
           "On parle à deux. Le troisième continue une activité, il écoute, puis il entre quand il a quelque chose à changer.",
           "« Change » et « Switch » comme dans le Duo."
@@ -1498,8 +1500,7 @@
     ],
     "favoris_de_depart": [
       "destiny_duo",
-      "destiny_trio",
-      "destiny_long_form"
+      "destiny_trio"
     ],
     "categories": [
       {
@@ -1803,20 +1804,6 @@
             "nom": "Les appels du coach",
             "resume": "Change !, Switch !, Tilt ! : le coach crie, la scène bascule.",
             "exercices": [
-              {
-                "id": "change",
-                "travaille": [
-                  "spontaneite",
-                  "imagination"
-                ]
-              },
-              {
-                "id": "switch_personnages",
-                "travaille": [
-                  "ecoute",
-                  "personnage"
-                ]
-              },
               {
                 "id": "tilt",
                 "travaille": [
@@ -2205,69 +2192,6 @@
         ]
       },
       {
-        "id": "maniere",
-        "nom": "À la manière de",
-        "resume": "Jouer dans le style d'un genre, d'un auteur ou d'un film, sans en faire la parodie.",
-        "sous_categories": [
-          {
-            "id": "style",
-            "nom": "Jouer un style",
-            "resume": "Reprendre les codes d'un genre : la langue, le rythme, les corps.",
-            "exercices": [
-              {
-                "id": "a_la_maniere_de",
-                "travaille": [
-                  "imagination",
-                  "personnage"
-                ]
-              },
-              {
-                "id": "meme_scene_trois_styles",
-                "travaille": [
-                  "imagination",
-                  "voix"
-                ]
-              },
-              {
-                "id": "doublage",
-                "travaille": [
-                  "ecoute",
-                  "voix"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "changer_style",
-            "nom": "Changer de style",
-            "resume": "Passer d'un style à l'autre sans perdre l'histoire.",
-            "exercices": [
-              {
-                "id": "changement_de_genre",
-                "travaille": [
-                  "spontaneite",
-                  "imagination"
-                ]
-              },
-              {
-                "id": "zones_de_genre",
-                "travaille": [
-                  "corps",
-                  "imagination"
-                ]
-              },
-              {
-                "id": "un_style_chacun",
-                "travaille": [
-                  "histoire",
-                  "ecoute"
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
         "id": "formats",
         "nom": "Formats et jeux",
         "resume": "Pour jouer une scène entière, une histoire longue ou un jeu court.",
@@ -2306,24 +2230,10 @@
                 ]
               },
               {
-                "id": "long_form_test",
-                "travaille": [
-                  "histoire",
-                  "relation"
-                ]
-              },
-              {
                 "id": "grand_recit",
                 "travaille": [
                   "histoire",
                   "imagination"
-                ]
-              },
-              {
-                "id": "destiny_long_form",
-                "travaille": [
-                  "histoire",
-                  "danger"
                 ]
               }
             ]
@@ -2408,6 +2318,20 @@
           }
         ]
       }
-    ]
+    ],
+    "supprimes": [
+      "destiny_long_form",
+      "long_form_test"
+    ],
+    "fusionnes": {
+      "a_la_maniere_de": "destiny_duo",
+      "meme_scene_trois_styles": "destiny_duo",
+      "changement_de_genre": "destiny_duo",
+      "doublage": "destiny_duo",
+      "un_style_chacun": "destiny_duo",
+      "zones_de_genre": "destiny_trio",
+      "change": "destiny_duo",
+      "switch_personnages": "destiny_duo"
+    }
   }
 }
