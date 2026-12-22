@@ -38,7 +38,8 @@ EntreeExercice? exerciceDeLigne(CatalogueSeance c, String ligne) {
   for (final x in c.carnet.exercices) {
     if (normaliserRecherche(x.nom) == titre) return c.repertoire.entree(x.id);
   }
-  return null;
+  // Un exercice fondu dans un autre (« À la manière de » → le Duo).
+  return c.repertoire.repris(titreDeLigne(brut));
 }
 
 /// Tous les exercices, rangés, et les favoris dans l'ordre qu'on leur a donné.

@@ -263,16 +263,28 @@ class _CarteDuo extends StatelessWidget {
       final filtre = (i < r.genres.length && r.genres[i] != GenreDemande.peuImporte) ||
           (i < r.origines.length && r.origines[i] != OriginePrenom.occidental);
       return Row(key: ValueKey('role_$i'), crossAxisAlignment: CrossAxisAlignment.start, children: [
+        // Le profil, à gauche du prénom : femme ou homme, d'une touche (un
+        // prénom de l'autre genre est tiré aussitôt). « Peu importe » et
+        // l'origine restent dans les filtres.
         Padding(
           padding: const EdgeInsets.only(top: 5),
-          child: Container(
-            width: 32,
-            height: 32,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(color: couleur, shape: BoxShape.circle),
-            child: Text('${i + 1}',
-                style: TextStyle(
-                    fontFamily: kPoliceTitres, fontSize: 16, fontWeight: FontWeight.w900, color: c.surOr)),
+          child: Tooltip(
+            message: k(role.feminin ? 'genre_vers_m' : 'genre_vers_f'),
+            child: InkResponse(
+              key: ValueKey('profil_$i'),
+              radius: 22,
+              onTap: fige
+                  ? null
+                  : () => r.changerGenre(i, role.feminin ? GenreDemande.masculin : GenreDemande.feminin),
+              child: Container(
+                width: 34,
+                height: 34,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(color: couleur, shape: BoxShape.circle),
+                child: Icon(role.feminin ? Icons.female_rounded : Icons.male_rounded,
+                    key: ValueKey('profil_${i}_${role.feminin ? 'f' : 'm'}'), size: 24, color: c.surOr),
+              ),
+            ),
           ),
         ),
         const SizedBox(width: 12),

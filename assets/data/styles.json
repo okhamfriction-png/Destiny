@@ -1,0 +1,175 @@
+{
+ "description": "Les codes de jeu de chaque style « À la manière de » : deux ou trois repères pour jouer, montrés par le bouton « ? » du Duo et du Trio. Un style ajouté sans codes n'a pas de bouton.",
+ "codes": {
+  "une comédie musicale": [
+   "Quand l'émotion monte trop pour parler, on chante.",
+   "Les autres reprennent le refrain ou font les chœurs.",
+   "Un grand final : tout le monde face au public, bras ouverts."
+  ],
+  "un film muet": [
+   "Aucun mot : tout passe par le visage et les gestes, en grand.",
+   "Un carton à lire ? On le mime en l'écrivant dans l'air.",
+   "Rythme saccadé, poursuites, chutes : le corps raconte."
+  ],
+  "une pièce de Molière": [
+   "Un maître ridicule, un valet plus malin que lui.",
+   "On parle haut, on s'adresse au public en aparté.",
+   "Le vice du personnage (avare, jaloux, hypocrite) grossit à chaque scène."
+  ],
+  "une pièce de Shakespeare": [
+   "On parle en grand : « Ô… », serments, malédictions.",
+   "Un monologue où l'on confie son tourment au public.",
+   "Trahison, couronne ou amour impossible : ça finit mal."
+  ],
+  "un western": [
+   "Peu de mots, de longs silences, on se regarde.",
+   "On parle lentement, la main près du holster.",
+   "Le duel à midi : tout se règle en face à face."
+  ],
+  "un film d'horreur": [
+   "Tout va bien… trop bien. Un bruit, et personne ne le prend au sérieux.",
+   "On se sépare : « Je vais voir, restez là. »",
+   "La peur monte en silence, puis un cri."
+  ],
+  "une tragédie grecque": [
+   "Le destin est écrit : on le sait, on y va quand même.",
+   "On parle aux dieux, on prend le public à témoin.",
+   "Un chœur commente ce qui arrive, d'une seule voix."
+  ],
+  "la commedia dell'arte": [
+   "Des types fixes : le vieil avare, le valet affamé, les amoureux.",
+   "Gestes énormes, corps en mouvement, lazzi (gags répétés).",
+   "Le valet mène tout le monde par le bout du nez."
+  ],
+  "un mélodrame": [
+   "Les sentiments en très grand : on pleure, on supplie.",
+   "Une révélation (« Je suis ta mère ») qui retourne tout.",
+   "Le méchant est très méchant, la victime très innocente."
+  ],
+  "un documentaire animalier": [
+   "Une voix off chuchote et commente ce que font les « animaux ».",
+   "Les personnages ne se savent pas observés.",
+   "Parade, territoire, chasse : on joue les comportements."
+  ],
+  "un film noir": [
+   "Une voix off désabusée raconte au passé.",
+   "Pluie, fumée, ombres ; tout le monde ment.",
+   "La femme fatale, le détective fatigué, le piège."
+  ],
+  "un manga": [
+   "Réactions énormes : cri, chute, larmes en torrent.",
+   "Moments figés pour annoncer son attaque ou son rêve.",
+   "L'amitié et la volonté plus fortes que tout."
+  ],
+  "un film de Tarantino": [
+   "De longs dialogues sur des détails, avant que tout dérape.",
+   "Le récit saute dans le temps : on reprend « plus tôt ».",
+   "La tension monte en parlant, puis éclate d'un coup."
+  ],
+  "un film de science-fiction": [
+   "Un monde nouveau : on en parle comme si c'était normal.",
+   "Une technologie qui résout tout… et crée le vrai problème.",
+   "Une grande question : qu'est-ce qui fait de nous des humains ?"
+  ],
+  "une pièce de Ionesco": [
+   "La logique déraille, mais tout le monde reste sérieux.",
+   "On répète les phrases jusqu'à l'absurde.",
+   "Une situation banale qui part en vrille sans raison."
+  ],
+  "une pièce de Tchekhov": [
+   "On parle de tout sauf de ce qui fait mal.",
+   "Des silences, du thé, la mélancolie, la nostalgie d'avant.",
+   "Il ne se passe presque rien, et tout change en dessous."
+  ],
+  "un film de Pagnol": [
+   "L'accent du Midi, la chaleur, le temps qui s'étire.",
+   "On s'emporte vite, on se réconcilie aussi vite.",
+   "La fierté, l'honneur, le village qui regarde."
+  ],
+  "un film d'Hitchcock": [
+   "Le public sait quelque chose que le personnage ignore.",
+   "Un détail anodin devient une menace (un verre, une clé).",
+   "Suspense : on étire le moment avant que ça arrive."
+  ],
+  "un dessin animé de Disney": [
+   "Un héros qui rêve d'autre chose, et un acolyte rigolo.",
+   "On chante ce qu'on désire au fond de soi.",
+   "Le méchant est flamboyant, et ça finit bien."
+  ],
+  "une sitcom": [
+   "Un décor unique (le salon, le bureau) et des personnages qui ne changent jamais.",
+   "Chaque réplique appelle le rire : on attend, on laisse la place aux rires enregistrés.",
+   "Un petit problème du quotidien qui grossit, et tout se règle en fin d'épisode."
+  ],
+  "une téléréalité": [
+   "On se confie face caméra : « Moi, je dis ce que je pense. »",
+   "Alliances, clashs, dramatisation du moindre détail.",
+   "Les nominations, l'élimination, les larmes."
+  ],
+  "une bande-annonce de film": [
+   "Une grosse voix : « Dans un monde où… ».",
+   "Des bouts de scènes très courts, coupés au meilleur moment.",
+   "Une montée, un silence, une dernière réplique choc."
+  ],
+  "une publicité": [
+   "Un problème du quotidien, et le produit miracle.",
+   "Sourires énormes, tout est simple et parfait.",
+   "Le slogan à la fin, face public."
+  ],
+  "un opéra": [
+   "Tout se chante, surtout les choses banales.",
+   "Les émotions durent longtemps : on tient la note.",
+   "On meurt en chantant, très longtemps."
+  ],
+  "un conte des Mille et une nuits": [
+   "Un conteur, et des histoires dans l'histoire.",
+   "Génies, tapis, palais, souhaits qui tournent mal.",
+   "Une ruse de l'esprit plus forte que la force."
+  ],
+  "une épopée médiévale": [
+   "Chevaliers, quête, serments sur l'honneur.",
+   "On parle d'une voix noble : « Messire », « Gente dame ».",
+   "Une bataille, un dragon ou un roi à sauver."
+  ],
+  "un film catastrophe": [
+   "Des signes ignorés, un expert que personne n'écoute.",
+   "La catastrophe frappe : chacun montre qui il est.",
+   "Sacrifice héroïque et réconciliation dans les ruines."
+  ],
+  "un film de cape et d'épée": [
+   "Panache, insolence, l'épée à la main.",
+   "On se bat en parlant, avec des bons mots.",
+   "L'honneur d'une dame ou du roi à défendre."
+  ],
+  "un film d'espionnage": [
+   "Mots de passe, double jeu : personne n'est qui il dit.",
+   "Le calme absolu au milieu du danger.",
+   "Un gadget, une mission, un compte à rebours."
+  ],
+  "une telenovela": [
+   "Regards intenses, gros plan, musique dramatique dans la tête.",
+   "Jumeaux cachés, héritages, amours interdits.",
+   "Une gifle, une révélation, et « À suivre »."
+  ],
+  "un film de Bollywood": [
+   "Les émotions en grand, la famille au centre.",
+   "Quand l'amour éclate : tout le monde danse.",
+   "Les parents s'opposent, l'amour gagne."
+  ],
+  "un journal télévisé": [
+   "Un présentateur, des envoyés spéciaux « en direct ».",
+   "Le ton grave, même pour une nouvelle ridicule.",
+   "On rend l'antenne : « À vous les studios. »"
+  ],
+  "un match commenté en direct": [
+   "Deux commentateurs décrivent la scène comme un match.",
+   "Ralentis, statistiques, enthousiasme pour un rien.",
+   "Le but, la victoire, l'interview du vainqueur."
+  ],
+  "un film de super-héros": [
+   "Un pouvoir, et une identité secrète à protéger.",
+   "Le méchant a un plan pour détruire la ville.",
+   "« Un grand pouvoir implique de grandes responsabilités »."
+  ]
+ }
+}

@@ -5,6 +5,7 @@ import '../../domain/entities/exercice.dart';
 import '../../domain/exercices/exercices_destiny.dart';
 import '../../domain/exercices/rangement.dart';
 import '../../domain/grammaire/modeles.dart';
+import '../../domain/notes/notes.dart' show normaliserRecherche;
 import '../bibliotheque/bibliotheque_screen.dart';
 import '../destiny/donnees.dart';
 import '../destiny/page.dart';
@@ -106,10 +107,20 @@ class EntreeExercice {
 /// Tous les exercices, rangés. Un exercice oublié par le rangement n'est pas
 /// perdu : il va dans « Autres ».
 class RepertoireExercices {
-  RepertoireExercices._(this.categories, this._entrees);
+  RepertoireExercices._(this.categories, this._entrees, [this._alias = const {}]);
 
   final List<CategorieExercices> categories;
   final Map<String, EntreeExercice> _entrees;
+
+  /// Les exercices fondus dans un autre, par id et par titre (sans accents
+  /// ni majuscules) : « À la manière de » ouvre le Duo.
+  final Map<String, String> _alias;
+
+  /// L'exercice qui a repris [idOuTitre] (un id, ou un titre d'avant).
+  EntreeExercice? repris(String idOuTitre) {
+    final cible = _alias[idOuTitre] ?? _alias[normaliserRecherche(idOuTitre)];
+    return cible == null ? null : _entrees[cible];
+  }
 
   Iterable<EntreeExercice> get toutes => _entrees.values;
   EntreeExercice? entree(String id) => _entrees[id];
@@ -142,7 +153,7 @@ class RepertoireExercices {
     };
     final oublies = [
       for (final id in [...duCarnet.keys, ...deLaGrammaire.keys, if (carnet.virelangues.isNotEmpty) kIdVirelangues])
-        if (!ranges.contains(id) && !r.retires.contains(id)) id,
+        if (!ranges.contains(id) && !r.horsMenu(id)) id,
     ];
     final autres = t.t('exercices.menu.autres');
     final categories = [
@@ -226,6 +237,11 @@ class RepertoireExercices {
         for (final s in c.sousCategories)
           for (final p in s.exercices)
             if (creer(c, s, p) case final e?) p.id: e,
+    }, {
+      for (final f in r.fusionnes.entries) ...{
+        f.key: f.value,
+        if ((duCarnet[f.key]?.nom ?? deLaGrammaire[f.key]?.titre) case final titre?) normaliserRecherche(titre): f.value,
+      },
     });
   }
 }

@@ -44,6 +44,8 @@ dart run tool/destiny_notes.dart seance --date 2026-12-20 \
 - Un échauffement ou un exercice se cite par son **id** (`bascule_de_statut`) ou son **nom** exact
   (accents et majuscules libres), avec ou sans durée (« La bascule de statut · 15 min ») : l'outil
   écrit le nom du catalogue, et sa durée si on n'en donne pas. L'appli additionne les durées.
+- Les anciens exercices « À la manière de », Change, Switch… sont des **options du Duo** (ou du Trio) :
+  dans une séance, mettre `--exercice destiny_duo` (l'option se choisit à la répète). Le long form n'existe plus.
 - Exercice inconnu → l'outil s'arrête et dit lequel : le créer (partie 2), puis relancer.
 - `agenda` signale (⚠) les lignes des séances à venir qui ne sont pas dans le catalogue.
 - Autres champs : `--ouverture` (le tour de cercle), `--distribution`, `--devise`, `--spectacle`.

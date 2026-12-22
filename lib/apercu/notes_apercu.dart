@@ -79,7 +79,7 @@ Future<(AccesAdmin, NotesController)> notesDApercu({String? aujourdhui}) async {
       lieu: 'Salle Claudel',
       heure: '14 h – 17 h',
       echauffements: const ['Le tac au tac · 5 min'],
-      deroule: const ['CROW en deux répliques · 6 min', 'Les niveaux de danger · 20 min', 'Long form · 45 min'],
+      deroule: const ['CROW en deux répliques · 6 min', 'Les niveaux de danger · 20 min', 'Le crescendo · 4 min'],
     ),
     ProchaineSeance(
       date: decalerJour(dimanche, -7),
@@ -99,7 +99,7 @@ Future<(AccesAdmin, NotesController)> notesDApercu({String? aujourdhui}) async {
       objectif: vendredi == jour ? 'Un début fun, des musiques par lieu.' : 'Les relations : des liens forts, tout de suite.',
       organisation: const ['On passe à quatre', 'Tout le monde peut jouer des figurants'],
       echauffements: const ['Le huit compté · 2 min', 'La machine collective · 5 min'],
-      deroule: const ['Duo · 2 min', 'Trio · 8 min', 'La bascule de statut · 15 min', 'Long form · 45 min'],
+      deroule: const ['Duo · 2 min', 'Trio · 8 min', 'La bascule de statut · 15 min', 'Le crescendo · 4 min'],
       aPreparer: const ['Une tenue noire', 'Vos retours écrits'],
       aDire: const [
         'Bravo pour vendredi, la salle était pleine',

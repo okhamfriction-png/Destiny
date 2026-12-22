@@ -26,7 +26,12 @@ String dureeDeLigne(String ligne) {
 /// exercices de la grammaire. Les exercices retirés du menu n'y sont pas.
 Map<String, ExerciceCatalogue> catalogueExercices(
     Map<String, dynamic> carnet, Map<String, dynamic> grammaire) {
-  final retires = {...((carnet['rangement'] as Map?)?['retires'] as List? ?? const [])};
+  final rangement = carnet['rangement'] as Map?;
+  final retires = {
+    ...(rangement?['retires'] as List? ?? const []),
+    ...(rangement?['supprimes'] as List? ?? const []),
+    ...((rangement?['fusionnes'] as Map?)?.keys ?? const []),
+  };
   final out = <String, ExerciceCatalogue>{};
   for (final e in grammaire['exercices'] as List? ?? const []) {
     if (e is! Map || e['id'] is! String) continue;
@@ -53,10 +58,34 @@ Map<String, ExerciceCatalogue> catalogueExercices(
   return out;
 }
 
+/// Les exercices fondus dans un autre (« À la manière de » → le Duo) : leur
+/// id et leur ancien titre (sans accents ni majuscules) → l'id qui les a
+/// repris.
+Map<String, String> exercicesRepris(Map<String, dynamic> carnet, Map<String, dynamic> grammaire) {
+  final f = (carnet['rangement'] as Map?)?['fusionnes'] as Map? ?? const {};
+  final titres = <String, String>{
+    for (final e in grammaire['exercices'] as List? ?? const [])
+      if (e is Map && e['id'] is String) e['id'] as String: '${e['titre'] ?? ''}',
+    for (final e in carnet['exercices'] as List? ?? const [])
+      if (e is Map && e['id'] is String) e['id'] as String: '${e['nom'] ?? ''}',
+  };
+  return {
+    for (final x in f.entries)
+      if (x.key is String && x.value is String) ...{
+        x.key as String: x.value as String,
+        if (normaliserRecherche(titres[x.key] ?? '') case final t when t.isNotEmpty) t: x.value as String,
+      },
+  };
+}
+
 /// L'exercice que cite [texte] : son id (« bascule_de_statut ») ou son nom,
 /// avec ou sans durée (« La bascule de statut · 15 min »), sans tenir compte
 /// des accents ni des majuscules.
-ExerciceCatalogue? chercherAuCatalogue(Map<String, ExerciceCatalogue> catalogue, String texte) {
+///
+/// Un exercice fondu dans un autre ([repris], voir [exercicesRepris]) rend
+/// celui qui l'a repris.
+ExerciceCatalogue? chercherAuCatalogue(Map<String, ExerciceCatalogue> catalogue, String texte,
+    {Map<String, String> repris = const {}}) {
   final brut = texte.trim();
   if (catalogue[brut] case final e?) return e;
   final avant = titreDeLigne(brut);
@@ -66,7 +95,8 @@ ExerciceCatalogue? chercherAuCatalogue(Map<String, ExerciceCatalogue> catalogue,
   for (final e in catalogue.values) {
     if (normaliserRecherche(e.nom) == titre) return e;
   }
-  return null;
+  final cible = repris[brut] ?? repris[avant] ?? repris[titre];
+  return cible == null ? null : catalogue[cible];
 }
 
 /// La durée lisible d'un exercice : « 15 min », « 2,5 min ».

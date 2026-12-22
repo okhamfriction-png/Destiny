@@ -186,6 +186,16 @@ Future<void> _liste() async {
   }
   final retires = (_lireLocal()['retires'] as List?) ?? const [];
   if (retires.isNotEmpty) stdout.writeln('\nRetirés du menu : ${retires.join(', ')}');
+  final rangement = carnet['rangement'] as Map;
+  final fusionnes = (rangement['fusionnes'] as Map?) ?? const {};
+  if (fusionnes.isNotEmpty) {
+    stdout.writeln('\nFondus dans un autre (citer celui-ci dans une séance) :');
+    for (final f in fusionnes.entries) {
+      stdout.writeln('- ${f.key} → ${f.value}');
+    }
+  }
+  final supprimes = (rangement['supprimes'] as List?) ?? const [];
+  if (supprimes.isNotEmpty) stdout.writeln('\nSupprimés de l\'appli : ${supprimes.join(', ')}');
 }
 
 void _places() {

@@ -273,13 +273,19 @@ Future<Map<String, ExerciceCatalogue>> _catalogue() async {
   final grammaire = json(await montrer('HEAD:assets/data/destiny_grammaire.json'), 'assets/data/destiny_grammaire.json');
   final troupe = await montrer('origin/$_branche:donnees/exercices.json');
   final ajouts = troupe.trim().isEmpty ? null : jsonDecode(troupe) as Map<String, dynamic>;
-  return catalogueExercices(fusionnerCarnet(base, ajouts), grammaire);
+  final carnet = fusionnerCarnet(base, ajouts);
+  _repris = exercicesRepris(carnet, grammaire);
+  return catalogueExercices(carnet, grammaire);
 }
+
+/// Les exercices fondus dans un autre (« À la manière de » → le Duo), lus
+/// avec le catalogue.
+Map<String, String> _repris = const {};
 
 /// Les lignes qui ne sont pas des exercices du catalogue.
 List<String> _horsCatalogue(ProchaineSeance s, Map<String, ExerciceCatalogue> catalogue) => [
       for (final l in [...s.echauffements, ...s.deroule])
-        if (chercherAuCatalogue(catalogue, l) == null) l,
+        if (chercherAuCatalogue(catalogue, l, repris: _repris) == null) l,
     ];
 
 void _montrerAgenda(AgendaNotes a, {Map<String, ExerciceCatalogue>? catalogue}) {
@@ -347,7 +353,7 @@ Future<void> _seance(List<String> args) async {
     if (l == null) continue;
     listes[cle] = [
       for (final v in l)
-        if (chercherAuCatalogue(catalogue, v) case final e?)
+        if (chercherAuCatalogue(catalogue, v, repris: _repris) case final e?)
           ligneDuCatalogue(e, duree: dureeDeLigne(v))
         else
           (inconnus..add(v)).last,

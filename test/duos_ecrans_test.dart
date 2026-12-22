@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:destiny/application/exercices/seance_exercice_destiny.dart';
+import 'package:destiny/application/exercices/styles_scene.dart';
 import 'package:destiny/application/exercices/tour_des_lieux.dart';
 import 'package:destiny/application/minuteur/minuteur_controller.dart';
 import 'package:destiny/application/roles/banques_store.dart';
@@ -213,52 +214,11 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('l\'exercice long form : les rôles avant l\'acte 1, figés au lancement', (tester) async {
-    final carnet = CarnetExercices.depuisJson(
-        jsonDecode(File('assets/data/exercices.json').readAsStringSync()) as Map<String, dynamic>);
-    await _ouvrir(
-        tester,
-        Scaffold(
-          body: ExercicesScreen(
-            audioService: AudioService()..setMuted(true),
-            carnet: carnet,
-            bibliotheque: ContexteBibliotheque(catalogue: catalogue, visuels: VisualSettings()),
-          ),
-        ));
-    await tester.tap(_cle('onglet_favoris'));
-    await tester.pumpAndSettle();
-    await tester.tap(_cle('exercice_destiny_long_form'));
-    await tester.pumpAndSettle();
-    expect(_cle('exercice_roles'), findsOneWidget);
-    final r = tester.widget<PanneauRoles>(_cle('exercice_roles')).controleur;
-    expect(r.tirage.roles, hasLength(4));
-    expect(r.tirage.duos, hasLength(2));
-    expect(r.tirage.duos.every((d) => d.situation.isNotEmpty), isTrue);
-    final lieu = (await catalogue.getLocations()).firstWhere((l) => l.name == r.lieu);
-    expect(lieu.roles, containsAll([for (final x in r.tirage.roles) x.role]));
-    await tester.tap(_cle('lancer_exercice_destiny'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 600));
-    expect(r.verrouille, isTrue);
-    expect(_cle('roles_exercice'), findsOneWidget);
-    // Un autre lieu : on annonce les nouveaux rôles avant de repartir.
-    final avant = r.lieu;
-    await tester.tap(_cle('nouveau_lieu_exercice'));
-    await tester.pump();
-    await tester.pump();
-    expect(r.verrouille, isFalse);
-    expect(r.lieu, isNot(avant));
-    expect(_cle('duo_1'), findsWidgets);
-    await tester.tap(_cle('lancer_acte_1'));
-    await tester.pump();
-    expect(r.verrouille, isTrue);
-    await tester.tap(_cle('fermer_exercice'));
-    await tester.pumpAndSettle();
-    expect(r.verrouille, isFalse);
-    expect(tester.takeException(), isNull);
-  });
-
   testWidgets('Duo et Trio : prénoms, rôles, relation et situation, F ou M d\'une touche', (tester) async {
+    CodesStyles.instance.chargerDepuis({
+      for (final e in ((jsonDecode(File('assets/data/styles.json').readAsStringSync()) as Map)['codes'] as Map).entries)
+        '${e.key}': [for (final x in e.value as List) '$x'],
+    });
     final carnet = CarnetExercices.depuisJson(
         jsonDecode(File('assets/data/exercices.json').readAsStringSync()) as Map<String, dynamic>);
     await _ouvrir(
@@ -309,6 +269,37 @@ void main() {
       }
       Navigator.of(tester.element(_cle('genre_0'))).pop();
       await tester.pumpAndSettle();
+      // Plus vite : le profil, à gauche du prénom, passe de femme à homme
+      // (ou l'inverse) d'une touche, avec un prénom qui va.
+      final avant = r.tirage.roles[1].feminin;
+      await tester.ensureVisible(_cle('profil_1'));
+      await tester.tap(_cle('profil_1'));
+      await tester.pumpAndSettle();
+      expect(r.tirage.roles[1].feminin, !avant);
+      expect(_cle('profil_1_${avant ? 'm' : 'f'}'), findsOneWidget);
+      // Les options : « À la manière de » tire un style, son « ? » donne
+      // ses codes ; « Un style chacun », un par comédien.
+      await tester.ensureVisible(_cle('option_maniere'));
+      await tester.tap(_cle('option_maniere'));
+      await tester.pumpAndSettle();
+      final styles = BanquesStore.instance.contenu('banques.styles');
+      final premier = tester.widget<Text>(_cle('style_0')).data!;
+      expect(styles, contains(premier));
+      await tester.tap(_cle('aide_style_0'));
+      await tester.pumpAndSettle();
+      expect(_cle('codes_style'), findsOneWidget);
+      Navigator.of(tester.element(_cle('codes_style'))).pop();
+      await tester.pumpAndSettle();
+      await tester.tap(_cle('relancer_style_0'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<Text>(_cle('style_0')).data, isNot(premier));
+      await tester.tap(_cle('option_styleChacun'));
+      await tester.pumpAndSettle();
+      expect(_cle('style_${joueurs - 1}'), findsOneWidget);
+      expect(_cle('style_$joueurs'), findsNothing);
+      await tester.tap(_cle('option_classique'));
+      await tester.pumpAndSettle();
+      expect(_cle('panneau_styles'), findsNothing);
       await tester.tap(_cle('lancer_exercice_destiny'));
       await tester.pumpAndSettle();
       // Pendant le jeu : tout est sous les yeux, figé.

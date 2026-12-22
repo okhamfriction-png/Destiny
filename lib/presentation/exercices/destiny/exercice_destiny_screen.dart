@@ -10,7 +10,10 @@ import '../../destiny/rituel_destiny.dart';
 import '../../minuteur/minuteur_screen.dart' show AppelsCoach;
 import '../../roles/panneau_roles.dart';
 import '../../theme/destiny_theme.dart';
+import '../../../application/exercices/styles_scene.dart';
+import '../../../domain/exercices/options_scene.dart';
 import 'exercices_destiny_section.dart';
+import 'options_scene_vue.dart';
 
 /// Un exercice Destiny en cours : le grand chrono, le lieu, les boutons, et
 /// pour le long form les trois DESTINY (le rituel en plein écran, qui se
@@ -22,8 +25,12 @@ class ExerciceDestinyScreen extends StatefulWidget {
     required this.consigne,
     this.appels = const [],
     this.aidesAppels = const [],
+    this.styles,
     super.key,
   });
+
+  /// L'option de la scène et ses styles (« À la manière de… une sitcom »).
+  final StylesScene? styles;
 
   /// L'exercice, prêt à lancer ; l'écran le lance, puis le libère en partant.
   final SeanceExerciceDestiny seance;
@@ -54,6 +61,12 @@ class _ExerciceDestinyScreenState extends State<ExerciceDestinyScreen> {
       unawaited(lancerRituelDestiny(context, annonce: r.annonce, momentChiffre: r.momentChiffre));
     };
     s.lancer();
+  }
+
+  /// Un autre lieu, d'autres rôles, et d'autres styles.
+  void _nouvelleScene() {
+    s.nouveauLieu();
+    if (widget.styles case final st? when st.option.avecStyle) st.toutRelancer();
   }
 
   @override
@@ -120,6 +133,16 @@ class _ExerciceDestinyScreenState extends State<ExerciceDestinyScreen> {
                             if (!s.longForm)
                               Text(s.acte == 0 ? t.t('exercices.musique_sans') : k('acte_n', {'n': '${s.acte}'}),
                                   style: TextStyle(fontFamily: kPoliceTexte, fontSize: 14, color: c.texteSecondaire)),
+                            if (widget.styles case final st? when st.option.avecStyle) ...[
+                              const SizedBox(height: 12),
+                              PanneauStyles(
+                                styles: st,
+                                consigne: st.option == OptionScene.styleChange || !s.lance,
+                                nom: (i) => s.roles == null || i >= s.roles!.tirage.roles.length
+                                    ? null
+                                    : s.roles!.tirage.roles[i].prenom,
+                              ),
+                            ],
                             // Un nouveau lieu tiré : les rôles d'abord, on joue ensuite.
                             if (s.roles != null && !s.lance && !s.fini) ...[
                               const SizedBox(height: 14),
@@ -244,7 +267,7 @@ class _ExerciceDestinyScreenState extends State<ExerciceDestinyScreen> {
                           padding: const EdgeInsets.only(bottom: 10),
                           child: FilledButton.icon(
                             key: const ValueKey('nouveau_lieu_exercice'),
-                            onPressed: s.nouveauLieu,
+                            onPressed: _nouvelleScene,
                             icon: const Icon(Icons.casino_outlined),
                             label: Text(k('nouveau_lieu')),
                             style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
@@ -284,7 +307,7 @@ class _ExerciceDestinyScreenState extends State<ExerciceDestinyScreen> {
                           ),
                           OutlinedButton.icon(
                             key: const ValueKey('nouveau_lieu_exercice'),
-                            onPressed: s.nouveauLieu,
+                            onPressed: _nouvelleScene,
                             icon: const Icon(Icons.casino_outlined, size: 18),
                             label: Text(k('nouveau_lieu')),
                           ),

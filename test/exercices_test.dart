@@ -136,10 +136,16 @@ void main() {
       final r = carnet.rangement;
       final places = [for (final c in r.categories) for (final s in c.sousCategories) for (final p in s.exercices) p];
       expect(places.map((p) => p.id).toList()..sort(), [
-        for (final e in carnet.exercices) e.id,
-        for (final e in chargee.grammaire.exercices) e.id,
+        for (final e in carnet.exercices)
+          if (!r.horsMenu(e.id)) e.id,
+        for (final e in chargee.grammaire.exercices)
+          if (!r.horsMenu(e.id)) e.id,
         'virelangues',
       ]..sort());
+      // Ce qui est fondu dans un autre renvoie à un exercice du menu.
+      for (final f in r.fusionnes.entries) {
+        expect(places.map((p) => p.id), contains(f.value), reason: f.key);
+      }
       final connues = {for (final c in r.competences) c.id};
       for (final p in places) {
         expect(p.travaille, isNotEmpty, reason: p.id);
@@ -234,7 +240,7 @@ void main() {
     testWidgets('les favoris : ceux de départ, un cœur les ajoute ou les enlève, et ils sont gardés', (tester) async {
       await _ouvrir(tester, ExercicesScreen(audioService: AudioService()..setMuted(true), carnet: carnet));
       await _favoris(tester);
-      for (final id in ['destiny_duo', 'destiny_trio', 'destiny_long_form']) {
+      for (final id in ['destiny_duo', 'destiny_trio']) {
         expect(find.byKey(ValueKey('exercice_$id')), findsOneWidget, reason: id);
       }
       await tester.tap(find.byKey(const ValueKey('favori_destiny_trio')));
@@ -261,7 +267,7 @@ void main() {
       // Relus sur l'appareil : le même ordre, et pas le retour du Trio.
       final relus = FavorisExercicesStore();
       await relus.charger(depart: carnet.rangement.favorisDeDepart);
-      expect(relus.ids, ['destiny_duo', 'destiny_long_form', 'miroir', 'meme_mot']);
+      expect(relus.ids, ['destiny_duo', 'miroir', 'meme_mot']);
       expect(tester.takeException(), isNull);
     });
 
@@ -271,7 +277,6 @@ void main() {
       await _favoris(tester);
       double haut(String id) => tester.getTopLeft(find.byKey(ValueKey('exercice_$id'))).dy;
       expect(haut('destiny_duo'), lessThan(haut('destiny_trio')));
-      expect(haut('destiny_trio'), lessThan(haut('destiny_long_form')));
       expect(find.text(t.t('exercices.menu.favoris_aide_ordre')), findsOneWidget);
       // Le Duo descend sous le Trio.
       final ecart = haut('destiny_trio') - haut('destiny_duo');
@@ -284,11 +289,6 @@ void main() {
       await geste.up();
       await tester.pumpAndSettle();
       expect(haut('destiny_trio'), lessThan(haut('destiny_duo')));
-      expect(haut('destiny_duo'), lessThan(haut('destiny_long_form')));
-      // Toucher la carte l'ouvre toujours ; le cœur l'enlève toujours.
-      await tester.tap(find.byKey(const ValueKey('favori_destiny_long_form')));
-      await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('exercice_destiny_long_form')), findsNothing);
       // Relus sur l'appareil : le nouvel ordre.
       final relus = FavorisExercicesStore();
       await relus.charger(depart: carnet.rangement.favorisDeDepart);
@@ -368,8 +368,8 @@ void main() {
                     audio: AudioService(), reglages: ReglagesExercicesDestinyStore(), carnet: carnet));
             return const SizedBox.shrink();
           }));
-      expect(repertoire.categories, hasLength(7), reason: 'rien dans « Autres »');
-      expect(repertoire.toutes, hasLength(101));
+      expect(repertoire.categories, hasLength(6), reason: 'rien dans « Autres »');
+      expect(repertoire.toutes, hasLength(91));
       for (final c in repertoire.categories) {
         await _ouvrir(
             tester,
@@ -382,7 +382,7 @@ void main() {
       }
     });
 
-    test('Jouer ensemble s\'étoffe, et « À la manière de » a sa catégorie, avec ses styles à tirer', () {
+    test('Jouer ensemble s\'étoffe ; « À la manière de », Change et Switch sont des options du Duo', () {
       final r = carnet.rangement;
       List<String> ids(String cat, String sous) => [
             for (final e in r.categories.firstWhere((c) => c.id == cat).sousCategories.firstWhere((s) => s.id == sous).exercices)
@@ -390,30 +390,27 @@ void main() {
           ];
       expect(ids('ensemble', 'ecoute'), containsAll(['compter_ensemble', 'zip_zap_boing', 'balle_sonore', 'clap_qui_circule',
           'histoire_relais']));
-      // Change, Switch et Tilt : des exercices à part, rangés ensemble.
-      expect(ids('ensemble', 'appels'), ['change', 'switch_personnages', 'tilt']);
-      expect(ids('echauffer', 'spontaneite'), isNot(contains('change')));
+      // Change et Switch se jouent dans le Duo ; Tilt reste à part.
+      expect(ids('ensemble', 'appels'), ['tilt']);
       expect(ids('ensemble', 'construire'), containsAll(['oui_mais_oui_et', 'heureusement_malheureusement']));
       expect(ids('ensemble', 'dialogue'), contains('questions_seulement'));
-      final maniere = r.categories.firstWhere((c) => c.id == 'maniere');
-      expect(maniere.nom, 'À la manière de');
-      expect([for (final s in maniere.sousCategories) ...s.exercices.map((e) => e.id)], [
-        'a_la_maniere_de', 'meme_scene_trois_styles', 'doublage', 'changement_de_genre', 'zones_de_genre', 'un_style_chacun',
-      ]);
-      final g = chargee.grammaire;
-      for (final e in g.exercices.where((e) => e.themeId == 'maniere')) {
-        expect(e.banques, ['styles'], reason: e.id);
-        expect(e.source, isNotEmpty, reason: e.id);
+      // Plus de catégorie « À la manière de » : ses exercices sont des options du Duo (ou du Trio).
+      expect(r.categories.where((c) => c.id == 'maniere'), isEmpty);
+      for (final id in ['a_la_maniere_de', 'meme_scene_trois_styles', 'doublage', 'changement_de_genre', 'un_style_chacun',
+          'change', 'switch_personnages']) {
+        expect(r.fusionnes[id], 'destiny_duo', reason: id);
       }
+      expect(r.fusionnes['zones_de_genre'], 'destiny_trio');
+      expect(r.supprimes, containsAll(['destiny_long_form', 'long_form_test']));
       final roles = jsonDecode(File('assets/data/roles.json').readAsStringSync()) as Map<String, dynamic>;
-      expect((roles['banques'] as Map)['styles'], hasLength(greaterThanOrEqualTo(30)));
-      // Le Switch a sa fiche, avec son appel.
-      final sw = carnet.exercices.firstWhere((e) => e.id == 'switch_personnages');
-      expect(sw.appelsCoach, ['Switch !']);
+      final styles = ((roles['banques'] as Map)['styles'] as List).cast<String>();
+      expect(styles, hasLength(greaterThanOrEqualTo(30)));
+      // Chaque style a ses codes (le « ? »), deux ou trois.
+      final codes = ((jsonDecode(File('assets/data/styles.json').readAsStringSync()) as Map)['codes'] as Map);
+      for (final x in styles) {
+        expect((codes[x] as List?)?.length, inInclusiveRange(2, 3), reason: x);
+      }
       expect(carnet.exercices.firstWhere((e) => e.id == 'tilt').appelsCoach, ['Tilt !']);
-      final duo = carnet.exercices.firstWhere((e) => e.id == 'destiny_duo');
-      expect(duo.appelsCoach, isEmpty);
-      expect(duo.explication!.etapes.join(), isNot(contains('Switch')));
     });
 
     testWidgets('un Duo Destiny en deux touches : lieu au hasard, 2 min, pause', (tester) async {
@@ -424,7 +421,8 @@ void main() {
       // Les trois exercices Destiny sont dans les favoris de départ.
       await _favoris(tester);
       expect(find.byKey(const ValueKey('exercice_destiny_trio')), findsOneWidget);
-      expect(find.byKey(const ValueKey('exercice_destiny_long_form')), findsOneWidget);
+      // Le long form a quitté l'appli (2.31.0).
+      expect(find.byKey(const ValueKey('exercice_destiny_long_form')), findsNothing);
       await tester.tap(find.byKey(const ValueKey('exercice_destiny_duo')));
       await tester.pumpAndSettle();
       expect(find.byType(PreparationExerciceDestinyScreen), findsOneWidget);
@@ -513,9 +511,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets(
-        'le long form : la musique d\'entrée avant le choix du lieu (pas dans les exercices courts), '
-        'puis les DESTINY à 10, 22 et 37 min, sans fenêtre ni bouton', (tester) async {
+    testWidgets('le Duo et le Trio : pas de musique d\'entrée (elle est pour le spectacle)', (tester) async {
       final m = ManifesteAudio.depuisJson(
           jsonDecode(File('assets/data/destiny_audio.json').readAsStringSync()) as Map<String, dynamic>);
       final journal = <String>[];
@@ -546,57 +542,6 @@ void main() {
         await tester.pageBack();
         await tester.pumpAndSettle();
       }
-      // Le long form : « Entrée » lance la nouvelle musique d'entrée…
-      final carte = find.byKey(const ValueKey('exercice_destiny_long_form'));
-      await tester.ensureVisible(carte);
-      await tester.tap(carte);
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('bouton_entree')));
-      await tester.pump();
-      expect(journal, ['musique:jouer:Bruitages/00 - Musique Destiny.mp3']);
-      expect(regieSon.conduite.entreeEnCours, isTrue);
-      // …qui sort en fondu dès qu'on passe au choix du lieu.
-      await tester.tap(find.byKey(const ValueKey('nouveau_lieu_preparation')));
-      await tester.pump();
-      await tester.pump();
-      expect(journal.last, 'musique:arreter');
-      expect(regieSon.conduite.entreeEnCours, isFalse);
-
-      final lancer = find.byKey(const ValueKey('lancer_exercice_destiny'));
-      await tester.ensureVisible(lancer);
-      await tester.pumpAndSettle();
-      await tester.tap(lancer);
-      await tester.pump();
-      await tester.pump();
-      expect(find.text('45:00'), findsOneWidget);
-      expect(find.text(t.t('exercices.destiny.prochain', {'n': '1', 'temps': '10:00'})), findsOneWidget);
-      for (final (n, temps) in [(1, '22:00'), (2, '37:00')]) {
-        await tester.tap(find.byKey(const ValueKey('destiny_maintenant')));
-        await tester.pump();
-        await tester.pump(const Duration(seconds: 7));
-        expect(find.byKey(const ValueKey('rituel_destiny')), findsOneWidget, reason: 'DESTINY n°$n');
-        expect(
-            find.descendant(of: find.byKey(const ValueKey('rituel_destiny')), matching: find.byType(ButtonStyleButton)),
-            findsNothing);
-        expect(find.byType(AlertDialog), findsNothing);
-        await tester.pump(const Duration(seconds: 11));
-        await tester.pump(const Duration(milliseconds: 500));
-        expect(find.byKey(const ValueKey('rituel_destiny')), findsNothing, reason: 'il se ferme seul');
-        expect(find.text(t.t('exercices.destiny.prochain', {'n': '${n + 1}', 'temps': temps})), findsOneWidget);
-      }
-      expect(find.byKey(const ValueKey('danger_du_soir')), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('destiny_maintenant')));
-      await tester.pump();
-      await tester.pump(const Duration(seconds: 14));
-      expect(find.byKey(const ValueKey('annonce_survivants')), findsOneWidget);
-      await tester.pump(const Duration(seconds: 6));
-      await tester.pump(const Duration(milliseconds: 500));
-      expect(find.byKey(const ValueKey('rituel_destiny')), findsNothing);
-      expect(find.byKey(const ValueKey('survivants_exercice')), findsOneWidget);
-      expect(find.text(t.t('exercices.destiny.tous_passes')), findsOneWidget);
-      expect(journal.where((e) => e.startsWith('bruitage') || e.contains('_to_delete')), isEmpty);
-      await tester.tap(find.byKey(const ValueKey('fermer_exercice')));
-      await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     });
 

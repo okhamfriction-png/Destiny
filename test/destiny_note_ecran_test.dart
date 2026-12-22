@@ -174,7 +174,6 @@ void main() {
     bool coche(String id) => tester.widget<CheckboxListTile>(cle('favori_seance_$id')).value!;
     expect(coche('destiny_trio'), isTrue);
     expect(coche('destiny_duo'), isFalse);
-    expect(coche('destiny_long_form'), isFalse);
     // Rien n'a changé : rien à enregistrer.
     expect(tester.widget<FilledButton>(cle('favoris_seance_enregistrer')).onPressed, isNull);
     await tester.tap(cle('favori_seance_destiny_duo'));
@@ -198,11 +197,11 @@ void main() {
     await ouvrir(tester, ExercicesScreen(audioService: AudioService()..setMuted(true), carnet: carnet, notes: n));
     await tester.tap(cle('favoris_vers_repetition'));
     await tester.pumpAndSettle();
-    await tester.tap(cle('favori_seance_destiny_long_form'));
+    await tester.tap(cle('favori_seance_destiny_duo'));
     await tester.pump();
     await tester.tap(cle('favoris_seance_enregistrer'));
     await laisserEnregistrer(tester);
-    expect(n.seance!.deroule.last, startsWith('Long form'));
+    expect(n.seance!.deroule.last, startsWith('Duo'));
     expect(n.seance!.deroule, hasLength(4));
 
     await ouvrir(tester, ExercicesScreen(key: UniqueKey(), audioService: AudioService()..setMuted(true), carnet: carnet));

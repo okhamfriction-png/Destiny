@@ -55,6 +55,8 @@ class RangementExercices {
     this.favorisDeDepart = const [],
     this.retires = const [],
     this.ajouts = const [],
+    this.supprimes = const [],
+    this.fusionnes = const {},
   });
 
   final List<CompetenceExercice> competences;
@@ -68,6 +70,16 @@ class RangementExercices {
 
   /// Les exercices que la troupe a ajoutés (absents de l'appli).
   final List<String> ajouts;
+
+  /// Les exercices que l'appli ne propose plus (le long form, 2.31.0).
+  final List<String> supprimes;
+
+  /// Les exercices fondus dans un autre (« À la manière de » → le Duo, avec
+  /// son option) : une séance qui les cite ouvre celui qui les a repris.
+  final Map<String, String> fusionnes;
+
+  /// Ni dans le menu, ni dans « Autres ».
+  bool horsMenu(String id) => retires.contains(id) || supprimes.contains(id) || fusionnes.containsKey(id);
 
   static const vide = RangementExercices();
 
@@ -84,6 +96,12 @@ class RangementExercices {
       favorisDeDepart: textes(json['favoris_de_depart']),
       retires: textes(json['retires']),
       ajouts: textes(json['ajouts']),
+      supprimes: textes(json['supprimes']),
+      fusionnes: {
+        if (json['fusionnes'] case final Map<dynamic, dynamic> f)
+          for (final e in f.entries)
+            if (e.key is String && e.value is String) e.key as String: e.value as String,
+      },
       competences: liste(json['competences'], (j) => CompetenceExercice(id: s(j, 'id'), nom: s(j, 'nom'))),
       categories: liste(
         json['categories'],

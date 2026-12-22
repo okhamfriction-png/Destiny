@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../application/exercices/musique_exercice.dart';
 import '../../../application/exercices/seance_exercice_destiny.dart';
+import '../../../application/exercices/styles_scene.dart';
 import '../../../application/exercices/tour_des_lieux.dart';
 import '../../../application/roles/banques_store.dart';
 import '../../../application/roles/roles_controller.dart';
@@ -15,6 +16,7 @@ import '../../../application/state/music_controller.dart';
 import '../../../domain/entities/danger.dart';
 import '../../../domain/entities/exercice.dart';
 import '../../../domain/exercices/exercices_destiny.dart';
+import '../../../domain/exercices/options_scene.dart';
 import '../../../domain/grammaire/modeles.dart' show Grammaire;
 import '../../../domain/repositories/catalog_store.dart';
 import '../../destiny/bouton_entree.dart';
@@ -27,6 +29,7 @@ import '../explication_exercice.dart';
 import '../reglages_compacts.dart';
 import '../repertoire_exercices.dart';
 import 'exercice_destiny_screen.dart';
+import 'options_scene_vue.dart';
 
 /// Ce dont les exercices Destiny ont besoin : le pack et les réglages de la
 /// régie (la musique de chaque lieu), le catalogue (lieux et dangers), le son
@@ -199,6 +202,9 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
 
   bool get _longForm => widget.exercice == ExerciceDestiny.longForm;
 
+  /// L'option de la scène (« À la manière de »…) et ses styles tirés.
+  late final StylesScene _styles = StylesScene(joueurs: widget.exercice.joueurs);
+
   List<int> _momentsAuProrata() {
     final r = widget.contexte.reglages.v;
     return momentsAuProrata(r.momentsDestinyMin, r.dureeDe(ExerciceDestiny.longForm), _dureeS);
@@ -214,6 +220,11 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
       _lieuxRoles = await lieuxPourRoles(widget.contexte.catalogue, g);
       if (!BanquesStore.instance.charge) await BanquesStore.instance.charger();
       if (TourDesLieux.instance.vus.isEmpty) await TourDesLieux.instance.charger();
+      await TourDesStyles.instance.charger();
+      // Les codes des styles (le « ? ») arrivent quand ils arrivent.
+      unawaited(CodesStyles.instance.charger().then((_) {
+        if (mounted) setState(() {});
+      }));
       final dangers = _longForm ? await widget.contexte.dangers() : const <Danger>[];
       if (!mounted) return;
       setState(() {
@@ -268,6 +279,7 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
   void dispose() {
     _couperEntree();
     _roles?.dispose();
+    _styles.dispose();
     super.dispose();
   }
 
@@ -336,10 +348,13 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
     // On joue : les rôles sont figés.
     _roles?.verrouiller();
     final appels = widget.contexte.appels(widget.exercice);
+    final nom = nomExerciceDestiny(context, widget.exercice);
+    final option = _styles.option;
     await Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (_) => ExerciceDestinyScreen(
         seance: seance,
-        titre: nomExerciceDestiny(context, widget.exercice),
+        titre: option == OptionScene.classique ? nom : '$nom · ${nomOption(context, option)}',
+        styles: _longForm ? null : _styles,
         consigne: widget.contexte.consigne(widget.exercice),
         appels: appels.appels,
         aidesAppels: appels.aides,
@@ -347,6 +362,8 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
     ));
     if (!mounted) return;
     _roles?.deverrouiller();
+    // La scène suivante : d'autres styles, dans le tour.
+    if (_styles.option.avecStyle) _styles.toutRelancer();
     setState(() {
       final change = seance.lieuId != _lieu;
       _lieu = seance.lieuId;
@@ -504,6 +521,18 @@ class _PreparationExerciceDestinyScreenState extends State<PreparationExerciceDe
                           key: const ValueKey('protagonistes'),
                         ),
                       ]),
+                    // Les options : la même scène, jouée « à la manière de »…
+                    if (!_longForm) ...[
+                      const SizedBox(height: 14),
+                      ChoixOptionScene(key: const ValueKey('options_scene'), styles: _styles),
+                      const SizedBox(height: 10),
+                      PanneauStyles(
+                        styles: _styles,
+                        nom: (i) => _roles == null || i >= _roles!.tirage.roles.length
+                            ? null
+                            : _roles!.tirage.roles[i].prenom,
+                      ),
+                    ],
                     if (_roles != null) ...[
                       const SizedBox(height: 14),
                       PanneauRoles(
@@ -606,15 +635,10 @@ class ReglagesExercicesDestinySheet extends StatelessWidget {
                 ligne(k('fond_minute'), pc(r.fondMinute),
                     r.fondMinute > 0 ? () => store.modifier((v) => v.fondMinute = (v.fondMinute - 0.05).clamp(0, 1)) : null,
                     () => store.modifier((v) => v.fondMinute = (v.fondMinute + 0.05).clamp(0, 1))),
-                ligne(
-                    k('fond_long_form'),
-                    pc(r.fondLongForm),
-                    r.fondLongForm > 0
-                        ? () => store.modifier((v) => v.fondLongForm = (v.fondLongForm - 0.05).clamp(0, 1))
-                        : null,
-                    () => store.modifier((v) => v.fondLongForm = (v.fondLongForm + 0.05).clamp(0, 1))),
+                // Le long form a quitté le menu (2.31.0) : ses réglages aussi.
                 SectionDestiny(titre: k('durees'), espace: 14, enfants: [
                   for (final e in ExerciceDestiny.values)
+                    if (e.minute)
                     ligne(
                       nomExerciceDestiny(context, e),
                       dureeLisible(context, r.dureeDe(e)),
@@ -622,19 +646,6 @@ class ReglagesExercicesDestinySheet extends StatelessWidget {
                           ? () => store.modifier((v) => v.dureesS[e] = v.dureeDe(e) - (e.minute ? 30 : 300))
                           : null,
                       () => store.modifier((v) => v.dureesS[e] = v.dureeDe(e) + (e.minute ? 30 : 300)),
-                    ),
-                ]),
-                SectionDestiny(titre: k('moments'), espace: 14, enfants: [
-                  for (var i = 0; i < 3; i++)
-                    ligne(
-                      k('destiny_n', {'n': '${i + 1}'}),
-                      k('minutes', {'n': r.momentsDestinyMin[i].round().toString()}),
-                      r.momentsDestinyMin[i] > (i == 0 ? 1 : r.momentsDestinyMin[i - 1] + 1)
-                          ? () => store.modifier((v) => v.momentsDestinyMin[i] -= 1)
-                          : null,
-                      i == 2 || r.momentsDestinyMin[i] + 1 < r.momentsDestinyMin[i + 1]
-                          ? () => store.modifier((v) => v.momentsDestinyMin[i] += 1)
-                          : null,
                     ),
                 ]),
                 const SizedBox(height: 12),

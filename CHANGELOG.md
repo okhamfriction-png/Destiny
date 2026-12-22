@@ -2,6 +2,14 @@
 
 Les nouveautés de chaque version, racontées pour les comédiens, les troupes et les parents.
 
+## 2.31.0 — Le Duo à options, les styles qui tournent (décembre 2026)
+
+- **Moins d'exercices, plus d'options.** Les exercices qui n'étaient qu'un duo avec une consigne en plus sont fondus dans le **Duo** (et le **Trio**). Avant de lancer, une option : **Classique**, **À la manière de** (un style pour toute la scène), **Un style chacun**, **Le style change** (le coach touche le dé en pleine scène) ou **Doublage**. La catégorie « À la manière de » disparaît, et Change et Switch se jouent dans le Duo, avec les appels du coach. Une séance qui cite encore l'un de ces exercices ouvre le Duo (ou le Trio).
+- **Les styles tournent.** Un style ne revient qu'une fois tous les autres joués (la sitcom revenait trop souvent). Le dé en tire un autre ; le **?** à côté donne les codes du style, deux ou trois repères pour le jouer.
+- **Femme ou homme d'une touche.** Dans le Duo et le Trio, l'icône à gauche du prénom passe de femme à homme (et tire un prénom qui va). L'origine du prénom et « Peu importe » restent dans les filtres.
+- **Le long form est retiré** du menu (le Long form et le Long form test).
+- **L'inventaire des exercices** : tout ce qu'il y a dans l'appli, catégorie par catégorie, dans `docs/INVENTAIRE_EXERCICES.md`.
+
 ## 2.30.0 — « À dire », et la musique depuis les notes (décembre 2026)
 
 - **La musique des exercices, aussi depuis les notes.** Un exercice ouvert depuis la séance (Destiny Note) lance maintenant sa musique comme depuis l'onglet Exercices. Avant, s'il était ouvert avant que l'onglet Exercices ait fini de charger, il restait muet.

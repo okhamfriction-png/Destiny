@@ -2136,6 +2136,24 @@
     "rejouer": "Rejouer",
     "terminer": "Terminer",
     "fermer": "Fermer",
+    "options": {
+      "titre": "Option",
+      "classique": "Classique",
+      "maniere": "À la manière de",
+      "styleChacun": "Un style chacun",
+      "styleChange": "Le style change",
+      "doublage": "Doublage",
+      "consigne_maniere": "Toute la scène dans ce style : la langue, le rythme, les corps. On y croit, sans clin d'œil.",
+      "consigne_styleChacun": "Chacun garde son style jusqu'au bout ; l'histoire, elle, reste la même.",
+      "consigne_styleChange": "En pleine scène, le coach touche le dé et crie « À la manière de… ! » : mêmes personnages, même histoire, nouveau style.",
+      "consigne_doublage": "Les acteurs bougent les lèvres sans un son ; deux autres font les voix, dans ce style. Puis on échange.",
+      "a_la_maniere_de": "À la manière de",
+      "pour": "Pour {nom}",
+      "codes": "Les codes",
+      "codes_de": "{style} : les codes",
+      "autre_style": "Un autre style",
+      "sans_style": "Aucun style dans la banque."
+    },
     "destiny": {
       "reglages": "Réglages des scènes en musique",
       "duo": "Duo",
@@ -2846,6 +2864,8 @@
     "genre_m": "M",
     "genre_x": "Peu importe",
     "origine_titre": "Origine du prénom",
+    "genre_vers_f": "Passer en femme",
+    "genre_vers_m": "Passer en homme",
     "genre_titre": "Genre",
     "filtres": "Genre et origine du prénom",
     "origine": {
